@@ -1,0 +1,87 @@
+/* Quest — tópicos extras, lote 34: diversão para todas as idades. */
+QTOPICOS([
+  { id: 'guinness', name: 'Recordes Mundiais', cat: 'gerais', color: '#1E3E8C', icon: 'trophy', titles: ['Curioso', 'Competidor', 'Quebrador de Recordes', 'Campeão', 'Lenda', 'Guinness World Record'], q: [
+    ['Qual livro anual registra recordes mundiais?', 'Guinness World Records', 'Almanaque Abril', 'Enciclopédia Britânica', 'Livro dos Fatos'],
+    ['O Guinness foi criado por uma empresa de qual produto?', 'Cerveja', 'Pneus', 'Refrigerante', 'Chocolate'],
+    ['Qual é o homem mais alto já registrado, com 2,72 m?', 'Robert Wadlow', 'Sultan Kösen', 'André the Giant', 'Yao Ming'],
+    ['Quem detém o recorde dos 100 metros rasos, com 9,58 s?', 'Usain Bolt', 'Carl Lewis', 'Tyson Gay', 'Noah Lyles'],
+    ['Qual é o país mais populoso do mundo desde 2023?', 'Índia', 'China', 'Estados Unidos', 'Indonésia'],
+    ['Qual país tem 11 fusos horários, recorde mundial?', 'Rússia', 'Canadá', 'China', 'Brasil'],
+    ['Qual é o animal mais pesado que já existiu?', 'Baleia-azul', 'Argentinossauro', 'Mamute', 'Elefante-africano'],
+    ['Qual é o lugar habitado mais frio do mundo, na Rússia?', 'Oymyakon', 'Sibéria Central', 'Murmansk', 'Yakutsk'],
+    ['Qual nadador tem o recorde de medalhas olímpicas de ouro?', 'Michael Phelps', 'Mark Spitz', 'Ian Thorpe', 'Caeleb Dressel'],
+    ['Qual é a pessoa mais velha com idade comprovada, que viveu 122 anos?', 'Jeanne Calment', 'Kane Tanaka', 'Sarah Knauss', 'Maria Branyas'],
+    ['Qual é o maior estádio de futebol do mundo em capacidade?', 'Estádio Rungrado 1º de Maio', 'Maracanã', 'Camp Nou', 'Wembley'],
+    ['Qual filme foi a maior bilheteria da história?', 'Avatar', 'Vingadores: Ultimato', 'Titanic', 'Star Wars: O Despertar da Força']
+  ] },
+  { id: 'memes', name: 'Memes e Internet', cat: 'gerais', color: '#3A8CE0', icon: 'smiley', titles: ['Lurker', 'Compartilhador', 'Meme Lord', 'Viral', 'Influencer', 'Lenda da Internet'], q: [
+    ['Qual cachorro shiba inu virou meme e até criptomoeda?', 'Doge', 'Cheems', 'Hachiko', 'Bidu'],
+    ['Qual vídeo coreano foi o primeiro a passar de 1 bilhão de visualizações no YouTube?', 'Gangnam Style', 'Despacito', 'Baby Shark', 'Bad Romance'],
+    ['Qual vídeo infantil é o mais visto da história do YouTube?', 'Baby Shark Dance', 'Despacito', 'Johny Johny', 'See You Again'],
+    ['Qual sapo verde virou meme na internet?', 'Pepe', 'Caco', 'Kermit Jr.', 'Freddy'],
+    ['Qual gato mal-humorado virou meme famoso?', 'Grumpy Cat', 'Nyan Cat', 'Garfield', 'Keyboard Cat'],
+    ['Qual gato de biscoito voa deixando um arco-íris?', 'Nyan Cat', 'Grumpy Cat', 'Pusheen', 'Hello Kitty'],
+    ['O que é "rickroll"?', 'Enganar alguém com o clipe "Never Gonna Give You Up"', 'Um passo de dança', 'Um vírus', 'Um jogo'],
+    ['Qual desafio de 2014 jogava balde de gelo para uma causa?', 'Ice Bucket Challenge', 'Mannequin Challenge', 'Harlem Shake', 'Planking'],
+    ['Qual desafio de 2016 deixava todos parados como estátuas?', 'Mannequin Challenge', 'Ice Bucket', 'Kiki Challenge', 'Planking'],
+    ['Qual palavra em inglês define quem fica só olhando o fórum sem postar?', 'Lurker', 'Troll', 'Hater', 'Noob'],
+    ['Qual expressão significa "sem graça" ou "constrangedor" na internet?', 'Cringe', 'Based', 'Hype', 'Flex'],
+    ['O que é um "GIF"?', 'Uma imagem animada curta', 'Um tipo de vírus', 'Um jogo online', 'Uma rede social']
+  ] },
+  { id: 'emojis', name: 'Emojis', cat: 'gerais', color: '#E0C21E', icon: 'smiley', titles: ['Usuário', 'Teclador', 'Expressivo', 'Emoji Master', 'Tradutor de Emoji', 'Rei do 😂'], q: [
+    ['De qual país vieram os emojis?', 'Japão', 'Estados Unidos', 'Coreia do Sul', 'China'],
+    ['O que significa "e" + "moji" em japonês?', 'Imagem + letra', 'Emoção + ícone', 'Rosto + sorriso', 'Mensagem + rápida'],
+    ['Qual emoji foi eleito "palavra do ano" pelo dicionário Oxford em 2015?', 'Chorando de rir 😂', 'Coração ❤️', 'Joinha 👍', 'Fogo 🔥'],
+    ['Em que dia se comemora o Dia Mundial do Emoji?', '17 de julho', '1º de abril', '14 de fevereiro', '25 de dezembro'],
+    ['Por que o dia do emoji é 17 de julho?', 'É a data que aparece no emoji de calendário 📅', 'É o aniversário do criador', 'É o dia da internet', 'Foi sorteado'],
+    ['Qual organização aprova novos emojis?', 'Consórcio Unicode', 'Apple', 'Google', 'ONU'],
+    ['Antes dos emojis, como se fazia um sorriso com teclado?', ':-)', '<3', 'xD', '^^'],
+    ['O que costuma significar o emoji 🙏 no Brasil?', 'Por favor ou obrigado', 'Bater palmas', 'Dar oi', 'Desculpa'],
+    ['Qual é o significado de "<3" no texto?', 'Coração', 'Menor que três', 'Raiva', 'Sono'],
+    ['Qual emoji representa "fogo" ou algo incrível?', '🔥', '💧', '🌈', '❄️'],
+    ['Qual emoji de caveira os jovens usam para dizer "morri de rir"?', '💀', '👻', '🤡', '😱'],
+    ['Qual empresa japonesa de celular criou o primeiro conjunto de emojis em 1999?', 'NTT DoCoMo', 'Sony', 'Nintendo', 'Panasonic']
+  ] },
+  { id: 'lendasurbanas', name: 'Lendas Urbanas', cat: 'gerais', color: '#3A2E3A', icon: 'ghost', titles: ['Medroso', 'Ouvinte de Histórias', 'Investigador', 'Caçador de Mitos', 'Cético', 'Mestre do Mistério'], q: [
+    ['Qual lenda diz que aparece uma mulher no espelho se você chamar o nome dela?', 'Bloody Mary', 'Banshee', 'La Llorona', 'Dama de Branco'],
+    ['Qual lenda latino-americana tem uma mulher que chora procurando os filhos?', 'La Llorona', 'Bloody Mary', 'Mula sem Cabeça', 'Iara'],
+    ['Qual criatura peluda e grande viveria nas florestas da América do Norte?', 'Pé-Grande', 'Yeti', 'Chupa-cabra', 'Mapinguari'],
+    ['Qual criatura das neves viveria no Himalaia?', 'Yeti', 'Pé-Grande', 'Wendigo', 'Mothman'],
+    ['Qual monstro viveria num lago da Escócia?', 'Nessie', 'Kraken', 'Champ', 'Ogopogo'],
+    ['Qual criatura sugaria o sangue de cabras na América Latina?', 'Chupa-cabra', 'Lobisomem', 'Vampiro', 'Saci'],
+    ['Qual região do Atlântico é famosa por sumiço de navios e aviões?', 'Triângulo das Bermudas', 'Mar dos Sargaços', 'Cabo da Boa Esperança', 'Triângulo do Dragão'],
+    ['Qual área militar dos EUA é alvo de teorias sobre alienígenas?', 'Área 51', 'Pentágono', 'Fort Knox', 'Base 12'],
+    ['Qual cidade do Novo México teria tido a queda de um disco voador em 1947?', 'Roswell', 'Las Vegas', 'Santa Fe', 'Albuquerque'],
+    ['Qual lenda brasileira fala de uma loira que assusta em banheiros de escola?', 'Loira do Banheiro', 'Dama de Branco', 'Mulher de Branco', 'Bruxa de Blair'],
+    ['Qual cidade mineira é famosa por relatos de ETs em 1996?', 'Varginha', 'Ouro Preto', 'Uberlândia', 'Poços de Caldas'],
+    ['Qual criatura alada com olhos vermelhos teria aparecido na Virgínia Ocidental?', 'Mothman', 'Jersey Devil', 'Thunderbird', 'Gárgula']
+  ] },
+  { id: 'charadas', name: 'Charadas e Lógica', cat: 'gerais', color: '#8E5BD9', icon: 'puzzle-piece', titles: ['Pensador', 'Esperto', 'Raciocínio Rápido', 'Detetive', 'Gênio', 'Esfinge'], q: [
+    ['O que é, o que é: quanto mais se tira, maior fica?', 'O buraco', 'A pedra', 'O bolo', 'A sombra'],
+    ['O que é, o que é: tem dentes mas não morde?', 'O pente', 'O tubarão', 'A tesoura', 'O garfo'],
+    ['O que é, o que é: tem pescoço mas não tem cabeça?', 'A garrafa', 'A girafa', 'A camisa', 'A vela'],
+    ['Qual mês tem 28 dias?', 'Todos', 'Só fevereiro', 'Nenhum', 'Janeiro'],
+    ['Se você tem 3 maçãs e tira 2, quantas maçãs você tem?', '2', '1', '3', '5'],
+    ['Um pai e um filho somam 36 anos; o pai tem 30 a mais. Quantos anos tem o filho?', '3', '6', '5', '4'],
+    ['O que é, o que é: anda com os pés na cabeça?', 'O piolho', 'O chapéu', 'O sapato', 'A meia'],
+    ['Qual é o próximo número: 2, 4, 8, 16, ...?', '32', '24', '20', '18'],
+    ['Qual é o próximo número: 1, 4, 9, 16, ...?', '25', '20', '24', '32'],
+    ['Que charada a Esfinge fez a Édipo?', 'Que ser anda de quatro, de dois e de três patas', 'Qual é o maior animal', 'Quem nasceu primeiro', 'O que cai e não se machuca'],
+    ['O que é, o que é: cai em pé e corre deitado?', 'A chuva', 'O rio', 'A bola', 'O vento'],
+    ['O que é, o que é: tem cidades mas não tem casas, tem rios mas não tem água?', 'O mapa', 'O globo de neve', 'O livro', 'A TV']
+  ] },
+  { id: 'youtubers', name: 'YouTube e Criadores', cat: 'tec', color: '#E0302E', icon: 'youtube-logo', titles: ['Espectador', 'Inscrito', 'Comentarista', 'Criador', 'Parceiro', 'Botão de Diamante'], q: [
+    ['Qual foi o primeiro vídeo do YouTube, gravado num zoológico?', 'Me at the zoo', 'Charlie bit my finger', 'Evolution of Dance', 'Gangnam Style'],
+    ['Em que ano o YouTube foi fundado?', '2005', '2000', '2010', '2008'],
+    ['Qual é o limite de duração dos Shorts do YouTube desde 2024?', '3 minutos', '15 segundos', '1 hora', '10 segundos'],
+    ['Qual youtuber americano é famoso por desafios milionários?', 'MrBeast', 'PewDiePie', 'Logan Paul', 'Markiplier'],
+    ['Qual youtuber sueco de games foi o mais inscrito por anos?', 'PewDiePie', 'MrBeast', 'Ninja', 'Jacksepticeye'],
+    ['Qual canal indiano de música disputou com PewDiePie o topo de inscritos?', 'T-Series', 'Zee Music', 'SET India', 'Bollywood TV'],
+    ['Qual youtuber brasileiro tem o irmão Luccas, também youtuber?', 'Felipe Neto', 'Whindersson Nunes', 'Rezende', 'Kéfera'],
+    ['Qual humorista piauiense foi um dos maiores youtubers do Brasil?', 'Whindersson Nunes', 'Felipe Neto', 'Cauê Moura', 'Christian Figueiredo'],
+    ['Qual prêmio o YouTube dá a canais com 1 milhão de inscritos?', 'Botão de Ouro', 'Botão de Prata', 'Botão de Diamante', 'Botão de Rubi'],
+    ['Qual prêmio vem com 100 mil inscritos?', 'Botão de Prata', 'Botão de Ouro', 'Botão de Bronze', 'Botão de Cristal'],
+    ['Qual prêmio vem com 10 milhões de inscritos?', 'Botão de Diamante', 'Botão de Ouro', 'Botão de Rubi', 'Botão Vermelho'],
+    ['Como se chamam os vídeos curtos verticais do YouTube?', 'Shorts', 'Reels', 'Stories', 'Clips']
+  ] }
+]);

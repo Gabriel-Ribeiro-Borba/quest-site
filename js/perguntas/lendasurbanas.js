@@ -1,0 +1,105 @@
+/* Quest — perguntas extras: Lendas Urbanas. */
+
+// Veio da quest "Mistérios do Mundo", juntada em 22/12/2026.
+QMAIS('lendasurbanas', [
+  ['Qual aviadora americana desapareceu sobre o Pacífico em 1937?', 'Amelia Earhart', 'Bessie Coleman', 'Anne Morrow', 'Jacqueline Cochran'],
+  ['Quais desenhos gigantes no deserto peruano são mais bem vistos do alto?', 'Linhas de Nazca', 'Moais', 'Stonehenge', 'Petróglifos'],
+  ['Qual monumento inglês de pedras em círculo tem origem misteriosa?', 'Stonehenge', 'Carnac', 'Avebury', 'Newgrange'],
+  ['Qual exército de estátuas de barro foi encontrado na China em 1974?', 'Guerreiros de Terracota', 'Moais', 'Colosso de Rodes', 'Budas de Bamiyan'],
+  ['Qual lago escocês teria um monstro chamado Nessie?', 'Lago Ness', 'Lago Lomond', 'Lago Katrine', 'Lago Tay'],
+  ['Qual "abominável homem das neves" vive no Himalaia, segundo lendas?', 'Yeti', 'Pé Grande', 'Wendigo', 'Sasquatch'],
+  ['Qual cidade americana do Novo México é famosa por um suposto acidente de OVNI em 1947?', 'Roswell', 'Area 51', 'Santa Fé', 'Las Cruces'],
+  ['Qual manuscrito medieval escrito numa língua desconhecida nunca foi decifrado?', 'Manuscrito Voynich', 'Codex Gigas', 'Livro de Kells', 'Pergaminhos do Mar Morto'],
+  ['Qual cidade lendária teria afundado no mar, segundo Platão?', 'Atlântida', 'El Dorado', 'Shangri-La', 'Avalon'],
+  ['Qual cidade de ouro os exploradores espanhóis procuravam na América do Sul?', 'El Dorado', 'Atlântida', 'Cibola', 'Paititi'],
+  ['Qual navio foi achado em 1872 navegando sem ninguém a bordo?', 'Mary Celeste', 'Titanic', 'Holandês Voador', 'Endurance']
+]);
+
+// Veio da quest "Teorias da Conspiração Famosas", juntada em 22/12/2026.
+QMAIS('lendasurbanas', [
+  ['Qual teoria diz, sem base, que a chegada à Lua em 1969 foi filmada em estúdio?', 'Farsa do pouso lunar', 'Terra plana', 'Área 51', 'Illuminati'],
+  ['Qual base militar americana em Nevada é ligada a teorias sobre alienígenas?', 'Área 51', 'Fort Knox', 'Pentágono', 'Fort Bragg'],
+  ['Qual movimento satírico diz, de brincadeira, que pássaros são drones do governo?', 'Birds Aren\'t Real', 'Flat Earth', 'QAnon', 'Matrix'],
+  ['Qual sociedade secreta da Baviera é tema de muitas teorias?', 'Illuminati', 'Templários', 'Rosacruz', 'Opus Dei'],
+  ['Qual ideia, desmentida há mais de 2 mil anos, diz que a Terra não é redonda?', 'Terra plana', 'Terra oca', 'Geocentrismo', 'Pangeia'],
+  ['Qual teoria brincalhona diz que um Beatle morreu em 1966 e foi trocado por sósia?', 'Paul está morto', 'John está vivo', 'Ringo é robô', 'George era espião'],
+  ['Qual teoria diz que os rastros brancos dos aviões seriam produtos químicos?', 'Chemtrails', 'Fake moon', 'Área 51', 'Reptilianos'],
+  ['Qual presidente americano assassinado em 1963 é alvo de muitas teorias?', 'John F. Kennedy', 'Lincoln', 'Nixon', 'Reagan'],
+  ['Como se chama o método de checar se uma informação é verdadeira?', 'Checagem de fatos', 'Fofoca', 'Spoiler', 'Clickbait'],
+  ['O que é "fake news"?', 'Notícia falsa espalhada como verdadeira', 'Notícia antiga', 'Notícia boa', 'Notícia de esporte'],
+  ['Em que ano aconteceu o caso do ET de Varginha?', '1996', '1986', '2006', '1976'],
+  ['Qual filósofo grego observou a sombra redonda da Terra na Lua durante um eclipse?', 'Aristóteles', 'Platão', 'Sócrates', 'Pitágoras']
+]);
+
+// Escritas em 22/12/2026.
+QMAIS('lendasurbanas', [
+  ['Qual boneco da TV brasileira teria uma faca dentro, segundo a lenda?', 'Fofão', 'Bozo', 'Topo Gigio', 'Ursinho Pimpão'],
+  ['Qual brincadeira de papel e lápis chama um espírito mexicano?', 'Charlie Charlie', 'Compasso', 'Bloody Mary', 'Copo'],
+  ['Qual jogo com letras e números tentaria falar com espíritos?', 'Tabuleiro Ouija', 'Xadrez', 'Gamão', 'Batalha Naval'],
+  ['O que diriam os discos da Xuxa tocados ao contrário, segundo a lenda?', 'Mensagens do mal', 'Receitas', 'O placar do jogo', 'Uma oração'],
+  ['Qual lenda fala de alguém que acorda em uma banheira de gelo?', 'Roubo de rim', 'Homem do saco', 'Loira fantasma', 'Mulher de branco'],
+  ['Quem levaria crianças desobedientes em um saco?', 'Homem do saco', 'Papai Noel', 'Coelho da Páscoa', 'João Grilo'],
+  ['O que faria a mulher de branco nas estradas?', 'Pedir carona e sumir', 'Vender flores', 'Consertar carros', 'Cantar ópera'],
+  ['Qual lenda fala de um palhaço em uma van que roubava crianças?', 'Palhaço da Kombi', 'Palhaço do circo', 'Palhaço Bozo', 'Palhaço do parque'],
+  ['Qual animal viveria nos esgotos de Nova York, segundo a lenda?', 'Jacaré', 'Tigre', 'Cobra marinha', 'Tubarão'],
+  ['Qual fruta, segundo o mito, não se pode misturar com leite?', 'Manga', 'Banana', 'Maçã', 'Morango'],
+  ['Por que surgiu o mito da manga com leite no Brasil?', 'Para afastar escravizados do leite', 'Por causa de um remédio', 'Por uma lei', 'Por causa de um filme'],
+  ['Qual lenda japonesa pergunta "eu sou bonita?" com a boca cortada?', 'Kuchisake-onna', 'Hanako-san', 'Sadako', 'Teke Teke'],
+  ['Qual fantasma japonesa vive no banheiro da escola?', 'Hanako-san', 'Kuchisake-onna', 'Oiwa', 'Yuki-onna'],
+  ['Qual criatura sem rosto nasceu em um fórum da internet em 2009?', 'Slender Man', 'Siren Head', 'Jeff the Killer', 'Momo'],
+  ['Qual figura de olhos saltados assustou pais no WhatsApp em 2018?', 'Momo', 'Slender Man', 'Baleia Azul', 'Granny'],
+  ['O que era a Momo de verdade?', 'Uma escultura japonesa', 'Um robô', 'Uma atriz', 'Um desenho animado'],
+  ['Qual navio fantasma nunca consegue chegar ao porto?', 'Holandês Voador', 'Mary Celeste', 'Titanic', 'Pérola Negra'],
+  ['Qual lenda de Belém fala de uma moça que passeia de táxi no aniversário?', 'Moça do Táxi', 'Matinta Pereira', 'Cobra Grande', 'Iara'],
+  ['Qual lenda de Belo Horizonte fala de uma loira fantasma em um bairro?', 'Loira do Bonfim', 'Loira do Banheiro', 'Moça do Táxi', 'Mulher de Algodão'],
+  ['Qual prédio paulistano que pegou fogo em 1974 tem fama de assombrado?', 'Joelma', 'Martinelli', 'Copan', 'Andraus'],
+  ['O que se escuta sobre as "13 almas" do Edifício Joelma?', 'Que atendem pedidos', 'Que cobram dívidas', 'Que dançam', 'Que voltam no Natal'],
+  ['Qual lenda diz que um disco voador caiu nos EUA e foi escondido?', 'Caso Roswell', 'Projeto Apollo', 'Caso Watergate', 'Dia D'],
+  ['O que o governo americano disse que caiu em Roswell?', 'Um balão', 'Um avião russo', 'Um meteoro', 'Um satélite'],
+  ['Como ficou conhecida a foto falsa mais famosa do monstro do lago Ness?', 'A Foto do Cirurgião', 'A Foto do Turista', 'A Foto do Pescador', 'A Foto da Rainha'],
+  ['Quem estaria congelado para voltar no futuro, segundo um mito?', 'Walt Disney', 'Charlie Chaplin', 'Albert Einstein', 'James Dean'],
+  ['Quem os fãs dizem que "não morreu"?', 'Elvis Presley', 'Frank Sinatra', 'Ray Charles', 'Nat King Cole'],
+  ['Qual cantora teria sido trocada por uma sósia chamada Melissa?', 'Avril Lavigne', 'Britney Spears', 'Shakira', 'Pink']
+]);
+
+// Escritas em 22/12/2026.
+QMAIS('lendasurbanas', [
+  ['Qual ser do folclore tem uma perna só e gorro vermelho?', 'Saci', 'Curupira', 'Boitatá', 'Boto'],
+  ['Qual ser do folclore tem os pés virados para trás?', 'Curupira', 'Saci', 'Lobisomem', 'Iara'],
+  ['Qual ser do folclore é uma cobra de fogo?', 'Boitatá', 'Boiúna', 'Mula sem cabeça', 'Mapinguari'],
+  ['Qual ser do folclore vira um rapaz de chapéu nas festas da Amazônia?', 'Boto', 'Saci', 'Curupira', 'Caipora'],
+  ['Qual ser encanta os homens cantando nos rios?', 'Iara', 'Cuca', 'Matinta Pereira', 'Mula sem cabeça'],
+  ['Quem viraria mula sem cabeça, segundo a lenda?', 'Mulher que namorou um padre', 'Bruxa velha', 'Menina teimosa', 'Rainha má'],
+  ['Em que noite o lobisomem se transforma?', 'Lua cheia', 'Natal', 'Lua nova', 'São João'],
+  ['O que mata um lobisomem, segundo a lenda?', 'Bala de prata', 'Alho', 'Água benta', 'Sal'],
+  ['O que espanta vampiros, segundo a lenda?', 'Alho', 'Açúcar', 'Prata derretida', 'Café'],
+  ['O que os vampiros não veem no espelho?', 'O próprio reflexo', 'A lua', 'A porta', 'O caixão'],
+  ['Qual conde vampiro é o mais famoso?', 'Drácula', 'Orlok', 'Lestat', 'Nosferatu II'],
+  ['Qual governante cruel inspirou o nome Drácula?', 'Vlad, o Empalador', 'Ivan, o Terrível', 'Átila', 'Nero'],
+  ['Em qual país fica a Transilvânia?', 'Romênia', 'Hungria', 'Bulgária', 'Polônia'],
+  ['Qual lenda gaúcha fala de um menino que cuidava de cavalos?', 'Negrinho do Pastoreio', 'Saci', 'Pedro Malasartes', 'Boi-Bumbá'],
+  ['O que se pede ao Negrinho do Pastoreio?', 'Achar coisas perdidas', 'Chuva', 'Casamento', 'Dinheiro'],
+  ['Qual monstro amazônico teria um olho só e boca na barriga?', 'Mapinguari', 'Boto', 'Caipora', 'Boitatá'],
+  ['Qual monstro das águas do rio São Francisco assusta os barcos?', 'Nego d\'Água', 'Iara', 'Nessie', 'Kraken'],
+  ['O que se coloca na proa dos barcos do São Francisco para espantar males?', 'Carranca', 'Âncora', 'Sino', 'Bandeira'],
+  ['Quem era o velho que perambulava com corpo recusado pela terra?', 'Corpo-seco', 'Lobisomem', 'Saci', 'Curupira'],
+  ['Qual monstro marinho com tentáculos afundaria navios?', 'Kraken', 'Leviatã', 'Hidra', 'Nessie'],
+  ['O que dizem que dá azar abrir dentro de casa?', 'Guarda-chuva', 'Janela', 'Livro', 'Caderno'],
+  ['Quantos anos de azar daria quebrar um espelho?', '7', '3', '13', '1'],
+  ['Qual animal preto daria azar ao cruzar o caminho?', 'Gato', 'Cachorro', 'Cavalo', 'Galinha'],
+  ['Embaixo de que objeto não se deve passar?', 'Escada', 'Mesa', 'Árvore', 'Ponte'],
+  ['Qual número é considerado de azar?', '13', '7', '10', '5'],
+  ['Qual dia da semana com 13 é de azar no Brasil?', 'Sexta-feira', 'Terça-feira', 'Segunda-feira', 'Domingo'],
+  ['Qual dia da semana com 13 é de azar na Espanha?', 'Terça-feira', 'Sexta-feira', 'Sábado', 'Domingo'],
+  ['Quantas folhas tem o trevo da sorte?', '4', '3', '5', '7'],
+  ['Qual objeto de cavalo se pendura na porta para dar sorte?', 'Ferradura', 'Sela', 'Rédea', 'Estribo'],
+  ['Em qual madeira se bate para afastar o azar?', 'Em qualquer uma', 'Só no pinho', 'Só no ipê', 'Só no carvalho'],
+  ['Qual casa assombrada americana virou filme, com a família Lutz?', 'Amityville', 'Winchester', 'Bates', 'Overlook'],
+  ['Qual boneca assombrada inspirou uma série de filmes?', 'Annabelle', 'Emília', 'Barbie', 'Susi'],
+  ['Qual casal investigava casos sobrenaturais e inspirou "Invocação do Mal"?', 'Ed e Lorraine Warren', 'Os Lutz', 'Os Perron', 'Os Addams'],
+  ['Que tipo de boneca era a Annabelle original?', 'De pano', 'De porcelana', 'De madeira', 'De cera'],
+  ['Qual cavaleiro de abóbora assombra Sleepy Hollow?', 'O Cavaleiro sem Cabeça', 'Jack Estripador', 'O Barqueiro', 'Barba Azul'],
+  ['Qual criminoso de Londres nunca foi identificado em 1888?', 'Jack, o Estripador', 'Zodíaco', 'Dillinger', 'Landru'],
+  ['Qual faraó teria amaldiçoado quem abrisse a tumba?', 'Tutancâmon', 'Ramsés II', 'Quéops', 'Aquenáton'],
+  ['Qual voo da Malásia sumiu em 2014?', 'MH370', 'MH17', 'AF447', 'JJ3054']
+]);

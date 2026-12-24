@@ -1,0 +1,153 @@
+/* Quest — perguntas extras: Espaço. */
+QMAIS('espaco', [
+  ['Qual é o planeta mais próximo do Sol?', 'Mercúrio', 'Vênus', 'Marte', 'Terra'],
+  ['Qual é o planeta mais distante do Sol?', 'Netuno', 'Urano', 'Saturno', 'Plutão'],
+  ['Qual planeta gira "deitado", com o eixo quase horizontal?', 'Urano', 'Netuno', 'Saturno', 'Júpiter'],
+  ['Qual planeta tem a Grande Mancha Vermelha, uma tempestade gigante?', 'Júpiter', 'Marte', 'Saturno', 'Netuno'],
+  ['Qual planeta é chamado de "gêmeo da Terra" pelo tamanho parecido?', 'Vênus', 'Marte', 'Mercúrio', 'Urano'],
+  ['Qual planeta seria capaz de boiar na água por ser pouco denso?', 'Saturno', 'Júpiter', 'Netuno', 'Terra'],
+  ['Quantas luas tem a Terra?', '1', '2', '0', '3'],
+  ['Qual lua de Júpiter é a mais vulcânica do Sistema Solar?', 'Io', 'Europa', 'Calisto', 'Ganimedes'],
+  ['Qual lua de Júpiter pode ter um oceano sob o gelo?', 'Europa', 'Io', 'Fobos', 'Titã'],
+  ['Qual é o nome do cinturão de rochas entre Marte e Júpiter?', 'Cinturão de asteroides', 'Cinturão de Kuiper', 'Nuvem de Oort', 'Anel de Saturno'],
+  ['Qual é o maior objeto do cinturão de asteroides, hoje um planeta-anão?', 'Ceres', 'Plutão', 'Éris', 'Vesta'],
+  ['Qual sonda passou por Plutão em 2015 e fotografou um "coração" na superfície?', 'New Horizons', 'Voyager 1', 'Cassini', 'Juno'],
+  ['Qual sonda lançada em 1977 é o objeto humano mais distante da Terra?', 'Voyager 1', 'Pioneer 10', 'New Horizons', 'Voyager 2'],
+  ['O que as sondas Voyager levam para possíveis extraterrestres?', 'Um disco de ouro com sons e imagens da Terra', 'Uma bandeira', 'Sementes', 'Uma carta escrita'],
+  ['Qual sonda mergulhou em Saturno em 2017 após anos estudando o planeta?', 'Cassini', 'Juno', 'Galileo', 'Voyager'],
+  ['Qual cadela foi o primeiro ser vivo a orbitar a Terra?', 'Laika', 'Belka', 'Strelka', 'Félicette'],
+  ['Qual foi a primeira mulher a ir ao espaço, em 1963?', 'Valentina Tereshkova', 'Sally Ride', 'Mae Jemison', 'Svetlana Savitskaya'],
+  ['Qual foi a primeira americana no espaço?', 'Sally Ride', 'Valentina Tereshkova', 'Christa McAuliffe', 'Peggy Whitson'],
+  ['Qual astronauta foi o segundo homem a pisar na Lua?', 'Buzz Aldrin', 'Michael Collins', 'Neil Armstrong', 'Yuri Gagarin'],
+  ['Qual astronauta ficou em órbita no módulo de comando durante a Apollo 11?', 'Michael Collins', 'Buzz Aldrin', 'Neil Armstrong', 'Jim Lovell'],
+  ['Qual missão Apollo teve uma explosão e voltou com a frase "Houston, temos um problema"?', 'Apollo 13', 'Apollo 11', 'Apollo 1', 'Apollo 17'],
+  ['Qual foi a última missão Apollo a pousar na Lua, em 1972?', 'Apollo 17', 'Apollo 13', 'Apollo 15', 'Apollo 20'],
+  ['Quantas pessoas já pisaram na Lua?', '12', '6', '24', '2'],
+  ['Qual foguete levou os astronautas da Apollo à Lua?', 'Saturno V', 'Falcon 9', 'Soyuz', 'Ariane 5'],
+  ['Qual programa da NASA quer levar astronautas de volta à Lua?', 'Artemis', 'Apollo', 'Gemini', 'Mercury'],
+  ['Qual empresa espacial pertence a Jeff Bezos?', 'Blue Origin', 'SpaceX', 'Virgin Galactic', 'Rocket Lab'],
+  ['Qual é o nome do enorme foguete da SpaceX feito para ir a Marte?', 'Starship', 'Falcon Heavy', 'New Glenn', 'Dragon'],
+  ['Qual cápsula da SpaceX leva astronautas à Estação Espacial?', 'Crew Dragon', 'Soyuz', 'Orion', 'Starliner'],
+  ['A que altitude aproximada orbita a Estação Espacial Internacional?', 'Cerca de 400 km', 'Cerca de 40 km', 'Cerca de 4 mil km', 'Cerca de 36 mil km'],
+  ['Quantas voltas na Terra a Estação Espacial dá por dia, aproximadamente?', '16', '1', '4', '50'],
+  ['Qual estação espacial soviética funcionou de 1986 a 2001?', 'Mir', 'Skylab', 'Salyut', 'Tiangong'],
+  ['Qual país tem a estação espacial Tiangong?', 'China', 'Rússia', 'Índia', 'Japão'],
+  ['Qual país pousou uma sonda perto do polo sul da Lua em 2023?', 'Índia', 'China', 'Japão', 'Israel'],
+  ['Qual país foi o primeiro a pousar no lado oculto da Lua, em 2019?', 'China', 'EUA', 'Rússia', 'Índia'],
+  ['Qual jipe-robô da NASA chegou a Marte em 2021 com um helicóptero?', 'Perseverance', 'Curiosity', 'Opportunity', 'Spirit'],
+  ['Qual jipe-robô de Marte funcionou por quase 15 anos, muito além do previsto?', 'Opportunity', 'Spirit', 'Sojourner', 'Perseverance'],
+  ['Qual missão brasileira levou Marcos Pontes ao espaço em 2006?', 'Missão Centenário', 'Missão Santos Dumont', 'Missão Brasil', 'Missão Cruzeiro'],
+  ['Qual é o sistema estelar mais próximo do Sol?', 'Alfa Centauri', 'Sirius', 'Vega', 'Betelgeuse'],
+  ['Qual estrela fica quase parada no céu, indicando o norte?', 'Estrela Polar', 'Sirius', 'Antares', 'Rigel'],
+  ['Qual constelação é usada para achar o sul no Hemisfério Sul?', 'Cruzeiro do Sul', 'Órion', 'Ursa Maior', 'Escorpião'],
+  ['Quais três estrelas alinhadas formam o "cinturão" de Órion, as Três Marias?', 'Alnitak, Alnilam e Mintaka', 'Sirius, Vega e Altair', 'Rigel, Betelgeuse e Bellatrix', 'Castor, Pólux e Procyon'],
+  ['Qual estrela gigante vermelha de Órion pode explodir como supernova?', 'Betelgeuse', 'Rigel', 'Sirius', 'Polaris'],
+  ['O que pode acontecer entre a Via Láctea e Andrômeda em bilhões de anos?', 'Vão colidir e se fundir', 'Vão se afastar para sempre', 'Nada', 'Vão trocar de lugar'],
+  ['Que formato tem a Via Láctea?', 'Espiral barrada', 'Elíptica', 'Irregular', 'Esférica'],
+  ['Qual é a idade aproximada da Terra?', '4,5 bilhões de anos', '13,8 bilhões de anos', '10 mil anos', '500 milhões de anos'],
+  ['Como se chama a teoria de que o universo surgiu de uma grande expansão?', 'Big Bang', 'Big Crunch', 'Estado Estacionário', 'Multiverso'],
+  ['Qual astrônomo americano mostrou que o universo está se expandindo?', 'Edwin Hubble', 'Carl Sagan', 'Einstein', 'Galileu'],
+  ['Qual telescópio espacial foi lançado em 1990 e consertado por astronautas?', 'Hubble', 'James Webb', 'Kepler', 'Chandra'],
+  ['Onde fica o telescópio James Webb?', 'A 1,5 milhão de km da Terra', 'Na Estação Espacial', 'Na Lua', 'Em órbita baixa'],
+  ['O que sobra quando uma estrela muito grande colapsa?', 'Um buraco negro', 'Um planeta', 'Um cometa', 'Uma lua'],
+  ['Em que ano foi divulgada a primeira foto de um buraco negro?', '2019', '1990', '2005', '2023'],
+  ['O que é uma estrela cadente?', 'Um meteoro queimando na atmosfera', 'Uma estrela caindo', 'Um satélite', 'Um planeta'],
+  ['Como se chama um meteoro que chega ao chão?', 'Meteorito', 'Asteroide', 'Cometa', 'Meteoroide'],
+  ['Em que ano o cometa Halley deve voltar?', '2061', '2030', '2100', '2045'],
+  ['Qual cometa se chocou contra Júpiter em 1994?', 'Shoemaker-Levy 9', 'Halley', 'Hale-Bopp', 'Neowise'],
+  ['De que é feita principalmente a cauda de um cometa?', 'Gás e poeira', 'Fogo', 'Metal', 'Água líquida'],
+  ['Por que vemos sempre a mesma face da Lua?', 'Ela gira em torno de si no mesmo tempo da órbita', 'Ela não gira', 'A Terra a esconde', 'É ilusão de ótica'],
+  ['O que causa as marés na Terra?', 'A gravidade da Lua e do Sol', 'O vento', 'A rotação apenas', 'Os terremotos'],
+  ['O que causa as estações do ano?', 'A inclinação do eixo da Terra', 'A distância do Sol', 'A Lua', 'O vento'],
+  ['Em quanto tempo a Terra dá uma volta completa no Sol?', 'Cerca de 365 dias', '24 horas', '30 dias', '12 horas'],
+  ['Por que existe o ano bissexto?', 'A volta da Terra no Sol leva cerca de 365 dias e 6 horas', 'Por tradição religiosa', 'Por causa da Lua', 'Para pagar impostos'],
+  ['Qual é a cor que a Lua costuma ficar num eclipse lunar total?', 'Avermelhada', 'Azul', 'Verde', 'Branca'],
+  ['O que são as auroras boreais?', 'Luzes causadas por partículas do Sol na atmosfera', 'Reflexos do gelo', 'Raios', 'Fogos naturais'],
+  ['Qual é a temperatura da superfície do Sol, aproximadamente?', '5.500 °C', '500 °C', '1 milhão de °C', '50 °C'],
+  ['Qual gás o Sol transforma em hélio para gerar energia?', 'Hidrogênio', 'Oxigênio', 'Carbono', 'Nitrogênio'],
+  ['Qual telescópio espacial descobriu milhares de exoplanetas?', 'Kepler', 'Hubble', 'Spitzer', 'Chandra'],
+  ['O que é a "zona habitável" de uma estrela?', 'Região onde pode existir água líquida', 'Onde há oxigênio', 'Onde não há radiação', 'O centro da galáxia'],
+  ['Como se chama o programa que procura sinais de rádio de extraterrestres?', 'SETI', 'NASA', 'ESA', 'CERN'],
+  ['Qual agência espacial representa os países europeus?', 'ESA', 'NASA', 'Roscosmos', 'JAXA'],
+  ['Qual é a agência espacial da Índia?', 'ISRO', 'JAXA', 'CNSA', 'ESA'],
+  ['Onde fica a base de lançamento de foguetes brasileira mais conhecida?', 'Alcântara, no Maranhão', 'Natal, no Rio Grande do Norte', 'Florianópolis', 'Manaus'],
+  ['Qual era o nome do primeiro astronauta a fazer uma caminhada espacial, em 1965?', 'Alexei Leonov', 'Gagarin', 'Ed White', 'Armstrong'],
+['Como se chama a região além de Netuno cheia de corpos gelados, onde fica Plutão?', 'Cinturão de Kuiper', 'Cinturão de asteroides', 'Nuvem de Magalhães', 'Via Láctea'],
+  ['Qual planeta-anão é maior em massa que Plutão e causou sua reclassificação?', 'Éris', 'Ceres', 'Makemake', 'Haumea'],
+  ['Qual é a maior lua de Plutão?', 'Caronte', 'Tritão', 'Titã', 'Nix'],
+  ['Qual é a maior lua de Netuno, que orbita ao contrário?', 'Tritão', 'Titã', 'Caronte', 'Oberon'],
+  ['Qual lua de Saturno lança jatos de água pelo polo sul?', 'Encélado', 'Titã', 'Mimas', 'Jápeto'],
+  ['Qual lua de Saturno tem uma cratera que a faz parecer a Estrela da Morte?', 'Mimas', 'Titã', 'Encélado', 'Reia'],
+  ['Qual sonda da NASA estuda Júpiter desde 2016?', 'Juno', 'Cassini', 'Galileo', 'Voyager 2'],
+  ['Qual sonda europeia pousou um módulo num cometa em 2014?', 'Rosetta', 'Giotto', 'Huygens', 'Mars Express'],
+  ['Qual sonda japonesa trouxe amostras do asteroide Ryugu?', 'Hayabusa2', 'Akatsuki', 'Kaguya', 'SLIM'],
+  ['Qual sonda da NASA "toca" a coroa do Sol, sendo o objeto humano mais rápido?', 'Parker Solar Probe', 'SOHO', 'Juno', 'Ulysses'],
+  ['Qual foi o primeiro módulo a pousar suavemente na Lua, em 1966?', 'Luna 9', 'Apollo 11', 'Surveyor 1', 'Chang\'e 1'],
+  ['Qual foi a primeira sonda a pousar em Vênus e transmitir dados?', 'Venera 7', 'Mariner 2', 'Magellan', 'Pioneer Venus'],
+  ['Qual foi a primeira sonda a fotografar Marte de perto, em 1965?', 'Mariner 4', 'Viking 1', 'Mars Pathfinder', 'Mars 3'],
+  ['Qual missão americana pousou em Marte em 1976 procurando sinais de vida?', 'Viking', 'Pathfinder', 'Phoenix', 'InSight'],
+  ['Qual astronauta canadense cantou "Space Oddity" na Estação Espacial?', 'Chris Hadfield', 'Scott Kelly', 'Tim Peake', 'Marc Garneau'],
+  ['Qual astronauta americano passou quase um ano no espaço enquanto o gêmeo ficou na Terra?', 'Scott Kelly', 'Mark Kelly', 'Chris Hadfield', 'Peggy Whitson'],
+  ['Qual cosmonauta russo detém o recorde de mais tempo contínuo no espaço, cerca de 437 dias?', 'Valeri Polyakov', 'Gagarin', 'Leonov', 'Krikalev'],
+  ['Qual foi o primeiro turista espacial pagante, em 2001?', 'Dennis Tito', 'Richard Branson', 'Jeff Bezos', 'Mark Shuttleworth']
+]);
+
+// Veio da quest "Corrida Espacial", juntada em 22/12/2026.
+QMAIS('espaco', [
+  ['Qual satélite soviético iniciou a corrida espacial?', 'Sputnik 1', 'Explorer 1', 'Vostok 1', 'Telstar'],
+  ['Qual missão levou o homem à Lua em 1969?', 'Apollo 11', 'Apollo 13', 'Gemini 4', 'Mercury 7'],
+  ['Qual estação espacial orbita a Terra com várias nações?', 'Estação Espacial Internacional', 'Mir', 'Skylab', 'Tiangong 1'],
+  ['Qual empresa de Elon Musk faz foguetes reutilizáveis?', 'SpaceX', 'Blue Origin', 'Boeing', 'Virgin Galactic'],
+  ['De onde o Brasil lança foguetes, no Maranhão?', 'Centro de Lançamento de Alcântara', 'Barreira do Inferno', 'Cabo Canaveral', 'Kourou']
+]);
+
+// Veio da quest "Buracos Negros e Universo", juntada em 22/12/2026.
+QMAIS('espaco', [
+  ['O que é um buraco negro?', 'Uma região onde a gravidade não deixa nem a luz escapar', 'Uma estrela apagada fria', 'Um buraco no espaço vazio', 'Um planeta escuro'],
+  ['Como se chama o limite do qual nada escapa de um buraco negro?', 'Horizonte de eventos', 'Singularidade', 'Disco de acreção', 'Cinturão'],
+  ['Qual físico britânico previu que buracos negros emitem radiação?', 'Stephen Hawking', 'Isaac Newton', 'Albert Einstein', 'Carl Sagan'],
+  ['Qual é a idade aproximada do universo?', '13,8 bilhões de anos', '4,5 bilhões de anos', '6 mil anos', '100 bilhões de anos'],
+  ['O que é a "matéria escura"?', 'Matéria invisível detectada pela gravidade', 'Poeira de carvão', 'Buracos negros pequenos', 'Planetas sem luz'],
+  ['Qual teoria de Einstein explica a gravidade como curvatura do espaço-tempo?', 'Relatividade geral', 'Relatividade restrita', 'Mecânica quântica', 'Gravitação universal'],
+  ['Qual divulgador científico apresentou a série "Cosmos" em 1980?', 'Carl Sagan', 'Neil deGrasse Tyson', 'Stephen Hawking', 'Brian Cox'],
+  ['Qual é o buraco negro supermassivo no centro da Via Láctea?', 'Sagitário A*', 'M87*', 'Cygnus X-1', 'Andrômeda A'],
+  ['O que é uma estrela de nêutrons?', 'O núcleo superdenso de uma estrela que explodiu', 'Uma estrela feita de gelo', 'Um planeta gasoso', 'Uma estrela jovem'],
+  ['Qual filme de Nolan mostra um buraco negro chamado Gargântua?', 'Interestelar', 'Gravidade', 'Perdido em Marte', 'Contato']
+]);
+
+// Veio da quest "Estrelas e Constelações", juntada em 22/12/2026.
+QMAIS('espaco', [
+  ['Qual é a estrela mais próxima do Sol?', 'Proxima Centauri', 'Sirius', 'Vega', 'Polaris'],
+  ['Qual é a estrela mais brilhante do céu noturno?', 'Sirius', 'Polaris', 'Betelgeuse', 'Vega'],
+  ['Qual constelação aparece na bandeira do Brasil e indica o sul?', 'Cruzeiro do Sul', 'Órion', 'Escorpião', 'Ursa Maior'],
+  ['Qual estrela fica quase fixa sobre o Polo Norte?', 'Estrela Polar', 'Sirius', 'Canopus', 'Antares'],
+  ['Qual é a galáxia onde fica o Sistema Solar?', 'Via Láctea', 'Andrômeda', 'Triângulo', 'Sombrero'],
+  ['Qual é a galáxia grande mais próxima da Via Láctea?', 'Andrômeda', 'Nuvem de Magalhães', 'Triângulo', 'Sombrero'],
+  ['O que é um ano-luz?', 'A distância que a luz percorre em um ano', 'Um ano em outro planeta', 'O tempo de uma volta da Terra', 'A idade de uma estrela'],
+  ['O que é uma supernova?', 'A explosão de uma estrela', 'Uma estrela nascendo', 'Um cometa', 'Um planeta novo'],
+  ['Qual cor indica as estrelas mais quentes?', 'Azul', 'Vermelho', 'Laranja', 'Amarelo'],
+  ['Quantas constelações oficiais a União Astronômica Internacional reconhece?', '88', '12', '50', '120']
+]);
+
+// Veio da quest "NASA e Agências Espaciais", juntada em 22/12/2026.
+QMAIS('espaco', [
+  ['O que significa a sigla NASA, em português?', 'Administração Nacional da Aeronáutica e Espaço', 'Agência Norte-Americana Espacial', 'Núcleo de Astronomia', 'Nova Agência de Satélites'],
+  ['Em que ano a NASA foi criada?', '1958', '1945', '1969', '1970'],
+  ['Qual frase famosa foi dita na Apollo 13?', '"Houston, temos um problema"', '"Um pequeno passo"', '"A Terra é azul"', '"Ao infinito"'],
+  ['Qual cidade da Flórida é base de lançamento da NASA?', 'Cabo Canaveral', 'Miami', 'Orlando', 'Tampa'],
+  ['Qual cidade texana abriga o controle das missões tripuladas?', 'Houston', 'Dallas', 'Austin', 'San Antonio'],
+  ['Qual nave reutilizável da NASA voou de 1981 a 2011?', 'Ônibus espacial', 'Apollo', 'Dragon', 'Soyuz'],
+  ['Qual ônibus espacial explodiu logo após a decolagem em 1986?', 'Challenger', 'Columbia', 'Discovery', 'Atlantis'],
+  ['Qual é a agência espacial europeia?', 'ESA', 'JAXA', 'ISRO', 'CNSA'],
+  ['Qual é a agência espacial do Japão?', 'JAXA', 'ISRO', 'CNSA', 'KARI'],
+  ['Qual nave russa leva astronautas à ISS há décadas?', 'Soyuz', 'Vostok', 'Dragon', 'Orion'],
+  ['Qual é a agência espacial brasileira, com base em Alcântara?', 'AEB', 'INPE', 'ITA', 'Embraer']
+]);
+
+// Veio da quest "Exploração Espacial", juntada em 22/12/2026.
+QMAIS('espaco', [
+  ['Qual foguete da SpaceX pousa de volta em pé?', 'Falcon 9', 'Saturn V', 'Soyuz', 'Ariane 5'],
+  ['Como se chama o helicóptero que voou em Marte?', 'Ingenuity', 'Dragonfly', 'Wings', 'Skyhawk'],
+  ['Qual estação orbita a Terra com astronautas de vários países?', 'Estação Espacial Internacional', 'Mir', 'Skylab', 'Tiangong 1'],
+  ['Qual programa com nome da irmã de Apolo planeja nova ida à Lua?', 'Artemis', 'Apollo', 'Gemini', 'Mercury']
+]);

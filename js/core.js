@@ -1,0 +1,295 @@
+/* Quest — núcleo: utilidades, estado salvo, progressão, perguntas, som e componentes. */
+(function () {
+  'use strict';
+  const D = window.QDATA;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---------- Aleatoriedade com semente (conteúdo estável entre visitas) ----------
+  function hash(str) { let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } return h >>> 0; }
+  function rng(seed) { let a = typeof seed === 'string' ? hash(seed) : seed >>> 0; return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const rand = Math.random;
+  const pick = (arr, r = rand) => arr[Math.floor(r() * arr.length)];
+  function shuffle(arr, r = rand) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const uid = () => Date.now().toString(36) + Math.floor(rand() * 1e6).toString(36);
+
+  // ---------- Lookups ----------
+  const topicById = Object.fromEntries(D.TOPICS.map((t) => [t.id, t]));
+  const playerById = Object.fromEntries(D.PLAYERS.map((p) => [p.id, p]));
+  // Adversário do modo visitante: fora de D.PLAYERS, então não aparece em rankings nem buscas.
+  const ROBOT = { id: 'robo', name: 'Robô de Treino', country: '', color: '#17204A', skill: .6, bio: 'Adversário do modo visitante.', favs: [], bot: true };
+  playerById[ROBOT.id] = ROBOT;
+  const countryName = (c) => (D.COUNTRIES[c] || ['—'])[0];
+
+  // ---------- Estado persistido ----------
+  const KEY = 'quest:v1';
+  let S = null;
+  function blank() {
+    return {
+      me: null, interests: [], followsTopics: [], followsPlayers: [],
+      xp: {}, stats: { played: 0, wins: 0, losses: 0, draws: 0, streak: 0, bestStreak: 0, perfect: 0, correct: 0, answered: 0 },
+      topicStats: {}, chats: {}, chatRead: {}, notifs: [],
+      settings: { sound: true, nChallenges: true, nMessages: true },
+      suggestions: [], history: [], rivais: {}, seenQ: {}, lastTopic: null
+    };
+  }
+  // ---------- Modo visitante ----------
+  // Entra sem conta: o estado fica só na memória (nada vai para o localStorage) e
+  // o aviso de visitante dura só nesta aba (sessionStorage).
+  const GUEST = 'quest:guest';
+  function isGuest() { try { return sessionStorage.getItem(GUEST) === '1'; } catch { return false; } }
+  function startGuest() { try { sessionStorage.setItem(GUEST, '1'); } catch { /* sem armazenamento */ } }
+  function endGuest() { try { sessionStorage.removeItem(GUEST); } catch { /* sem armazenamento */ } }
+  function guestState() {
+    const g = blank();
+    g.me = { name: 'Visitante', code: '', country: 'br', color: '#6F6D78', bio: '', guest: true, createdAt: Date.now() };
+    g.followsTopics = ['capitais', 'cinema', 'futebol', 'ciencia']; g.interests = g.followsTopics.slice();
+    return g;
+  }
+  // Quests reduzidas em 22/12/2026: leva o progresso das que foram juntadas (js/topicos/juntadas.js) para a que ficou.
+  // O XP das guardadas continua salvo e contando no nível geral, para o dia em que elas voltarem.
+  function migraQuests() {
+    const J = window.QJUNTAS || {}, novo = (id) => (topicById[id] ? id : J[id]);
+    const lista = (ids) => [...new Set(ids.map(novo).filter(Boolean))];
+    S.interests = lista(S.interests); S.followsTopics = lista(S.followsTopics);
+    S.lastTopic = novo(S.lastTopic) || null;
+    S.history.forEach((h) => { h.topic = novo(h.topic) || h.topic; });
+    S.notifs.forEach((n) => { if (n.topic) n.topic = novo(n.topic); });
+    S.notifs = S.notifs.filter((n) => n.type !== 'challenge' || n.topic);
+    for (const [id, para] of Object.entries(J)) {
+      if (S.xp[id]) S.xp[para] = (S.xp[para] || 0) + S.xp[id];
+      const a = S.topicStats[id];
+      if (a) { const b = S.topicStats[para] || { played: 0, wins: 0, best: 0 }; S.topicStats[para] = { played: b.played + a.played, wins: b.wins + a.wins, best: Math.max(b.best, a.best) }; }
+      delete S.xp[id]; delete S.topicStats[id]; delete S.seenQ[id];
+    }
+  }
+  function load() {
+    if (isGuest()) { S = guestState(); return S; }
+    try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = blank(); }
+    S.notifs = S.notifs.filter((n) => n.type !== 'follow'); // versões antigas inventavam seguidores
+    migraQuests();
+    if (!Object.keys(S.rivais).length) S.history.forEach((h) => contaRival(h.opp, h.res));
+    return S;
+  }
+  // Retrospecto contra cada rival: { id: [vitórias, derrotas, empates] }
+  function contaRival(id, res) { const r = S.rivais[id] = S.rivais[id] || [0, 0, 0]; r[{ win: 0, lose: 1, draw: 2 }[res]]++; }
+  function save() { if (isGuest()) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* armazenamento cheio ou bloqueado */ } }
+  function reset() { localStorage.removeItem(KEY); S = blank(); }
+
+  // ---------- Progressão: XP, níveis e títulos ----------
+  const xpStep = (L) => 80 + 30 * (L - 1);            // XP para ir do nível L ao L+1 (tópico)
+  const gStep = (L) => 220 + 70 * (L - 1);            // idem, nível geral
+  function levelInfo(xp, step = xpStep) {
+    let L = 1, need = step(1), left = xp;
+    while (left >= need) { left -= need; L++; need = step(L); }
+    return { level: L, into: left, need, pct: left / need };
+  }
+  function titleFor(topicId, level) {
+    const t = topicById[topicId]; let i = 0;
+    D.TITLE_BANDS.forEach((b, k) => { if (level >= b) i = k; });
+    return t.titles[i];
+  }
+  function globalTitle(level) { let i = 0; [1, 4, 8, 14, 22, 32].forEach((b, k) => { if (level >= b) i = k; }); return D.GLOBAL_TITLES[i]; }
+  const myXp = (tid) => S.xp[tid] || 0;
+  const myTotalXp = () => Object.values(S.xp).reduce((a, b) => a + b, 0);
+  const myGlobal = () => levelInfo(myTotalXp(), gStep);
+
+  // XP simulado dos rivais (robôs) em cada tópico
+  function botXp(p, tid) {
+    const r = rng(p.id + ':' + tid)();
+    const fav = p.favs.includes(tid) ? 1 : 0;
+    const base = fav ? 2200 + r * 7000 : r < .45 ? r * 400 : 200 + r * 2600;
+    return Math.round(base * (0.55 + p.skill));
+  }
+  function playerCode(id) {
+    if (id === 'me') return (S.me && S.me.code) || '';
+    return String(10000000 + (hash('code:' + id) % 90000000));
+  }
+  function person(id) {
+    if (id === 'me') return { id: 'me', ...S.me, skill: 0 };
+    return playerById[id];
+  }
+  function personXp(id, tid) { return id === 'me' ? myXp(tid) : botXp(playerById[id], tid); }
+
+  // ---------- Perguntas ----------
+  function genCapital(r) {
+    const pool = Object.entries(D.COUNTRIES).filter(([, v]) => v[1]);
+    const [code, [name, cap, cont]] = pick(pool, r);
+    const same = shuffle(pool.filter(([c, v]) => c !== code && v[2] === cont), r);
+    const other = shuffle(pool.filter(([c, v]) => c !== code && v[2] !== cont), r);
+    const wrong = same.concat(other).slice(0, 3);
+    if (r() < .6) return { q: `Qual é a capital de ${name}?`, a: [cap, ...wrong.map(([, v]) => v[1])] };
+    return { q: `${cap} é a capital de qual país?`, a: [name, ...wrong.map(([, v]) => v[0])] };
+  }
+  // Bandeiras iguais ou quase iguais: a gêmea da resposta certa não entra nas alternativas.
+  const GEMEAS = [['td', 'ro'], ['id', 'mc'], ['nl', 'lu']];
+  function genFlag(r) {
+    const todas = Object.entries(D.COUNTRIES).filter(([c]) => window.QFLAGS[c]);
+    const [code, [name, , cont]] = pick(r() < .5 ? todas.filter(([c]) => D.CONHECIDOS.includes(c)) : todas, r);
+    const gemeas = GEMEAS.find((g) => g.includes(code)) || [], pool = todas.filter(([c]) => !gemeas.includes(c));
+    const same = shuffle(pool.filter(([c, v]) => c !== code && v[2] === cont), r);
+    const other = shuffle(pool.filter(([c, v]) => c !== code && v[2] !== cont), r);
+    const wrong = same.slice(0, 2).concat(other).slice(0, 3);
+    return { q: 'De onde é esta bandeira?', img: window.QFLAGS[code], imgAlt: 'Bandeira a identificar', a: [name, ...wrong.map(([, v]) => v[0])] };
+  }
+  function near(ans, r, n = 3, spread = 10) {
+    const s = new Set([ans]); let guard = 0;
+    while (s.size < n + 1 && guard++ < 50) { const d = Math.ceil(r() * spread) * (r() < .5 ? -1 : 1); if (ans + d > 0) s.add(ans + d); }
+    return [...s].slice(1);
+  }
+  function genMath(r) {
+    const k = Math.floor(r() * 5); let q, ans, spread = 10;
+    if (k === 0) { const a = 12 + Math.floor(r() * 80), b = 12 + Math.floor(r() * 80); q = `${a} + ${b}`; ans = a + b; }
+    else if (k === 1) { const a = 40 + Math.floor(r() * 90), b = 11 + Math.floor(r() * 38); q = `${a} − ${b}`; ans = a - b; }
+    else if (k === 2) { const a = 3 + Math.floor(r() * 10), b = 4 + Math.floor(r() * 12); q = `${a} × ${b}`; ans = a * b; spread = Math.max(a, b); }
+    else if (k === 3) { const p = pick([10, 20, 25, 50, 75], r), base = pick([40, 60, 80, 120, 200, 240, 360], r); q = `${p}% de ${base}`; ans = base * p / 100; spread = 15; }
+    else { const a = 4 + Math.floor(r() * 12); q = `${a}²`; ans = a * a; spread = 2 * a; }
+    return { q: `Quanto é ${q}?`, a: [String(ans), ...near(ans, r, 3, spread).map(String)] };
+  }
+  // A resposta certa costuma ser a mais comprida, e isso entrega o jogo: em cada partida, no máximo uma
+  // pergunta assim. As outras ficam para as próximas partidas.
+  const entrega = (a) => String(a[0]).length > Math.max(...a.slice(1).map((x) => String(x).length));
+  function equilibra(filas, n) {
+    const out = [], usadas = new Set(); let longas = 0;
+    const poe = (x) => { out.push(x); usadas.add(x.i); };
+    filas.forEach((fila) => fila.forEach((x) => {
+      if (out.length >= n || usadas.has(x.i) || (entrega(x.a) && longas++ >= 1)) return;
+      poe(x);
+    }));
+    filas.forEach((fila) => fila.forEach((x) => { if (out.length < n && !usadas.has(x.i)) poe(x); })); // quest pequena: completa com o que houver
+    return shuffle(out);
+  }
+  // Imagem de uma pergunta escrita à mão: sexto item da linha, { img, alt, credito }.
+  const foto = (f) => (f ? { img: f.img, imgAlt: f.alt, credito: f.credito, foto: true } : {});
+  function buildQuestions(tid, n = 7) {
+    const r = rand;
+    let list;
+    if (tid === 'capitais') list = Array.from({ length: n * 3 }, () => genCapital(r));
+    else if (tid === 'bandeiras') list = Array.from({ length: n * 3 }, () => genFlag(r));
+    else if (tid === 'matematica') list = Array.from({ length: n * 3 }, () => genMath(r)); // sobra: as repetidas são descartadas abaixo
+    else {
+      // prioriza perguntas ainda não vistas pelo jogador
+      const seen = new Set(S.seenQ[tid] || []);
+      const all = D.Q[tid].map((row, i) => ({ i, q: row[0], a: row.slice(1, 5), ...foto(row[5]) }));
+      const novas = shuffle(all.filter((x) => !seen.has(x.i))), vistas = shuffle(all.filter((x) => seen.has(x.i)));
+      if (novas.length < n) S.seenQ[tid] = [];
+      list = equilibra([novas, vistas], n);
+      S.seenQ[tid] = [...new Set((S.seenQ[tid] || []).concat(list.map((x) => x.i)))];
+    }
+    // remove repetidas (perguntas geradas) e embaralha as alternativas
+    const out = [], keys = new Set();
+    for (const x of list) {
+      const key = x.q + (x.img || '') + x.a[0];
+      if (keys.has(key)) continue; keys.add(key);
+      const opts = shuffle(x.a.map((text, k) => ({ text, ok: k === 0 })));
+      out.push({ q: x.q, img: x.img, imgAlt: x.imgAlt, credito: x.credito, foto: x.foto, opts, correct: opts.findIndex((o) => o.ok) });
+      if (out.length === n) break;
+    }
+    return out;
+  }
+
+  // ---------- Som (sintetizado na hora, sem arquivos) ----------
+  let ac = null;
+  function ctx() { if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); } if (ac.state === 'suspended') ac.resume(); return ac; }
+  function tone(freq, dur, { type = 'square', vol = .08, at = 0, slide = 0 } = {}) {
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .02);
+  }
+  const sfx = {
+    tap() { tone(660, .05, { type: 'triangle', vol: .05 }); },
+    tick() { tone(1200, .04, { type: 'square', vol: .035 }); },
+    right() { tone(660, .09, { type: 'square', vol: .06 }); tone(990, .16, { type: 'square', vol: .06, at: .08 }); },
+    wrong() { tone(180, .28, { type: 'sawtooth', vol: .06, slide: -80 }); },
+    opp() { tone(420, .06, { type: 'triangle', vol: .04 }); },
+    whoosh() { tone(220, .35, { type: 'sawtooth', vol: .04, slide: 700 }); tone(110, .5, { type: 'square', vol: .05, at: .32, slide: -40 }); },
+    found() { [523, 659, 784].forEach((f, i) => tone(f, .1, { vol: .05, at: i * .07 })); },
+    final() { [392, 392, 523].forEach((f, i) => tone(f, .12, { vol: .06, at: i * .12 })); },
+    win() { [523, 659, 784, 1046, 784, 1046].forEach((f, i) => tone(f, .14, { vol: .06, at: i * .09 })); },
+    lose() { [392, 330, 262, 196].forEach((f, i) => tone(f, .2, { type: 'triangle', vol: .07, at: i * .14 })); },
+    lvl() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, .1, { type: 'triangle', vol: .07, at: i * .06 })); }
+  };
+  function play(name) { if (S && S.settings.sound) try { sfx[name](); } catch { /* áudio indisponível */ } }
+
+  // ---------- Componentes (HTML) ----------
+  function icon(name, cls = 'ico') { const p = window.QICONS[name]; return p ? `<svg class="${cls}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${p}</svg>` : ''; }
+  function flag(code, lg) { const src = window.QFLAGS[code]; return src ? `<img class="flag${lg ? ' lg' : ''}" src="${src}" alt="${esc(countryName(code))}" title="${esc(countryName(code))}" width="20" height="15">` : ''; }
+  // Emblema: o ícone da quest preferida, na cor do jogador. Entre os rivais não há dois iguais.
+  const EMBLEMAS = {};
+  { const usados = new Set();
+    D.PLAYERS.forEach((p) => { const f = p.favs.find((id) => !usados.has(topicById[id].icon + p.color)) || p.favs[0]; usados.add(topicById[f].icon + p.color); EMBLEMAS[p.id] = topicById[f].icon + '-fill'; }); }
+  function emblema(id) {
+    if (id !== 'me') return EMBLEMAS[id] || 'robot-fill';
+    if (S.me.guest) return 'user-fill';
+    const melhor = Object.entries(S.xp).filter(([k]) => topicById[k]).sort((a, b) => b[1] - a[1])[0], t = topicById[melhor ? melhor[0] : S.followsTopics[0]];
+    return t ? t.icon + '-fill' : 'user-fill';
+  }
+  function avatar(id, { size, link = false, cls = '' } = {}) {
+    const p = person(id); if (!p) return '';
+    const photo = p.photo && /^https:\/\//.test(p.photo) ? `background-image:url(&quot;${esc(p.photo)}&quot;);background-size:cover;background-position:center;color:transparent;` : '';
+    const style = `--c:${p.color};${size ? `--sz:${size}px;` : ''}${photo}`, k = `avatar${tom(p.color)} ${cls}`, inner = icon(emblema(id));
+    return link ? `<a class="${k}" style="${style}" href="#/perfil/${id}" aria-label="Perfil de ${esc(p.name)}">${inner}</a>`
+      : `<span class="${k}" style="${style}" aria-hidden="true">${inner}</span>`;
+  }
+  // Quest de cor clara: o texto claro ficaria abaixo de 3:1, então o CSS (.tom-claro) usa texto escuro.
+  const tons = {};
+  function tom(color) {
+    if (!(color in tons)) {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255).map((v) => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4));
+      tons[color] = 1.015 / (.2126 * r + .7152 * g + .0722 * b + .05) < 3 ? ' tom-claro' : '';
+    }
+    return tons[color];
+  }
+  const DOMINADA = 10; // nível em que a quest ganha moldura dourada
+  // A peça da quest: cor lisa e ícone.
+  function piece(t, extra = '') { return `<span class="tile-ico${tom(t.color)}" style="--c:${t.color}">${icon(t.icon + '-fill')}${extra}</span>`; }
+  // prog: mostra nível e barra de XP embaixo do nome, no lugar do número sobre a peça.
+  function tile(t, { prog = false } = {}) {
+    const xp = myXp(t.id), l = levelInfo(xp), L = l.level, top = xp > 0 && L >= DOMINADA;
+    const chip = xp && (!prog || top) ? `<b class="tile-lvl"${prog ? ' aria-hidden="true"' : ''}>${prog ? '' : `<span class="sr-only">Nível </span>${L}`}${top ? icon('star-fill') + '<span class="sr-only">, dominada</span>' : ''}</b>` : '';
+    return `<a class="tile${top ? ' dominada' : ''}" href="#/t/${t.id}" style="--c:${t.color}" title="${esc(t.full || t.name)}">${piece(t, chip)}<span class="tile-nome">${esc(t.name)}</span>${prog ? `<small>Nível ${L}</small><i class="mini-xp" aria-hidden="true"><i style="width:${(l.pct * 100).toFixed(1)}%"></i></i>` : ''}</a>`;
+  }
+  function badge(t, size) { return `<span class="topic-badge${tom(t.color)}" style="--c:${t.color};${size ? `--sz:${size}px` : ''}">${icon(t.icon + '-fill')}</span>`; }
+  function ago(ts) {
+    const s = Math.max(1, Math.round((Date.now() - ts) / 1000));
+    if (s < 60) return 'agora'; const m = Math.round(s / 60); if (m < 60) return `há ${m} min`;
+    const h = Math.round(m / 60); if (h < 24) return `há ${h} h`; const d = Math.round(h / 24); if (d < 30) return `há ${d} d`;
+    return new Date(ts).toLocaleDateString('pt-BR');
+  }
+  const fmt = (n) => Number(n).toLocaleString('pt-BR');
+  // Total real de perguntas; 0 nas quests que geram as perguntas na hora (capitais, bandeiras, matemática).
+  const GERADAS = ['capitais', 'bandeiras', 'matematica'];
+  const questionCount = (tid) => (GERADAS.includes(tid) ? 0 : (D.Q[tid] || []).length);
+
+  function toast(text, action) {
+    let w = $('.toast-wrap'); if (!w) { w = document.createElement('div'); w.className = 'toast-wrap'; w.setAttribute('role', 'status'); document.body.append(w); }
+    const el = document.createElement('div'); el.className = 'toast';
+    el.innerHTML = `<span>${esc(text)}</span>${action ? `<button class="btn zap sm">${esc(action.label)}</button>` : ''}`;
+    if (action) el.querySelector('button').onclick = () => { el.remove(); action.run(); };
+    w.append(el); setTimeout(() => el.remove(), action ? 6000 : 2600);
+  }
+
+  // ---------- Notificações ----------
+  function notify(type, data) {
+    const map = { challenge: 'nChallenges', message: 'nMessages' };
+    if (map[type] && !S.settings[map[type]]) return;
+    S.notifs.unshift({ id: uid(), type, ts: Date.now(), read: false, ...data });
+    S.notifs = S.notifs.slice(0, 60);
+  }
+  const unreadNotifs = () => S.notifs.filter((n) => !n.read).length;
+  function unreadChats() { return Object.keys(S.chats).filter((id) => { const log = S.chats[id]; const last = log[log.length - 1]; return last && last.from !== 'me' && last.ts > (S.chatRead[id] || 0); }).length; }
+
+  window.Q = {
+    D, $, $$, esc, rng, rand, pick, shuffle, clamp, uid, hash,
+    topicById, playerById, countryName, person, playerCode, personXp, contaRival,
+    get S() { return S; }, load, save, reset, isGuest, startGuest, endGuest,
+    levelInfo, xpStep, gStep, titleFor, globalTitle, myXp, myTotalXp, myGlobal, botXp,
+    buildQuestions, play,
+    icon, flag, avatar, piece, tile, badge, ago, fmt, tom, questionCount, toast, notify, unreadNotifs, unreadChats
+  };
+})();

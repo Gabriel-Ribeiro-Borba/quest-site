@@ -1,0 +1,73 @@
+/* Quest — tópicos extras, lote 22: games. */
+QTOPICOS([
+  { id: 'fifa', name: 'Games de Futebol', cat: 'games', color: '#2E8B3E', icon: 'soccer-ball', titles: ['Jogador de Sofá', 'Rei do Controle', 'Craque do Online', 'Ultimate Team', 'Pro Player', 'Lenda do Gol'], q: [
+    ['Qual era o nome da série de futebol da EA antes de virar "EA Sports FC"?', 'FIFA', 'PES', 'Winning Eleven', 'Football Manager'],
+    ['Em que ano o jogo da EA passou a se chamar EA Sports FC?', '2023', '2020', '2018', '2025'],
+    ['Qual série de futebol da Konami era rival do FIFA?', 'Pro Evolution Soccer (PES)', 'Football Manager', 'Rocket League', 'Sensible Soccer'],
+    ['Como se chamava o PES no Japão e na época do PlayStation 1?', 'Winning Eleven', 'Captain Tsubasa', 'J-League Soccer', 'Super Kick'],
+    ['Qual modo de FIFA monta times com cartas de jogadores?', 'Ultimate Team', 'Carreira', 'Volta', 'Pro Clubs'],
+    ['Qual jogo coloca você como técnico gerenciando um clube?', 'Football Manager', 'eFootball', 'Rocket League', 'Fifa Street'],
+    ['Qual nome o PES ganhou em 2021, ao virar gratuito?', 'eFootball', 'PES Online', 'Konami Soccer', 'Football Live'],
+    ['Qual jogo mistura futebol com carros?', 'Rocket League', 'Mario Strikers', 'Turbo Ball', 'Car Soccer'],
+    ['Qual série de futebol da Nintendo tem Mario e Bowser?', 'Mario Strikers', 'Mario Kart', 'Mario Tennis', 'Mario Party'],
+    ['Qual versão do FIFA teve modo "A Jornada" com Alex Hunter?', 'FIFA 17', 'FIFA 14', 'FIFA 21', 'FIFA 12'],
+    ['Qual jogador brasileiro esteve na capa do PES por várias edições nos anos 2000?', 'Adriano', 'Kaká', 'Ronaldo', 'Neymar'],
+    ['Qual atributo indica a nota geral de um jogador nas cartas?', 'Overall', 'Rating XP', 'Pace', 'Skill Moves']
+  ] },
+  { id: 'fortnite', name: 'Free Fire e Battle Royale', cat: 'games', color: '#3A8CE0', icon: 'crosshair', titles: ['Novato', 'Saqueador', 'Construtor', 'Top 10', 'Victory Royale', 'Lenda do BR'], q: [
+    ['Qual empresa criou o Fortnite?', 'Epic Games', 'Riot Games', 'Valve', 'Activision'],
+    ['Como se chama a vitória no Fortnite?', 'Victory Royale', 'Chicken Dinner', 'Booyah', 'Ace'],
+    ['O que vem na frase de vitória do PUBG?', 'Winner Winner Chicken Dinner', 'Victory Royale', 'Booyah', 'GG EZ'],
+    ['Qual battle royale de celular é muito popular no Brasil, da Garena?', 'Free Fire', 'PUBG Mobile', 'Apex Legends', 'Warzone'],
+    ['Qual battle royale de 2019 tem lendas com habilidades, da Respawn?', 'Apex Legends', 'Fortnite', 'Warzone', 'Valorant'],
+    ['Qual é o battle royale gratuito da série Call of Duty?', 'Warzone', 'Blackout', 'Modern Warfare', 'Vanguard'],
+    ['O que é o "battle pass"?', 'Um passe de temporada com recompensas', 'Uma arma', 'Um mapa', 'Um modo competitivo'],
+    ['Qual mecânica diferencia o Fortnite de outros battle royales?', 'Construir estruturas', 'Dirigir carros', 'Pilotar aviões', 'Cozinhar'],
+    ['O que é a "tempestade" no Fortnite?', 'A zona que fecha e machuca quem está fora', 'Um chefe', 'Uma arma', 'Um veículo'],
+    ['De onde os jogadores pulam no começo da partida do Fortnite?', 'Do Ônibus de Batalha', 'De um avião', 'De um helicóptero', 'De um foguete'],
+    ['Qual cantor fez um show virtual no Fortnite em 2020 com milhões assistindo?', 'Travis Scott', 'Marshmello', 'Ariana Grande', 'Eminem'],
+    ['Qual livro e filme inspiraram o gênero battle royale?', 'Battle Royale (japonês) e Jogos Vorazes', 'Maze Runner', 'Divergente', 'Senhor das Moscas']
+  ] },
+  { id: 'terrorgames', name: 'Games de Terror', cat: 'games', color: '#3A1E1E', icon: 'skull', titles: ['Medroso', 'Sobrevivente', 'Caçador de Zumbis', 'Explorador do Escuro', 'Imune ao Susto', 'Mestre do Survival'], q: [
+    ['Qual série da Capcom tem zumbis e a empresa Umbrella?', 'Resident Evil', 'Silent Hill', 'Dead Space', 'The Evil Within'],
+    ['Qual cidade fictícia de Resident Evil 2 e 3 foi destruída por um vírus?', 'Raccoon City', 'Silent Hill', 'Hawkins', 'Derry'],
+    ['Qual série tem neblina e o monstro Pyramid Head?', 'Silent Hill', 'Resident Evil', 'Fatal Frame', 'Outlast'],
+    ['Qual jogo de terror se passa numa pizzaria com animatrônicos?', 'Five Nights at Freddy\'s', 'Poppy Playtime', 'Bendy', 'Hello Neighbor'],
+    ['Qual jogo tem o monstro azul Huggy Wuggy numa fábrica de brinquedos?', 'Poppy Playtime', 'FNAF', 'Bendy and the Ink Machine', 'Little Nightmares'],
+    ['Qual jogo multijogador tem 4 sobreviventes contra 1 assassino?', 'Dead by Daylight', 'Left 4 Dead', 'Phasmophobia', 'Lethal Company'],
+    ['Qual jogo coloca caçadores de fantasmas usando aparelhos e voz?', 'Phasmophobia', 'Outlast', 'Amnesia', 'Alan Wake'],
+    ['Qual jogo de engenheiro espacial tem Isaac Clarke contra necromorfos?', 'Dead Space', 'Alien: Isolation', 'Prey', 'Doom'],
+    ['Qual cooperativo da Valve tem zumbis e quatro sobreviventes?', 'Left 4 Dead', 'Half-Life', 'Portal', 'Dead Rising'],
+    ['Qual é a profissão do protagonista de "Alan Wake"?', 'Escritor', 'Policial', 'Médico', 'Padre'],
+    ['Qual policial novato é protagonista de Resident Evil 2?', 'Leon S. Kennedy', 'Chris Redfield', 'Albert Wesker', 'Barry Burton'],
+    ['Qual jogo de terror indie de 2023 tem coleta de sucata em luas perigosas?', 'Lethal Company', 'Content Warning', 'Phasmophobia', 'R.E.P.O.']
+  ] },
+  { id: 'jogosmobile', name: 'Jogos de Celular', cat: 'games', color: '#2EB57A', icon: 'device-mobile', titles: ['Jogador do Ônibus', 'Viciado em Fase', 'Comprador de Gemas', 'Top Ranking', 'Clã Lendário', 'Rei do Mobile'], q: [
+    ['Qual jogo tem pássaros atirados com estilingue contra porcos?', 'Angry Birds', 'Flappy Bird', 'Cut the Rope', 'Fruit Ninja'],
+    ['Qual jogo de combinar doces da King é muito famoso?', 'Candy Crush Saga', 'Bejeweled', 'Farm Heroes', 'Gardenscapes'],
+    ['Qual jogo de corrida infinita tem um garoto fugindo do guarda no metrô?', 'Subway Surfers', 'Temple Run', 'Jetpack Joyride', 'Talking Tom Gold Run'],
+    ['Qual jogo da Supercell tem vilas, tropas e o Rei Bárbaro?', 'Clash of Clans', 'Clash Royale', 'Brawl Stars', 'Hay Day'],
+    ['Qual jogo da Supercell tem duelos com cartas em arenas de torres?', 'Clash Royale', 'Clash of Clans', 'Boom Beach', 'Hearthstone'],
+    ['Qual jogo de 2013 com um passarinho voando entre canos foi retirado da loja pelo criador?', 'Flappy Bird', 'Angry Birds', 'Tiny Wings', 'Crossy Road'],
+    ['Qual jogo de fatiar frutas usa o dedo como espada?', 'Fruit Ninja', 'Cut the Rope', 'Doodle Jump', 'Plants vs. Zombies'],
+    ['Qual jogo de impostores numa nave virou febre em 2020?', 'Among Us', 'Fall Guys', 'Werewolf', 'Free Fire'],
+    ['Qual jogo de plantas defendendo a casa de zumbis veio da PopCap?', 'Plants vs. Zombies', 'Zombie Farm', 'Garden Defense', 'Kingdom Rush'],
+    ['Qual jogo da Supercell de 2018 tem batalhas 3 contra 3 com "brawlers"?', 'Brawl Stars', 'Clash Royale', 'Squad Busters', 'Stumble Guys'],
+    ['Qual jogo de corrida de obstáculos com bonequinhos é sucesso no celular?', 'Stumble Guys', 'Fall Guys', 'Run Race 3D', 'Bounce'],
+    ['Qual jogo do gato falante repete o que você fala?', 'Talking Tom', 'Pou', 'My Talking Pet', 'Tamagotchi']
+  ] },
+  { id: 'roblox', name: 'Roblox', cat: 'games', color: '#3A3A3A', icon: 'cube', titles: ['Noob', 'Jogador', 'Criador', 'Dono de Experiência', 'Influencer', 'Lenda do Roblox'], q: [
+    ['Qual é a moeda virtual do Roblox?', 'Robux', 'V-Bucks', 'Gemas', 'Moedas de ouro'],
+    ['Como se chamam os jogos criados dentro do Roblox?', 'Experiências', 'Mundos', 'Servidores', 'Mods'],
+    ['Qual linguagem de programação é usada para criar no Roblox?', 'Luau (baseada em Lua)', 'Python', 'Java', 'C++'],
+    ['Qual programa é usado para criar jogos no Roblox?', 'Roblox Studio', 'Unity', 'Unreal Engine', 'Blender'],
+    ['Como é chamado o jogador iniciante no Roblox?', 'Noob', 'Pro', 'Tryhard', 'Bot'],
+    ['Qual experiência de Roblox tem adoção de bichinhos e é das mais jogadas?', 'Adopt Me!', 'Brookhaven', 'Blox Fruits', 'Tower of Hell'],
+    ['Qual experiência é uma cidade de RP onde se tem casa e carro?', 'Brookhaven', 'Bloxburg', 'Jailbreak', 'Arsenal'],
+    ['Qual experiência é inspirada em One Piece, com frutas de poder?', 'Blox Fruits', 'Anime Fighters', 'Pet Simulator', 'Doors'],
+    ['Qual experiência de terror tem portas numeradas num hotel?', 'Doors', 'Piggy', 'The Mimic', 'Rainbow Friends'],
+    ['Qual experiência de terror tem uma porquinha e mapas fechados?', 'Piggy', 'Doors', 'Granny', 'Flee the Facility'],
+    ['Qual era o famoso som de morte do personagem no Roblox, trocado em 2022?', 'Oof', 'Bonk', 'Ouch', 'Boom'],
+    ['Qual experiência de 2025 bateu recordes de jogadores simultâneos com jardins?', 'Grow a Garden', 'Adopt Me!', 'Brookhaven', 'Steal a Brainrot']
+  ] }
+]);
