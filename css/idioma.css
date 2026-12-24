@@ -4,19 +4,18 @@
 .lang-fab {
   position: fixed; top: 12px; right: 12px; z-index: 50;
   display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px 0 12px;
-  border: 2px solid var(--line); border-radius: var(--r-pill); background: var(--surface); color: var(--ink);
+  border: 1px solid var(--borda); border-radius: var(--r-sm); background: var(--surface); color: var(--ink);
   font: 700 var(--t-14)/1 var(--f-body); letter-spacing: .02em;
-  box-shadow: 0 3px 0 var(--line); transition: background .15s, transform .1s, box-shadow .1s;
+
 }
 .lang-fab:hover { background: var(--surface-2); }
-.lang-fab:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
 .lang-fab .ico { width: 20px; height: 20px; }
 @media (min-width: 1024px) { .lang-fab { top: 20px; right: 24px; } }
 
 /* Seletor */
 .lang-dlg {
   width: min(560px, calc(100vw - 24px)); max-height: min(720px, calc(100dvh - 24px));
-  padding: 0; border: 2px solid var(--line); border-radius: var(--r-lg);
+  padding: 0; border: 1px solid var(--line); border-radius: var(--r-lg);
   background: var(--surface); color: var(--ink); overflow: hidden;
 }
 .lang-dlg[open] { display: flex; flex-direction: column; }
@@ -26,12 +25,12 @@
 .lang-head h2 span { color: var(--ink-3); font-weight: 600; }
 .lang-head p { margin-top: 4px; color: var(--ink-2); font-size: var(--t-14); }
 .lang-head .icon-btn { margin: -8px -8px 0 0; }
-.lang-badge { width: 44px; height: 44px; border-radius: var(--r-pill); display: grid; place-items: center; background: var(--marca); color: #FBFCFF; }
+.lang-badge { width: 40px; height: 40px; border-radius: var(--r-sm); display: grid; place-items: center; background: var(--marca); color: #FBFCFF; }
 .lang-badge .ico { width: 24px; height: 24px; }
 
 .lang-search {
   display: flex; align-items: center; gap: var(--s-2); margin: 0 var(--s-5) var(--s-3);
-  padding: 0 var(--s-3); height: 48px; border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--bg);
+  padding: 0 var(--s-3); height: 48px; border: 1px solid var(--borda); border-radius: var(--r-sm); background: var(--bg);
 }
 .lang-search:focus-within { border-color: var(--ink); }
 .lang-search .ico { color: var(--ink-3); }
@@ -46,14 +45,14 @@
   padding: 10px var(--s-3); border: 0; border-radius: var(--r-sm); background: transparent; text-align: left;
 }
 .lang-item:hover { background: var(--surface-2); }
-.lang-item.on { background: var(--ink); color: var(--paper); }
+.lang-item.on { background: var(--ink); color: var(--bg); }
 .lang-item.on small { color: color-mix(in oklab, var(--paper) 75%, transparent); }
 .lang-names { display: grid; min-width: 0; }
 .lang-names b { font-weight: 700; overflow-wrap: anywhere; }
 .lang-names small { color: var(--ink-3); font-size: var(--t-12); overflow-wrap: anywhere; }
 .lang-item .ico { width: 18px; height: 18px; flex: none; }
 .lang-empty { padding: var(--s-4) var(--s-2); color: var(--ink-3); }
-.lang-foot { padding: var(--s-3) var(--s-5) var(--s-4); border-top: 2px solid var(--line); color: var(--ink-3); font-size: var(--t-12); }
+.lang-foot { padding: var(--s-3) var(--s-5) var(--s-4); border-top: 1px solid var(--line); color: var(--ink-3); font-size: var(--t-12); }
 
 /* Com o menu do jogo aberto na tela, o botão vai para o menu lateral. */
 body:has(.shell) .lang-fab { display: none; }
@@ -62,8 +61,8 @@ body:has(.shell) .lang-fab { display: none; }
 /* Aviso enquanto a tradução carrega */
 .lang-wait {
   position: fixed; left: 50%; bottom: 20px; translate: -50% 0; z-index: 95;
-  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--r-pill);
-  background: var(--ink); color: var(--paper); font: 700 var(--t-14)/1 var(--f-body);
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--r-sm);
+  background: var(--ink); color: var(--bg); font: 700 var(--t-14)/1 var(--f-body);
 }
 .lang-wait .ico { width: 18px; height: 18px; animation: lang-pulse 1s ease-in-out infinite alternate; }
 @keyframes lang-pulse { from { opacity: .35; } to { opacity: 1; } }

@@ -30,17 +30,18 @@
       <div class="shell">
         <header class="topbar">
           <a class="logo" href="#/inicio" aria-label="Quest, início"><span class="logo-mark" aria-hidden="true"></span>Quest</a>
+          <nav class="topnav" aria-label="Seções">${(guest ? GUEST_NAV : NAV).map(([h, , l, k]) => `<a href="${h}" data-nav="${h}">${l}${k ? `<span class="count" data-count="${k}" hidden></span>` : ''}</a>`).join('')}<button type="button" data-open aria-controls="side" aria-expanded="false">Mais</button></nav>
           ${guest ? `<button class="btn sm" data-guest-exit>Criar conta</button>` : `<a class="icon-btn" href="#/topicos?buscar=1" aria-label="Buscar quests">${icon('magnifying-glass')}</a>`}
         </header>
         <div class="scrim" data-close></div>
-        <nav class="sidebar" id="side" aria-label="Menu principal"></nav>
+        <nav class="sidebar" id="side" aria-label="Menu completo"></nav>
         <div class="app-main"><main id="main" tabindex="-1"></main></div>
         <nav class="tabbar" aria-label="Navegação">${(guest ? GUEST_NAV : NAV.filter((n) => n[0] !== '#/mensagens')).map(navLink).join('')}
           <button type="button" data-open aria-controls="side" aria-expanded="false">${icon('list')}<span>Mais</span>${guest ? '' : '<span class="count" data-count="chats" hidden></span>'}</button></nav>
       </div>`;
     main = $('#main');
     $('[data-skip]').addEventListener('click', (e) => { e.preventDefault(); main.focus(); });
-    $('[data-open]').addEventListener('click', openSide);
+    $$('[data-open]').forEach((b) => b.addEventListener('click', openSide));
     $('[data-close]').addEventListener('click', closeSide);
     $('#side').addEventListener('click', (e) => { if (e.target.closest('a') || e.target.closest('[data-x]')) closeSide(); });
     $('#side').addEventListener('keydown', trapFocus);
@@ -96,12 +97,12 @@
   let lastFocus = null;
   function openSide() {
     const sd = $('#side'); lastFocus = document.activeElement;
-    sd.classList.add('open'); $('.scrim').classList.add('open'); $('[data-open]').setAttribute('aria-expanded', 'true');
+    sd.classList.add('open'); $('.scrim').classList.add('open'); $$('[data-open]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
     document.body.style.overflow = 'hidden'; sd.querySelector('a, button').focus();
   }
   function closeSide() {
     const sd = $('#side'); if (!sd.classList.contains('open')) return;
-    sd.classList.remove('open'); $('.scrim').classList.remove('open'); $('[data-open]').setAttribute('aria-expanded', 'false');
+    sd.classList.remove('open'); $('.scrim').classList.remove('open'); $$('[data-open]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
     document.body.style.overflow = ''; if (lastFocus && lastFocus.isConnected) lastFocus.focus();
   }
   function trapFocus(e) {

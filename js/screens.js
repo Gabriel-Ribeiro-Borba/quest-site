@@ -1,7 +1,7 @@
 /* Quest — telas (exceto a partida): vitrine, início, tópico, perfil, mensagens, notificações, ajustes. */
 (function () {
   'use strict';
-  const { D, $, $$, esc, icon, flag, avatar, tile, badge, ago, fmt, topicById, playerById, person, countryName } = Q;
+  const { D, $, $$, esc, icon, flag, avatar, badge, placa, linha, ago, fmt, topicById, playerById, person, countryName } = Q;
   const S = () => Q.S;
 
   // ---------- Helpers de dados ----------
@@ -28,17 +28,15 @@
   }
   // Quest do dia: sorteada pela data, igual para todo mundo.
   function questOfDay() { const d = new Date(); return Q.pick(D.TOPICS, Q.rng(`dia:${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`)); }
-  function biggest() { return D.TOPICS.slice().sort((a, b) => Q.questionCount(b.id) - Q.questionCount(a.id)).slice(0, 24); }
   // ---------- Partidas jogadas ----------
   const RES = { win: 'Vitória', lose: 'Derrota', draw: 'Empate' };
-  // Cada partida é uma faixa na cor da quest, com o resultado e o placar.
+  // Cada partida é uma linha da tabela: a cor da quest fica no ícone, e a placa acesa é a de quem venceu.
   function partidas(list, vazio) {
     if (!list.length) return `<p class="vazio">${vazio}</p>`;
     return `<ul class="partidas">${list.map((h) => { const t = topicById[h.topic], p = playerById[h.opp]; if (!t || !p) return '';
-      const nome = p.name.split(' ')[0];
-      return `<li><a class="partida on-color${Q.tom(t.color)}" href="#/t/${t.id}" style="--topic:${t.color}">
-        <span class="partida-nome"><b>${esc(t.name)}</b><small>${RES[h.res]} contra ${esc(nome)}, ${ago(h.ts)}</small></span>
-        <span class="partida-placar"><span class="sr-only">Placar: </span>${h.my} <i aria-hidden="true">×</i><span class="sr-only"> a </span> ${h.their}</span></a></li>`; }).join('')}</ul>`;
+      return `<li><a class="partida" href="#/t/${t.id}">${badge(t)}
+        <span class="partida-nome"><b>${esc(t.name)}</b><small>${RES[h.res]} contra ${esc(p.name.split(' ')[0])}</small><small>${ago(h.ts)}</small></span>
+        <span class="placar">${placa(h.my, { casas: 3, cls: h.my > h.their ? 'p acesa' : 'p', ler: 'Você ' })}${placa(h.their, { casas: 3, cls: h.their > h.my ? 'p acesa' : 'p', ler: 'Rival ' })}</span></a></li>`; }).join('')}</ul>`;
   }
   function isFollowing(pid) { return S().followsPlayers.includes(pid); }
   function toggleFollow(pid) {
@@ -57,10 +55,9 @@
   function challengeDialog(pid) {
     const p = playerById[pid];
     const order = p.favs.map((id) => topicById[id]).concat(D.TOPICS.filter((t) => !p.favs.includes(t.id)));
-    const dlg = document.createElement('dialog'); dlg.className = 'card';
-    dlg.style.cssText = 'padding:24px;max-width:520px;width:calc(100% - 32px);border:0;border-radius:var(--r-lg);background:var(--surface);color:var(--ink)';
+    const dlg = document.createElement('dialog'); dlg.className = 'caixa';
     dlg.innerHTML = `<div class="page-head" style="margin-bottom:16px;flex-wrap:nowrap"><h2 class="h-section">Desafiar ${esc(p.name.split(' ')[0])} em…</h2><button class="icon-btn" data-x aria-label="Fechar">${icon('x')}</button></div>
-      <div class="grid-tiles">${order.map((t) => `<button class="pick" data-t="${t.id}" title="${esc(t.full || t.name)}" style="--c:${t.color}" aria-pressed="false">${Q.piece(t)}${esc(t.name)}</button>`).join('')}</div>`;
+      <div class="lista-dlg">${order.map((t) => `<button class="ql" data-t="${t.id}" title="${esc(t.full || t.name)}">${badge(t)}<span class="ql-nome"><b>${esc(t.name)}</b></span></button>`).join('')}</div>`;
     document.body.append(dlg); dlg.showModal();
     dlg.addEventListener('close', () => dlg.remove());
     dlg.addEventListener('click', (e) => {
@@ -109,9 +106,12 @@
     document.body.classList.add('onb-mode'); window.scrollTo(0, 0);
     root.innerHTML = `<div class="entrada">
       <section class="entrada-jogo"><span class="logo"><span class="logo-mark" aria-hidden="true"></span>Quest</span>
-        <h1><span>Sete perguntas. </span><span>Dez segundos cada. </span><span>A última vale o dobro.</span></h1>
+        <h1><span class="sr-only">Sete perguntas. Dez segundos cada. A última vale o dobro.</span>
+          <span class="regra" aria-hidden="true"><span class="placa"><i class="apagado">0</i><i>7</i></span>perguntas</span>
+          <span class="regra" aria-hidden="true"><span class="placa"><i>1</i><i>0</i></span>segundos cada</span>
+          <span class="regra" aria-hidden="true"><span class="placa acesa"><i>×</i><i>2</i></span>na última</span></h1>
         <p class="entrada-frase">Jogue, aprenda e evolua a cada pergunta.</p>
-        <button type="button" class="btn zap xl" data-guest>${icon('lightning-fill')}Jogar sem conta</button>
+        <button type="button" class="btn zap xl" data-guest>Jogar sem conta</button>
       </section>
       <section class="entrada-conta"><div>
         <h2>Entre para guardar seu nível</h2>
@@ -136,14 +136,14 @@
     root.innerHTML = `<div class="onb"><div class="onb-card">
       <div class="onb-hero"><span class="logo"><span class="logo-mark" aria-hidden="true"></span>Quest</span>
       <h1 class="h-display">Bem-vindo de volta</h1></div>
-      <form class="card form" style="padding:24px" novalidate>
+      <form class="form" novalidate>
         <div class="linked">${avatar('me', { size: 40 })}<p><b>${esc(s.me.name)}</b><small>ID ${esc(A.fmtCode(a.code))}</small></p></div>
         ${a.password ? `
           ${field('l-id', 'E-mail ou ID', `<input id="l-id" required autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(a.email)}">`)}
           ${field('l-pass', 'Senha', `<div class="input-affix pass"><input id="l-pass" type="password" required autocomplete="current-password"><button type="button" class="reveal" data-reveal aria-controls="l-pass" aria-pressed="false">Mostrar</button></div>`)}
           <button class="btn xl block" type="submit">Entrar</button>`
         : socialBlock('', a.provider)}
-        <button type="button" class="btn ghost block" data-guest>${icon('lightning')}Jogar sem conta</button>
+        <button type="button" class="btn ghost block" data-guest>Jogar sem conta</button>
         ${testButton()}
         <details class="forgot"><summary>Esqueceu a senha ou não é você?</summary>
           <p class="muted">Como o jogo ainda não tem servidor, não dá para recuperar a senha por e-mail. O jeito é criar uma conta nova, o que apaga o progresso salvo neste navegador.</p>
@@ -180,7 +180,7 @@
     root.innerHTML = `<div class="onb"><div class="onb-card">
       <div class="onb-hero"><span class="logo"><span class="logo-mark" aria-hidden="true"></span>Quest</span>
       <h1 class="h-display">Entrar</h1></div>
-      <form class="card form" style="padding:24px" novalidate>
+      <form class="form" novalidate>
         ${socialBlock('ou entre com e-mail')}
         ${field('l-id', 'E-mail ou ID', '<input id="l-id" required autocomplete="username" autocapitalize="none" spellcheck="false">')}
         ${field('l-pass', 'Senha', '<div class="input-affix pass"><input id="l-pass" type="password" required autocomplete="current-password"><button type="button" class="reveal" data-reveal aria-controls="l-pass" aria-pressed="false">Mostrar</button></div>')}
@@ -192,7 +192,7 @@
       </form>
       <p class="onb-alt">Ainda não tem conta? <button type="button" class="link-btn" data-signup>Criar conta</button></p>
       ${testButton()}
-      <div class="guest-entry"><button type="button" class="btn ghost block" data-guest>${icon('lightning')}Jogar sem conta</button><small>Contra um robô de treino. Nada fica salvo.</small></div>
+      <div class="guest-entry"><button type="button" class="btn ghost block" data-guest>Jogar sem conta</button><small>Contra um robô de treino. Nada fica salvo.</small></div>
       </div></div>`;
     revealToggle(root);
     const f = $('form', root), box = $('#l-missing', root);
@@ -301,7 +301,7 @@
           <div class="onb-hero"><h1 class="h-display">${social ? 'Falta pouco' : 'Crie sua conta'}</h1>
           <p class="muted">${social ? `Nome, e-mail e foto vieram do ${provName(draft.provider)}. Confira e complete o resto.` : 'Com e-mail e senha. Leva menos de um minuto.'}</p></div>
           ${steps(0)}
-          <form class="card form" style="padding:24px" novalidate>
+          <form class="form" novalidate>
             ${social ? `<div class="linked">${draft.photo ? `<img src="${esc(draft.photo)}" alt="" width="40" height="40" referrerpolicy="no-referrer">` : ''}<p><b>Conectado com ${provName(draft.provider)}</b><small>${esc(draft.email || 'sem e-mail na conta')}</small></p><button type="button" class="btn ghost sm" data-unlink>Trocar</button></div>`
               : ''}
             ${field('o-name', 'Nome', `<input id="o-name" required maxlength="24" autocomplete="nickname" value="${esc(draft.name)}">`)}
@@ -346,7 +346,7 @@
         root.innerHTML = `<div class="onb"><div class="onb-card">
           <div class="onb-hero"><h1 class="h-display">Do que você manja?</h1><p class="muted">Escolha pelo menos 3. Elas aparecem primeiro no seu Início.</p></div>
           ${steps(1)}${stepNav()}
-          ${D.CATEGORIES.map((c) => { const list = D.TOPICS.filter((t) => t.cat === c.id); if (!list.length) return ''; return `<section class="pick-cat"><h2 class="pick-cat-name">${esc(c.name)} <small class="muted">${list.length}</small></h2><div class="pick-grid">${list.map((t, i) => `<button class="pick" data-t="${t.id}" title="${esc(t.full || t.name)}" style="--c:${t.color}" aria-pressed="${draft.topics.includes(t.id)}"${i >= 9 && !draft.topics.includes(t.id) ? ' hidden' : ''}>${Q.piece(t)}${esc(t.name)}<span class="tick">${icon('check')}</span></button>`).join('')}</div>${list.length > 9 ? `<button type="button" class="btn sm ghost more-btn" data-pick-more>Ver mais ${list.length - 9} ${list.length === 10 ? 'quest' : 'quests'}</button>` : ''}</section>`; }).join('')}
+          ${D.CATEGORIES.map((c) => { const list = D.TOPICS.filter((t) => t.cat === c.id); if (!list.length) return ''; return `<section class="pick-cat"><h2 class="pick-cat-name">${esc(c.name)} <small class="muted">${list.length}</small></h2><div class="pick-grid">${list.map((t, i) => `<button class="pick ql" data-t="${t.id}" title="${esc(t.full || t.name)}" aria-pressed="${draft.topics.includes(t.id)}"${i >= 9 && !draft.topics.includes(t.id) ? ' hidden' : ''}>${badge(t)}<span class="ql-nome"><b>${esc(t.name)}</b></span><span class="tick">${icon('check')}</span></button>`).join('')}</div>${list.length > 9 ? `<button type="button" class="btn sm ghost more-btn" data-pick-more>Ver mais ${list.length - 9} ${list.length === 10 ? 'quest' : 'quests'}</button>` : ''}</section>`; }).join('')}
           <button class="btn xl block" data-next disabled>Escolha 3 quests</button></div></div>`;
         const next = $('[data-next]', root);
         const upd = () => { const n = draft.topics.length; next.disabled = n < 3; next.textContent = n < 3 ? `Escolha mais ${3 - n}` : `Continuar com ${n} quests`; };
@@ -368,7 +368,7 @@
         root.innerHTML = `<div class="onb"><div class="onb-card">
           <div class="onb-hero"><h1 class="h-display">Rivais das suas quests</h1><p class="muted">Cada um é bom em alguns assuntos. Siga os que você quer ter por perto no ranking.</p></div>
           ${steps(2)}${stepNav()}
-          <div class="card list" style="padding:8px">${sugg.map((p) => `<div class="row-item">${avatar(p.id)}<p class="who"><span><b>${esc(p.name)} ${flag(p.country)}</b><small>${p.favs.map((f) => esc(topicById[f].name)).join(', ')}</small></span></p><button class="btn sm ${draft.follow.includes(p.id) ? 'on' : ''}" data-f="${p.id}" aria-pressed="${draft.follow.includes(p.id)}">${draft.follow.includes(p.id) ? 'Seguindo' : 'Seguir'}</button></div>`).join('')}</div>
+          <div class="list">${sugg.map((p) => `<div class="row-item">${avatar(p.id)}<p class="who"><span><b>${esc(p.name)} ${flag(p.country)}</b><small>${p.favs.map((f) => esc(topicById[f].name)).join(', ')}</small></span></p><button class="btn sm ${draft.follow.includes(p.id) ? 'on' : ''}" data-f="${p.id}" aria-pressed="${draft.follow.includes(p.id)}">${draft.follow.includes(p.id) ? 'Seguindo' : 'Seguir'}</button></div>`).join('')}</div>
           <button class="btn zap xl block" data-done>Começar a jogar</button></div></div>`;
         $('.onb', root).addEventListener('click', (e) => {
           const b = e.target.closest('[data-f]'); if (!b || step !== 2) return;
@@ -395,27 +395,26 @@
     render();
   };
 
-  // ----- Início: palco da quest + desafios + quests + partidas -----
+  // ----- Início: a próxima partida + desafios + quests + partidas -----
   function xpBar(l) {
-    return `<div class="stage-xp"><b><span class="sr-only">Nível </span>${l.level}</b><div class="bar" role="progressbar" aria-label="XP até o próximo nível" aria-valuemin="0" aria-valuemax="${l.need}" aria-valuenow="${l.into}"><i style="width:${(l.pct * 100).toFixed(1)}%"></i></div><b aria-hidden="true">${l.level + 1}</b><small>Faltam ${fmt(l.need - l.into)} XP para o nível ${l.level + 1}</small></div>`;
+    return `<div class="stage-xp"><div class="bar" role="progressbar" aria-label="XP até o próximo nível" aria-valuemin="0" aria-valuemax="${l.need}" aria-valuenow="${l.into}"><i style="width:${(l.pct * 100).toFixed(1)}%"></i></div><small>Faltam ${fmt(l.need - l.into)} XP para o nível ${l.level + 1}</small></div>`;
   }
-  // O palco: a quest como peça grande, com o nível e um só botão amarelo.
+  // Abertura na cor da quest, de borda a borda: nome grande, o desenho dela cortado na margem e um só botão amarelo.
   function stage(t, { kicker, sub, lvl }) {
-    return `<section class="stage on-color${Q.tom(t.color)}" style="--topic:${t.color}" aria-label="${esc(kicker)}">
-        <div class="stage-body"><p>${esc(kicker)}</p><h2${/\S{10,}/.test(t.name) ? ' class="longo"' : ''}><a href="#/t/${t.id}">${esc(t.name)}</a></h2><p class="stage-sub">${esc(sub)}</p></div>
+    return `<section class="stage sangra on-color${Q.tom(t.color)}" style="--topic:${t.color}" aria-label="${esc(kicker)}">
         <span class="stage-art" aria-hidden="true">${icon(t.icon + '-fill')}</span>
-        ${lvl ? xpBar(lvl) : ''}
-        <button type="button" class="btn zap xl" data-quick="${t.id}">${icon('lightning-fill')}Jogar</button>
+        <p class="stage-kicker">${esc(kicker)}</p>
+        <h2${/\S{10,}/.test(t.name) ? ' class="longo"' : ''}><a href="#/t/${t.id}">${esc(t.name)}</a></h2>
+        ${lvl ? `<div class="stage-nivel">${placa(lvl.level, { ler: 'Nível ' })}<div><b>${esc(sub)}</b>${xpBar(lvl)}</div></div>` : `<p class="stage-sub">${esc(sub)}</p>`}
+        <button type="button" class="btn zap xl" data-quick="${t.id}">Jogar</button>
       </section>`;
   }
+  // Desafio recebido, como um jogo marcado na tabela.
   function duel(n) {
-    const p = person(n.from), me = S().me, t = topicById[n.topic];
-    return `<article class="duel" data-ch="${n.id}">
-        <div class="duel-top" style="--c1:${me.color};--c2:${p.color}">
-          <span class="duel-side${Q.tom(me.color)}">${avatar('me')}<b>Você</b></span><span class="vs" aria-label="contra">VS</span>
-          <span class="duel-side r${Q.tom(p.color)}">${avatar(p.id, { link: true })}<b>${esc(p.name.split(' ')[0])}</b></span></div>
-        <div class="duel-foot">${badge(t, 40)}<p><b>${esc(t.name)}</b><time>${ago(n.ts)}</time></p>
-          <span class="acts"><button class="btn zap" data-accept>Aceitar</button><button class="btn ghost" data-decline aria-label="Recusar desafio">${icon('x')}</button></span></div>
+    const p = person(n.from), t = topicById[n.topic];
+    return `<article class="duel" data-ch="${n.id}">${avatar(p.id, { link: true })}
+        <p><b>Você <span>contra</span> ${esc(p.name)}</b><small>${esc(t.name)}, ${ago(n.ts)}</small></p>
+        <span class="acts"><button class="btn zap" data-accept>Aceitar</button><button class="btn ghost" data-decline>Recusar</button></span>
       </article>`;
   }
 
@@ -431,7 +430,7 @@
         <p>Quanto antes você acertar, mais pontos leva: até 20. Errar não tira nada.</p>
         <p>A sétima vale o dobro, então dá para virar no fim.</p></section>
       <section class="section"><div class="section-head"><h2 class="h-section">Escolha uma quest para testar</h2><a href="#/topicos">Ver todas</a></div>
-        ${faixa(`<div class="rail">${D.TOPICS.filter((t) => GUEST_DEMO.includes(t.id) || S().followsTopics.includes(t.id)).map((t) => tile(t)).join('')}</div>`)}</section>
+        <div class="indice">${D.TOPICS.filter((t) => GUEST_DEMO.includes(t.id) || S().followsTopics.includes(t.id)).map((t) => linha(t)).join('')}</div></section>
       <section class="section convite"><div><h2 class="h-section">Quer guardar seu nível?</h2>
         <p>Com uma conta, o jogo salva XP, títulos e medalhas, e sorteia entre ${D.PLAYERS.length} rivais em vez de um só. A conta fica neste navegador.</p></div>
         <button class="btn" data-guest-exit>Criar conta</button></section>`;
@@ -440,9 +439,9 @@
   }
   const LOCKED = { perfil: 'Perfis', mensagens: 'Mensagens', notificacoes: 'Avisos', sugerir: 'Sugerir perguntas', ajustes: 'Ajustes' };
   screens.guestLocked = function (root, what) {
-    root.innerHTML = `<div class="card empty">${icon('user-plus')}<h1 class="h-section">${esc(LOCKED[what] || 'Esta página')} só com uma conta</h1>
+    root.innerHTML = `<div class="empty"><h1 class="h-display">${esc(LOCKED[what] || 'Esta página')} só com uma conta</h1>
       <p class="muted">No modo visitante dá para jogar contra o Robô de Treino e ver as quests. Perfis, mensagens, desafios e o resto ficam liberados quando você cria uma conta.</p>
-      <p style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" data-guest-exit>Criar conta</button><a class="btn ghost" href="#/inicio">Voltar ao início</a></p></div>`;
+      <p style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-guest-exit>Criar conta</button><a class="btn ghost" href="#/inicio">Voltar ao início</a></p></div>`;
   };
 
   screens.home = function (root) {
@@ -455,17 +454,19 @@
       <h1 class="sr-only">Início</h1>
       ${stage(last, { kicker: s.lastTopic ? 'Continue de onde parou' : 'Comece por aqui', sub: Q.titleFor(last.id, lvl.level), lvl })}
       ${challenges.length ? `<section class="section" data-duels><div class="section-head"><h2 class="h-section">${challenges.length === 1 ? 'Você foi desafiado' : 'Desafios para você'}</h2></div><div class="duels">${challenges.map((n) => duel(n)).join('')}</div></section>` : ''}
-      <section class="section"><div class="section-head"><h2 class="h-section">Suas quests</h2><a href="#/topicos">Ver todas</a></div>
-        ${faixa(`<div class="rail">${myTopics().map((t) => tile(t, { prog: true })).join('') || '<p class="muted">As quests que você seguir ficam aqui.</p>'}</div>`)}</section>
-      ${s.history.length ? `<section class="section"><div class="section-head"><h2 class="h-section">Últimas partidas</h2></div>${partidas(s.history.slice(0, 5))}</section>` : ''}`;
+      <div class="two-col section">
+        <section><div class="section-head"><h2 class="h-section">Suas quests</h2><a href="#/topicos">Ver todas</a></div>
+          <div class="ql-lista">${myTopics().map((t) => ({ t, xp: Q.myXp(t.id) })).sort((a, b) => b.xp - a.xp).slice(0, 8).map(({ t }) => linha(t, { prog: true })).join('') || '<p class="vazio">As quests que você seguir ficam aqui.</p>'}</div></section>
+        <section><div class="section-head"><h2 class="h-section">Últimas partidas</h2></div>${partidas(s.history.slice(0, 6), 'Suas partidas aparecem aqui, com o placar.')}</section>
+      </div>`;
     root.querySelector('[data-quick]').addEventListener('click', () => Q.match.start(last.id));
     ligarFaixas(root);
     bindChallengeRows(root);
   };
   function challengeRow(n) {
     const p = person(n.from), t = topicById[n.topic];
-    return `<div class="row-item" data-ch="${n.id}">${avatar(p.id, { link: true })}<p><b>${esc(p.name)}</b> te desafiou em <b style="color:${t.color}">${esc(t.name)}</b><time>${ago(n.ts)}</time></p>
-      <span class="acts"><button class="btn sm zap" data-accept>Aceitar</button><button class="btn sm ghost" data-decline aria-label="Recusar desafio">${icon('x')}</button></span></div>`;
+    return `<div class="row-item" data-ch="${n.id}">${avatar(p.id, { link: true })}<p><b>${esc(p.name)}</b> te desafiou em <b>${esc(t.name)}</b><time>${ago(n.ts)}</time></p>
+      <span class="acts"><button class="btn sm zap" data-accept>Aceitar</button><button class="btn sm ghost" data-decline>Recusar</button></span></div>`;
   }
   function bindChallengeRows(root) {
     root.addEventListener('click', (e) => {
@@ -480,17 +481,17 @@
   screens.topics = function (root, params) {
     const q = (params.get('q') || '').trim();
     root.innerHTML = `
-      <div class="page-head"><h1 class="h-display">Quests</h1></div>
-      <form class="search" role="search"><label class="sr-only" for="srch">Buscar quests e rivais</label>${icon('magnifying-glass')}<input id="srch" type="search" placeholder="Buscar quests ou rivais" value="${esc(q)}" autocomplete="off"></form>
+      <div class="page-head topo-quests"><h1 class="h-display">Quests</h1>
+      <form class="search" role="search"><label class="sr-only" for="srch">Buscar quests e rivais</label>${icon('magnifying-glass')}<input id="srch" type="search" placeholder="Buscar quests ou rivais" value="${esc(q)}" autocomplete="off"></form></div>
       <div id="vit"></div>`;
     const vit = $('#vit', root), input = $('#srch', root);
     const open = new Set();
-    // Cada prateleira mostra uma fileira (duas no celular); "Ver mais" abre o resto.
+    // No celular cada categoria mostra seis linhas e "Ver mais" abre o resto; com duas colunas ou mais, mostra todas.
     function fitRows() {
-      vit.querySelectorAll('.grid-tiles[data-row]').forEach((g) => {
+      vit.querySelectorAll('.indice[data-row]').forEach((g) => {
         const id = g.dataset.row, tiles = [...g.children], btn = vit.querySelector(`[data-more="${id}"]`);
         const cols = getComputedStyle(g).gridTemplateColumns.split(' ').filter(Boolean).length || 6;
-        const show = cols < 5 ? cols * 2 : cols, isOpen = open.has(id), rest = tiles.length - show;
+        const show = cols < 2 ? 6 : tiles.length, isOpen = open.has(id), rest = tiles.length - show;
         tiles.forEach((t, i) => { t.hidden = !isOpen && i >= show; });
         if (!btn) return;
         btn.hidden = rest <= 0;
@@ -499,7 +500,7 @@
       });
     }
     let fitCols = 0;
-    new ResizeObserver(() => { const g = vit.querySelector('.grid-tiles[data-row]'); if (!g) return; const n = getComputedStyle(g).gridTemplateColumns.split(' ').length; if (n !== fitCols) { fitCols = n; fitRows(); } }).observe(vit);
+    new ResizeObserver(() => { const g = vit.querySelector('.indice[data-row]'); if (!g) return; const n = getComputedStyle(g).gridTemplateColumns.split(' ').length; if (n !== fitCols) { fitCols = n; fitRows(); } }).observe(vit);
     function draw() {
       const term = input.value.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
       const norm = (s) => s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
@@ -507,17 +508,19 @@
         const ts = D.TOPICS.filter((t) => norm(t.name).includes(term) || norm(t.full || '').includes(term) || norm(D.CATEGORIES.find((c) => c.id === t.cat).name).includes(term));
         const digits = term.replace(/[\s#]/g, '');
         const ps = D.PLAYERS.filter((p) => norm(p.name).includes(term) || (/^\d{3,}$/.test(digits) && Q.playerCode(p.id).includes(digits)));
-        vit.innerHTML = `<section class="shelf"><div class="section-head"><h2 class="h-section">Quests</h2></div>${ts.length ? `<div class="grid-tiles">${ts.map((t) => tile(t)).join('')}</div>` : '<p class="vazio">Nenhuma quest com esse nome. <a href="#/sugerir">Sugira uma pergunta</a> ou busque por um assunto mais amplo.</p>'}</section>
+        vit.innerHTML = `<section class="shelf"><div class="section-head"><h2 class="h-section">Quests</h2></div>${ts.length ? `<div class="indice">${ts.map((t) => linha(t)).join('')}</div>` : '<p class="vazio">Nenhuma quest com esse nome. <a href="#/sugerir">Sugira uma pergunta</a> ou busque por um assunto mais amplo.</p>'}</section>
           <section class="shelf"><div class="section-head"><h2 class="h-section">Rivais</h2></div>${ps.length ? `<div class="list">${ps.map((p) => `<a class="row-item" href="#/perfil/${p.id}" style="text-decoration:none">${avatar(p.id)}<p class="who"><span><b>${esc(p.name)} ${flag(p.country)}</b><small>${p.favs.map((f) => esc(topicById[f].name)).join(', ')}</small></span></p>${icon('caret-right')}</a>`).join('')}</div>` : '<p class="vazio">Nenhum rival com esse nome.</p>'}</section>`;
         return;
       }
-      const shelf = (id, title, list, { prog = false, count = '' } = {}) => list.length ? `<section class="shelf" id="${id}"><div class="section-head"><h2 class="h-section">${esc(title)}${count}</h2><button type="button" class="btn sm ghost" data-more="${id}" data-nome="${esc(title)}" hidden></button></div><div class="grid-tiles" data-row="${id}">${list.map((t) => tile(t, { prog })).join('')}</div></section>` : '';
+      const shelf = (id, title, list, count = '') => list.length ? `<section class="shelf" id="${id}"><div class="section-head"><h2 class="h-section">${esc(title)}${count}</h2></div><div class="indice" data-row="${id}">${list.map((t) => linha(t)).join('')}</div><button type="button" class="mais-btn" data-more="${id}" data-nome="${esc(title)}" hidden></button></section>` : '';
       const cats = D.CATEGORIES.map((c) => ({ c, list: D.TOPICS.filter((t) => t.cat === c.id) })).filter((x) => x.list.length);
       const chips = faixa(`<nav class="cat-chips" aria-label="Ir para categoria">${cats.map(({ c, list }) => `<a href="#cat-${c.id}" data-jump="${c.id}">${esc(c.name)} <small>${list.length}</small></a>`).join('')}</nav>`);
       const totalQ = D.TOPICS.reduce((n, t) => n + ((D.Q[t.id] || []).length), 0);
       const day = questOfDay(), dayXp = Q.myXp(day.id), dayLvl = Q.levelInfo(dayXp), nDay = Q.questionCount(day.id);
-      vit.innerHTML = `<p class="muted cat-total">${D.TOPICS.length.toLocaleString('pt-BR')} quests e ${totalQ.toLocaleString('pt-BR')} perguntas</p>` + chips + `<section class="dia on-color${Q.tom(day.color)}" style="--topic:${day.color}" aria-label="Quest do dia">${icon(day.icon + '-fill')}<div><p>Quest do dia</p><h2><a href="#/t/${day.id}">${esc(day.name)}</a></h2><p>${dayXp ? `${esc(Q.titleFor(day.id, dayLvl.level))}, nível ${dayLvl.level}` : nDay ? `${nDay} perguntas para estrear` : 'Você ainda não jogou esta'}</p></div><button type="button" class="btn zap" data-quick="${day.id}">${icon('lightning-fill')}Jogar</button></section>` + shelf('sec-suas', 'Suas quests', myTopics(), { prog: true }) + shelf('sec-para-voce', 'Recomendados para você', recommended()) + shelf('sec-maiores', 'Com mais perguntas', biggest()) +
-        cats.map(({ c, list }) => shelf('cat-' + c.id, c.name, list, { count: ` <small>${list.length}</small>` })).join('');
+      const dica = dayXp ? `${Q.titleFor(day.id, dayLvl.level)}, nível ${dayLvl.level}` : nDay ? `${nDay} perguntas para estrear` : 'Você ainda não jogou esta';
+      vit.innerHTML = `<div class="catalogo"><aside class="cat-lado">${chips}<p class="muted cat-total">${D.TOPICS.length.toLocaleString('pt-BR')} quests e ${totalQ.toLocaleString('pt-BR')} perguntas</p></aside><div>
+        <section class="dia" aria-label="Quest do dia">${badge(day)}<p><small>Quest do dia</small><b><a href="#/t/${day.id}">${esc(day.name)}</a></b><small>${esc(dica)}</small></p><button type="button" class="btn zap" data-quick="${day.id}">Jogar</button></section>
+        ${cats.map(({ c, list }) => shelf('cat-' + c.id, c.name, list, ` <small>${list.length}</small>`)).join('')}${shelf('sec-para-voce', 'Recomendadas para você', recommended().slice(0, 12))}</div></div>`;
       ligarFaixas(vit);
       fitRows();
     }
@@ -555,18 +558,14 @@
     const nq = Q.questionCount(tid);
     let tab = params.get('r') || 'mundo';
     root.innerHTML = `
-      <header class="topic-hero on-color${Q.tom(t.color)}">
-        <div class="row">${badge(t)}<div><p>${esc(D.CATEGORIES.find((c) => c.id === t.cat).name)}</p><h1>${esc(t.full || t.name)}</h1>
-          <div class="stats"><span>${nq ? `${fmt(nq)} perguntas` : 'Perguntas geradas na hora'}</span><span>${ts.best ? `Seu recorde: ${ts.best} pontos` : 'Sem recorde ainda'}</span></div></div></div>
-        <div class="actions"><button class="btn zap xl" data-play>${icon('lightning-fill')}Jogar</button>
-          <button class="btn follow ${following ? 'on' : ''}" data-follow aria-pressed="${following}">${following ? icon('check') + 'Seguindo' : icon('plus') + 'Seguir'}</button></div>
+      <header class="topic-hero sangra on-color${Q.tom(t.color)}">
+        <span class="stage-art" aria-hidden="true">${icon(t.icon + '-fill')}</span>
+        <p class="stage-kicker">${esc(D.CATEGORIES.find((c) => c.id === t.cat).name)}</p><h1${/\S{10,}/.test(t.full || t.name) ? ' class="longo"' : ''}>${esc(t.full || t.name)}</h1>
+        <p class="stats"><span>${nq ? `${fmt(nq)} perguntas` : 'Perguntas geradas na hora'}</span>${ts.best ? `<span>Seu recorde: ${ts.best} pontos</span>` : ''}${ts.played ? `<span>${ts.wins} ${ts.wins === 1 ? 'vitória' : 'vitórias'} em ${ts.played} ${ts.played === 1 ? 'partida' : 'partidas'}</span>` : '<span>Você ainda não jogou</span>'}</p>
+        <div class="stage-nivel" aria-label="Seu progresso">${placa(L.level, { ler: 'Seu nível: ' })}<div><b>${esc(Q.titleFor(tid, L.level))}</b>${xpBar(L)}</div></div>
+        <div class="actions"><button class="btn zap xl" data-play>Jogar</button>
+          <button class="btn follow ${following ? 'on' : ''}" data-follow aria-pressed="${following}">${following ? icon('check') + 'Seguindo' : 'Seguir'}</button></div>
       </header>
-      <section class="card progress-card" aria-label="Seu progresso">
-        <div class="top"><div class="lvl-row"><span class="lvl-num"><span class="sr-only">Seu nível: </span>${L.level}</span><b>${esc(Q.titleFor(tid, L.level))}</b></div>
-          <div style="text-align:right"><b>${ts.wins}</b> <span class="muted">${ts.wins === 1 ? 'vitória' : 'vitórias'}</span><br><b>${ts.played}</b> <span class="muted">${ts.played === 1 ? 'partida' : 'partidas'}</span></div></div>
-        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${L.need}" aria-valuenow="${L.into}" aria-label="XP até o próximo nível"><i style="width:${(L.pct * 100).toFixed(1)}%"></i></div>
-        <small class="muted">${fmt(L.need - L.into)} XP para o nível ${L.level + 1}${L.level < 22 ? `. Próximo título no nível ${D.TITLE_BANDS.find((b) => b > L.level)}` : ''}</small>
-      </section>
       <div class="two-col section">
         <section><div class="section-head"><h2 class="h-section">Ranking</h2></div><p class="muted nota">Sua posição entre os rivais desta quest.</p>
           <div class="tabs" role="tablist">${[['amigos', 'Seguidos'], ['pais', countryName(s.me.country)], ['mundo', 'Mundo']].map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${k === tab}">${esc(l)}</button>`).join('')}</div>
@@ -594,7 +593,7 @@
     const won = list.filter((m) => m[4] >= m[5]).length;
     return `<section class="section"><div class="section-head"><h2 class="h-section">Medalhas</h2><b class="muted">${won} de ${list.length}</b></div>
       <ul class="medals">${list.map(([ic, metal, n, d, has, need]) => { const ok = has >= need;
-        return `<li class="medal ${ok ? metal : 'falta'}"><span class="disc" aria-hidden="true">${icon(ic)}</span><b>${n}</b><small>${ok ? 'Conquistada' : d}</small>${!ok && need > 1 ? `<span class="medal-prog"><span class="bar" aria-hidden="true"><i style="width:${(has / need * 100).toFixed(0)}%"></i></span>${has} de ${need}</span>` : ''}</li>`; }).join('')}</ul></section>`;
+        return `<li class="medal ${ok ? metal : 'falta'}"><span class="disc" aria-hidden="true">${icon(ic)}</span><p><b>${n}</b><small>${ok ? 'Conquistada' : d}</small></p>${!ok && need > 1 ? `<span class="medal-prog">${has} de ${need}</span>` : ''}</li>`; }).join('')}</ul></section>`;
   }
   // Retrospecto real contra um rival.
   function retrospecto(id) {
@@ -610,23 +609,22 @@
     const foot = !mine ? retrospecto(id) : st.played ? `<p><b>${fmt(st.wins)}</b> ${st.wins === 1 ? 'vitória' : 'vitórias'}</p><p><b>${fmt(st.played)}</b> ${st.played === 1 ? 'partida' : 'partidas'}</p><p><b>${rate}%</b> de vitórias</p><p><b>${st.bestStreak}</b> ${st.bestStreak === 1 ? 'melhor sequência' : 'seguidas no recorde'}</p>` : '<p>Nenhuma partida ainda. <a href="#/inicio">Jogue a primeira</a> e a carta começa a contar.</p>';
     const jogos = s.history.filter((h) => mine || h.opp === id).slice(0, 8);
     root.innerHTML = `
-      <section class="pcard on-color${Q.tom(p.color)}" style="--topic:${p.color}" aria-label="Carta de jogador">
+      <section class="pcard" style="--topic:${p.color}" aria-label="Ficha de jogador">
         ${avatar(id)}<div class="pcard-id"><h1>${esc(p.name)}</h1>
-          <p>${flag(p.country, true)} ${esc(countryName(p.country))}</p>
+          <p>${flag(p.country)} ${esc(countryName(p.country))}${mine ? `, ID ${esc(Q.account.fmtCode(Q.playerCode(id)))}` : ''}</p>
           ${p.bio ? `<p>${esc(p.bio)}</p>` : mine ? '<p><a href="#/ajustes">Adicione uma bio</a></p>' : ''}</div>
-        <p class="pcard-lvl"><span>${mine ? esc(Q.globalTitle(G.level)) : 'Melhor nível'}</span><b>${mine ? '<span class="sr-only">Nível </span>' : ''}${mine ? G.level : best}</b></p>
-        ${mine ? xpBar(G) : ''}
-        <div class="pcard-acts">${mine ? `<a class="btn follow" href="#/ajustes">${icon('pencil-simple')}Editar perfil</a><span>ID ${esc(Q.account.fmtCode(Q.playerCode(id)))}</span><span>Você segue ${n} ${n === 1 ? 'rival' : 'rivais'}</span>` :
-          `<button class="btn zap" data-challenge>${icon('sword')}Desafiar</button>
-           <button class="btn follow ${isFollowing(id) ? 'on' : ''}" data-follow aria-pressed="${isFollowing(id)}">${isFollowing(id) ? icon('check') + 'Seguindo' : icon('user-plus') + 'Seguir'}</button>
-           <a class="btn follow" href="#/mensagens/${id}">${icon('chat-circle')}Mensagem</a>`}</div>
+        <div class="pcard-lvl">${placa(mine ? G.level : best, { cls: 'g', ler: 'Nível ' })}<p><b>${mine ? esc(Q.globalTitle(G.level)) : 'Melhor nível'}</b></p>${mine ? xpBar(G) : ''}</div>
+        <div class="pcard-acts">${mine ? `<a class="btn ghost" href="#/ajustes">Editar perfil</a><span class="muted">Você segue ${n} ${n === 1 ? 'rival' : 'rivais'}</span>` :
+          `<button class="btn zap" data-challenge>Desafiar</button>
+           <button class="btn ghost" data-follow aria-pressed="${isFollowing(id)}">${isFollowing(id) ? icon('check') + 'Seguindo' : 'Seguir'}</button>
+           <a class="btn ghost" href="#/mensagens/${id}">Mensagem</a>`}</div>
         <div class="pcard-foot">${foot}</div>
       </section>
       <div class="two-col section">
         <section><div class="section-head"><h2 class="h-section">${mine ? 'Últimas partidas' : `Suas partidas contra ${nome}`}</h2></div>
           ${partidas(jogos, mine ? 'Suas partidas aparecem aqui.' : `Desafie ${nome} e o placar aparece aqui.`)}</section>
         <section><div class="section-head"><h2 class="h-section">${mine ? 'Melhores quests' : 'Onde é mais forte'}</h2></div>
-          <div class="best-topics">${tops.slice(0, 6).map(({ t, xp }) => { const L = Q.levelInfo(xp).level; return `<a class="best-topic" href="#/t/${t.id}" style="--c:${t.color}">${badge(t)}<span><b>${esc(t.name)}</b><br><span class="muted">${esc(Q.titleFor(t.id, L))}</span></span><span class="lv"><span class="sr-only">Nível </span>${L}</span></a>`; }).join('') || '<p class="vazio">As quests em que você tem mais nível ficam aqui.</p>'}</div>
+          <div class="ql-lista">${tops.slice(0, 6).map(({ t, xp }) => { const L = Q.levelInfo(xp).level; return `<a class="ql" href="#/t/${t.id}">${badge(t)}<span class="ql-nome"><b>${esc(t.name)}</b><small>${esc(Q.titleFor(t.id, L))}</small></span>${placa(L, { cls: 'p', ler: 'Nível ' })}</a>`; }).join('') || '<p class="vazio">As quests em que você tem mais nível ficam aqui.</p>'}</div>
         </section>
       </div>
       ${mine ? medals(st, best) : ''}`;
@@ -642,17 +640,16 @@
     const ids = Object.keys(s.chats).filter((id) => s.chats[id].length).sort((a, b) => s.chats[b].at(-1).ts - s.chats[a].at(-1).ts);
     const others = s.followsPlayers.filter((id) => !ids.includes(id));
     root.innerHTML = `<div class="page-head"><h1 class="h-display">Mensagens</h1></div>
-      ${ids.length ? `<div class="card inbox" style="padding:8px">${ids.map((id) => { const p = person(id), last = s.chats[id].at(-1), unread = last.from !== 'me' && last.ts > (s.chatRead[id] || 0);
+      ${ids.length ? `<div class="inbox">${ids.map((id) => { const p = person(id), last = s.chats[id].at(-1), unread = last.from !== 'me' && last.ts > (s.chatRead[id] || 0);
         return `<a href="#/mensagens/${id}" class="${unread ? 'unread' : ''}">${avatar(id)}<span class="who" style="flex:1"><span><b>${esc(p.name)} ${flag(p.country)}</b><span class="preview">${last.from === 'me' ? 'Você: ' : ''}${esc(last.text)}</span></span></span><time>${ago(last.ts)}</time></a>`; }).join('')}</div>`
         : `<p class="vazio">${others.length ? 'Nenhuma conversa ainda. Escolha um rival para começar.' : 'Nenhuma conversa ainda. <a href="#/topicos">Busque um rival</a> e mande a primeira mensagem.'}</p>`}
-      ${others.length ? `<section class="section"><div class="section-head"><h2 class="h-section">Começar conversa</h2></div>${faixa(`<div class="rail" style="grid-auto-columns:88px">${others.map((id) => `<a class="tile" href="#/mensagens/${id}">${avatar(id, { size: 64 })}<span>${esc(person(id).name.split(' ')[0])}</span></a>`).join('')}</div>`)}</section>` : ''}`;
-    ligarFaixas(root);
+      ${others.length ? `<section class="section"><div class="section-head"><h2 class="h-section">Começar conversa</h2></div><div class="inbox">${others.map((id) => `<a href="#/mensagens/${id}">${avatar(id)}<span class="who"><span><b>${esc(person(id).name)} ${flag(person(id).country)}</b><small>${person(id).favs.map((f) => esc(topicById[f].name)).join(', ')}</small></span></span></a>`).join('')}</div></section>` : ''}`;
   };
   screens.chat = function (root, params, id) {
     const s = S(); const p = playerById[id]; if (!p) return screens.notFound(root);
     s.chats[id] = s.chats[id] || []; s.chatRead[id] = Date.now(); Q.save(); Q.app.refreshBadges();
-    root.innerHTML = `<section class="card chat">
-      <div class="chat-head"><a class="icon-btn" href="#/mensagens" aria-label="Voltar">${icon('arrow-left')}</a><a class="who" href="#/perfil/${id}">${avatar(id)}<div><b>${esc(p.name)} ${flag(p.country)}</b><small>${p.favs.map((f) => esc(topicById[f].name)).join(', ')}</small></div></a><button class="btn sm zap" data-challenge>${icon('sword')}Desafiar</button></div>
+    root.innerHTML = `<section class="chat">
+      <div class="chat-head"><a class="icon-btn" href="#/mensagens" aria-label="Voltar">${icon('arrow-left')}</a><a class="who" href="#/perfil/${id}">${avatar(id)}<div><b>${esc(p.name)} ${flag(p.country)}</b><small>${p.favs.map((f) => esc(topicById[f].name)).join(', ')}</small></div></a><button class="btn sm zap" data-challenge>Desafiar</button></div>
       <div class="chat-log" id="log" aria-live="polite"></div>
       <form class="chat-form"><label class="sr-only" for="msg">Mensagem</label><input id="msg" autocomplete="off" maxlength="500" placeholder="Escreva uma mensagem"><button class="btn" type="submit" aria-label="Enviar">${icon('paper-plane-right')}</button></form></section>`;
     const log = $('#log', root);
@@ -683,7 +680,7 @@
       return '';
     };
     root.innerHTML = `<div class="page-head"><h1 class="h-display">Avisos</h1></div>
-      ${s.notifs.length ? `<div class="card list" style="padding:8px">${s.notifs.map(row).join('')}</div>` : '<p class="vazio">Nenhum aviso. Desafios e mensagens dos rivais aparecem aqui.</p>'}`;
+      ${s.notifs.length ? `<div class="list">${s.notifs.map(row).join('')}</div>` : '<p class="vazio">Nenhum aviso. Desafios e mensagens dos rivais aparecem aqui.</p>'}`;
     bindChallengeRows(root);
     s.notifs.forEach((n) => { if (n.type !== 'challenge' || n.done) n.read = true; }); Q.save(); Q.app.refreshBadges();
   };
@@ -692,7 +689,7 @@
   screens.suggest = function (root) {
     const s = S();
     root.innerHTML = `<div class="page-head"><h1 class="h-display">Sugerir pergunta</h1></div><p class="muted nota">O jogo ainda não tem servidor: a sugestão fica guardada só neste navegador.</p>
-      <form class="card form" style="padding:24px" novalidate>
+      <form class="form" novalidate>
         <div class="field"><label for="sg-t">Quest</label><select id="sg-t">${D.TOPICS.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select></div>
         <div class="field"><label for="sg-q">Pergunta</label><textarea id="sg-q" rows="2" maxlength="160" required></textarea><span class="hint">Curta e direta: é lida em 10 segundos.</span></div>
         <div class="field"><label for="sg-a">Resposta certa</label><input id="sg-a" maxlength="60" required></div>
@@ -700,7 +697,7 @@
         <p class="err" id="sg-err" role="alert" hidden></p>
         <button class="btn" type="submit">Guardar sugestão</button>
       </form>
-      ${s.suggestions.length ? `<section class="section"><div class="section-head"><h2 class="h-section">Suas sugestões</h2></div><div class="card list" style="padding:8px">${s.suggestions.slice().reverse().map((x) => `<div class="row-item">${badge(topicById[x.topic])}<p><b>${esc(x.q)}</b><time>Resposta: ${esc(x.a)}</time></p></div>`).join('')}</div></section>` : ''}`;
+      ${s.suggestions.length ? `<section class="section"><div class="section-head"><h2 class="h-section">Suas sugestões</h2></div><div class="list">${s.suggestions.slice().reverse().map((x) => `<div class="row-item">${badge(topicById[x.topic])}<p><b>${esc(x.q)}</b><time>Resposta: ${esc(x.a)}</time></p></div>`).join('')}</div></section>` : ''}`;
     $('form', root).addEventListener('submit', (e) => {
       e.preventDefault(); const v = (id) => $('#' + id, root).value.trim();
       const vals = { topic: v('sg-t'), q: v('sg-q'), a: v('sg-a'), w: [v('sg-w1'), v('sg-w2'), v('sg-w3')] };
@@ -714,30 +711,30 @@
 
   // ----- Ajustes -----
   screens.settings = function (root) {
-    const s = S(); const colors = ['#E5484D', '#DC5E1E', '#E8860B', '#2B9A66', '#0E9888', '#0D8FB8', '#3E63DD', '#6E56CF', '#8E4EC6', '#D6409F', '#1C1B22'];
+    const s = S(); const nomes = { '#E5484D': 'Vermelho', '#DC5E1E': 'Laranja', '#E8860B': 'Âmbar', '#2B9A66': 'Verde', '#0E9888': 'Verde-água', '#0D8FB8': 'Azul-claro', '#3E63DD': 'Azul', '#6E56CF': 'Violeta', '#8E4EC6': 'Roxo', '#D6409F': 'Rosa', '#1C1B22': 'Preto' }, colors = Object.keys(nomes);
     root.innerHTML = `<div class="page-head"><h1 class="h-display">Ajustes</h1></div>
-      <section class="card" style="padding:24px"><h2 class="h-section" style="margin-bottom:16px">Perfil</h2>
+      <section class="bloco"><h2 class="h-section">Perfil</h2>
         <form class="form" id="pf" novalidate>
           <div class="field"><label for="st-name">Nome</label><input id="st-name" maxlength="32" value="${esc(s.me.name)}" required><span class="err" hidden id="st-err">O nome não pode ficar vazio.</span></div>
           <div class="field"><label for="st-country">País</label><select id="st-country">${Object.entries(D.COUNTRIES).sort((a, b) => a[1][0].localeCompare(b[1][0])).map(([c, v]) => `<option value="${c}" ${c === s.me.country ? 'selected' : ''}>${esc(v[0])}</option>`).join('')}</select></div>
           <div class="field"><label for="st-bio">Bio</label><textarea id="st-bio" rows="2" maxlength="120">${esc(s.me.bio)}</textarea></div>
-          <fieldset class="field" style="border:0;padding:0;margin:0"><legend style="font-weight:750;font-size:var(--t-14);margin-bottom:6px">Cor do avatar</legend><div class="colors">${colors.map((c) => `<label><input type="radio" name="clr" value="${c}" ${c === s.me.color ? 'checked' : ''}><span style="--c:${c}"></span><span class="sr-only">${c}</span></label>`).join('')}</div></fieldset>
+          <fieldset class="field" style="border:0;padding:0;margin:0"><legend style="font-weight:750;font-size:var(--t-14);margin-bottom:6px">Cor do avatar</legend><div class="colors">${colors.map((c) => `<label><input type="radio" name="clr" value="${c}" ${c === s.me.color ? 'checked' : ''}><span style="--c:${c}"></span><span class="sr-only">${nomes[c]}</span></label>`).join('')}</div></fieldset>
           <button class="btn" type="submit">Salvar perfil</button>
         </form></section>
-      <section class="card section" style="padding:8px 24px"><h2 class="h-section" style="margin:16px 0 0">Som e avisos</h2>
+      <section class="bloco"><h2 class="h-section">Som e avisos</h2><div>
         ${[['sound', 'Efeitos sonoros', 'Acerto, erro, tempo e vitória'], ['nChallenges', 'Desafios', 'Quando um rival desafiar você'], ['nMessages', 'Mensagens', 'Quando um rival responder']].map(([k, l, d]) => `<div class="switch-row"><label for="sw-${k}"><b>${l}</b>${d ? `<br><span class="muted">${d}</span>` : ''}</label><input class="switch" type="checkbox" id="sw-${k}" data-k="${k}" ${s.settings[k] ? 'checked' : ''}></div>`).join('')}
-      </section>
-      <section class="card section a11y-card" style="padding:24px"><h2 class="h-section" style="margin-bottom:8px">Aparência e acessibilidade</h2>
+      </div></section>
+      <section class="bloco a11y-card"><h2 class="h-section">Aparência e acessibilidade</h2><div>
         <p class="muted">Modo escuro, tamanho do texto, alto contraste, fonte para dislexia, cores para daltonismo, leitura em voz alta e atalhos de teclado.</p>
-        <button type="button" class="btn ghost" data-a11y-open>Abrir painel de acessibilidade</button></section>
-      <section class="card section" style="padding:24px"><h2 class="h-section" style="margin-bottom:8px">Conta</h2>
+        <button type="button" class="btn ghost" data-a11y-open>Abrir painel de acessibilidade</button></div></section>
+      <section class="bloco"><h2 class="h-section">Conta</h2><div>
         ${s.account ? `<dl class="acct"><div><dt>ID</dt><dd>${esc(Q.account.fmtCode(s.account.code))}</dd></div><div><dt>E-mail</dt><dd>${esc(s.account.email || 'Sem e-mail')}</dd></div><div><dt>Entra com</dt><dd>${s.account.provider ? (s.account.provider === 'google' ? 'Google' : 'Facebook') : 'E-mail e senha'}</dd></div></dl>` : ''}
         ${s.account && s.account.password ? `<details class="forgot" style="margin-bottom:16px"><summary>Trocar senha</summary><form class="form" id="pw" novalidate style="margin-top:12px">
           ${field('pw-cur', 'Senha atual', '<div class="input-affix pass"><input id="pw-cur" type="password" autocomplete="current-password"><button type="button" class="reveal" data-reveal aria-controls="pw-cur" aria-pressed="false">Mostrar</button></div>')}
           ${field('pw-new', 'Nova senha', '<div class="input-affix pass"><input id="pw-new" type="password" autocomplete="new-password"><button type="button" class="reveal" data-reveal aria-controls="pw-new" aria-pressed="false">Mostrar</button></div>', 'Pelo menos 8 caracteres, com letras e números.')}
           <button class="btn" type="submit">Salvar nova senha</button></form></details>` : ''}
         <p class="muted" style="margin-bottom:16px">Seu progresso fica salvo neste navegador.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">${s.account ? `<button class="btn" data-logout>${icon('sign-out')}Sair</button>` : ''}<button class="btn ghost" data-reset>${icon('x-circle')}Apagar conta e progresso</button></div></section>`;
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${s.account ? `<button class="btn" data-logout>${icon('sign-out')}Sair</button>` : ''}<button class="btn ghost" data-reset>${icon('x-circle')}Apagar conta e progresso</button></div></div></section>`;
     revealToggle(root);
     const lo = $('[data-logout]', root);
     if (lo) lo.addEventListener('click', () => { Q.account.logout(); location.hash = ''; Q.app.boot(); });
@@ -763,7 +760,7 @@
   };
 
   screens.notFound = function (root) {
-    root.innerHTML = `<div class="card empty">${icon('magnifying-glass')}<p>Página não encontrada.</p><p style="margin-top:16px"><a class="btn" href="#/inicio">Voltar ao início</a></p></div>`;
+    root.innerHTML = `<div class="empty"><p>Página não encontrada.</p><p style="margin-top:16px"><a class="btn" href="#/inicio">Voltar ao início</a></p></div>`;
   };
 
   Q.screens = screens;

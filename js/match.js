@@ -1,7 +1,7 @@
 /* Quest — a partida 1x1: sorteio do rival, confronto, 7 perguntas, resultado e revisão dos erros. */
 (function () {
   'use strict';
-  const { D, $, $$, esc, icon, flag, avatar, badge, topicById, playerById, person, clamp } = Q;
+  const { D, $, $$, esc, icon, flag, avatar, badge, placa, topicById, playerById, person, clamp } = Q;
 
   const DURATION = 10000;        // ms por pergunta
   const ROUNDS = 7;
@@ -72,12 +72,12 @@
   // ---------- 2. Confronto ----------
   function fighter(id, side) {
     const p = person(id), L = Q.levelInfo(Q.personXp(id, M.t.id)).level;
-    return `<div class="fighter ${side}">${avatar(id, { size: 128 })}<h3>${esc(p.name)} ${flag(p.country, true)}</h3>
-      <span class="meta">${p.bot ? 'Adversário de treino' : `Nível ${L}`}</span>${p.bot ? '' : `<span class="title-tag">${esc(Q.titleFor(M.t.id, L))}</span>`}</div>`;
+    return `<div class="fighter ${side}">${avatar(id)}<div><h3>${esc(p.name)}</h3>
+      <p class="meta">${flag(p.country)}${p.bot ? 'Adversário de treino' : esc(Q.titleFor(M.t.id, L))}</p></div>${p.bot ? '' : placa(L, { cls: 'g', ler: 'Nível ' })}</div>`;
   }
   async function versus() {
     const me = M; me.phase = 'vs';
-    me.inner.innerHTML = `${topBar()}<div class="versus" aria-live="polite">${fighter('me', 'l')}<span class="vs" aria-label="contra">VS</span>${fighter(me.opp.id, 'r')}</div>`;
+    me.inner.innerHTML = `${topBar()}<div class="versus" aria-live="polite">${fighter('me', 'l')}<span class="vs">contra</span>${fighter(me.opp.id, 'r')}</div>`;
     bindQuit(); Q.play('whoosh');
     await wait(2400);
     if (!me.alive) return;
@@ -93,20 +93,27 @@
   // ---------- 3. Perguntas ----------
   function renderBoard() {
     const me = M;
-    me.inner.innerHTML = `${topBar()}
+    me.inner.innerHTML = `<div class="quadro">${topBar()}
       <div class="scorebar">
-        <div class="sb-player eu">${avatar('me')}<div><div class="name">Você</div><div class="score" data-my aria-live="polite">0</div></div></div>
+        <div class="sb-player eu">${avatar('me')}<div class="name">Você</div><div class="score" data-my aria-live="polite">${placa(0, { casas: 3 })}</div></div>
         <div class="relogio" aria-hidden="true" data-secs>10</div>
-        <div class="sb-player r">${avatar(me.opp.id)}<div><div class="name">${esc(me.opp.name.split(' ')[0])}</div><div class="score" data-their>0</div></div></div>
+        <div class="sb-player r">${avatar(me.opp.id)}<div class="name">${esc(me.opp.name.split(' ')[0])}</div><div class="score" data-their>${placa(0, { casas: 3 })}</div></div>
       </div>
-      <div class="timebar" aria-hidden="true"><i></i></div>
+      <div class="timebar" aria-hidden="true"><i></i></div></div>
       <div class="question" aria-live="polite"></div>
       <div class="answers"></div>`;
     bindQuit();
   }
+  // Vira só os algarismos que mudaram, como na placa de verdade; fica acesa a de quem está na frente.
   function setScore(which, val) {
     const el = $(which === 'my' ? '[data-my]' : '[data-their]', M.inner); if (!el) return;
-    el.textContent = val; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+    const antes = $$('i', el).map((x) => x.textContent);
+    el.innerHTML = placa(val, { casas: 3 });
+    $$('i', el).forEach((x, k) => { if (x.textContent !== antes[k]) x.classList.add('vira'); });
+  }
+  function acende() {
+    $('[data-my] .placa', M.inner).classList.toggle('acesa', M.my > M.their);
+    $('[data-their] .placa', M.inner).classList.toggle('acesa', M.their > M.my);
   }
 
   async function round() {
@@ -186,6 +193,7 @@
       btns.forEach((b) => { b.disabled = true; b.classList.remove('presa'); });
       if (st.got) { me.my += st.got; setScore('my', me.my); }
       if (oppPts) { me.their += oppPts; setScore('their', me.their); }
+      acende();
       const right = btns[q.correct]; right.classList.remove('dim'); right.classList.add('right'); right.insertAdjacentHTML('afterbegin', `<span class="mark">${icon('check')}</span>`);
       if (st.mine !== null && st.mine !== q.correct) { const w = btns[st.mine]; w.classList.add('wrong'); w.insertAdjacentHTML('afterbegin', `<span class="mark">${icon('x')}</span>`); }
       if (!oppSkip) { const ob = btns[oppChoice]; ob.classList.remove('dim'); ob.insertAdjacentHTML('beforeend', avatar(me.opp.id, { size: 34, cls: 'opp' })); }
@@ -227,27 +235,27 @@
     const sub = { win: `Você venceu ${me.opp.name.split(' ')[0]} em ${me.t.name}`, lose: `${me.opp.name.split(' ')[0]} levou essa em ${me.t.name}`, draw: 'Ninguém cedeu um ponto' }[res];
     const erros = me.log.filter((x) => !x.right), nome = esc(me.opp.name.split(' ')[0]);
     const revisao = erros.length ? `<section class="revisao"><h2>${erros.length === 1 ? 'A que você errou' : `As ${erros.length} que você errou`}</h2><ol>${erros.map((x) => `<li>${x.q.img ? `<img${x.q.foto ? ' class="foto"' : ''} src="${esc(x.q.img)}" alt="">` : ''}<div><p>${esc(x.q.q)}</p><b>${icon('check')}${esc(x.q.opts[x.q.correct].text)}</b><small>${x.mine === null ? 'O tempo acabou' : `Você marcou ${esc(x.q.opts[x.mine].text)}`}</small></div></li>`).join('')}</ol></section>` : '';
-    me.inner.innerHTML = `${topBar()}
-      <div class="result">
+    const lado = (n, quem, venceu) => `<div class="side"><span class="n">${quem}</span>${placa(n, { casas: 3, cls: venceu ? 'gg acesa' : 'gg' })}</div>`;
+    me.root.classList.add('fim');
+    me.inner.innerHTML = `<div class="quadro">${topBar()}
         ${res === 'win' ? '<div class="confetti" aria-hidden="true"></div>' : ''}
-        ${Q.orbi(res === 'win' ? 'feliz' : res === 'lose' ? 'triste' : 'normal', { size: 120, cls: 'orbi-float orbi-result' })}
-        <div><h1>${H}</h1><p class="sub">${esc(sub)}. Você acertou ${rights} de ${ROUNDS}.</p></div>
-        <div class="final-scores">
-          <div class="side ${me.my >= me.their ? 'win' : ''}">${avatar('me', { size: 64 })}<span class="n">Você</span><span class="s">${me.my}</span></div>
-          <span class="dash" aria-hidden="true">×</span>
-          <div class="side ${me.their >= me.my ? 'win' : ''}">${avatar(me.opp.id, { size: 64 })}<span class="n">${esc(me.opp.name.split(' ')[0])} ${flag(me.opp.country)}</span><span class="s">${me.their}</span></div>
-        </div>
+        <div class="result-topo"><div><h1>${H}</h1><p class="sub">${esc(sub)}. Você acertou ${rights} de ${ROUNDS}.</p></div>
+          ${Q.orbi(res === 'win' ? 'feliz' : res === 'lose' ? 'triste' : 'normal', { size: 88, cls: 'orbi-result' })}</div>
+        <div class="final-scores">${lado(me.my, 'Você', me.my > me.their)}${lado(me.their, `${nome} ${flag(me.opp.country)}`, me.their > me.my)}</div>
+      </div>
+      <div class="result">
         <div class="result-actions">
-          <button class="btn zap xl" ${guest ? 'data-again' : 'data-rematch'}>${icon('arrows-clockwise')}${guest ? 'Jogar de novo' : 'Revanche'}</button>
-          ${guest ? '' : '<button class="btn light" data-again>Outro rival</button>'}
-          <button class="btn light" data-topics>Outra quest</button>
-          ${guest ? '<button class="btn light" data-guest-exit>Criar conta</button>' : ''}
+          <button class="btn zap xl" ${guest ? 'data-again' : 'data-rematch'}>${guest ? 'Jogar de novo' : 'Revanche'}</button>
+          ${guest ? '' : '<button class="btn ghost" data-again>Outro rival</button>'}
+          <button class="btn ghost" data-topics>Outra quest</button>
+          ${guest ? '<button class="btn ghost" data-guest-exit>Criar conta</button>' : ''}
         </div>
         <div class="xp-box" style="--topic:${me.t.color}">
-          <div class="top"><span><b>Nível <span data-lv>${before.level}</span></b><br><span data-tt>${esc(Q.titleFor(tid, before.level))}</span></span><span class="gain">+${gain} XP</span></div>
-          <div class="bar" role="progressbar" aria-label="Progresso do nível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(after.pct * 100)}"><i style="width:${(before.pct * 100).toFixed(1)}%"></i></div>
-          <div class="lines"><div><span>Pontos na partida</span><b>${me.my}</b></div><div><span>Partida concluída</span><b>10</b></div>${bonus ? `<div><span>${res === 'win' ? 'Bônus de vitória' : 'Bônus de empate'}</span><b>${bonus}</b></div>` : ''}${perfect ? '<div><span>Gabarito: 7 de 7</span><b>30</b></div>' : ''}</div>
+          <h2 class="h-section">Seu nível em ${esc(me.t.name)}</h2>
+          <div class="top"><span data-lv>${placa(before.level, { ler: 'Nível ' })}</span><div><b data-tt>${esc(Q.titleFor(tid, before.level))}</b>
+            <div class="bar" role="progressbar" aria-label="Progresso do nível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(after.pct * 100)}"><i style="width:${(before.pct * 100).toFixed(1)}%"></i></div></div></div>
           <div data-up></div>
+          <div class="lines"><div><span>Pontos na partida</span><b>${me.my}</b></div><div><span>Partida concluída</span><b>10</b></div>${bonus ? `<div><span>${res === 'win' ? 'Bônus de vitória' : 'Bônus de empate'}</span><b>${bonus}</b></div>` : ''}${perfect ? '<div><span>Gabarito: 7 de 7</span><b>30</b></div>' : ''}<div class="total"><span>XP ganho</span><b class="gain">${gain}</b></div></div>
           ${guest ? '<p class="guest-note">No modo visitante o XP some quando você fecha a aba. Crie uma conta para guardar seu nível.</p>' : ''}
         </div>
         ${revisao}
@@ -265,8 +273,8 @@
       setTimeout(() => {
         if (!me.alive) return;
         bar.style.transition = 'none'; bar.style.width = '0'; void bar.offsetWidth; bar.style.transition = ''; bar.style.width = (after.pct * 100).toFixed(1) + '%';
-        $('[data-lv]', me.inner).textContent = after.level; $('[data-tt]', me.inner).textContent = Q.titleFor(tid, after.level);
-        $('[data-up]', me.inner).innerHTML = `<span class="lvlup">${icon('star-fill')}${titleUp ? 'Novo título: ' + esc(Q.titleFor(tid, after.level)) : 'Subiu para o nível ' + after.level}</span>`;
+        $('[data-lv]', me.inner).innerHTML = placa(after.level, { ler: 'Nível ' }); $('[data-tt]', me.inner).textContent = Q.titleFor(tid, after.level);
+        $('[data-up]', me.inner).innerHTML = `<span class="lvlup">${titleUp ? 'Novo título: ' + esc(Q.titleFor(tid, after.level)) : 'Subiu para o nível ' + after.level}</span>`;
         Q.play('lvl');
         if (Q.myGlobal().level > gBefore) Q.toast(`Nível geral ${Q.myGlobal().level}: ${Q.globalTitle(Q.myGlobal().level)}`);
       }, 1250);
@@ -281,7 +289,7 @@
 
   function confetti(box) {
     if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const colors = ['#FFC61A', '#FBFCFF', '#17204A', '#3E63DD'];
+    const colors = ['#FFC61A', '#FFFFFF', M.t.color];
     box.innerHTML = Array.from({ length: 70 }, () => `<i style="left:${Math.random() * 100}%;background:${Q.pick(colors)};animation-duration:${1.8 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s;transform:rotate(${Math.random() * 360}deg)"></i>`).join('');
   }
 
@@ -291,8 +299,7 @@
     if (M.phase !== 'q' && M.phase !== 'reveal') return close();
     if ($('.quit-ask', M.inner)) return;
     const d = document.createElement('div'); d.className = 'quit-ask';
-    d.style.cssText = 'position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgb(23 32 74 / .6);padding:16px';
-    d.innerHTML = `<div class="card" role="alertdialog" aria-labelledby="qa-t" style="padding:24px;max-width:360px;color:var(--ink);display:grid;gap:16px;text-align:center"><h2 id="qa-t" class="h-section">Sair da partida?</h2><p class="muted">O tempo continua correndo. Sair agora conta como derrota.</p><div style="display:grid;gap:8px"><button class="btn zap" data-stay>Continuar jogando</button><button class="btn ghost" data-leave>Sair</button></div></div>`;
+        d.innerHTML = `<div class="caixa" role="alertdialog" aria-labelledby="qa-t"><h2 id="qa-t" class="h-section">Sair da partida?</h2><p class="muted">O tempo continua correndo. Sair agora conta como derrota.</p><div class="acts"><button class="btn zap" data-stay>Continuar jogando</button><button class="btn ghost" data-leave>Sair</button></div></div>`;
     M.inner.append(d); $('[data-stay]', d).focus();
     $('[data-stay]', d).onclick = () => d.remove();
     $('[data-leave]', d).onclick = () => { const s = Q.S; s.stats.played++; s.stats.losses++; s.stats.streak = 0; Q.save(); close(); };

@@ -15,11 +15,24 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const uid = () => Date.now().toString(36) + Math.floor(rand() * 1e6).toString(36);
 
+  // ---------- Cor das quests ----------
+  // Escurece só o necessário para o texto branco pequeno passar de 4,5:1. As claras (abaixo de 3:1) ficam como estão e usam texto escuro.
+  function luz(hex) { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; }
+  const contraste = (hex) => 1.05 / (luz(hex) + .05);
+  function legivel(hex) {
+    if (contraste(hex) < 3) return hex;
+    let c = hex;
+    for (let k = .98; contraste(c) < 4.55 && k > .5; k -= .02) c = '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+    return c;
+  }
+  D.TOPICS.forEach((t) => { t.color = legivel(t.color); });
+  D.PLAYERS.forEach((p) => { p.color = legivel(p.color); });
+
   // ---------- Lookups ----------
   const topicById = Object.fromEntries(D.TOPICS.map((t) => [t.id, t]));
   const playerById = Object.fromEntries(D.PLAYERS.map((p) => [p.id, p]));
   // Adversário do modo visitante: fora de D.PLAYERS, então não aparece em rankings nem buscas.
-  const ROBOT = { id: 'robo', name: 'Robô de Treino', country: '', color: '#17204A', skill: .6, bio: 'Adversário do modo visitante.', favs: [], bot: true };
+  const ROBOT = { id: 'robo', name: 'Robô de Treino', country: '', color: '#4A5170', skill: .6, bio: 'Adversário do modo visitante.', favs: [], bot: true };
   playerById[ROBOT.id] = ROBOT;
   const countryName = (c) => (D.COUNTRIES[c] || ['—'])[0];
 
@@ -108,7 +121,7 @@
     return String(10000000 + (hash('code:' + id) % 90000000));
   }
   function person(id) {
-    if (id === 'me') return { id: 'me', ...S.me, skill: 0 };
+    if (id === 'me') return { id: 'me', ...S.me, color: legivel(S.me.color), skill: 0 };
     return playerById[id];
   }
   function personXp(id, tid) { return id === 'me' ? myXp(tid) : botXp(playerById[id], tid); }
@@ -239,20 +252,19 @@
   // Quest de cor clara: o texto claro ficaria abaixo de 3:1, então o CSS (.tom-claro) usa texto escuro.
   const tons = {};
   function tom(color) {
-    if (!(color in tons)) {
-      const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255).map((v) => (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4));
-      tons[color] = 1.015 / (.2126 * r + .7152 * g + .0722 * b + .05) < 3 ? ' tom-claro' : '';
-    }
+    if (!(color in tons)) tons[color] = contraste(color) < 3 ? ' tom-claro' : '';
     return tons[color];
   }
-  const DOMINADA = 10; // nível em que a quest ganha moldura dourada
-  // A peça da quest: cor lisa e ícone.
-  function piece(t, extra = '') { return `<span class="tile-ico${tom(t.color)}" style="--c:${t.color}">${icon(t.icon + '-fill')}${extra}</span>`; }
-  // prog: mostra nível e barra de XP embaixo do nome, no lugar do número sobre a peça.
-  function tile(t, { prog = false } = {}) {
-    const xp = myXp(t.id), l = levelInfo(xp), L = l.level, top = xp > 0 && L >= DOMINADA;
-    const chip = xp && (!prog || top) ? `<b class="tile-lvl"${prog ? ' aria-hidden="true"' : ''}>${prog ? '' : `<span class="sr-only">Nível </span>${L}`}${top ? icon('star-fill') + '<span class="sr-only">, dominada</span>' : ''}</b>` : '';
-    return `<a class="tile${top ? ' dominada' : ''}" href="#/t/${t.id}" style="--c:${t.color}" title="${esc(t.full || t.name)}">${piece(t, chip)}<span class="tile-nome">${esc(t.name)}</span>${prog ? `<small>Nível ${L}</small><i class="mini-xp" aria-hidden="true"><i style="width:${(l.pct * 100).toFixed(1)}%"></i></i>` : ''}</a>`;
+  const DOMINADA = 10; // nível em que a placa da quest fica dourada
+  // Placa do placar: um algarismo por casa, com os zeros da frente apagados. É a peça que mostra todo ponto e todo nível.
+  function placa(n, { casas = 2, cls = '', ler = '' } = {}) {
+    const s = String(n), falta = Math.max(0, casas - s.length);
+    return `<span class="placa ${cls}"><span class="sr-only">${ler}${s}</span>${('0'.repeat(falta) + s).split('').map((d, i) => `<i aria-hidden="true"${i < falta ? ' class="apagado"' : ''}>${d}</i>`).join('')}</span>`;
+  }
+  // Uma quest em uma linha: ícone, nome, apoio e, se já foi jogada, a placa do nível.
+  function linha(t, { sub = '', prog = false } = {}) {
+    const xp = myXp(t.id), l = levelInfo(xp), top = xp > 0 && l.level >= DOMINADA;
+    return `<a class="ql${top ? ' dominada' : ''}" href="#/t/${t.id}" title="${esc(t.full || t.name)}" style="--c:${t.color}">${badge(t)}<span class="ql-nome"><b>${esc(t.name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${prog ? `<i class="mini-xp" aria-hidden="true"><i style="width:${(l.pct * 100).toFixed(1)}%"></i></i>` : ''}</span>${xp || prog ? placa(l.level, { cls: top ? 'p ouro' : 'p', ler: 'Nível ' }) : ''}</a>`;
   }
   function badge(t, size) { return `<span class="topic-badge${tom(t.color)}" style="--c:${t.color};${size ? `--sz:${size}px` : ''}">${icon(t.icon + '-fill')}</span>`; }
   function ago(ts) {
@@ -290,6 +302,6 @@
     get S() { return S; }, load, save, reset, isGuest, startGuest, endGuest,
     levelInfo, xpStep, gStep, titleFor, globalTitle, myXp, myTotalXp, myGlobal, botXp,
     buildQuestions, play,
-    icon, flag, avatar, piece, tile, badge, ago, fmt, tom, questionCount, toast, notify, unreadNotifs, unreadChats
+    icon, flag, avatar, badge, placa, linha, ago, fmt, tom, questionCount, toast, notify, unreadNotifs, unreadChats
   };
 })();
