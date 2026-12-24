@@ -1,10 +1,11 @@
 /* ==========================================================================
    QUEST — quiz competitivo 1x1
-   Direção visual: o placar de ginásio e a tabela de jogos.
+   Direção visual: a arena do duelo (você azul, rival vermelho) e a tabela de jogos.
    - Papel branco, tinta quase preta, linhas finas. Caixa só no que é objeto.
-   - Placa (.placa): um algarismo por casa. Mostra todo ponto e todo nível.
+   - Arena (.quadro): os dois lados se encontram em uma divisa inclinada, que anda conforme quem lidera.
+   - Ponto é algarismo grosso com base (.num); nível é escudo (.nivel) de bronze, prata ou ouro.
    - Cor de quest só para quest; azul na interface; amarelo só para jogar e vencer.
-   - Base sólida (efeito de tecla) só no botão de jogar e nas alternativas.
+   - Base sólida (efeito de peça) só no botão de jogar, nas alternativas, nos pontos e no escudo.
    Letra: Archivo (estreita nos nomes, larga nos números); Unbounded só no logo.
    ========================================================================== */
 
@@ -23,7 +24,8 @@
   --paper: #FFFFFF;
   --tinta: #14161B;      /* escuro fixo, igual nos dois temas */
   --quadro: #14161B;     /* o placar */
-  --casa: #262A33;       /* a casa de cada algarismo */
+  --eu: #2350D8; --eu-deep: #14318C;      /* o seu lado na arena */
+  --ri: #CF3426; --ri-deep: #851B12;      /* o lado do rival */
   --marca: #2A47A8; --marca-deep: #1F3684;
   --on: var(--paper);    /* texto sobre a cor da quest; escuro em .tom-claro */
   --zap: #FFC61A;
@@ -50,7 +52,11 @@
 @media (min-width: 900px) { :root { --margem: 40px; --topo: 40px; --topbar: 68px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+/* A rolagem do fundo só trava enquanto a partida ou o menu existirem na tela: nada precisa destravar depois. */
+html:has(.match:not(.saindo)), html:has(.sidebar.open) { overflow: hidden; }
+html:has(.sidebar.open) { scrollbar-gutter: stable; }
+a, button, label, summary { touch-action: manipulation; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 450 var(--t-16)/1.5 var(--f-body); -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
@@ -67,22 +73,22 @@ img, svg { display: block; }
 .skip:focus { left: 8px; }
 .ico { width: 1.25em; height: 1.25em; flex: none; }
 
-/* ---------- Placa do placar ------------------------------------------ */
-.placa { --alt: 2.75rem; position: relative; display: inline-flex; gap: 2px; flex: none; padding: 3px; border-radius: var(--r-sm); background: #0B0C10; color: #FFF; font: 800 expanded calc(var(--alt) * .66)/1 var(--f-display); font-variant-numeric: tabular-nums; vertical-align: middle; }
-.placa i { position: relative; display: grid; place-items: center; width: calc(var(--alt) * .68); height: var(--alt); border-radius: var(--r-xs); background: var(--casa); font-style: normal; overflow: hidden; }
-/* a dobra no meio da folha */
-.placa i::after { content: ''; position: absolute; inset: calc(50% - .5px) 0 auto; height: 1px; background: rgb(11 12 16 / .75); }
-.placa .apagado { color: #5B606C; }
-.placa.acesa { color: var(--zap); }
-.placa.p { --alt: 1.75rem; padding: 2px; gap: 1px; }
-/* pequena: sem dobra e com a casa vazia, para o número ser lido de relance */
-.placa.p i::after { display: none; }
-.placa.p .apagado { color: transparent; }
-.placa.g { --alt: 4rem; }
-.placa.gg { --alt: clamp(5rem, 2.2rem + 11vw, 9.5rem); padding: 5px; gap: 4px; }
-.placa.ouro { color: var(--zap); }
-.placa .vira { animation: vira .38s var(--ease); transform-origin: 50% 50%; }
-.placar { display: inline-flex; gap: 4px; }
+/* ---------- Pontos, escudo de nível e placar das listas --------------- */
+/* Algarismo de jogo: grosso, inclinado e com base sólida. O tamanho vem do texto em volta. */
+.num { --base: rgb(0 0 0 / .45); display: inline-block; font: 900 expanded 1em/1 var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: -.03em; transform: skewX(-7deg); text-shadow: 0 .02em 0 var(--base), 0 .04em 0 var(--base), 0 .06em 0 var(--base), 0 .085em 0 var(--base); }
+.nivel { --n: #D08A54; --n-luz: #E3A573; --n-base: #8A5226; position: relative; display: inline-grid; place-items: center; width: var(--nv, 52px); aspect-ratio: 48 / 56; flex: none; color: #14161B; }
+.nivel.prata { --n: #B4BAC6; --n-luz: #D3D8E0; --n-base: #6F7685; }
+.nivel.ouro { --n: #F5B800; --n-luz: #FFD34D; --n-base: #9A6F00; }
+.nivel svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.n-face { fill: var(--n); } .n-luz { fill: var(--n-luz); } .n-base { fill: var(--n-base); }
+.nivel b { position: relative; margin-top: -8%; font: 900 semi-expanded calc(var(--nv, 52px) * .42)/1 var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.nivel.p { --nv: 34px; }
+.nivel.g { --nv: 84px; }
+.nivel.novo { animation: bate .5s var(--ease); }
+.duelo { display: inline-flex; flex: none; gap: 3px; padding: 0 4px; font: 800 semi-expanded var(--t-16)/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.duelo b { display: grid; place-items: center; min-width: 46px; height: 32px; background: var(--surface-2); color: var(--ink-2); clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%); padding-right: 5px; }
+.duelo .ri { clip-path: polygon(7px 0, 100% 0, 100% 100%, 0 100%); padding: 0 0 0 5px; margin-left: -6px; }
+.duelo .eu.v { background: var(--eu); color: #FFF; } .duelo .ri.v { background: var(--ri); color: #FFF; }
 
 /* ---------- Topo e menus --------------------------------------------- */
 .shell { min-height: 100dvh; overflow-x: clip; padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); }
@@ -135,6 +141,11 @@ img, svg { display: block; }
 
 main { max-width: calc(var(--largura) + var(--margem) * 2); margin: 0 auto; padding: var(--topo) var(--margem) var(--s-16); }
 main:focus { outline: none; }
+/* Troca de tela: o conteúdo novo sobe um pouco. A classe dura menos de meio segundo (js/app.js). */
+main.entra > * { animation: tela .3s var(--ease) backwards; }
+main.entra > :nth-child(n+3) { animation-delay: .05s; }
+dialog[open] { animation: chega .22s var(--ease); }
+dialog[open]::backdrop { animation: aparece .2s; }
 main:has(#sg-q) { max-width: calc(640px + var(--margem) * 2); }
 main:has(#pf) { max-width: calc(900px + var(--margem) * 2); }
 /* De borda a borda da janela, com o conteúdo na mesma margem do resto. */
@@ -173,8 +184,9 @@ dialog.caixa::backdrop { background: rgb(11 12 16 / .6); }
   --b: var(--marca); --fg: #FFF;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
   min-height: 48px; padding: 0 var(--s-5); border: 0; border-radius: var(--r-sm);
-  background: var(--b); color: var(--fg); font-weight: 700; font-size: var(--t-16); line-height: 1.2; text-decoration: none; transition: background .15s;
+  background: var(--b); color: var(--fg); font-weight: 700; font-size: var(--t-16); line-height: 1.2; text-decoration: none; transition: background .15s, transform .1s;
 }
+.btn:not(.zap):active { transform: scale(.97); }
 .btn:hover { background: color-mix(in oklab, var(--b) 88%, #000); }
 .btn:disabled { cursor: not-allowed; opacity: .55; }
 .btn .ico { width: 18px; height: 18px; }
@@ -212,6 +224,7 @@ dialog.caixa::backdrop { background: rgb(11 12 16 / .6); }
 .ql-nome { flex: 1; min-width: 0; line-height: 1.25; }
 .ql-nome b { display: block; font-weight: 650; overflow-wrap: anywhere; }
 .ql-nome small { color: var(--ink-3); font-size: var(--t-14); }
+:is(.ql, .partida, .row-item, .inbox a, .rank-list a, .nav a):active { background: var(--surface-2); }
 .ql:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .mini-xp { display: block; width: min(100%, 180px); height: 3px; margin-top: 7px; background: var(--line); }
 .mini-xp > i { display: block; height: 100%; background: var(--ink); }
@@ -225,7 +238,6 @@ dialog.caixa::backdrop { background: rgb(11 12 16 / .6); }
 .partida-nome b { display: block; font-weight: 650; }
 .partida-nome small { display: block; color: var(--ink-3); font-size: var(--t-14); }
 .partida:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-@media (max-width: 519px) { .placar .placa.p { --alt: 1.6rem; } .placar { gap: 3px; } }
 
 /* ---------- Abertura na cor da quest (Início e página da quest) ------- */
 :is(.stage, .topic-hero) { position: relative; display: grid; justify-items: start; background-color: var(--topic); color: var(--on); padding-block: var(--s-8) var(--s-8); overflow: hidden; }
@@ -284,7 +296,7 @@ dialog.caixa::backdrop { background: rgb(11 12 16 / .6); }
 .cat-chips small { color: var(--ink-3); font-size: var(--t-12); font-weight: 500; font-variant-numeric: tabular-nums; }
 .cat-total { font-size: var(--t-14); }
 .faixa { position: relative; }
-.faixa > :not(.seta) { overflow-x: auto; scrollbar-width: none; }
+.faixa > :not(.seta) { overflow: auto hidden; scrollbar-width: none; }
 .faixa > ::-webkit-scrollbar { display: none; }
 .seta { display: none; }
 .dia { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4) 0; border-block: 1px solid var(--line); }
@@ -326,7 +338,7 @@ dialog.caixa::backdrop { background: rgb(11 12 16 / .6); }
 .pcard-id { line-height: 1.4; min-width: 0; }
 .pcard h1 { margin-bottom: 6px; font: 800 condensed clamp(2.25rem, 1.6rem + 3.4vw, 4.25rem)/.95 var(--f-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
 .pcard-lvl { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-4); align-content: center; }
-.pcard-lvl .placa { grid-row: 1 / span 2; }
+.pcard-lvl .nivel { grid-row: 1 / span 2; }
 .pcard-lvl > p { align-self: end; }
 .pcard-lvl > p:last-child { grid-row: 1 / span 2; grid-column: 2; align-self: center; }
 .pcard > :is(.pcard-lvl, .pcard-acts, .pcard-foot) { grid-column: 1 / -1; }
@@ -430,11 +442,14 @@ main:has(.chat) { padding-bottom: 8px; }
 
 /* ---------- Entrada e cadastro --------------------------------------- */
 .entrada { display: grid; min-height: 100dvh; }
-.entrada-jogo { --on: #FFF; display: grid; align-content: center; justify-items: start; gap: var(--s-6); padding: var(--s-4) var(--margem) var(--s-8); background: var(--quadro); color: #FFF; }
+.entrada-jogo { --on: #FFF; --divisa: 86%; position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; justify-items: start; gap: var(--s-6); padding: var(--s-4) var(--margem) var(--s-8); background: var(--eu); color: #FFF; }
+.entrada-jogo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ri); clip-path: polygon(calc(var(--divisa) + 8%) 0, 100% 0, 100% 100%, calc(var(--divisa) - 14%) 100%); }
+/* o Orbi é azul: ganha contorno branco para não sumir no fundo */
+.entrada-jogo .logo-mark { filter: drop-shadow(0 0 1px #FFF) drop-shadow(0 0 1px #FFF) drop-shadow(0 0 1px #FFF); }
 .entrada-jogo :focus-visible { outline-color: #FFF; }
-.entrada h1 { display: grid; gap: var(--s-2); font: 800 condensed clamp(2rem, 1rem + 4.2vw, 4.5rem)/1 var(--f-display); letter-spacing: -.02em; }
-.regra { display: flex; align-items: center; gap: .4em; }
-.regra .placa { --alt: clamp(3.5rem, 1.6rem + 7.4vw, 7.5rem); background: #000; letter-spacing: 0; }
+.entrada h1 { display: grid; gap: var(--s-2); font: 800 condensed clamp(1.875rem, 1rem + 3.4vw, 3.75rem)/1 var(--f-display); letter-spacing: -.02em; }
+.regra { display: flex; align-items: baseline; gap: .35em; }
+.regra .num { --base: var(--eu-deep); min-width: 1.6em; color: var(--zap); font-size: clamp(3.5rem, 1.8rem + 6.2vw, 6.5rem); }
 .entrada-frase { max-width: 28ch; font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem); line-height: 1.35; }
 .entrada-jogo .btn.xl { min-width: 220px; }
 .entrada-conta { display: grid; place-items: center; padding: var(--s-10) var(--margem); }
@@ -484,9 +499,16 @@ body.guest .topic-hero [data-follow] { display: none; }
 /* ==========================================================================
    PARTIDA — o placar em cima, a pergunta na cor da quest
    ========================================================================== */
-.match { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain; background: var(--topic); color: var(--on); --lado: max(var(--margem), calc(50vw - 480px)); }
+.match { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; overflow: hidden auto; overscroll-behavior: contain; background: var(--topic); color: var(--on); --lado: max(var(--margem), calc(50vw - 480px)); animation: chega .3s var(--ease); }
+.match.saindo { animation: some .22s ease-in forwards; pointer-events: none; }
 .match-inner { flex: 1; display: flex; flex-direction: column; padding: 0 var(--lado); }
-.quadro { --on: #FFF; position: relative; margin: 0 calc(-1 * var(--lado)); padding: 0 var(--lado); background: var(--quadro); color: #FFF; }
+/* A arena: seu lado em azul, o do rival em vermelho. --divisa anda com a diferença de pontos. */
+@property --divisa { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+.quadro { --on: #FFF; --divisa: 50%; --corte: 22px; position: relative; isolation: isolate; margin: 0 calc(-1 * var(--lado)); padding: 0 var(--lado); background: var(--eu); color: #FFF; transition: --divisa .7s var(--ease); }
+.quadro::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ri); clip-path: polygon(calc(var(--divisa) + var(--corte)) 0, 100% 0, 100% 100%, calc(var(--divisa) - var(--corte)) 100%); }
+/* a faixa de cima é escura do confronto ao resultado */
+.match-inner:has(> .versus) > .bar-top .topic-badge { background: var(--c); --sz: 28px; }
+:is(.quadro, .match-inner:has(> .versus)) > .bar-top { color: #FFF; margin: 0 calc(-1 * var(--lado)); padding: 0 var(--lado); background: var(--quadro); }
 .bar-top { display: flex; align-items: center; justify-content: space-between; min-height: 56px; }
 .bar-top .t { display: flex; align-items: center; gap: var(--s-2); font-weight: 700; }
 .bar-top .topic-badge { --sz: 28px; }
@@ -499,37 +521,60 @@ body.guest .topic-hero [data-follow] { display: none; }
 .seek .btn { color: var(--on); box-shadow: inset 0 0 0 1.5px var(--on); }
 .seek .btn:hover { background: color-mix(in oklab, var(--on) 14%, transparent); }
 
-/* Confronto: o jogo marcado, um nome por linha */
-.versus { flex: 1; display: grid; align-content: center; gap: var(--s-4); }
-.fighter { display: flex; align-items: center; gap: var(--s-5); padding: var(--s-5) 0; border: 0 solid var(--on); }
-.fighter.l { border-top-width: 2px; }
-.fighter.r { border-bottom-width: 2px; }
+/* Confronto: os dois lados entram e batem no meio */
+.versus { flex: 1; position: relative; display: grid; grid-template-rows: 1fr 1fr; margin: 0 calc(-1 * var(--lado)); overflow: hidden; background: var(--quadro); color: #FFF; --on: #FFF; }
+.fighter { display: flex; align-items: center; gap: var(--s-5); min-width: 0; padding: var(--s-5) var(--margem); }
+.fighter.l { background: var(--eu); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 0 100%); animation: deEsq .4s var(--ease) both; }
+.fighter.r { flex-direction: row-reverse; margin-top: -28px; padding-top: 48px; background: var(--ri); clip-path: polygon(0 28px, 100% 0, 100% 100%, 0 100%); text-align: right; animation: deDir .4s var(--ease) both; }
 .fighter > div { flex: 1; min-width: 0; }
-.fighter .avatar { --sz: clamp(56px, 9vw, 104px); box-shadow: 0 0 0 3px var(--on); }
-.fighter h3 { font: 800 condensed clamp(2rem, 1.2rem + 4.4vw, 5rem)/.92 var(--f-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
-.fighter .meta { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-2); }
-.fighter.l { animation: deEsq .45s var(--ease) both; }
-.fighter.r { animation: deDir .45s var(--ease) .1s both; }
-.vs { display: flex; align-items: center; gap: var(--s-4); font-size: var(--t-20); font-weight: 600; }
-.vs::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .5; }
-@media (max-width: 599px) { .fighter { gap: var(--s-3); } .fighter .placa.g { --alt: 3rem; } }
+.fighter .avatar { --sz: clamp(84px, 11vw, 148px); box-shadow: 0 0 0 5px #FFF, 0 7px 0 5px rgb(0 0 0 / .35); }
+.fighter h3 { font: 900 condensed clamp(2.5rem, 1.6rem + 3.6vw, 5rem)/.9 var(--f-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.fighter .meta { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-3); font-weight: 600; }
+.fighter.r .meta { justify-content: flex-end; }
+.vs { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2; color: var(--zap); animation: bate .45s var(--ease) .3s both; }
+.vs b { display: block; font: 900 expanded clamp(4rem, 2.6rem + 5vw, 8rem)/1 var(--f-display); letter-spacing: -.06em; transform: skewX(-7deg); -webkit-text-stroke: .14em var(--tinta); paint-order: stroke fill; text-shadow: 0 .09em 0 var(--tinta); }
+@media (min-width: 720px) {
+  .versus { grid-template: 1fr / 1fr 1fr; }
+  .fighter { flex-direction: column; justify-content: center; text-align: center; gap: var(--s-8); padding: var(--s-8) 80px; }
+  .fighter > div { flex: none; max-width: 100%; }
+  .fighter.l { margin-right: -48px; padding-right: 128px; clip-path: polygon(0 0, 100% 0, calc(100% - 96px) 100%, 0 100%); }
+  .fighter.r { flex-direction: column; margin: 0 0 0 -48px; padding: var(--s-8) 80px var(--s-8) 128px; text-align: center; clip-path: polygon(96px 0, 100% 0, 100% 100%, 0 100%); }
+  .fighter .meta, .fighter.r .meta { justify-content: center; }
+}
 
 /* Placar e relógio */
-.scorebar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: var(--s-3); padding: var(--s-1) 0 var(--s-4); }
-.sb-player { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s-2); justify-items: start; }
-.sb-player .avatar { --sz: 28px; }
-.sb-player .name { overflow: hidden; max-width: 100%; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
-.sb-player .score { grid-column: 1 / -1; }
-.sb-player.r { grid-template-columns: minmax(0, 1fr) auto; justify-items: end; }
-.sb-player.r .avatar { order: 2; } .sb-player.r .score { order: 3; }
-.sb-player .placa { --alt: clamp(2.6rem, 2rem + 2.6vw, 4.5rem); }
-.sb-player.pronto .avatar { box-shadow: 0 0 0 2px var(--quadro), 0 0 0 4px #FFF; }
-.relogio { min-width: 2.2ch; text-align: center; font: 800 condensed clamp(3.5rem, 2.6rem + 4vw, 6rem)/.86 var(--f-display); font-variant-numeric: tabular-nums; }
-.relogio.low { color: #FF7A72; }
-.timebar { height: 6px; margin: 0 calc(-1 * var(--lado)); background: #0B0C10; }
+.scorebar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-2); padding: 14px 0 16px; }
+.sb-player { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 10px; }
+.foto { position: relative; display: grid; }
+.sb-player .foto { grid-row: 1 / span 2; }
+.sb-player .avatar { --sz: clamp(46px, 5.4vw, 72px); box-shadow: 0 0 0 3px #FFF, 0 4px 0 3px rgb(0 0 0 / .3); }
+.sb-player .name { overflow: hidden; max-width: 100%; font-weight: 700; font-size: var(--t-14); line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.sb-player .score { position: relative; justify-self: start; }
+.sb-player .num { --base: var(--eu-deep); font-size: clamp(2.375rem, 1.7rem + 2.8vw, 4.25rem); transform-origin: 20% 60%; }
+.sb-player.r { grid-template-columns: minmax(0, 1fr) auto; text-align: right; }
+.sb-player.r .foto { grid-column: 2; } .sb-player.r :is(.name, .score) { grid-column: 1; justify-self: end; }
+.sb-player.r .name { grid-row: 1; } .sb-player.r .score { grid-row: 2; }
+.sb-player.r .num { --base: var(--ri-deep); transform-origin: 80% 60%; }
+.num.salta { animation: salta .5s var(--ease); }
+/* Quem lidera usa a coroa e tem os pontos em amarelo. */
+.coroa { position: absolute; left: 50%; bottom: calc(100% - 9px); width: 30px; height: 30px; margin-left: -15px; color: var(--zap); stroke: var(--tinta); stroke-width: 22; paint-order: stroke; opacity: 0; transform: translateY(-12px) scale(.4); transition: opacity .2s, transform .35s var(--ease); }
+:is(.lidera, .venceu) .coroa { opacity: 1; transform: none; }
+.lidera .num { color: var(--zap); }
+/* O rival já respondeu */
+.sb-player.pronto .avatar { box-shadow: 0 0 0 3px var(--zap), 0 4px 0 3px rgb(0 0 0 / .3); animation: bate .3s var(--ease); }
+.ganho { position: absolute; left: 50%; top: 100%; z-index: 3; margin: -2px 0 0 -1.2em; padding: 2px 10px; border-radius: var(--r-sm); background: var(--zap); color: var(--tinta); font: 900 expanded var(--t-20)/1.3 var(--f-display); box-shadow: 0 3px 0 var(--zap-deep); pointer-events: none; animation: ganho 1.3s var(--ease) forwards; }
+.relogio { display: grid; place-items: center; width: clamp(68px, 8vw, 104px); aspect-ratio: 1; border-radius: 50%; background: var(--quadro); box-shadow: 0 0 0 4px #FFF, 0 5px 0 4px rgb(0 0 0 / .35); }
+.relogio b { font: 900 clamp(2.125rem, 1.6rem + 2vw, 3.5rem)/1 var(--f-display); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.relogio.low { background: var(--zap); color: var(--tinta); animation: pulsa 1s ease-in-out infinite; }
+.timebar { position: relative; height: 10px; margin: 0 calc(-1 * var(--lado)); background: #0B0C10; }
 .timebar i { display: block; width: 100%; height: 100%; background: #FFF; transform-origin: left; }
-.timebar.low i { background: #FF7A72; }
+.timebar.low i { background: var(--zap); }
 
+:is(.question, .answers) { transition: opacity .18s, transform .18s ease-in; }
+:is(.question, .answers).troca { opacity: 0; transform: translateX(-24px); transition: opacity .16s, transform .18s ease-in; }
+.question:not(.troca) > * { animation: entraDir .28s var(--ease) backwards; }
+.answers:not(.troca) .ans { animation: sobe .26s var(--ease) backwards; }
+.answers .ans:nth-child(2) { animation-delay: .04s; } .answers .ans:nth-child(3) { animation-delay: .08s; } .answers .ans:nth-child(4) { animation-delay: .12s; }
 .question { flex: 1; display: grid; align-content: center; justify-items: start; gap: var(--s-3); min-height: 180px; padding: var(--s-6) 0; }
 .question h2 { max-width: 26ch; font: 700 semi-condensed var(--t-q)/1.14 var(--f-body); letter-spacing: -.015em; }
 .q-img { overflow: hidden; width: min(260px, 62vw); aspect-ratio: 4 / 3; border: 3px solid #FFF; background: #FFF; }
@@ -555,9 +600,11 @@ body.guest .topic-hero [data-follow] { display: none; }
 .ans.presa { translate: 0 4px; box-shadow: 0 0 0 3px var(--tinta); }
 .ans.dim { opacity: .5; }
 /* Certa: verde com contorno branco. Errada: continua clara, com X vermelho. Assim nenhuma some na cor da quest. */
+.answers .ans.right { animation: certa .4s var(--ease); }
 .ans.right { --b: var(--ok); --b-deep: var(--ok-deep); --fg: #FFF; opacity: 1; box-shadow: 0 0 0 3px #FFF, 0 4px 0 3px var(--b-deep); }
 .ans.right .mark { background: #FFF; color: var(--ok); }
-.ans.wrong { --fg: var(--bad-deep); opacity: 1; animation: tremor .35s; }
+.ans.wrong { --fg: var(--bad-deep); opacity: 1; }
+.answers .ans.wrong { animation: tremor .35s; }
 .ans.wrong .mark { background: var(--bad); color: #FFF; }
 .ans :is(.opp, .mine) { position: absolute; right: 12px; top: 50%; translate: 0 -50%; --sz: 32px; box-shadow: 0 0 0 2px #FFF; }
 .ans .mine + .opp { right: 50px; }
@@ -567,7 +614,8 @@ body.guest .topic-hero [data-follow] { display: none; }
 /* Tela baixa: a pergunta e as quatro alternativas precisam caber sem rolar. */
 @media (max-height: 720px) and (max-width: 719px) {
   .match .bar-top { min-height: 44px; }
-  .scorebar { padding-bottom: var(--s-2); }
+  .scorebar { padding: 8px 0; }
+  .sb-player .num { font-size: 2.125rem; } .relogio { width: 60px; } .timebar { height: 8px; }
   .question { min-height: 0; padding: var(--s-3) 0; gap: var(--s-2); }
   .question h2 { font-size: 1.375rem; }
   .q-img { width: min(180px, 48vw); }
@@ -575,20 +623,31 @@ body.guest .topic-hero [data-follow] { display: none; }
   .ans { min-height: 50px; padding-block: 6px; font-size: var(--t-16); line-height: 1.15; }
 }
 
-.final-banner { position: fixed; inset: 0; z-index: 70; display: grid; align-items: center; pointer-events: none; }
-.final-banner div { padding: var(--s-6) max(var(--margem), calc(50vw - 480px)); background: var(--zap); color: var(--tinta); font: 800 condensed clamp(3rem, 2rem + 5vw, 6.5rem)/.95 var(--f-display); letter-spacing: -.02em; animation: abre .35s var(--ease) both; }
-.final-banner small { display: block; margin-top: var(--s-2); font: 650 var(--t-20)/1.2 var(--f-body); letter-spacing: 0; }
+.final-banner { position: fixed; inset: 0; z-index: 70; display: grid; align-items: center; overflow: hidden; pointer-events: none; }
+.final-banner div { display: flex; align-items: center; gap: var(--s-5); margin: 0 -20px; padding: var(--s-6) max(calc(var(--margem) + 20px), calc(50vw - 460px)); rotate: -4deg; background: var(--zap); color: var(--tinta); box-shadow: 0 8px 0 var(--zap-deep); animation: faixa 1.5s var(--ease) both; }
+.final-banner .num { --base: #FFF; font-size: clamp(5rem, 3rem + 9vw, 11rem); text-shadow: .03em .03em 0 #FFF, .06em .06em 0 #FFF; }
+.final-banner p { font: 900 condensed clamp(2rem, 1.2rem + 4vw, 5rem)/.95 var(--f-display); letter-spacing: -.02em; }
+.final-banner small { display: block; margin-top: var(--s-2); font: 700 var(--t-18)/1.2 var(--f-body); letter-spacing: 0; }
 
-/* Resultado: o placar final em cima, o resto no papel */
+/* Resultado: a arena fica do vencedor, o resto no papel */
 .match.fim { background: var(--bg); color: var(--ink); --on: var(--ink); }
-.quadro .result-topo { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-2) 0 var(--s-5); }
-.result-topo h1 { font: 800 condensed clamp(3.5rem, 2.4rem + 6vw, 7rem)/.88 var(--f-display); letter-spacing: -.025em; }
-.result-topo .sub { max-width: 44ch; margin-top: var(--s-3); }
-.final-scores { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); padding-bottom: var(--s-8); }
-.final-scores .side { display: grid; justify-items: start; gap: var(--s-2); min-width: 0; }
+.fim.win .quadro { --divisa: 68%; } .fim.lose .quadro { --divisa: 32%; }
+.fim .quadro { --corte: 44px; animation: abreArena .8s var(--ease) backwards; }
+.quadro .result-topo { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--s-4); margin: 0 calc(-1 * var(--lado)); padding: var(--s-4) var(--lado) var(--s-5); background: var(--quadro); }
+.result-topo h1 { font: 900 clamp(3rem, 2rem + 6vw, 7rem)/.92 var(--f-display); letter-spacing: -.04em; transform: skewX(-7deg); transform-origin: 0 100%; animation: bate .5s var(--ease) backwards; }
+.win .result-topo h1 { color: var(--zap); text-shadow: 0 .03em 0 var(--zap-deep), 0 .06em 0 var(--zap-deep), 0 .085em 0 var(--zap-deep); }
+.result-topo > div { flex: 1; min-width: 0; }
+.result-topo .sub { max-width: 44ch; margin-top: var(--s-4); }
+.final-scores { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: var(--s-5); padding: var(--s-6) 0 var(--s-8); }
+.final-scores .side { display: grid; justify-items: start; gap: var(--s-3); min-width: 0; }
 .final-scores .side:last-child { justify-items: end; }
-.final-scores .n { font-size: var(--t-18); font-weight: 650; }
-@media (max-width: 599px) { .placa.gg { --alt: 17.5vw; padding: 3px; gap: 2px; } .result-topo .orbi { --orbi: 64px !important; } }
+.final-scores .n { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-18); font-weight: 700; }
+.final-scores .side:last-child .n { flex-direction: row-reverse; }
+.final-scores .avatar { --sz: 48px; box-shadow: 0 0 0 3px #FFF, 0 4px 0 3px rgb(0 0 0 / .3); }
+.final-scores .num { --base: var(--eu-deep); font-size: clamp(3.75rem, 1.4rem + 10vw, 8.5rem); }
+.final-scores .side:last-child .num { --base: var(--ri-deep); }
+.final-scores .venceu .num { color: var(--zap); }
+@media (max-width: 599px) { .result-topo .orbi { --orbi: 76px !important; } }
 .result { display: grid; gap: var(--s-8); padding: var(--s-6) 0 var(--s-16); }
 .result-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 .result-actions .btn { min-height: 60px; }
@@ -597,7 +656,8 @@ body.guest .topic-hero [data-follow] { display: none; }
 .xp-box .h-section, .revisao h2 { padding: var(--s-3) 0 0; border-top: 2px solid var(--ink); font: 750 var(--t-20)/1.2 var(--f-display); }
 .xp-box .top { display: flex; align-items: center; gap: var(--s-4); }
 .xp-box .top > div { flex: 1; }
-.xp-box .bar { margin-top: 8px; height: 8px; }
+.xp-box .bar { margin-top: 8px; height: 14px; border-radius: var(--r-sm); }
+.xp-box .bar > i { background: var(--marca); border-radius: inherit; }
 .xp-box .bar > i { transition: width 1.2s var(--ease); }
 .xp-box .lines div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .xp-box .total { font-weight: 750; border-bottom: 0 !important; }
@@ -614,7 +674,7 @@ body.guest .topic-hero [data-follow] { display: none; }
 .confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .confetti i { position: absolute; top: -20px; width: 8px; height: 14px; animation: cai linear forwards; }
 
-.quit-ask { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgb(11 12 16 / .7); }
+.quit-ask { animation: aparece .15s; position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgb(11 12 16 / .7); }
 .quit-ask .caixa { display: grid; gap: var(--s-4); }
 .quit-ask :focus-visible { outline-color: var(--marca); }
 
@@ -630,10 +690,20 @@ body.guest .topic-hero [data-follow] { display: none; }
 .orbi.pop { animation: orbi-pop .5s var(--ease); }
 
 /* ---------- Movimento ------------------------------------------------ */
-@keyframes vira { from { transform: rotateX(90deg); } }
-@keyframes deEsq { from { transform: translateX(-40px); opacity: 0; } }
-@keyframes deDir { from { transform: translateX(40px); opacity: 0; } }
-@keyframes abre { from { clip-path: inset(50% 0); } to { clip-path: inset(0); } }
+@keyframes deEsq { from { transform: translateX(-100%); } }
+@keyframes deDir { from { transform: translateX(100%); } }
+@keyframes chega { from { transform: translateY(28px); opacity: 0; } }
+@keyframes some { to { transform: translateY(20px); opacity: 0; } }
+@keyframes aparece { from { opacity: 0; } }
+@keyframes tela { from { opacity: 0; transform: translateY(12px); } }
+@keyframes entraDir { from { transform: translateX(24px); opacity: 0; } }
+@keyframes bate { 0% { transform: scale(1.9); opacity: 0; } 60% { transform: scale(.92); opacity: 1; } 100% { transform: none; } }
+@keyframes salta { 35% { transform: skewX(-7deg) scale(1.28); } 100% { transform: skewX(-7deg); } }
+@keyframes pulsa { 15% { transform: scale(1.1); } 40% { transform: none; } }
+@keyframes ganho { 0% { transform: translateY(14px) scale(.5); opacity: 0; } 18% { transform: scale(1.12); opacity: 1; } 28%, 72% { transform: none; opacity: 1; } 100% { transform: translateY(-22px); opacity: 0; } }
+@keyframes certa { 40% { transform: scale(1.035); } }
+@keyframes faixa { 0% { transform: translateX(-105%); } 24%, 80% { transform: none; } 100% { transform: translateX(105%); } }
+@keyframes abreArena { from { --divisa: 50%; } }
 @keyframes sobe { from { transform: translateY(10px); opacity: 0; } }
 @keyframes tremor { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 @keyframes cai { to { transform: translateY(110vh) rotate(720deg); } }

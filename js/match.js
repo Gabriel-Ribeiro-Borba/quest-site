@@ -1,7 +1,7 @@
 /* Quest — a partida 1x1: sorteio do rival, confronto, 7 perguntas, resultado e revisão dos erros. */
 (function () {
   'use strict';
-  const { D, $, $$, esc, icon, flag, avatar, badge, placa, topicById, playerById, person, clamp } = Q;
+  const { D, $, $$, esc, icon, flag, avatar, badge, nivel, conta, calm, topicById, playerById, person, clamp } = Q;
 
   const DURATION = 10000;        // ms por pergunta
   const ROUNDS = 7;
@@ -24,8 +24,8 @@
     root.className = 'match on-color' + Q.tom(t.color); root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', `Partida de ${t.full || t.name}`);
     root.style.setProperty('--topic', t.color);
     root.innerHTML = '<div class="match-inner"></div>';
-    document.body.append(root); document.body.style.overflow = 'hidden';
-    M = { t, root, inner: $('.match-inner', root), opp: Q.isGuest() ? playerById.robo : opts.opponent ? playerById[opts.opponent] : null, opts, timers: [], raf: 0, phase: 'seek', alive: true, back: document.activeElement, keyHandler: null };
+    document.body.append(root); // quem trava a rolagem do fundo é o CSS, enquanto .match existir
+    M = { t, root, inner: $('.match-inner', root), opp: Q.isGuest() ? playerById.robo : opts.opponent ? playerById[opts.opponent] : null, opts, timers: [], raf: 0, phase: 'seek', alive: true, back: document.activeElement, hash: location.hash, keyHandler: null };
     M.keyHandler = (e) => onKey(e);
     document.addEventListener('keydown', M.keyHandler);
     seek();
@@ -35,13 +35,20 @@
     if (!M) return;
     M.alive = false; M.timers.forEach(clearTimeout); cancelAnimationFrame(M.raf);
     document.removeEventListener('keydown', M.keyHandler);
-    M.root.remove(); document.body.style.overflow = '';
+    // sai com uma transição curta; a partir daqui não recebe toque nem trava a página
+    const r = M.root; if (calm()) r.remove(); else { r.classList.add('saindo'); r.inert = true; setTimeout(() => r.remove(), 220); }
     // avisos de rodada que estavam na tela na hora da saída (versões antigas os punham no body)
     document.querySelectorAll('.round-flash, .final-banner').forEach((el) => el.remove());
     const back = M.back; const tid = M.t.id; M = null;
     const target = to || location.hash || '#/t/' + tid;
     if (location.hash === target) Q.app.route(); else location.hash = target;
-    if (!to && back && back.isConnected) back.focus();
+    if (!to && back && back.isConnected) back.focus({ preventScroll: true });
+  }
+  // Botão Voltar do navegador durante a partida. Devolve true se a tela pode mudar.
+  function voltou() {
+    if (location.hash === M.hash) return true; // foi o próprio jogo que trocou a tela de fundo
+    if (M.phase !== 'q' && M.phase !== 'reveal') { close(location.hash || '#/inicio'); return true; }
+    history.pushState(history.state, '', M.hash || '#/inicio'); askQuit(); return false;
   }
 
   function topBar(extra = '') {
@@ -73,11 +80,11 @@
   function fighter(id, side) {
     const p = person(id), L = Q.levelInfo(Q.personXp(id, M.t.id)).level;
     return `<div class="fighter ${side}">${avatar(id)}<div><h3>${esc(p.name)}</h3>
-      <p class="meta">${flag(p.country)}${p.bot ? 'Adversário de treino' : esc(Q.titleFor(M.t.id, L))}</p></div>${p.bot ? '' : placa(L, { cls: 'g', ler: 'Nível ' })}</div>`;
+      <p class="meta">${p.bot ? '' : nivel(L, { cls: 'p' })}${p.bot ? 'Adversário de treino' : esc(Q.titleFor(M.t.id, L))} ${flag(p.country)}</p></div></div>`;
   }
   async function versus() {
     const me = M; me.phase = 'vs';
-    me.inner.innerHTML = `${topBar()}<div class="versus" aria-live="polite">${fighter('me', 'l')}<span class="vs">contra</span>${fighter(me.opp.id, 'r')}</div>`;
+    me.inner.innerHTML = `${topBar()}<div class="versus" aria-live="polite">${fighter('me', 'l')}<span class="vs"><span class="sr-only">contra</span><b aria-hidden="true" translate="no">VS</b></span>${fighter(me.opp.id, 'r')}</div>`;
     bindQuit(); Q.play('whoosh');
     await wait(2400);
     if (!me.alive) return;
@@ -95,25 +102,30 @@
     const me = M;
     me.inner.innerHTML = `<div class="quadro">${topBar()}
       <div class="scorebar">
-        <div class="sb-player eu">${avatar('me')}<div class="name">Você</div><div class="score" data-my aria-live="polite">${placa(0, { casas: 3 })}</div></div>
-        <div class="relogio" aria-hidden="true" data-secs>10</div>
-        <div class="sb-player r">${avatar(me.opp.id)}<div class="name">${esc(me.opp.name.split(' ')[0])}</div><div class="score" data-their>${placa(0, { casas: 3 })}</div></div>
+        <div class="sb-player eu"><span class="foto">${avatar('me')}${icon('crown-fill', 'coroa')}</span><div class="name">Você</div><div class="score"><b class="num" data-my>0</b></div></div>
+        <div class="relogio" aria-hidden="true"><b data-secs>10</b></div>
+        <div class="sb-player r"><span class="foto">${avatar(me.opp.id)}${icon('crown-fill', 'coroa')}</span><div class="name">${esc(me.opp.name.split(' ')[0])}</div><div class="score"><b class="num" data-their>0</b></div></div>
+        <p class="sr-only" aria-live="polite" data-fala></p>
       </div>
       <div class="timebar" aria-hidden="true"><i></i></div></div>
       <div class="question" aria-live="polite"></div>
       <div class="answers"></div>`;
     bindQuit();
   }
-  // Vira só os algarismos que mudaram, como na placa de verdade; fica acesa a de quem está na frente.
-  function setScore(which, val) {
+  // Os pontos sobem contando e o ganho da rodada salta por cima.
+  function setScore(which, de, ate) {
     const el = $(which === 'my' ? '[data-my]' : '[data-their]', M.inner); if (!el) return;
-    const antes = $$('i', el).map((x) => x.textContent);
-    el.innerHTML = placa(val, { casas: 3 });
-    $$('i', el).forEach((x, k) => { if (x.textContent !== antes[k]) x.classList.add('vira'); });
+    conta(el, de, ate); if (calm()) return;
+    const g = document.createElement('span'); g.className = 'ganho'; g.setAttribute('aria-hidden', 'true'); g.textContent = '+' + (ate - de);
+    g.addEventListener('animationend', () => g.remove()); el.parentNode.append(g);
+    el.classList.remove('salta'); void el.offsetWidth; el.classList.add('salta');
   }
-  function acende() {
-    $('[data-my] .placa', M.inner).classList.toggle('acesa', M.my > M.their);
-    $('[data-their] .placa', M.inner).classList.toggle('acesa', M.their > M.my);
+  // Cabo de guerra: a divisa anda para o lado de quem está perdendo, e quem lidera ganha a coroa.
+  function lidera() {
+    const dif = M.my - M.their;
+    $('.quadro', M.inner).style.setProperty('--divisa', (50 + clamp(dif / 5, -12, 12)).toFixed(1) + '%');
+    $('.sb-player.eu', M.inner).classList.toggle('lidera', dif > 0); $('.sb-player.r', M.inner).classList.toggle('lidera', dif < 0);
+    $('[data-fala]', M.inner).textContent = `Você ${M.my}, rival ${M.their}`;
   }
 
   async function round() {
@@ -123,14 +135,15 @@
     const D = DURATION;
     if (last) {
       Q.play('final');
-      const b = document.createElement('div'); b.className = 'final-banner'; b.innerHTML = '<div>Última pergunta<small>Vale pontos em dobro</small></div>';
+      const b = document.createElement('div'); b.className = 'final-banner'; b.innerHTML = '<div><b class="num" aria-hidden="true">×2</b><p>Última pergunta<small>Vale pontos em dobro</small></p></div>';
       me.root.append(b); await wait(1500); b.remove(); if (!me.alive) return;
     }
     me.phase = 'q';
     $('.question', me.inner).innerHTML = `<p class="q-num">Pergunta ${me.i + 1} de ${ROUNDS}${last ? ', vale o dobro' : ''}</p>${q.img ? `<div class="q-img${q.foto ? ' foto' : ''}"><img src="${esc(q.img)}" alt="${esc(q.imgAlt || '')}"></div>${q.credito ? `<small class="q-credito">${esc(q.credito)}</small>` : ''}` : ''}<h2>${esc(q.q)}</h2>`;
     $('.answers', me.inner).innerHTML = q.opts.map((o, k) => `<button class="ans" data-k="${k}"><span class="sr-only">Opção ${k + 1}: </span><kbd class="tecla" aria-hidden="true">${k + 1}</kbd>${esc(o.text)}</button>`).join('');
-    const bar = $('.timebar', me.inner), fill = $('.timebar i', me.inner), clock = $('[data-secs]', me.inner);
-    bar.classList.remove('low'); clock.classList.remove('low'); clock.textContent = D / 1000; $('.sb-player.r', me.inner).classList.remove('pronto'); fill.style.transform = 'scaleX(1)';
+    $('.question', me.inner).classList.remove('troca'); $('.answers', me.inner).classList.remove('troca');
+    const bar = $('.timebar', me.inner), fill = $('.timebar i', me.inner), clock = $('[data-secs]', me.inner), relogio = clock.parentNode;
+    bar.classList.remove('low'); relogio.classList.remove('low'); clock.textContent = D / 1000; $('.sb-player.r', me.inner).classList.remove('pronto'); fill.style.transform = 'scaleX(1)';
 
     // plano do oponente para esta pergunta
     const sk = me.opp.skill;
@@ -180,7 +193,7 @@
       const el = performance.now() - t0, left = Math.max(0, D - el);
       fill.style.transform = `scaleX(${left / D})`;
       const sec = Math.ceil(left / 1000); if (clock.textContent !== String(sec)) clock.textContent = sec;
-      if (left < 3000) { bar.classList.add('low'); clock.classList.add('low'); }
+      if (left < 3000) { bar.classList.add('low'); relogio.classList.add('low'); }
       if (sec <= 3 && sec < lastTick && st.mine === null) { lastTick = sec; Q.play('tick'); }
       if (left <= 0) { if (!st.oppDone) { st.oppDone = true; } maybeReveal(true); return; }
       me.raf = requestAnimationFrame(loop);
@@ -191,15 +204,17 @@
       me.phase = 'reveal'; me.choose = null;
       const btns = $$('.ans', me.inner);
       btns.forEach((b) => { b.disabled = true; b.classList.remove('presa'); });
-      if (st.got) { me.my += st.got; setScore('my', me.my); }
-      if (oppPts) { me.their += oppPts; setScore('their', me.their); }
-      acende();
+      if (st.got) { me.my += st.got; setScore('my', me.my - st.got, me.my); }
+      if (oppPts) { me.their += oppPts; setScore('their', me.their - oppPts, me.their); }
+      lidera();
       const right = btns[q.correct]; right.classList.remove('dim'); right.classList.add('right'); right.insertAdjacentHTML('afterbegin', `<span class="mark">${icon('check')}</span>`);
       if (st.mine !== null && st.mine !== q.correct) { const w = btns[st.mine]; w.classList.add('wrong'); w.insertAdjacentHTML('afterbegin', `<span class="mark">${icon('x')}</span>`); }
       if (!oppSkip) { const ob = btns[oppChoice]; ob.classList.remove('dim'); ob.insertAdjacentHTML('beforeend', avatar(me.opp.id, { size: 34, cls: 'opp' })); }
       Q.play(st.mine === q.correct ? 'right' : 'wrong');
       me.log.push({ right: st.mine === q.correct, got: st.got || 0, opp: oppPts, q, mine: st.mine });
-      await wait(2000); if (!me.alive) return;
+      await wait(1800); if (!me.alive) return;
+      $('.question', me.inner).classList.add('troca'); $('.answers', me.inner).classList.add('troca');
+      await wait(200); if (!me.alive) return;
       me.i++;
       if (me.i < ROUNDS) round(); else finish();
     }
@@ -230,18 +245,17 @@
     Q.save();
 
     const titleUp = Q.titleFor(tid, after.level) !== Q.titleFor(tid, before.level);
-    if (res === 'lose') me.root.classList.add('lose');
     const H = { win: 'Vitória!', lose: 'Derrota', draw: 'Empate' }[res];
     const sub = { win: `Você venceu ${me.opp.name.split(' ')[0]} em ${me.t.name}`, lose: `${me.opp.name.split(' ')[0]} levou essa em ${me.t.name}`, draw: 'Ninguém cedeu um ponto' }[res];
     const erros = me.log.filter((x) => !x.right), nome = esc(me.opp.name.split(' ')[0]);
     const revisao = erros.length ? `<section class="revisao"><h2>${erros.length === 1 ? 'A que você errou' : `As ${erros.length} que você errou`}</h2><ol>${erros.map((x) => `<li>${x.q.img ? `<img${x.q.foto ? ' class="foto"' : ''} src="${esc(x.q.img)}" alt="">` : ''}<div><p>${esc(x.q.q)}</p><b>${icon('check')}${esc(x.q.opts[x.q.correct].text)}</b><small>${x.mine === null ? 'O tempo acabou' : `Você marcou ${esc(x.q.opts[x.mine].text)}`}</small></div></li>`).join('')}</ol></section>` : '';
-    const lado = (n, quem, venceu) => `<div class="side"><span class="n">${quem}</span>${placa(n, { casas: 3, cls: venceu ? 'gg acesa' : 'gg' })}</div>`;
-    me.root.classList.add('fim');
+    const lado = (id, n, quem, venceu) => `<div class="side${venceu ? ' venceu' : ''}"><span class="n"><span class="foto">${avatar(id)}${icon('crown-fill', 'coroa')}</span>${quem}</span><b class="num" data-final="${n}">${n}</b></div>`;
+    me.root.classList.add('fim', res);
     me.inner.innerHTML = `<div class="quadro">${topBar()}
         ${res === 'win' ? '<div class="confetti" aria-hidden="true"></div>' : ''}
         <div class="result-topo"><div><h1>${H}</h1><p class="sub">${esc(sub)}. Você acertou ${rights} de ${ROUNDS}.</p></div>
           ${Q.orbi(res === 'win' ? 'feliz' : res === 'lose' ? 'triste' : 'normal', { size: 88, cls: 'orbi-result' })}</div>
-        <div class="final-scores">${lado(me.my, 'Você', me.my > me.their)}${lado(me.their, `${nome} ${flag(me.opp.country)}`, me.their > me.my)}</div>
+        <div class="final-scores">${lado('me', me.my, 'Você', me.my > me.their)}${lado(me.opp.id, me.their, `${nome} ${flag(me.opp.country)}`, me.their > me.my)}</div>
       </div>
       <div class="result">
         <div class="result-actions">
@@ -252,7 +266,7 @@
         </div>
         <div class="xp-box" style="--topic:${me.t.color}">
           <h2 class="h-section">Seu nível em ${esc(me.t.name)}</h2>
-          <div class="top"><span data-lv>${placa(before.level, { ler: 'Nível ' })}</span><div><b data-tt>${esc(Q.titleFor(tid, before.level))}</b>
+          <div class="top"><span data-lv>${nivel(before.level)}</span><div><b data-tt>${esc(Q.titleFor(tid, before.level))}</b>
             <div class="bar" role="progressbar" aria-label="Progresso do nível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(after.pct * 100)}"><i style="width:${(before.pct * 100).toFixed(1)}%"></i></div></div></div>
           <div data-up></div>
           <div class="lines"><div><span>Pontos na partida</span><b>${me.my}</b></div><div><span>Partida concluída</span><b>10</b></div>${bonus ? `<div><span>${res === 'win' ? 'Bônus de vitória' : 'Bônus de empate'}</span><b>${bonus}</b></div>` : ''}${perfect ? '<div><span>Gabarito: 7 de 7</span><b>30</b></div>' : ''}<div class="total"><span>XP ganho</span><b class="gain">${gain}</b></div></div>
@@ -263,6 +277,7 @@
     $('[data-quit]', me.inner).onclick = () => close();
     $('[data-quit]', me.inner).setAttribute('aria-label', 'Fechar resultado');
     Q.play(res === 'win' ? 'win' : res === 'lose' ? 'lose' : 'right');
+    $$('[data-final]', me.inner).forEach((el) => conta(el, 0, +el.dataset.final, 900));
     if (res === 'win') confetti($('.confetti', me.inner));
     // barra de XP enchendo (passa pelo 100% quando sobe de nível)
     const bar = $('.xp-box .bar i', me.inner);
@@ -273,7 +288,7 @@
       setTimeout(() => {
         if (!me.alive) return;
         bar.style.transition = 'none'; bar.style.width = '0'; void bar.offsetWidth; bar.style.transition = ''; bar.style.width = (after.pct * 100).toFixed(1) + '%';
-        $('[data-lv]', me.inner).innerHTML = placa(after.level, { ler: 'Nível ' }); $('[data-tt]', me.inner).textContent = Q.titleFor(tid, after.level);
+        $('[data-lv]', me.inner).innerHTML = nivel(after.level, { cls: 'novo' }); $('[data-tt]', me.inner).textContent = Q.titleFor(tid, after.level);
         $('[data-up]', me.inner).innerHTML = `<span class="lvlup">${titleUp ? 'Novo título: ' + esc(Q.titleFor(tid, after.level)) : 'Subiu para o nível ' + after.level}</span>`;
         Q.play('lvl');
         if (Q.myGlobal().level > gBefore) Q.toast(`Nível geral ${Q.myGlobal().level}: ${Q.globalTitle(Q.myGlobal().level)}`);
@@ -289,7 +304,7 @@
 
   function confetti(box) {
     if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const colors = ['#FFC61A', '#FFFFFF', M.t.color];
+    const colors = ['#FFC61A', '#FFFFFF', '#FF7A5C'];
     box.innerHTML = Array.from({ length: 70 }, () => `<i style="left:${Math.random() * 100}%;background:${Q.pick(colors)};animation-duration:${1.8 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s;transform:rotate(${Math.random() * 360}deg)"></i>`).join('');
   }
 
@@ -311,5 +326,5 @@
     if (M.phase === 'q' && M.choose && /^[1-4]$/.test(e.key) && !$('.quit-ask', M.inner)) M.choose(+e.key - 1);
   }
 
-  Q.match = { start, close, get active() { return !!M; } };
+  Q.match = { start, close, voltou, get active() { return !!M; } };
 })();

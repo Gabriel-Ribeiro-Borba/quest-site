@@ -98,12 +98,12 @@
   function openSide() {
     const sd = $('#side'); lastFocus = document.activeElement;
     sd.classList.add('open'); $('.scrim').classList.add('open'); $$('[data-open]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
-    document.body.style.overflow = 'hidden'; sd.querySelector('a, button').focus();
+    sd.querySelector('a, button').focus(); // a trava da rolagem é do CSS (html:has(.sidebar.open)) e some junto com o menu
   }
   function closeSide() {
-    const sd = $('#side'); if (!sd.classList.contains('open')) return;
+    const sd = $('#side'); if (!sd || !sd.classList.contains('open')) return;
     sd.classList.remove('open'); $('.scrim').classList.remove('open'); $$('[data-open]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
-    document.body.style.overflow = ''; if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+    if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
   }
   function trapFocus(e) {
     if (e.key !== 'Tab' || !$('#side').classList.contains('open')) return;
@@ -116,6 +116,7 @@
   const TITLES = { inicio: 'Início', topicos: 'Quests', mensagens: 'Mensagens', notificacoes: 'Avisos', ajustes: 'Ajustes', sugerir: 'Sugerir pergunta' };
   app.route = function () {
     if (!Q.S.me || !main) return;
+    feita = location.hash;
     const raw = (location.hash || '#/inicio').slice(1);
     const [path, qs] = raw.split('?'); const params = new URLSearchParams(qs || '');
     const [a, b] = path.split('/').filter(Boolean);
@@ -142,13 +143,32 @@
   let sideKey = '';
   function renderSideIfStale() { const m = Q.S.me; const k = Q.myTotalXp() + m.name + m.color + m.country; if (k !== sideKey) { sideKey = k; app.renderSide(); } }
 
-  let lastPath = '';
+  // Posição da rolagem de cada tela visitada: o botão Voltar devolve a pessoa ao mesmo ponto da lista.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const alturas = {}; let visita = Date.now(), atual = 0;
+  function marcaVisita() {
+    const k = history.state && history.state.quest;
+    if (k) { atual = k; return alturas[k] || 0; }
+    atual = ++visita; history.replaceState({ quest: atual }, ''); return 0;
+  }
+  // Entrada curta da tela nova; a classe sai logo depois, para não repetir quando só um pedaço muda.
+  let entraId = 0;
+  function entra() { const m = main; m.classList.add('entra'); clearTimeout(entraId); entraId = setTimeout(() => m.classList.remove('entra'), 420); }
+
+  let lastPath = '', feita = null;
   window.addEventListener('hashchange', () => {
     if (!Q.S.me || !main || !Q.account.loggedIn()) return;
+    // Voltar do navegador com algo aberto por cima: fecha a janela e o menu; na partida, pergunta antes de sair.
+    document.querySelectorAll('dialog[open]').forEach((d) => d.close());
+    closeSide();
+    if (Q.match.active) { if (!Q.match.voltou()) return; if (!Q.match.active) feita = null; }
+    if (location.hash === feita) return; // já desenhada por boot()
+    if (!Q.match.active) alturas[atual] = window.scrollY;
     const p = location.hash.split('?')[0];
     if (p === lastPath && p === '#/topicos') { if (/[?&]buscar/.test(location.hash)) $('#srch').focus(); return; } // a busca só atualiza a query
-    lastPath = p; app.route();
-    if (!Q.match.active) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
+    lastPath = p; app.route(); const y = marcaVisita();
+    if (!Q.match.active) entra();
+    window.scrollTo(0, y); if (!Q.match.active) main.focus({ preventScroll: true });
   });
 
   app.boot = function (to) {
@@ -160,7 +180,7 @@
     shell();
     if (to && location.hash !== to) { location.hash = to; return; }
     lastPath = location.hash.split('?')[0];
-    app.route();
+    app.route(); marcaVisita(); entra();
   };
 
   Q.app = app;

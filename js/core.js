@@ -255,16 +255,33 @@
     if (!(color in tons)) tons[color] = contraste(color) < 3 ? ' tom-claro' : '';
     return tons[color];
   }
-  const DOMINADA = 10; // nível em que a placa da quest fica dourada
-  // Placa do placar: um algarismo por casa, com os zeros da frente apagados. É a peça que mostra todo ponto e todo nível.
-  function placa(n, { casas = 2, cls = '', ler = '' } = {}) {
-    const s = String(n), falta = Math.max(0, casas - s.length);
-    return `<span class="placa ${cls}"><span class="sr-only">${ler}${s}</span>${('0'.repeat(falta) + s).split('').map((d, i) => `<i aria-hidden="true"${i < falta ? ' class="apagado"' : ''}>${d}</i>`).join('')}</span>`;
+  const DOMINADA = 10; // nível em que o escudo da quest fica dourado
+  const calm = () => document.documentElement.classList.contains('a11y-calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Escudo de nível: bronze até o 4, prata do 5 ao 9, ouro a partir do 10. É a peça que mostra todo nível.
+  function nivel(n, { cls = '', ler = 'Nível ' } = {}) {
+    const metal = n >= DOMINADA ? 'ouro' : n >= 5 ? 'prata' : 'bronze';
+    return `<span class="nivel ${metal} ${cls}"><svg viewBox="0 0 48 56" aria-hidden="true"><path class="n-base" d="M24 5 45 11V31C45 43 35 51 24 55 13 51 3 43 3 31V11Z"/><path class="n-face" d="M24 1 45 7V27C45 39 35 47 24 51 13 47 3 39 3 27V7Z"/><path class="n-luz" d="M24 1V51C13 47 3 39 3 27V7Z"/></svg><span class="sr-only">${ler}</span><b>${n}</b></span>`;
   }
-  // Uma quest em uma linha: ícone, nome, apoio e, se já foi jogada, a placa do nível.
+  // Placar pequeno das listas: o lado de quem venceu fica aceso na cor dele (você azul, rival vermelho).
+  function duelo(meu, dele) {
+    return `<span class="duelo"><b class="eu${meu > dele ? ' v' : ''}"><span class="sr-only">Você </span>${meu}</b><b class="ri${dele > meu ? ' v' : ''}"><span class="sr-only">Rival </span>${dele}</b></span>`;
+  }
+  // Conta os pontos até o valor final, em vez de trocar o número de uma vez.
+  function conta(el, de, ate, ms = 500) {
+    if (!el) return;
+    if (calm() || de === ate) { el.textContent = ate; return; }
+    const t0 = performance.now(), vez = el._vez = {};
+    const passo = (t) => {
+      if (el._vez !== vez || !el.isConnected) return;
+      const k = clamp((t - t0) / ms, 0, 1); el.textContent = Math.round(de + (ate - de) * (1 - (1 - k) ** 3));
+      if (k < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  }
+  // Uma quest em uma linha: ícone, nome, apoio e, se já foi jogada, o escudo do nível.
   function linha(t, { sub = '', prog = false } = {}) {
     const xp = myXp(t.id), l = levelInfo(xp), top = xp > 0 && l.level >= DOMINADA;
-    return `<a class="ql${top ? ' dominada' : ''}" href="#/t/${t.id}" title="${esc(t.full || t.name)}" style="--c:${t.color}">${badge(t)}<span class="ql-nome"><b>${esc(t.name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${prog ? `<i class="mini-xp" aria-hidden="true"><i style="width:${(l.pct * 100).toFixed(1)}%"></i></i>` : ''}</span>${xp || prog ? placa(l.level, { cls: top ? 'p ouro' : 'p', ler: 'Nível ' }) : ''}</a>`;
+    return `<a class="ql${top ? ' dominada' : ''}" href="#/t/${t.id}" title="${esc(t.full || t.name)}" style="--c:${t.color}">${badge(t)}<span class="ql-nome"><b>${esc(t.name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}${prog ? `<i class="mini-xp" aria-hidden="true"><i style="width:${(l.pct * 100).toFixed(1)}%"></i></i>` : ''}</span>${xp || prog ? nivel(l.level, { cls: 'p' }) : ''}</a>`;
   }
   function badge(t, size) { return `<span class="topic-badge${tom(t.color)}" style="--c:${t.color};${size ? `--sz:${size}px` : ''}">${icon(t.icon + '-fill')}</span>`; }
   function ago(ts) {
@@ -302,6 +319,6 @@
     get S() { return S; }, load, save, reset, isGuest, startGuest, endGuest,
     levelInfo, xpStep, gStep, titleFor, globalTitle, myXp, myTotalXp, myGlobal, botXp,
     buildQuestions, play,
-    icon, flag, avatar, badge, placa, linha, ago, fmt, tom, questionCount, toast, notify, unreadNotifs, unreadChats
+    icon, flag, avatar, badge, nivel, duelo, conta, calm, linha, ago, fmt, tom, questionCount, toast, notify, unreadNotifs, unreadChats
   };
 })();

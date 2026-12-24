@@ -1,11 +1,10 @@
 /* Quest — telas (exceto a partida): vitrine, início, tópico, perfil, mensagens, notificações, ajustes. */
 (function () {
   'use strict';
-  const { D, $, $$, esc, icon, flag, avatar, badge, placa, linha, ago, fmt, topicById, playerById, person, countryName } = Q;
+  const { D, $, $$, esc, icon, flag, avatar, badge, nivel, duelo, calm, linha, ago, fmt, topicById, playerById, person, countryName } = Q;
   const S = () => Q.S;
 
   // ---------- Helpers de dados ----------
-  const calm = () => document.documentElement.classList.contains('a11y-calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Faixa que rola para o lado sem barra do navegador: setas nas pontas, só quando há mais para aquele lado.
   function faixa(html) {
     const seta = (lado, n) => `<button type="button" class="seta ${lado}" data-seta="${n}" tabindex="-1" aria-hidden="true">${icon('caret-right')}</button>`;
@@ -30,13 +29,13 @@
   function questOfDay() { const d = new Date(); return Q.pick(D.TOPICS, Q.rng(`dia:${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`)); }
   // ---------- Partidas jogadas ----------
   const RES = { win: 'Vitória', lose: 'Derrota', draw: 'Empate' };
-  // Cada partida é uma linha da tabela: a cor da quest fica no ícone, e a placa acesa é a de quem venceu.
+  // Cada partida é uma linha da tabela: a cor da quest fica no ícone, e o lado aceso do placar é o de quem venceu.
   function partidas(list, vazio) {
     if (!list.length) return `<p class="vazio">${vazio}</p>`;
     return `<ul class="partidas">${list.map((h) => { const t = topicById[h.topic], p = playerById[h.opp]; if (!t || !p) return '';
       return `<li><a class="partida" href="#/t/${t.id}">${badge(t)}
         <span class="partida-nome"><b>${esc(t.name)}</b><small>${RES[h.res]} contra ${esc(p.name.split(' ')[0])}</small><small>${ago(h.ts)}</small></span>
-        <span class="placar">${placa(h.my, { casas: 3, cls: h.my > h.their ? 'p acesa' : 'p', ler: 'Você ' })}${placa(h.their, { casas: 3, cls: h.their > h.my ? 'p acesa' : 'p', ler: 'Rival ' })}</span></a></li>`; }).join('')}</ul>`;
+        ${duelo(h.my, h.their)}</a></li>`; }).join('')}</ul>`;
   }
   function isFollowing(pid) { return S().followsPlayers.includes(pid); }
   function toggleFollow(pid) {
@@ -50,6 +49,9 @@
     if (i >= 0) s.followsTopics.splice(i, 1); else s.followsTopics.push(tid);
     Q.save();
   }
+
+  // Troca só o botão, sem redesenhar a tela.
+  function pintaSeguir(b, on) { b.classList.toggle('on', on && b.classList.contains('follow')); b.setAttribute('aria-pressed', String(on)); b.innerHTML = on ? icon('check') + 'Seguindo' : 'Seguir'; }
 
   // ---------- Desafiar: escolha de tópico ----------
   function challengeDialog(pid) {
@@ -107,9 +109,9 @@
     root.innerHTML = `<div class="entrada">
       <section class="entrada-jogo"><span class="logo"><span class="logo-mark" aria-hidden="true"></span>Quest</span>
         <h1><span class="sr-only">Sete perguntas. Dez segundos cada. A última vale o dobro.</span>
-          <span class="regra" aria-hidden="true"><span class="placa"><i class="apagado">0</i><i>7</i></span>perguntas</span>
-          <span class="regra" aria-hidden="true"><span class="placa"><i>1</i><i>0</i></span>segundos cada</span>
-          <span class="regra" aria-hidden="true"><span class="placa acesa"><i>×</i><i>2</i></span>na última</span></h1>
+          <span class="regra" aria-hidden="true"><b class="num">7</b>perguntas</span>
+          <span class="regra" aria-hidden="true"><b class="num">10</b>segundos cada</span>
+          <span class="regra" aria-hidden="true"><b class="num">×2</b>na última</span></h1>
         <p class="entrada-frase">Jogue, aprenda e evolua a cada pergunta.</p>
         <button type="button" class="btn zap xl" data-guest>Jogar sem conta</button>
       </section>
@@ -405,7 +407,7 @@
         <span class="stage-art" aria-hidden="true">${icon(t.icon + '-fill')}</span>
         <p class="stage-kicker">${esc(kicker)}</p>
         <h2${/\S{10,}/.test(t.name) ? ' class="longo"' : ''}><a href="#/t/${t.id}">${esc(t.name)}</a></h2>
-        ${lvl ? `<div class="stage-nivel">${placa(lvl.level, { ler: 'Nível ' })}<div><b>${esc(sub)}</b>${xpBar(lvl)}</div></div>` : `<p class="stage-sub">${esc(sub)}</p>`}
+        ${lvl ? `<div class="stage-nivel">${nivel(lvl.level)}<div><b>${esc(sub)}</b>${xpBar(lvl)}</div></div>` : `<p class="stage-sub">${esc(sub)}</p>`}
         <button type="button" class="btn zap xl" data-quick="${t.id}">Jogar</button>
       </section>`;
   }
@@ -531,7 +533,7 @@
       const j = e.target.closest('[data-jump]');
       if (j) { e.preventDefault(); const sc = vit.querySelector('#cat-' + j.dataset.jump); if (sc) sc.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); }
     });
-    input.addEventListener('input', () => { draw(); history.replaceState(null, '', '#/topicos' + (input.value ? '?q=' + encodeURIComponent(input.value) : '')); });
+    input.addEventListener('input', () => { draw(); history.replaceState(history.state, '', '#/topicos' + (input.value ? '?q=' + encodeURIComponent(input.value) : '')); });
     $('form', root).addEventListener('submit', (e) => e.preventDefault());
     draw();
     if (params.has('buscar')) setTimeout(() => input.focus(), 0);
@@ -562,7 +564,7 @@
         <span class="stage-art" aria-hidden="true">${icon(t.icon + '-fill')}</span>
         <p class="stage-kicker">${esc(D.CATEGORIES.find((c) => c.id === t.cat).name)}</p><h1${/\S{10,}/.test(t.full || t.name) ? ' class="longo"' : ''}>${esc(t.full || t.name)}</h1>
         <p class="stats"><span>${nq ? `${fmt(nq)} perguntas` : 'Perguntas geradas na hora'}</span>${ts.best ? `<span>Seu recorde: ${ts.best} pontos</span>` : ''}${ts.played ? `<span>${ts.wins} ${ts.wins === 1 ? 'vitória' : 'vitórias'} em ${ts.played} ${ts.played === 1 ? 'partida' : 'partidas'}</span>` : '<span>Você ainda não jogou</span>'}</p>
-        <div class="stage-nivel" aria-label="Seu progresso">${placa(L.level, { ler: 'Seu nível: ' })}<div><b>${esc(Q.titleFor(tid, L.level))}</b>${xpBar(L)}</div></div>
+        <div class="stage-nivel" aria-label="Seu progresso">${nivel(L.level, { ler: 'Seu nível: ' })}<div><b>${esc(Q.titleFor(tid, L.level))}</b>${xpBar(L)}</div></div>
         <div class="actions"><button class="btn zap xl" data-play>Jogar</button>
           <button class="btn follow ${following ? 'on' : ''}" data-follow aria-pressed="${following}">${following ? icon('check') + 'Seguindo' : 'Seguir'}</button></div>
       </header>
@@ -573,7 +575,7 @@
         <section><div class="section-head"><h2 class="h-section">Suas partidas</h2></div>${partidas(s.history.filter((h) => h.topic === tid).slice(0, 8), 'Sua primeira partida nesta quest aparece aqui.')}</section>
       </div>`;
     $('[data-play]', root).addEventListener('click', () => Q.match.start(tid));
-    $('[data-follow]', root).addEventListener('click', () => { toggleTopic(tid); screens.topic(root, params, tid); });
+    $('[data-follow]', root).addEventListener('click', (e) => { toggleTopic(tid); pintaSeguir(e.currentTarget, s.followsTopics.includes(tid)); });
     $$('[data-tab]', root).forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; $$('[data-tab]', root).forEach((x) => x.setAttribute('aria-selected', String(x === b))); $('#rank', root).innerHTML = rankingRows(tid, tab); }));
   };
 
@@ -613,7 +615,7 @@
         ${avatar(id)}<div class="pcard-id"><h1>${esc(p.name)}</h1>
           <p>${flag(p.country)} ${esc(countryName(p.country))}${mine ? `, ID ${esc(Q.account.fmtCode(Q.playerCode(id)))}` : ''}</p>
           ${p.bio ? `<p>${esc(p.bio)}</p>` : mine ? '<p><a href="#/ajustes">Adicione uma bio</a></p>' : ''}</div>
-        <div class="pcard-lvl">${placa(mine ? G.level : best, { cls: 'g', ler: 'Nível ' })}<p><b>${mine ? esc(Q.globalTitle(G.level)) : 'Melhor nível'}</b></p>${mine ? xpBar(G) : ''}</div>
+        <div class="pcard-lvl">${nivel(mine ? G.level : best, { cls: 'g' })}<p><b>${mine ? esc(Q.globalTitle(G.level)) : 'Melhor nível'}</b></p>${mine ? xpBar(G) : ''}</div>
         <div class="pcard-acts">${mine ? `<a class="btn ghost" href="#/ajustes">Editar perfil</a><span class="muted">Você segue ${n} ${n === 1 ? 'rival' : 'rivais'}</span>` :
           `<button class="btn zap" data-challenge>Desafiar</button>
            <button class="btn ghost" data-follow aria-pressed="${isFollowing(id)}">${isFollowing(id) ? icon('check') + 'Seguindo' : 'Seguir'}</button>
@@ -624,12 +626,12 @@
         <section><div class="section-head"><h2 class="h-section">${mine ? 'Últimas partidas' : `Suas partidas contra ${nome}`}</h2></div>
           ${partidas(jogos, mine ? 'Suas partidas aparecem aqui.' : `Desafie ${nome} e o placar aparece aqui.`)}</section>
         <section><div class="section-head"><h2 class="h-section">${mine ? 'Melhores quests' : 'Onde é mais forte'}</h2></div>
-          <div class="ql-lista">${tops.slice(0, 6).map(({ t, xp }) => { const L = Q.levelInfo(xp).level; return `<a class="ql" href="#/t/${t.id}">${badge(t)}<span class="ql-nome"><b>${esc(t.name)}</b><small>${esc(Q.titleFor(t.id, L))}</small></span>${placa(L, { cls: 'p', ler: 'Nível ' })}</a>`; }).join('') || '<p class="vazio">As quests em que você tem mais nível ficam aqui.</p>'}</div>
+          <div class="ql-lista">${tops.slice(0, 6).map(({ t, xp }) => { const L = Q.levelInfo(xp).level; return `<a class="ql" href="#/t/${t.id}">${badge(t)}<span class="ql-nome"><b>${esc(t.name)}</b><small>${esc(Q.titleFor(t.id, L))}</small></span>${nivel(L, { cls: 'p' })}</a>`; }).join('') || '<p class="vazio">As quests em que você tem mais nível ficam aqui.</p>'}</div>
         </section>
       </div>
       ${mine ? medals(st, best) : ''}`;
     if (!mine) {
-      $('[data-follow]', root).addEventListener('click', () => { toggleFollow(id); screens.profile(root, params, id); });
+      $('[data-follow]', root).addEventListener('click', (e) => { toggleFollow(id); pintaSeguir(e.currentTarget, isFollowing(id)); });
       $('[data-challenge]', root).addEventListener('click', () => challengeDialog(id));
     }
   };

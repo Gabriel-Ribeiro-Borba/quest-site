@@ -25,7 +25,6 @@ html[data-theme="dark"] .match:not(.fim) :focus-visible { outline-color: var(--o
 html[data-theme="dark"] .ans { --borda: #8B8F98; --ink-2: #41454E; }
 html[data-theme="dark"] .err { color: #FF9A9E; }
 html[data-theme="dark"] .revisao b .ico { color: #5CC78F; }
-html[data-theme="dark"] .placa { box-shadow: 0 0 0 1px #2E323B; }
 html[data-theme="dark"] .lang-item.on small { color: #41454E; }
 html[data-theme="dark"] .flag { box-shadow: 0 0 0 1px rgb(255 255 255 / .16); }
 
@@ -34,7 +33,6 @@ html.a11y-contrast { --ink: #000; --ink-2: #14161B; --ink-3: #2B2E36; --line: #6
 html.a11y-contrast[data-theme="dark"] { --ink: #FFF; --ink-2: #F1F2F4; --ink-3: #E0E2E7; --line: #8A909D; --borda: #F1F2F4; --bg: #000; --surface: #000; --surface-2: #1A1D23; }
 html.a11y-contrast .stage-art { display: none; }
 html.a11y-contrast .ans.dim { opacity: .75; }
-html.a11y-contrast .placa .apagado { color: #8A909D; }
 
 /* ---------- Fonte para dislexia e espaço no texto ---------------------- */
 html.a11y-dys { --f-body: 'OpenDyslexic', 'Archivo', 'Segoe UI', sans-serif; }
@@ -46,12 +44,12 @@ html.a11y-space p { margin-bottom: .2em; }
 
 /* ---------- Daltonismo ------------------------------------------------- */
 /* Vermelho e verde (protanopia e deuteranopia): azul para certo, laranja para errado. */
-html[data-cvd="rg"] { --ok: #0072B2; --ok-deep: #004F7C; --bad: #B85000; --bad-deep: #933F00; }
+html[data-cvd="rg"] { --ok: #0072B2; --ok-deep: #004F7C; --bad: #B85000; --bad-deep: #933F00; --ri: #A84800; --ri-deep: #6B2E00; }
 /* Azul e amarelo (tritanopia): verde-azulado e magenta; o tempo acabando fica vermelho. */
-html[data-cvd="by"] { --ok: #00796B; --ok-deep: #004D44; --bad: #C2185B; --bad-deep: #87103F; }
-html[data-cvd="by"] :is(.timebar.low i) { background: #FF7A72; }
+html[data-cvd="by"] { --ok: #00796B; --ok-deep: #004D44; --bad: #C2185B; --bad-deep: #87103F; --ri: #C2185B; --ri-deep: #7A0F39; }
+html[data-cvd="by"] .timebar.low i { background: #FF7A72; }
 /* Tons de cinza: tudo sem cor; certo e errado se separam pelo ícone e pelo padrão. */
-html[data-cvd="mono"] { filter: grayscale(1); --ok: #1E6B40; --ok-deep: #0F3F25; --bad: #5C5962; --bad-deep: #3A3840; }
+html[data-cvd="mono"] { filter: grayscale(1); --ok: #1E6B40; --ok-deep: #0F3F25; --bad: #5C5962; --bad-deep: #3A3840; --eu: #2B2D33; --eu-deep: #000; --ri: #6A6D75; --ri-deep: #3A3C42; }
 /* Em todos os modos, a resposta errada ganha listras: não depende só da cor. */
 html[data-cvd] .ans.wrong { background-image: repeating-linear-gradient(-45deg, rgb(0 0 0 / .1) 0 7px, transparent 7px 15px); }
 html[data-cvd] .ans.right { outline: 3px solid var(--paper); outline-offset: -7px; }
