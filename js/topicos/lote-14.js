@@ -36,7 +36,7 @@ QTOPICOS([
     ['Quem criou a primeira vacina, contra a varíola?', 'Edward Jenner', 'Louis Pasteur', 'Oswaldo Cruz', 'Jonas Salk'],
     ['Qual cientista brasileiro combateu a febre amarela no Rio no início do século XX?', 'Oswaldo Cruz', 'Carlos Chagas', 'Vital Brazil', 'Adolfo Lutz'],
     ['Qual cientista brasileiro descobriu a doença de Chagas?', 'Carlos Chagas', 'Oswaldo Cruz', 'César Lattes', 'Emílio Ribas'],
-    ['Quem é considerado o pai da genética, com experimentos com ervilhas?', 'Gregor Mendel', 'Darwin', 'Watson', 'Morgan'],
+    ['Quem é considerado o pai da genética, com experimentos com ervilhas?', 'Gregor Mendel', 'Charles Darwin', 'James Watson', 'Thomas Morgan'],
     ['Qual inventor sérvio-americano trabalhou com corrente alternada?', 'Nikola Tesla', 'Thomas Edison', 'Westinghouse', 'Marconi'],
     ['Qual físico britânico, em cadeira de rodas, estudou buracos negros?', 'Stephen Hawking', 'Roger Penrose', 'Paul Dirac', 'Peter Higgs'],
     ['Qual cientista fez a foto 51, essencial para descobrir a estrutura do DNA?', 'Rosalind Franklin', 'Marie Curie', 'Barbara McClintock', 'Dorothy Hodgkin'],

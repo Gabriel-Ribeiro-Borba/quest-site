@@ -10,7 +10,7 @@ QMAIS('michaeljackson', [
   ['Sobre qual animal é a música "Ben"?', 'Um rato', 'Um cachorro', 'Um cavalo', 'Um gato'],
   ['Em que ano foi lançado o álbum "Thriller"?', '1982', '1979', '1987', '1991'],
   ['Em qual música Michael fez o moonwalk na TV pela primeira vez, em 1983?', 'Billie Jean', 'Beat It', 'Bad', 'Thriller'],
-  ['O que acontece com o chão no clipe de "Billie Jean"?', 'Acende quando ele pisa', 'Vira água', 'Quebra', 'Some'],
+  ['O que acontece com o chão no clipe de "Billie Jean"?', 'Acende', 'Vira água', 'Quebra', 'Some'],
   ['Em que Michael se transforma no clipe de "Thriller"?', 'Lobisomem e zumbi', 'Vampiro e múmia', 'Robô e pantera', 'Fantasma e corvo'],
   ['Quem dirigiu o clipe de "Thriller"?', 'John Landis', 'Steven Spielberg', 'Martin Scorsese', 'Tim Burton'],
   ['Quem faz a voz sombria em "Thriller"?', 'Vincent Price', 'Christopher Lee', 'Bela Lugosi', 'Orson Welles'],
@@ -27,15 +27,15 @@ QMAIS('michaeljackson', [
   ['O que homenageia Michael na comunidade Santa Marta?', 'Uma estátua', 'Um estádio', 'Um museu de cera', 'Uma escola'],
   ['Qual chapéu Michael usava em "Billie Jean"?', 'Fedora preto', 'Boné vermelho', 'Cartola', 'Sombreiro'],
   ['Como Michael fica no palco no golpe de "Smooth Criminal"?', 'Inclinado para a frente', 'De cabeça para baixo', 'Deitado', 'Suspenso por cordas'],
-  ['Como era feita a inclinação de "Smooth Criminal" ao vivo?', 'Sapatos que prendiam no chão', 'Cabos invisíveis', 'Um ímã na calça', 'Um dublê'],
+  ['Como era feita a inclinação de "Smooth Criminal" ao vivo?', 'Sapatos presos no chão', 'Cabos invisíveis', 'Um ímã nas calças', 'Um dublê treinado'],
   ['Qual chimpanzé era o bicho de estimação de Michael?', 'Bubbles', 'Coco', 'Chita', 'George'],
   ['De onde vem o nome do rancho Neverland?', 'Da história de Peter Pan', 'De Alice no País das Maravilhas', 'De O Mágico de Oz', 'De Pinóquio'],
   ['Com a filha de qual cantor Michael se casou em 1994?', 'Elvis Presley', 'Frank Sinatra', 'Marvin Gaye', 'Ray Charles'],
-  ['Como se chamam os três filhos de Michael?', 'Prince, Paris e Bigi (Blanket)', 'Tito, Jackie e Marlon', 'Michael, Janet e Joe', 'Paul, Ringo e George'],
+  ['Como se chamam os três filhos de Michael?', 'Prince, Paris e Bigi', 'Tito, Jackie e Marlon', 'Michael, Janet e Joe', 'Paul, Ringo e George'],
   ['Com qual Beatle Michael gravou "Say Say Say"?', 'Paul McCartney', 'John Lennon', 'George Harrison', 'Ringo Starr'],
-  ['O que Michael comprou em 1985 que chateou Paul McCartney?', 'Direitos das músicas dos Beatles', 'O estúdio Abbey Road', 'O submarino amarelo', 'A casa de Lennon'],
+  ['O que Michael comprou em 1985 que chateou Paul McCartney?', 'Músicas dos Beatles', 'O estúdio Abbey Road', 'O submarino amarelo', 'A casa de Lennon'],
   ['Como se chamaria a série de shows de 2009 em Londres?', 'This Is It', 'HIStory', 'Dangerous', 'One More Time'],
-  ['De que Michael morreu?', 'Intoxicação por anestésico', 'Acidente de carro', 'Infarto no palco', 'Câncer'],
+  ['De que Michael morreu?', 'Intoxicação por anestésico', 'Acidente de carro', 'Infarto durante um show', 'Câncer'],
   ['Qual doença de pele Michael dizia ter?', 'Vitiligo', 'Psoríase', 'Rosácea', 'Dermatite'],
   ['Qual comercial causou queimaduras em Michael em 1984?', 'Da Pepsi', 'Da Coca-Cola', 'Da Nike', 'Do McDonald\'s'],
   ['Qual evento esportivo mudou depois do show de Michael no intervalo em 1993?', 'Super Bowl', 'Copa do Mundo', 'NBA Finals', 'Olimpíadas'],
@@ -46,7 +46,7 @@ QMAIS('michaeljackson', [
 
 // Escritas em 22/12/2026.
 QMAIS('michaeljackson', [
-  ['Qual foi o primeiro álbum solo adulto de Michael com Quincy Jones?', 'Off the Wall', 'Thriller', 'Bad', 'Ben'],
+  ['Qual foi o primeiro álbum solo adulto de Michael com Quincy Jones?', 'Off the Wall', 'Thriller', 'Got to Be There', 'Ben'],
   ['Em que ano saiu "Off the Wall"?', '1979', '1982', '1975', '1987'],
   ['Em que ano saiu "Bad"?', '1987', '1982', '1991', '1995'],
   ['Em que ano saiu "Dangerous"?', '1991', '1987', '1995', '2001'],
@@ -59,7 +59,7 @@ QMAIS('michaeljackson', [
   ['Qual música fala em mudar começando pelo homem do espelho?', 'Man in the Mirror', 'Human Nature', 'Bad', 'You Are Not Alone'],
   ['Qual música do disco "Thriller" fala da natureza humana?', 'Human Nature', 'Baby Be Mine', 'The Lady in My Life', 'P.Y.T.'],
   ['Qual dueto com Paul McCartney está em "Thriller"?', 'The Girl Is Mine', 'Say Say Say', 'The Man', 'Ebony and Ivory'],
-  ['Sobre o que é "Billie Jean"?', 'Uma moça que diz que ele é pai do filho dela', 'Uma dançarina do Brasil', 'Uma professora', 'Uma cantora rival'],
+  ['Sobre o que é "Billie Jean"?', 'Uma moça que diz ter um filho dele', 'Uma dançarina do Brasil', 'Uma professora da escola dele', 'Uma cantora rival'],
   ['O que "Beat It" pede para evitar?', 'Brigas', 'Drogas', 'Dinheiro', 'Pressa'],
   ['Em qual clipe dois grupos rivais dançam em um galpão?', 'Beat It', 'Bad', 'Smooth Criminal', 'Jam'],
   ['Onde se passa o clipe de "Bad"?', 'No metrô', 'No deserto', 'Em um navio', 'Em um castelo'],
@@ -67,17 +67,17 @@ QMAIS('michaeljackson', [
   ['Qual ator faz o faraó em "Remember the Time"?', 'Eddie Murphy', 'Will Smith', 'Denzel Washington', 'Chris Rock'],
   ['Qual supermodelo aparece em "In the Closet"?', 'Naomi Campbell', 'Cindy Crawford', 'Iman', 'Claudia Schiffer'],
   ['Qual filme de 1988 traz "Smooth Criminal"?', 'Moonwalker', 'O Mágico Inesquecível', 'Ghosts', 'Captain EO'],
-  ['Em qual musical Michael foi o Espantalho em 1978?', 'O Mágico Inesquecível (The Wiz)', 'Grease', 'Hair', 'Cabaret'],
+  ['Em qual musical Michael foi o Espantalho em 1978?', 'The Wiz', 'Grease', 'Hair', 'Cabaret'],
   ['Quem era a Dorothy em "The Wiz"?', 'Diana Ross', 'Whitney Houston', 'Janet Jackson', 'Aretha Franklin'],
   ['Qual atração da Disney Michael estrelou em 3D?', 'Captain EO', 'Space Mountain', 'Star Tours', 'Muppets 3D'],
   ['Qual videogame da Sega teve Michael como herói?', 'Moonwalker', 'Space Channel 5 Solo', 'Golden Axe', 'Streets of Rage'],
   ['Em qual programa Michael fez o moonwalk em 1983?', 'Motown 25', 'Soul Train', 'American Bandstand', 'Saturday Night Live'],
   ['Qual cor era a jaqueta de "Thriller"?', 'Vermelha', 'Preta', 'Dourada', 'Branca'],
-  ['De que material parecia a jaqueta de "Beat It"?', 'Couro vermelho com zíperes', 'Jeans azul', 'Veludo verde', 'Seda branca'],
-  ['Que cor de meias Michael usava com sapatos pretos?', 'Brancas brilhantes', 'Pretas', 'Vermelhas', 'Azuis'],
+  ['De que material parecia a jaqueta de "Beat It"?', 'Couro vermelho com zíperes', 'Jeans azul', 'Veludo verde com botões', 'Seda branca'],
+  ['Que cor de meias Michael usava com sapatos pretos?', 'Brancas brilhantes', 'Pretas com listras', 'Vermelhas', 'Azuis'],
   ['Por que Michael usava um esparadrapo nos dedos?', 'Para destacar os movimentos', 'Por ferimento', 'Por contrato', 'Para segurar o microfone'],
   ['Qual apresentadora fez a grande entrevista de 1993 em Neverland?', 'Oprah Winfrey', 'Barbara Walters', 'Ellen', 'Diane Sawyer'],
-  ['Quais atrações havia em Neverland?', 'Parque de diversões e zoológico', 'Só uma biblioteca', 'Uma pista de esqui', 'Um estádio'],
+  ['Quais atrações havia em Neverland?', 'Parque de diversões e zoológico', 'Só uma biblioteca', 'Uma pista de esqui', 'Um estádio de futebol coberto'],
   ['Qual atriz de "Cleópatra" era grande amiga de Michael?', 'Elizabeth Taylor', 'Sophia Loren', 'Audrey Hepburn', 'Marilyn Monroe'],
   ['Quem foi a mãe dos dois primeiros filhos de Michael?', 'Debbie Rowe', 'Lisa Marie Presley', 'Brooke Shields', 'Tatum O\'Neal'],
   ['Como se chamava o pai e empresário rígido dos Jackson?', 'Joe', 'Jackie', 'Jermaine', 'Berry'],
@@ -88,12 +88,12 @@ QMAIS('michaeljackson', [
   ['Em que cidade foi o velório público de Michael em 2009?', 'Los Angeles', 'Nova York', 'Gary', 'Las Vegas'],
   ['Quem emocionou o velório ao falar do pai?', 'Paris', 'Prince', 'Janet', 'Blanket'],
   ['Qual médico foi condenado pela morte de Michael?', 'Conrad Murray', 'Arnold Klein', 'Deepak Chopra', 'Steven Hoefflin'],
-  ['Qual espetáculo do Cirque du Soleil homenageia Michael em Las Vegas?', 'Michael Jackson ONE', 'Love', 'Alegría', 'O'],
+  ['Qual espetáculo do Cirque du Soleil homenageia Michael em Las Vegas?', 'Michael Jackson ONE', 'Beatles LOVE', 'Alegría', 'O'],
   ['Quantos anos Michael tinha ao morrer?', '50', '45', '60', '39'],
-  ['Qual prêmio de "artista do século" Michael recebeu?', 'American Music Award', 'Oscar', 'Emmy', 'Pulitzer']
+  ['Qual prêmio de "artista do século" Michael recebeu?', 'American Music Award', 'Oscar', 'Emmy', 'Globo de Ouro']
 ]);
 
 // Escritas em 22/12/2026.
 QMAIS('michaeljackson', [
-  ['Qual passo famoso Michael fazia girando e parando na ponta dos pés?', 'O giro com pose na ponta', 'O salto mortal', 'O espacate', 'A pirueta no ar']
+  ['Qual passo famoso Michael fazia girando e parando na ponta dos pés?', 'O giro', 'O salto mortal', 'O espacate', 'A pirueta no ar']
 ]);

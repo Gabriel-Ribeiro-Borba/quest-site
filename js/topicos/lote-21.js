@@ -8,7 +8,7 @@ QTOPICOS([
     ['Qual rapper paulistano, assassinado em 2003, gravou "Um Bom Lugar"?', 'Sabotage', 'Dexter', 'Thaíde', 'MV Bill'],
     ['Qual rapper carioca gravou "Soldado do Morro"?', 'MV Bill', 'Marcelo D2', 'BK', 'Filipe Ret'],
     ['Qual rapper fundou o Planet Hemp e misturou rap com samba?', 'Marcelo D2', 'Gabriel o Pensador', 'BNegão', 'Black Alien'],
-    ['Qual rapper gravou "Até Quando?" e "Cachimbo da Paz"?', 'Gabriel o Pensador', 'Marcelo D2', 'Xis', 'Thaíde'],
+    ['Qual rapper gravou "Até Quando?" e "Cachimbo da Paz"?', 'Gabriel o Pensador', 'Marcelo D2', 'Marcelo Falcão', 'Thaíde'],
     ['Como se chamam as disputas de rima improvisada na rua?', 'Batalhas de rima', 'Slams de poesia', 'Rodas de samba', 'Duelos de DJ'],
     ['Qual coletivo carioca lançou os "Poesia Acústica"?', 'Pineapple StormTv', 'Brasil Grime Show', 'Mainstreet', 'Recayd Mob'],
     ['Qual rapper de Fortaleza gravou o disco "Roteiro pra Aïnouz"?', 'Don L', 'Matuê', 'Djonga', 'BK'],

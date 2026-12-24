@@ -11,7 +11,7 @@ QTOPICOS([
     ['Qual é o lugar habitado mais frio do mundo, na Rússia?', 'Oymyakon', 'Sibéria Central', 'Murmansk', 'Yakutsk'],
     ['Qual nadador tem o recorde de medalhas olímpicas de ouro?', 'Michael Phelps', 'Mark Spitz', 'Ian Thorpe', 'Caeleb Dressel'],
     ['Qual é a pessoa mais velha com idade comprovada, que viveu 122 anos?', 'Jeanne Calment', 'Kane Tanaka', 'Sarah Knauss', 'Maria Branyas'],
-    ['Qual é o maior estádio de futebol do mundo em capacidade?', 'Estádio Rungrado 1º de Maio', 'Maracanã', 'Camp Nou', 'Wembley'],
+    ['Qual é o maior estádio de futebol do mundo em capacidade?', 'Estádio Rungrado 1º de Maio', 'Estádio do Maracanã', 'Camp Nou', 'Estádio de Wembley'],
     ['Qual filme foi a maior bilheteria da história?', 'Avatar', 'Vingadores: Ultimato', 'Titanic', 'Star Wars: O Despertar da Força']
   ] },
   { id: 'memes', name: 'Memes e Internet', cat: 'gerais', color: '#3A8CE0', icon: 'smiley', titles: ['Lurker', 'Compartilhador', 'Meme Lord', 'Viral', 'Influencer', 'Lenda da Internet'], q: [
@@ -21,22 +21,22 @@ QTOPICOS([
     ['Qual sapo verde virou meme na internet?', 'Pepe', 'Caco', 'Kermit Jr.', 'Freddy'],
     ['Qual gato mal-humorado virou meme famoso?', 'Grumpy Cat', 'Nyan Cat', 'Garfield', 'Keyboard Cat'],
     ['Qual gato de biscoito voa deixando um arco-íris?', 'Nyan Cat', 'Grumpy Cat', 'Pusheen', 'Hello Kitty'],
-    ['O que é "rickroll"?', 'Enganar alguém com o clipe "Never Gonna Give You Up"', 'Um passo de dança', 'Um vírus', 'Um jogo'],
+    ['O que é "rickroll"?', 'Enganar alguém com um clipe', 'Um passo de dança', 'Um vírus', 'Um jogo'],
     ['Qual desafio de 2014 jogava balde de gelo para uma causa?', 'Ice Bucket Challenge', 'Mannequin Challenge', 'Harlem Shake', 'Planking'],
-    ['Qual desafio de 2016 deixava todos parados como estátuas?', 'Mannequin Challenge', 'Ice Bucket', 'Kiki Challenge', 'Planking'],
+    ['Qual desafio de 2016 deixava todos parados como estátuas?', 'Mannequin Challenge', 'Ice Bucket Challenge', 'Kiki Challenge', 'Planking'],
     ['Qual palavra em inglês define quem fica só olhando o fórum sem postar?', 'Lurker', 'Troll', 'Hater', 'Noob'],
     ['Qual expressão significa "sem graça" ou "constrangedor" na internet?', 'Cringe', 'Based', 'Hype', 'Flex'],
-    ['O que é um "GIF"?', 'Uma imagem animada curta', 'Um tipo de vírus', 'Um jogo online', 'Uma rede social']
+    ['O que é um "GIF"?', 'Uma imagem animada curta', 'Um tipo de vírus antigo', 'Um jogo online', 'Uma rede social']
   ] },
   { id: 'emojis', name: 'Emojis', cat: 'gerais', color: '#E0C21E', icon: 'smiley', titles: ['Usuário', 'Teclador', 'Expressivo', 'Emoji Master', 'Tradutor de Emoji', 'Rei do 😂'], q: [
     ['De qual país vieram os emojis?', 'Japão', 'Estados Unidos', 'Coreia do Sul', 'China'],
     ['O que significa "e" + "moji" em japonês?', 'Imagem + letra', 'Emoção + ícone', 'Rosto + sorriso', 'Mensagem + rápida'],
     ['Qual emoji foi eleito "palavra do ano" pelo dicionário Oxford em 2015?', 'Chorando de rir 😂', 'Coração ❤️', 'Joinha 👍', 'Fogo 🔥'],
     ['Em que dia se comemora o Dia Mundial do Emoji?', '17 de julho', '1º de abril', '14 de fevereiro', '25 de dezembro'],
-    ['Por que o dia do emoji é 17 de julho?', 'É a data que aparece no emoji de calendário 📅', 'É o aniversário do criador', 'É o dia da internet', 'Foi sorteado'],
-    ['Qual organização aprova novos emojis?', 'Consórcio Unicode', 'Apple', 'Google', 'ONU'],
+    ['Por que o dia do emoji é 17 de julho?', 'É a data do emoji 📅', 'É o dia do criador', 'É o dia da internet', 'Foi sorteado'],
+    ['Qual organização aprova novos emojis?', 'Consórcio Unicode', 'Apple', 'Google LLC', 'ONU'],
     ['Antes dos emojis, como se fazia um sorriso com teclado?', ':-)', '<3', 'xD', '^^'],
-    ['O que costuma significar o emoji 🙏 no Brasil?', 'Por favor ou obrigado', 'Bater palmas', 'Dar oi', 'Desculpa'],
+    ['O que costuma significar o emoji 🙏 no Brasil?', 'Por favor', 'Bater palmas', 'Dar oi', 'Até logo'],
     ['Qual é o significado de "<3" no texto?', 'Coração', 'Menor que três', 'Raiva', 'Sono'],
     ['Qual emoji representa "fogo" ou algo incrível?', '🔥', '💧', '🌈', '❄️'],
     ['Qual emoji de caveira os jovens usam para dizer "morri de rir"?', '💀', '👻', '🤡', '😱'],
@@ -66,7 +66,7 @@ QTOPICOS([
     ['O que é, o que é: anda com os pés na cabeça?', 'O piolho', 'O chapéu', 'O sapato', 'A meia'],
     ['Qual é o próximo número: 2, 4, 8, 16, ...?', '32', '24', '20', '18'],
     ['Qual é o próximo número: 1, 4, 9, 16, ...?', '25', '20', '24', '32'],
-    ['Que charada a Esfinge fez a Édipo?', 'Que ser anda de quatro, de dois e de três patas', 'Qual é o maior animal', 'Quem nasceu primeiro', 'O que cai e não se machuca'],
+    ['Que charada a Esfinge fez a Édipo?', 'Quem anda de quatro, dois e três pés', 'Qual é o maior animal do mundo', 'Quem nasceu primeiro no Olimpo', 'O que cai e não se machuca'],
     ['O que é, o que é: cai em pé e corre deitado?', 'A chuva', 'O rio', 'A bola', 'O vento'],
     ['O que é, o que é: tem cidades mas não tem casas, tem rios mas não tem água?', 'O mapa', 'O globo de neve', 'O livro', 'A TV']
   ] },

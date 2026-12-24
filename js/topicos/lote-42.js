@@ -6,7 +6,7 @@ QTOPICOS([
     ['De qual cidade inglesa o Titanic partiu?', 'Southampton', 'Liverpool', 'Londres', 'Belfast'],
     ['Para qual cidade o Titanic ia?', 'Nova York', 'Boston', 'Halifax', 'Miami'],
     ['Em qual cidade o Titanic foi construído?', 'Belfast', 'Glasgow', 'Southampton', 'Liverpool'],
-    ['Qual era o problema dos botes salva-vidas do Titanic?', 'Não havia para todos', 'Eram furados', 'Estavam presos', 'Não existiam'],
+    ['Qual era o problema dos botes salva-vidas do Titanic?', 'Não havia para todos', 'Estavam todos furados', 'Estavam presos', 'Não existiam'],
     ['Qual navio resgatou os sobreviventes do Titanic?', 'Carpathia', 'Californian', 'Olympic', 'Lusitania'],
     ['Em que ano os destroços do Titanic foram encontrados?', '1985', '1955', '2001', '1970'],
     ['Qual diretor fez o filme "Titanic" de 1997?', 'James Cameron', 'Steven Spielberg', 'Ridley Scott', 'Christopher Nolan'],

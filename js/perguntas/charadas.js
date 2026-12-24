@@ -8,17 +8,17 @@ QMAIS('charadas', [
   ['Qual figura pode ser vista como pato ou como outro animal?', 'Coelho', 'Gato', 'Cachorro', 'Galinha'],
   ['Qual ilusão com setas faz linhas iguais parecerem de tamanhos diferentes?', 'Müller-Lyer', 'Vaso de Rubin', 'Hermann', 'Ponzo'],
   ['Qual "triângulo impossível" não pode existir em 3D?', 'Triângulo de Penrose', 'Triângulo de Pascal', 'Triângulo das Bermudas', 'Triângulo equilátero'],
-  ['O que é a "pareidolia"?', 'Ver rostos em objetos, como nuvens e tomadas', 'Medo de rostos', 'Esquecer nomes', 'Ver cores no escuro'],
+  ['O que é a "pareidolia"?', 'Ver rostos em objetos', 'Medo de rostos', 'Esquecer nomes', 'Ver cores no escuro'],
   ['Como se chama a sensação de já ter vivido uma cena antes?', 'Déjà vu', 'Pareidolia', 'Insônia', 'Sinestesia'],
-  ['O que é a "cegueira por desatenção", como no teste do gorila no basquete?', 'Não notar algo óbvio quando focado em outra coisa', 'Ficar cego de verdade', 'Ver duplo', 'Daltonismo'],
-  ['Qual artista holandês desenhava escadas que sobem e descem para sempre?', 'M. C. Escher', 'Dalí', 'Magritte', 'Mondrian'],
-  ['O que é o "ponto cego" do olho?', 'Lugar da retina sem células de visão', 'Um tipo de miopia', 'A pupila', 'Os cílios'],
-  ['Qual efeito faz uma imagem parada parecer se mexer quando giramos os olhos?', 'Ilusão de movimento periférico', 'Déjà vu', 'Pareidolia', 'Miragem']
+  ['O que é a "cegueira por desatenção", como no teste do gorila no basquete?', 'Não notar algo óbvio', 'Perder a visão de verdade', 'Ver tudo em dobro', 'Não distinguir as cores'],
+  ['Qual artista holandês desenhava escadas que sobem e descem para sempre?', 'M. C. Escher', 'Vincent van Gogh', 'Magritte', 'Piet Mondrian'],
+  ['O que é o "ponto cego" do olho?', 'Área da retina sem visão', 'Um tipo de miopia', 'A parte preta do olho', 'Os cílios'],
+  ['Qual efeito faz uma imagem parada parecer se mexer quando giramos os olhos?', 'Movimento periférico', 'Déjà vu', 'Pareidolia', 'Miragem']
 ]);
 
 // Veio da quest "Códigos Secretos e Espiões", juntada em 22/12/2026.
 QMAIS('charadas', [
-  ['Qual código usa pontos e traços para transmitir mensagens?', 'Código Morse', 'Braille', 'Binário', 'Semáfora'],
+  ['Qual código usa pontos e traços para transmitir mensagens?', 'Código Morse', 'Código Braille', 'Código Binário', 'Semáfora'],
   ['Qual é o pedido de socorro em código Morse?', 'SOS', 'HELP', 'MAYDAY', 'AJUDA'],
   ['Qual máquina alemã de códigos foi quebrada na Segunda Guerra?', 'Enigma', 'Lorenz', 'Colossus', 'Turing'],
   ['Qual matemático britânico ajudou a quebrar a Enigma?', 'Alan Turing', 'Isaac Newton', 'Charles Babbage', 'John Nash'],
@@ -29,7 +29,7 @@ QMAIS('charadas', [
   ['Qual agência de inteligência era da União Soviética?', 'KGB', 'CIA', 'MI6', 'Stasi'],
   ['Qual agência de espionagem britânica emprega James Bond?', 'MI6', 'CIA', 'FBI', 'Interpol'],
   ['Qual dançarina holandesa foi executada como espiã na Primeira Guerra?', 'Mata Hari', 'Marlene Dietrich', 'Josephine Baker', 'Coco Chanel'],
-  ['Qual alfabeto fonético diz "Alfa, Bravo, Charlie..."?', 'Alfabeto fonético da OTAN', 'Alfabeto Morse', 'Alfabeto grego', 'Alfabeto latino']
+  ['Qual alfabeto fonético diz "Alfa, Bravo, Charlie..."?', 'O da OTAN', 'O Morse', 'O grego', 'O latino']
 ]);
 
 // Escritas em 22/12/2026.
@@ -42,7 +42,7 @@ QMAIS('charadas', [
   ['O que é, o que é: quanto mais seca, mais molhada fica?', 'A toalha', 'A esponja nova', 'A roupa', 'A areia'],
   ['O que é, o que é: passa a vida na janela e, mesmo dentro de casa, está fora?', 'O botão', 'A cortina', 'O vaso', 'O gato'],
   ['O que é, o que é: nasce grande e morre pequeno?', 'O lápis', 'O bebê', 'O rio', 'A árvore'],
-  ['O que é, o que é: sobe quando a chuva desce?', 'O guarda-chuva', 'O balão', 'O sol', 'A nuvem'],
+  ['O que é, o que é: sobe quando a chuva desce?', 'O guarda-chuva', 'O balão', 'O arco-íris', 'A nuvem'],
   ['O que é, o que é: tem chapéu mas não tem cabeça, tem boca mas não fala, tem asa mas não voa?', 'O bule', 'O cogumelo', 'O chapeleiro', 'A garrafa'],
   ['O que é, o que é: é seu, mas os outros usam mais que você?', 'O nome', 'O sapato', 'O celular', 'O dinheiro'],
   ['O que é, o que é: está no meio do ovo?', 'A letra V', 'A gema', 'A clara', 'A casca'],
@@ -59,8 +59,8 @@ QMAIS('charadas', [
   ['Quantos animais Moisés levou na arca?', 'Nenhum, foi Noé', 'Dois de cada', 'Cem', 'Sete'],
   ['O pai de Maria tem cinco filhas: Lalá, Lelé, Lili, Loló e... qual?', 'Maria', 'Lulu', 'Lola', 'Lia'],
   ['Se você ultrapassa o segundo colocado, em que lugar fica?', 'Segundo', 'Primeiro', 'Terceiro', 'Último'],
-  ['Se há 12 peixes no aquário e 5 morrem afogados, quantos sobram?', '12, peixe não se afoga', '7', '5', '0'],
-  ['Quantas vezes se pode tirar 5 de 25?', 'Uma, depois é 20', 'Cinco', 'Quatro', 'Infinitas'],
+  ['Se há 12 peixes no aquário e 5 morrem afogados, quantos sobram?', '12', '7', '5', '0'],
+  ['Quantas vezes se pode tirar 5 de 25?', 'Uma, depois é 20', 'Exatamente cinco', 'Quatro', 'Infinitas'],
   ['Um tijolo pesa 1 kg mais meio tijolo. Quanto pesa o tijolo?', '2 kg', '1,5 kg', '1 kg', '3 kg'],
   ['Se 5 máquinas fazem 5 peças em 5 minutos, em quanto tempo 100 máquinas fazem 100 peças?', '5 minutos', '100 minutos', '20 minutos', '1 minuto'],
   ['Um caracol sobe 3 m de dia e desce 2 m à noite em um poço de 10 m. Em que dia ele sai?', '8º dia', '10º dia', '7º dia', '5º dia'],
@@ -71,7 +71,7 @@ QMAIS('charadas', [
   ['Qual é a próxima letra: S, T, Q, Q, S...?', 'S', 'D', 'T', 'Q'],
   ['Se ontem foi o dia antes de segunda, que dia é hoje?', 'Segunda', 'Domingo', 'Terça', 'Sábado'],
   ['Que dia é amanhã se anteontem foi quinta?', 'Domingo', 'Sábado', 'Segunda', 'Sexta'],
-  ['Quantos lados tem um círculo, na pegadinha?', '2, o de dentro e o de fora', '0', '1', 'Infinitos'],
+  ['Quantos lados tem um círculo, na pegadinha?', '2', '0', '1', 'Infinitos'],
   ['Ana é mais alta que Bia, e Bia é mais alta que Carla. Quem é a mais baixa?', 'Carla', 'Bia', 'Ana', 'Não dá para saber'],
   ['Todo gato mia. Mimi é um gato. O que se conclui?', 'Mimi mia', 'Mimi é preto', 'Todo animal mia', 'Mimi não mia'],
   ['Quantas letras tem a palavra "resposta"?', '8', '7', '9', '6'],
@@ -92,7 +92,7 @@ QMAIS('charadas', [
   ['O que é, o que é: tem oito letras e tirando quatro fica oito?', 'Biscoito', 'Quatorze', 'Dezoito', 'Oitavado'],
   ['O que é, o que é: nunca volta, mesmo que nunca tenha ido?', 'O passado', 'O vento', 'O rio', 'O trem'],
   ['O que é, o que é: vai até a porta e não entra?', 'A rua', 'O gato', 'A chave', 'O vento'],
-  ['O que é, o que é: você segura sem usar as mãos?', 'A respiração', 'A bola', 'O copo', 'O lápis'],
+  ['O que é, o que é: você segura sem usar as mãos?', 'A respiração', 'A sombra', 'O copo', 'O lápis'],
   ['O que é, o que é: se compra para comer, mas não se come?', 'O garfo', 'O pão', 'O arroz', 'O bolo'],
   ['O que é, o que é: tem rabo de porco, pé de porco e não é porco?', 'A feijoada', 'O javali', 'O cofrinho', 'O boi'],
   ['Quantos meses do ano têm 31 dias?', '7', '6', '5', '8'],

@@ -15,7 +15,7 @@ QTOPICOS([
     ['Quem marcou os dois gols do Brasil na final de 2002, contra a Alemanha?', 'Ronaldo', 'Rivaldo', 'Ronaldinho Gaúcho', 'Edmílson'],
     ['Como o Brasil venceu a Itália na final da Copa de 1994?', 'Nos pênaltis', 'Por 2 a 0', 'Na prorrogação', 'Por 3 a 1'],
     ['Qual seleção europeia ganhou a Copa de 2010, na África do Sul?', 'Espanha', 'Holanda', 'Alemanha', 'Itália'],
-    ['Quem foi o técnico do Brasil no tetra, em 1994?', 'Carlos Alberto Parreira', 'Luiz Felipe Scolari', 'Mário Zagallo', 'Telê Santana']
+    ['Quem foi o técnico do Brasil no tetra, em 1994?', 'Carlos Alberto Parreira', 'Luiz Felipe Scolari', 'Mário Jorge Lobo Zagallo', 'Telê Santana']
   ] },
   { id: 'volei', name: 'Vôlei', cat: 'esportes', color: '#D99A0E', icon: 'volleyball', titles: ['Gandula', 'Reserva', 'Líbero', 'Levantador', 'Capitão', 'Lenda do Vôlei'], q: [
     ['Quantos jogadores de cada time ficam em quadra no vôlei?', '6', '5', '7', '4'],

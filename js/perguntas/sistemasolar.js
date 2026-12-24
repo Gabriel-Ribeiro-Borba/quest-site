@@ -8,8 +8,8 @@ QMAIS('sistemasolar', [
   ['Qual robô da NASA pousou em Marte em 2021 com um helicóptero?', 'Perseverance', 'Curiosity', 'Opportunity', 'Sojourner'],
   ['Qual era o nome do pequeno helicóptero que voou em Marte?', 'Ingenuity', 'Spirit', 'Dragonfly', 'Phoenix'],
   ['Qual rover ficou ativo por quase 15 anos, muito além do previsto?', 'Opportunity', 'Sojourner', 'Spirit', 'Beagle'],
-  ['Qual filme mostra um astronauta plantando batatas em Marte?', 'Perdido em Marte', 'Interestelar', 'Gravidade', 'Missão Marte'],
-  ['Quanto tempo dura um ano em Marte, em dias terrestres?', 'Cerca de 687', '365', '100', '1.000'],
+  ['Qual filme mostra um astronauta plantando batatas em Marte?', 'Perdido em Marte', 'Interestelar', 'O Planeta Vermelho', 'Missão: Marte'],
+  ['Quanto tempo dura um ano em Marte, em dias terrestres?', '687', '365', '100', '1.000'],
   ['Como se chama um dia em Marte?', 'Sol', 'Mart', 'Dia', 'Lux'],
   ['Qual é o grande cânion de Marte, muito maior que o Grand Canyon?', 'Valles Marineris', 'Vale do Rift', 'Cânion de Ares', 'Olympus Rift'],
   ['Que gás compõe a maior parte da atmosfera de Marte?', 'Gás carbônico', 'Oxigênio', 'Nitrogênio', 'Hélio']
@@ -20,8 +20,8 @@ QMAIS('sistemasolar', [
   ['Quem foi o primeiro ser humano a pisar na Lua?', 'Neil Armstrong', 'Buzz Aldrin', 'Yuri Gagarin', 'Michael Collins'],
   ['Em que ano o homem pisou na Lua pela primeira vez?', '1969', '1961', '1972', '1975'],
   ['Qual missão levou os primeiros homens à Lua?', 'Apollo 11', 'Apollo 13', 'Gemini 4', 'Artemis 1'],
-  ['Por que sempre vemos a mesma face da Lua?', 'Ela gira no mesmo tempo em que orbita a Terra', 'Ela não gira', 'A Terra não gira', 'Por causa do Sol'],
-  ['Quanto tempo a Lua leva para dar uma volta na Terra, aproximadamente?', 'Cerca de 27 dias', '24 horas', '1 ano', '7 dias'],
+  ['Por que sempre vemos a mesma face da Lua?', 'Ela gira no ritmo da órbita', 'Ela não gira em torno de si', 'A Terra não gira para esse lado', 'A luz do Sol esconde a outra'],
+  ['Quanto tempo a Lua leva para dar uma volta na Terra, aproximadamente?', '27 dias', '24 horas', '1 ano', '7 dias'],
   ['O que a Lua causa nos oceanos da Terra?', 'As marés', 'As ondas gigantes', 'Os furacões', 'As correntes frias'],
   ['Como se chamam as manchas escuras da Lua?', 'Mares', 'Rios', 'Florestas', 'Desertos'],
   ['Qual missão Apollo teve uma explosão e voltou sem pousar?', 'Apollo 13', 'Apollo 11', 'Apollo 17', 'Apollo 1'],
@@ -38,13 +38,13 @@ QMAIS('sistemasolar', [
   ['Qual gás é o principal combustível do Sol?', 'Hidrogênio', 'Oxigênio', 'Carbono', 'Ferro'],
   ['Qual processo produz a energia do Sol?', 'Fusão nuclear', 'Fissão nuclear', 'Combustão', 'Eletricidade'],
   ['Quantas Terras caberiam dentro do Sol, aproximadamente?', '1,3 milhão', '100', '1.000', '1 bilhão'],
-  ['O que são as manchas solares?', 'Regiões mais frias na superfície do Sol', 'Planetas passando', 'Buracos', 'Nuvens'],
+  ['O que são as manchas solares?', 'Regiões mais frias do Sol', 'Planetas passando na frente', 'Buracos na superfície', 'Nuvens de poeira'],
   ['Qual fenômeno colorido nos polos é causado pelo vento solar?', 'Aurora', 'Arco-íris', 'Eclipse', 'Halo'],
   ['Quantos anos tem o Sol, aproximadamente?', '4,6 bilhões', '10 mil', '1 milhão', '100 bilhões'],
-  ['O que o Sol vai virar daqui a bilhões de anos?', 'Uma gigante vermelha e depois anã branca', 'Um buraco negro', 'Um planeta', 'Uma supernova'],
+  ['O que o Sol vai virar daqui a bilhões de anos?', 'Uma gigante vermelha', 'Um buraco negro', 'Um planeta gasoso', 'Uma supernova'],
   ['Qual é a camada externa do Sol que vemos num eclipse total?', 'Coroa', 'Núcleo', 'Fotosfera', 'Manto'],
-  ['Qual sonda da NASA foi a que mais se aproximou do Sol?', 'Parker Solar Probe', 'Voyager', 'Hubble', 'Juno'],
-  ['Qual é a estrela mais próxima da Terra depois do Sol?', 'Proxima Centauri', 'Sirius', 'Betelgeuse', 'Polaris']
+  ['Qual sonda da NASA foi a que mais se aproximou do Sol?', 'Parker Solar Probe', 'Voyager', 'Hubble', 'Solar Orbiter'],
+  ['Qual é a estrela mais próxima da Terra depois do Sol?', 'Proxima Centauri', 'Sirius', 'Betelgeuse', 'Estrela Polar']
 ]);
 
 // Escritas em 22/12/2026.
@@ -71,16 +71,16 @@ QMAIS('sistemasolar', [
   ['De quanto em quanto tempo o cometa Halley aparece?', 'Cerca de 76 anos', 'Cerca de 10 anos', 'Todo ano', 'Cerca de 500 anos'],
   ['Quando o cometa Halley deve voltar?', '2061', '2030', '2099', '2045'],
   ['Como se chama o meteoro que chega ao chão?', 'Meteorito', 'Asteroide', 'Cometa', 'Satélite'],
-  ['O que é uma estrela cadente?', 'Um fragmento queimando na atmosfera', 'Uma estrela caindo', 'Um satélite quebrado', 'Um planeta distante'],
+  ['O que é uma estrela cadente?', 'Um fragmento queimando na atmosfera', 'Uma estrela caindo', 'Um satélite que saiu de sua órbita', 'Um planeta distante'],
   ['Qual telescópio espacial foi lançado no fim de 2021?', 'James Webb', 'Hubble', 'Kepler', 'Spitzer'],
   ['Qual sonda visitou Plutão em 2015?', 'New Horizons', 'Voyager 1', 'Cassini', 'Juno'],
   ['Qual sonda estudou Saturno por 13 anos?', 'Cassini', 'Galileu', 'Juno', 'Rosetta'],
   ['Qual objeto humano está mais longe da Terra?', 'Voyager 1', 'New Horizons', 'Hubble', 'Pioneer 11'],
   ['O que é a camada que nos protege dos raios ultravioleta?', 'Ozônio', 'Hélio', 'Vapor', 'Neônio'],
-  ['Quanto tempo a Terra leva para girar em torno de si?', 'Cerca de 24 horas', '365 dias', '27 dias', '12 horas'],
+  ['Quanto tempo a Terra leva para girar em torno de si?', '24 horas', '365 dias', '27 dias', '12 horas'],
   ['O que causa as estações do ano?', 'A inclinação da Terra', 'A distância do Sol', 'As fases da Lua', 'O vento solar'],
   ['O que acontece em um eclipse solar?', 'A Lua cobre o Sol', 'A Terra cobre a Lua', 'O Sol apaga', 'Vênus cobre a Lua'],
-  ['O que acontece em um eclipse lunar?', 'A Terra faz sombra na Lua', 'A Lua cobre o Sol', 'A Lua some de vez', 'O Sol cobre a Terra'],
+  ['O que acontece em um eclipse lunar?', 'A Terra faz sombra na Lua', 'A Lua passa na frente do Sol', 'A Lua some de vez', 'O Sol cobre a Terra'],
   ['Em qual galáxia fica o Sistema Solar?', 'Via Láctea', 'Andrômeda', 'Sombreiro', 'Triângulo']
 ]);
 
@@ -97,9 +97,9 @@ QMAIS('sistemasolar', [
   ['Qual planeta tem quase o tamanho da Terra?', 'Vênus', 'Marte', 'Netuno', 'Mercúrio'],
   ['Qual planeta tem a temperatura que mais varia entre dia e noite?', 'Mercúrio', 'Vênus', 'Terra', 'Júpiter'],
   ['Quanto dura um ano em Mercúrio?', '88 dias', '365 dias', '12 anos', '30 dias'],
-  ['Quanto dura um ano em Júpiter?', 'Cerca de 12 anos', '1 ano', '30 anos', '165 anos'],
-  ['Quanto dura um ano em Netuno?', 'Cerca de 165 anos', '12 anos', '30 anos', '84 anos'],
-  ['Quanto dura um dia em Júpiter?', 'Cerca de 10 horas', '24 horas', '3 dias', '1 mês'],
+  ['Quanto dura um ano em Júpiter?', '12 anos', '1 ano', '30 anos', '165 anos'],
+  ['Quanto dura um ano em Netuno?', '165 anos', '12 anos', '30 anos', '84 anos'],
+  ['Quanto dura um dia em Júpiter?', '10 horas', '24 horas', '3 dias', '1 mês'],
   ['Qual cinturão de corpos gelados fica depois de Netuno?', 'Cinturão de Kuiper', 'Cinturão de Van Allen', 'Anel de Saturno', 'Cinturão de Órion'],
   ['Qual nuvem distante seria a origem de muitos cometas?', 'Nuvem de Oort', 'Nuvem de Magalhães', 'Nuvem de Júpiter', 'Nuvem Negra'],
   ['Qual missão da NASA desviou um asteroide em 2022?', 'DART', 'Juno', 'Artemis', 'Dawn'],

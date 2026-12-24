@@ -33,7 +33,7 @@ QMAIS('tabelaperiodica', [
   ['Qual elemento homenageia o criador da tabela periódica?', 'Mendelévio', 'Nobélio', 'Bóhrio', 'Rutherfórdio'],
   ['O que o número atômico indica?', 'A quantidade de prótons', 'A quantidade de nêutrons', 'O peso em gramas', 'A temperatura de fusão'],
   ['Como se chamam as linhas horizontais da tabela?', 'Períodos', 'Famílias', 'Grupos', 'Blocos'],
-  ['Como se chamam as colunas da tabela?', 'Grupos ou famílias', 'Períodos', 'Séries', 'Camadas'],
+  ['Como se chamam as colunas da tabela?', 'Grupos', 'Períodos', 'Séries', 'Camadas'],
   ['Quantos elementos tem a tabela periódica hoje?', '118', '92', '100', '150'],
   ['Por que o símbolo do ouro é Au?', 'Vem do latim aurum', 'Vem do inglês', 'É o nome do descobridor', 'É a cor do metal'],
   ['De qual língua vêm símbolos como Fe, Pb e Ag?', 'Latim', 'Grego moderno', 'Inglês', 'Árabe']

@@ -12,7 +12,7 @@ QMAIS('marcas', [
   ['Qual casal americano de designers criou uma poltrona de couro icônica em 1956?', 'Charles e Ray Eames', 'Os irmãos Campana', 'Philippe Starck', 'Dieter Rams'],
   ['Quais irmãos brasileiros são famosos no design de móveis, como a cadeira Favela?', 'Irmãos Campana', 'Irmãos Grimm', 'Os Gêmeos', 'Irmãos Wright'],
   ['Qual designer alemão inspirou o visual dos produtos da Apple com a Braun?', 'Dieter Rams', 'Jony Ive', 'Paul Rand', 'Marcel Breuer'],
-  ['O que significa UX no design digital?', 'Experiência do usuário', 'Universo X', 'Unidade extra', 'Uso exclusivo']
+  ['O que significa UX no design digital?', 'Experiência do usuário', 'Universo X', 'Unidade extra de tela', 'Uso exclusivo']
 ]);
 
 // Veio da quest "Marcas e Empresas Brasileiras", juntada em 22/12/2026.
@@ -23,7 +23,7 @@ QMAIS('marcas', [
   ['Qual mineradora brasileira é uma das maiores do mundo?', 'Vale', 'Petrobras', 'Gerdau', 'Embraer'],
   ['Qual banco digital roxo foi fundado em São Paulo em 2013?', 'Nubank', 'Inter', 'C6', 'PicPay'],
   ['Qual empresa brasileira de comércio online tem o "Lu" como assistente virtual?', 'Magazine Luiza', 'Americanas', 'Casas Bahia', 'Mercado Livre'],
-  ['Qual empresa de origem argentina é a maior do comércio eletrônico da América Latina?', 'Mercado Livre', 'Amazon', 'Shopee', 'Magalu'],
+  ['Qual empresa de origem argentina é a maior do comércio eletrônico da América Latina?', 'Mercado Livre', 'Magazine Luiza', 'Shopee', 'Amazon'],
   ['Qual marca brasileira de chocolates tem o Baton e o Talento?', 'Garoto', 'Nestlé', 'Lacta', 'Cacau Show'],
   ['Qual empresa brasileira de alimentos é uma das maiores processadoras de carne do mundo?', 'JBS', 'Sadia', 'Seara', 'Aurora']
 ]);
@@ -33,7 +33,7 @@ QMAIS('marcas', [
   ['Qual marca tem um jacaré como símbolo?', 'Lacoste', 'Puma', 'Crocs', 'Hering'],
   ['Qual marca esportiva tem um felino saltando?', 'Puma', 'Jaguar', 'Reebok', 'Fila'],
   ['Qual montadora tem quatro argolas no logo?', 'Audi', 'BMW', 'Volvo', 'Toyota'],
-  ['Qual montadora tem um touro como símbolo?', 'Lamborghini', 'Ferrari', 'Porsche', 'Dodge'],
+  ['Qual montadora tem um touro como símbolo?', 'Lamborghini', 'Ferrari', 'Porsche', 'Aston Martin'],
   ['Qual montadora tem uma gravatinha dourada como símbolo?', 'Chevrolet', 'Ford', 'Fiat', 'Renault'],
   ['Qual montadora tem um leão como símbolo?', 'Peugeot', 'Citroën', 'Renault', 'Skoda'],
   ['Qual montadora tem um losango como símbolo?', 'Renault', 'Peugeot', 'Honda', 'Nissan'],
@@ -61,11 +61,11 @@ QMAIS('marcas', [
   ['Qual marca virou nome de fita adesiva no Brasil?', 'Durex', 'Scotch-Brite', 'Pritt', 'Super Bonder'],
   ['Qual ator ficou famoso como o Garoto Bombril?', 'Carlos Moreno', 'Fabio Porchat', 'Marcelo Serrado', 'Lima Duarte'],
   ['Quem fundou a Amazon?', 'Jeff Bezos', 'Bill Gates', 'Elon Musk', 'Larry Page'],
-  ['O que a seta do logo da Amazon sugere?', 'De A a Z e um sorriso', 'Um avião', 'Uma estrada', 'Um peixe'],
+  ['O que a seta do logo da Amazon sugere?', 'Um sorriso', 'Um avião', 'Uma estrada', 'Um peixe'],
   ['O que se esconde no logo da FedEx?', 'Uma seta', 'Um urso', 'Uma estrela', 'Um coração'],
   ['O que se esconde na montanha do Toblerone?', 'Um urso', 'Um lobo', 'Uma águia', 'Um cavalo'],
   ['O que vende a marca IKEA?', 'Móveis', 'Carros', 'Roupas de luxo', 'Relógios'],
-  ['De qual país é a Samsung?', 'Coreia do Sul', 'Japão', 'China', 'Taiwan'],
+  ['De qual país é a Samsung?', 'Coreia do Sul', 'Japão', 'Hong Kong', 'Singapura'],
   ['De qual país é a Nokia?', 'Finlândia', 'Suécia', 'Japão', 'Noruega'],
   ['De qual país é a Nestlé?', 'Suíça', 'França', 'Bélgica', 'Alemanha'],
   ['De qual país é a Zara?', 'Espanha', 'Itália', 'Portugal', 'França'],
@@ -83,7 +83,7 @@ QMAIS('marcas', [
   ['De qual país é a marca Xiaomi?', 'China', 'Japão', 'Coreia do Sul', 'Taiwan'],
   ['De qual país é a marca Bic?', 'França', 'Itália', 'Espanha', 'Alemanha'],
   ['Quais irmãos alemães criaram Adidas e Puma?', 'Os Dassler', 'Os Grimm', 'Os Albrecht', 'Os Benz'],
-  ['O que o símbolo da Mercedes tem?', 'Estrela de três pontas', 'Leão', 'Cavalo', 'Águia'],
+  ['O que o símbolo da Mercedes tem?', 'Estrela de três pontas', 'Leão', 'Um cavalo empinado', 'Águia'],
   ['Qual animal aparece no símbolo da Ferrari?', 'Cavalo', 'Touro', 'Leão', 'Jaguar'],
   ['Qual animal aparece no símbolo da Lamborghini?', 'Touro', 'Cavalo', 'Cobra', 'Águia'],
   ['Qual animal aparece no símbolo da Peugeot?', 'Leão', 'Touro', 'Tigre', 'Lobo'],
@@ -91,7 +91,7 @@ QMAIS('marcas', [
   ['Qual animal é símbolo da Lacoste?', 'Crocodilo', 'Cavalo-marinho', 'Pinguim', 'Urso'],
   ['Qual rede tem uma sereia no símbolo?', 'Starbucks', 'Subway', 'Dunkin\'', 'Burger King'],
   ['Qual esponja de aço dizia ter "1001 utilidades"?', 'Bombril', 'Assolan', 'Scotch-Brite', 'Veja'],
-  ['Qual cartão dizia "não tem preço"?', 'Mastercard', 'Visa', 'Elo', 'Amex'],
+  ['Qual cartão dizia "não tem preço"?', 'Mastercard', 'Visa', 'Elo', 'American Express'],
   ['Qual é a montadora do Fusca?', 'Volkswagen', 'Fiat', 'Ford', 'Chevrolet'],
   ['Qual é a montadora do Mustang?', 'Ford', 'Chevrolet', 'Dodge', 'Jeep'],
   ['Qual montadora fabricou o Uno e o Palio?', 'Fiat', 'Volkswagen', 'Renault', 'Ford'],

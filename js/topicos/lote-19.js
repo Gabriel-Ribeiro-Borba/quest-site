@@ -10,7 +10,7 @@ QTOPICOS([
     ['Qual metal reveste o escudo do Capitão América?', 'Vibranium', 'Adamantium', 'Uru', 'Titânio'],
     ['Qual guardião é uma árvore que repete sempre o próprio nome?', 'Groot', 'Rocket', 'Drax', 'Mantis'],
     ['Qual é o nome verdadeiro da Viúva Negra?', 'Natasha Romanoff', 'Wanda Maximoff', 'Carol Danvers', 'Yelena Belova'],
-    ['Qual feiticeiro supremo usa a Joia do Tempo?', 'Doutor Estranho', 'Wong', 'Mordo', 'Loki'],
+    ['Qual feiticeiro supremo usa a Joia do Tempo?', 'Doutor Estranho', 'Wong', 'Mordo', 'Agatha Harkness'],
     ['Quem é o irmão adotivo de Thor, deus da trapaça?', 'Loki', 'Odin', 'Heimdall', 'Hela'],
     ['Quem criou muitos heróis da Marvel e fazia pontas nos filmes?', 'Stan Lee', 'Jack Kirby', 'Kevin Feige', 'Steve Ditko']
   ] },
@@ -21,11 +21,11 @@ QTOPICOS([
     ['Qual vilão palhaço é o maior inimigo do Batman?', 'Coringa', 'Pinguim', 'Charada', 'Duas-Caras'],
     ['Qual é o planeta natal de Kal-El, destruído quando ele era bebê?', 'Krypton', 'Apokolips', 'Thanagar', 'Oa'],
     ['Qual mineral enfraquece o Superman?', 'Kryptonita', 'Vibranium', 'Adamantium', 'Ônix'],
-    ['Qual heroína é princesa das amazonas?', 'Mulher-Maravilha', 'Supergirl', 'Mulher-Gato', 'Batgirl'],
+    ['Qual heroína é princesa das amazonas?', 'Mulher-Maravilha', 'Supergirl', 'Mulher-Gato', 'Canário Negro'],
     ['Qual herói é o homem mais rápido do mundo?', 'Flash', 'Superman', 'Aquaman', 'Ciborgue'],
-    ['Qual diretor fez a trilogia "O Cavaleiro das Trevas"?', 'Christopher Nolan', 'Tim Burton', 'Zack Snyder', 'Matt Reeves'],
+    ['Qual diretor fez a trilogia "O Cavaleiro das Trevas"?', 'Christopher Nolan', 'Joel Schumacher', 'Zack Snyder', 'Matt Reeves'],
     ['Qual ator ganhou Oscar póstumo como Coringa em 2009?', 'Heath Ledger', 'Joaquin Phoenix', 'Jack Nicholson', 'Jared Leto'],
-    ['Qual é o nome de herói de Hal Jordan, dono de um anel de poder?', 'Lanterna Verde', 'Anel de Oa', 'Anel Negro', 'Anel Solar'],
+    ['Qual é o nome de herói de Hal Jordan, dono de um anel de poder?', 'Lanterna Verde', 'Arqueiro Verde', 'Gavião Negro', 'Anel Solar'],
     ['Como os pais de Bruce Wayne morreram?', 'Assassinados num assalto', 'Num acidente de carro', 'Num incêndio', 'De doença']
   ] },
   { id: 'turmadamonica', name: 'Turma da Mônica', cat: 'tv', color: '#C9302C', icon: 'book-bookmark', titles: ['Leitor de Gibi', 'Morador do Limoeiro', 'Cascão', 'Cebolinha', 'Plano Infalível', 'Dona da Rua'], q: [
@@ -39,7 +39,7 @@ QTOPICOS([
     ['Qual é o cachorro do Cebolinha?', 'Floquinho', 'Bidu', 'Rex', 'Monicão'],
     ['Qual é o gato da Magali?', 'Mingau', 'Garfield', 'Félix', 'Tom'],
     ['Qual personagem é um homem das cavernas?', 'Piteco', 'Horácio', 'Penadinho', 'Astronauta'],
-    ['Qual versão adolescente da turma ganhou revista própria em 2008?', 'Turma da Mônica Jovem', 'Mônica Teen', 'Turma 2.0', 'Mônica Adulta'],
+    ['Qual versão adolescente da turma ganhou revista própria em 2008?', 'Turma da Mônica Jovem', 'Mônica e a Turma Teen', 'Turma 2.0', 'Mônica Adulta'],
     ['Qual filme live-action de 2019 adaptou a graphic novel da turma?', 'Turma da Mônica: Laços', 'Turma da Mônica: Lições', 'Mônica e a Sereia', 'O Plano Infalível']
   ] }
 ]);

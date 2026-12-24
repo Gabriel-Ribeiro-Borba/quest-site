@@ -1,22 +1,22 @@
 /* Quest — perguntas extras: GTA e Mundo Aberto. */
 QMAIS('gta', [
   // Grand Theft Auto
-  ['Quais são os três protagonistas de GTA V?', 'Michael, Franklin e Trevor', 'Niko, Roman e Packie', 'CJ, Sweet e Ryder', 'Tommy, Lance e Ken'],
+  ['Quais são os três protagonistas de GTA V?', 'Michael, Franklin e Trevor', 'Niko, Roman e Packie', 'CJ, Sweet e Ryder', 'Tommy, Lance e Ken Rosenberg'],
   ['Qual é o protagonista de GTA Vice City?', 'Tommy Vercetti', 'Niko Bellic', 'CJ', 'Claude'],
   ['Qual é o protagonista de GTA IV, vindo do Leste Europeu?', 'Niko Bellic', 'Tommy Vercetti', 'Trevor Philips', 'Franklin Clinton'],
   ['Como se chama o primo de Niko que vive chamando para jogar boliche?', 'Roman', 'Lester', 'Lamar', 'Packie'],
   ['Qual é o protagonista mudo de GTA III?', 'Claude', 'Tommy', 'Niko', 'Michael'],
   ['Qual cachorro é da família de Franklin e Lamar em GTA V?', 'Chop', 'Rex', 'Buddy', 'Max'],
   ['Quem é o hacker que planeja os golpes em GTA V?', 'Lester', 'Lamar', 'Trevor', 'Steve Haines'],
-  ['Qual profissão Michael tenta deixar para trás em GTA V?', 'Assaltante de bancos', 'Policial', 'Médico', 'Piloto'],
-  ['Como se chama a gangue da família de CJ em San Andreas?', 'Grove Street Families', 'Ballas', 'Vagos', 'Triads'],
+  ['Qual profissão Michael tenta deixar para trás em GTA V?', 'Assaltante de bancos', 'Policial', 'Médico', 'Piloto de helicóptero'],
+  ['Como se chama a gangue da família de CJ em San Andreas?', 'Grove Street Families', 'Ballas', 'Los Santos Vagos', 'Triads'],
   ['Qual cor a gangue de CJ usa?', 'Verde', 'Roxo', 'Amarelo', 'Azul'],
   ['Qual cor a gangue rival Ballas usa?', 'Roxo', 'Verde', 'Branco', 'Laranja'],
   ['Quem é o policial corrupto de San Andreas, com voz de Samuel L. Jackson?', 'Tenpenny', 'Pulaski', 'Haines', 'Lester'],
-  ['Qual missão de San Andreas virou meme por causa de um trem?', 'Wrong Side of the Tracks', 'Big Smoke', 'The Green Sabre', 'End of the Line'],
-  ['Quem faz um pedido enorme em uma lanchonete de San Andreas?', 'Big Smoke', 'Sweet', 'Ryder', 'Cesar'],
+  ['Qual missão de San Andreas virou meme por causa de um trem?', 'Wrong Side of the Tracks', 'Reuniting the Families', 'The Green Sabre', 'End of the Line'],
+  ['Quem faz um pedido enorme em uma lanchonete de San Andreas?', 'Big Smoke', 'Sweet', 'Ryder', 'Cesar Vialpando'],
   ['Quais são as três cidades de GTA San Andreas?', 'Los Santos, San Fierro e Las Venturas', 'Vice City, Liberty City e Carcer City', 'Los Santos, Vice City e Bullworth', 'Liberty City, Las Venturas e Blackwater'],
-  ['Em qual cidade real San Fierro é inspirada?', 'São Francisco', 'San Diego', 'Seattle', 'Chicago'],
+  ['Em qual cidade real San Fierro é inspirada?', 'São Francisco', 'San Diego', 'Los Angeles', 'Chicago'],
   ['Em qual cidade real Las Venturas é inspirada?', 'Las Vegas', 'Reno', 'Phoenix', 'Miami'],
   ['O que a polícia usa para medir o quanto você é procurado em GTA?', 'Estrelas', 'Corações', 'Caveiras', 'Moedas'],
   ['Qual é o nível máximo de procurado em GTA V?', '5', '3', '6', '10'],
@@ -40,12 +40,12 @@ QMAIS('gta', [
   ['Qual jogo publicado pela Rockstar coloca você como detetive nos anos 1940?', 'L.A. Noire', 'Bully', 'Midnight Club', 'Mafia II'],
   ['Em qual cidade brasileira se passa boa parte de Max Payne 3?', 'São Paulo', 'Rio de Janeiro', 'Salvador', 'Recife'],
   ['Como se chama a filha adotiva de Geralt em The Witcher 3?', 'Ciri', 'Yennefer', 'Triss', 'Shani'],
-  ['Como se chama a égua de Geralt em The Witcher?', 'Carpeado (Roach)', 'Epona', 'Shadowfax', 'Agro'],
+  ['Como se chama a égua de Geralt em The Witcher?', 'Carpeado', 'Epona', 'Scadufax', 'Agro'],
   ['Qual jogo de mundo aberto da CD Projekt se passa em Night City?', 'Cyberpunk 2077', 'The Witcher 2', 'Watch Dogs', 'Deus Ex'],
   ['Qual ator vive Johnny Silverhand em Cyberpunk 2077?', 'Keanu Reeves', 'Idris Elba', 'Norman Reedus', 'Tom Hardy'],
   ['Como se chama o jogador em Skyrim, capaz de usar gritos de dragão?', 'Dovahkiin', 'Geralt', 'Nerevarine', 'Vault Boy'],
   ['Qual grito de Skyrim empurra os inimigos longe?', 'Fus Ro Dah', 'Wuld Nah Kest', 'Expelliarmus', 'Hadouken'],
-  ['Qual frase de guarda de Skyrim virou meme?', '"Levei uma flechada no joelho"', '"O bolo é mentira"', '"Você morreu"', '"É perigoso ir sozinho"'],
+  ['Qual frase de guarda de Skyrim virou meme?', '"Levei uma flechada no joelho"', '"O bolo é mentira"', '"Você morreu"', '"É perigoso ir sozinho, leve isto"'],
   ['Quem é o assassino protagonista de Assassin\'s Creed II?', 'Ezio Auditore', 'Altaïr', 'Connor', 'Edward Kenway'],
   ['Qual Assassin\'s Creed é sobre piratas no Caribe?', 'Black Flag', 'Unity', 'Syndicate', 'Origins'],
   ['Em qual país antigo se passa Assassin\'s Creed Origins?', 'Egito', 'Grécia', 'Roma', 'Pérsia'],
@@ -58,16 +58,16 @@ QMAIS('gta', [
 // Escritas em 22/12/2026.
 QMAIS('gta', [
   ['Qual personagem de GTA V mora em um trailer no deserto?', 'Trevor', 'Michael', 'Franklin', 'Lester'],
-  ['Qual esporte dá para jogar em GTA V, entre outros?', 'Tênis e golfe', 'Hóquei', 'Vôlei', 'Críquete'],
+  ['Qual esporte dá para jogar em GTA V, entre outros?', 'Tênis e golfe', 'Hóquei', 'Vôlei e críquete', 'Beisebol'],
   ['Qual é o nome da família de Michael em GTA V?', 'De Santa', 'Clinton', 'Philips', 'Madrazo'],
   ['Como se chamam os filhos de Michael?', 'Tracey e Jimmy', 'Lamar e Tonya', 'Amanda e Fabien', 'Kate e Packie'],
-  ['Qual é a grande missão final de roubo em GTA V?', 'Union Depository', 'Paleto Bank', 'Fleeca', 'Joalheria'],
+  ['Qual é a grande missão final de roubo em GTA V?', 'Union Depository', 'Paleto Bank', 'Fleeca Bank', 'Joalheria Vangelico'],
   ['Qual loja de armas aparece na série GTA?', 'Ammu-Nation', 'Gun City', 'Bang Bang', 'Arms & Co.'],
   ['Qual oficina pinta o carro e tira a polícia da cola nos GTAs antigos?', 'Pay \'n\' Spray', 'Los Santos Customs', 'Benny\'s', 'TransFender'],
   ['Qual lanchonete de frango é famosa em GTA?', 'Cluckin\' Bell', 'Burger Shot', 'Bean Machine', 'Up-n-Atom'],
   ['Qual lanchonete de hambúrguer é famosa em GTA?', 'Burger Shot', 'Cluckin\' Bell', 'Pizza Stack', 'Taco Bomb'],
   ['Qual rede social imita o Facebook em GTA?', 'LifeInvader', 'Bleeter', 'Snapmatic', 'Eyefind'],
-  ['O que acontece quando o personagem morre em GTA V?', 'Aparece "Se ferrou" (Wasted)', 'O jogo apaga', 'Ele vira fantasma', 'Ele volta ao início'],
+  ['O que acontece quando o personagem morre em GTA V?', 'Aparece "Se ferrou"', 'O jogo apaga', 'Ele vira fantasma', 'Ele volta ao começo da história'],
   ['Qual animal ataca o jogador que nada longe em GTA V?', 'Tubarão', 'Baleia', 'Jacaré', 'Polvo gigante'],
   ['Qual avião ou veículo militar os jogadores roubam em Fort Zancudo?', 'Jato Lazer', 'Balão', 'Ônibus espacial', 'Submarino'],
   ['Quais protagonistas de GTA IV têm expansões próprias?', 'Johnny e Luis', 'CJ e Sweet', 'Tommy e Vic', 'Michael e Trevor'],
@@ -80,8 +80,8 @@ QMAIS('gta', [
   ['Quem mata a mãe de CJ é ligado a qual gangue rival?', 'Ballas', 'Vagos', 'Triads', 'Da Nang Boys'],
   ['O que CJ pode fazer na academia?', 'Ganhar músculos', 'Aprender a cozinhar', 'Comprar carros', 'Tocar piano'],
   ['O que acontece se CJ come demais?', 'Engorda', 'Fica invisível', 'Dorme', 'Ganha força'],
-  ['Quem é o líder cego das Tríades em San Andreas?', 'Wu Zi Mu (Woozie)', 'Ran Fa Li', 'Zero', 'Jizzy'],
-  ['Qual estação de rádio de San Andreas tocava rap clássico?', 'Radio Los Santos', 'K-DST', 'Bounce FM', 'K Rose'],
+  ['Quem é o líder cego das Tríades em San Andreas?', 'Wu Zi Mu', 'Ran Fa Li', 'Zero', 'Jizzy B.'],
+  ['Qual estação de rádio de San Andreas tocava rap clássico?', 'Radio Los Santos', 'Master Sounds 98.3', 'Bounce FM', 'K Rose'],
   ['Em que ano saiu GTA III, que levou a série ao 3D?', '2001', '1997', '2005', '1999'],
   ['Em que ano saiu GTA IV?', '2008', '2010', '2004', '2013'],
   ['Em que ano saiu GTA Vice City?', '2002', '2000', '2004', '2006'],
@@ -90,12 +90,12 @@ QMAIS('gta', [
   ['Qual é o cavalo mais famoso para domar em Red Dead 2, branco e raro?', 'Árabe branco', 'Appaloosa', 'Mustang', 'Puro-sangue'],
   ['De que doença Arthur Morgan sofre?', 'Tuberculose', 'Malária', 'Febre amarela', 'Câncer'],
   ['Quem é o traidor da gangue em Red Dead 2?', 'Micah Bell', 'Bill Williamson', 'Javier Escuella', 'Lenny'],
-  ['O que o sistema "Dead Eye" faz em Red Dead?', 'Deixa o tempo lento para mirar', 'Recupera a vida', 'Chama o cavalo', 'Mostra o mapa'],
+  ['O que o sistema "Dead Eye" faz em Red Dead?', 'Deixa o tempo lento', 'Recupera a vida', 'Chama o cavalo', 'Mostra o mapa todo'],
   ['Qual jogo da série "The Elder Scrolls" veio antes de Skyrim?', 'Oblivion', 'Morrowind', 'Daggerfall', 'Arena']
 ]);
 
 // Escritas em 22/12/2026.
 QMAIS('gta', [
   ['Qual personagem hacker de San Andreas é dono de uma loja de miniaturas?', 'Zero', 'Woozie', 'The Truth', 'Jizzy'],
-  ['Qual jogo da Rockstar mostra corridas de rua noturnas?', 'Midnight Club', 'Bully', 'Manhunt', 'Red Dead']
+  ['Qual jogo da Rockstar mostra corridas de rua noturnas?', 'Midnight Club', 'The Warriors', 'Manhunt', 'Red Dead']
 ]);

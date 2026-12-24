@@ -2,7 +2,7 @@
 QMAIS('mario', [
   // Personagens
   ['Como se chamam os inimigos marrons em forma de cogumelo?', 'Goombas', 'Koopas', 'Boos', 'Shy Guys'],
-  ['Como se chamam as tartarugas que os irmãos enfrentam?', 'Koopa Troopas', 'Goombas', 'Bob-ombs', 'Lakitus'],
+  ['Como se chamam as tartarugas que os irmãos enfrentam?', 'Koopa Troopas', 'Hammer Bros.', 'Bob-ombs', 'Lakitus'],
   ['Qual fantasma tímido cobre o rosto quando Mario olha para ele?', 'Boo', 'King Boo Jr.', 'Lakitu', 'Thwomp'],
   ['Qual personagem de cabeça de cogumelo ajuda a princesa?', 'Toad', 'Wario', 'Bowser Jr.', 'Birdo'],
   ['Como se chama a planta com dentes que sai dos canos?', 'Planta Piranha', 'Planta Carnívora', 'Flor de Fogo', 'Petey Goomba'],
@@ -12,7 +12,7 @@ QMAIS('mario', [
   ['Como se chama o filho de Bowser?', 'Bowser Jr.', 'Baby Bowser II', 'Koopaling', 'Larry'],
   ['Quem aparece em uma nuvem jogando criaturas espinhosas?', 'Lakitu', 'Boo', 'Hammer Bro', 'Magikoopa'],
   ['Qual bomba com pernas explode ao chegar perto?', 'Bob-omb', 'Bullet Bill', 'Goomba', 'Chain Chomp'],
-  ['Qual bola preta presa por corrente late e tenta morder?', 'Chain Chomp', 'Bob-omb', 'Boo', 'Thwomp'],
+  ['Qual bola preta presa por corrente late e tenta morder?', 'Chain Chomp', 'Bob-omb', 'Bullet Bill', 'Thwomp'],
   ['Qual bloco de pedra com cara brava cai sobre Mario?', 'Thwomp', 'Whomp King', 'Boo', 'Bullet Bill'],
   ['Qual bala gigante com olhos é disparada por canhões?', 'Bullet Bill', 'Bob-omb', 'Blooper', 'Cheep Cheep'],
   ['Que animal marinho é o inimigo Blooper?', 'Lula', 'Peixe', 'Caranguejo', 'Baleia'],
@@ -25,11 +25,11 @@ QMAIS('mario', [
   ['Qual letra aparece no boné de Mario?', 'M', 'S', 'N', 'P'],
   ['De qual país Mario é, segundo a brincadeira do sotaque?', 'Itália', 'Espanha', 'França', 'Grécia'],
   // Itens e fases
-  ['O que a Flor de Fogo permite?', 'Lançar bolas de fogo', 'Voar', 'Ficar invisível', 'Congelar o tempo'],
+  ['O que a Flor de Fogo permite?', 'Lançar bolas de fogo', 'Voar', 'Ficar invisível', 'Congelar os inimigos'],
   ['O que o cogumelo verde dá ao jogador?', 'Uma vida extra', 'Velocidade', 'Invisibilidade', 'Moedas'],
   ['Quantas moedas dão uma vida extra nos jogos clássicos?', '100', '10', '50', '1.000'],
-  ['O que Mario encontra no fim das fases do primeiro Super Mario Bros.?', 'Um mastro com bandeira', 'Um portal azul', 'Um sino', 'Um baú'],
-  ['Qual frase Mario ouve ao salvar o Toad errado?', 'A princesa está em outro castelo', 'O jogo acabou aqui', 'Volte amanhã cedo', 'Bowser fugiu de navio'],
+  ['O que Mario encontra no fim das fases do primeiro Super Mario Bros.?', 'Um mastro com bandeira', 'Um portal azul', 'Um sino', 'Um baú de moedas de ouro'],
+  ['Qual frase Mario ouve ao salvar o Toad errado?', 'A princesa está em outro castelo', 'O jogo acabou aqui', 'Volte amanhã cedo', 'Bowser fugiu de navio com a princesa'],
   ['Qual item faz Mario ganhar orelhas e cauda e voar?', 'Folha', 'Pena azul', 'Flor de gelo', 'Cogumelo azul'],
   ['Qual roupa dá asas a Mario em Super Mario World?', 'A capa', 'O traje de sapo', 'A nuvem', 'O sino'],
   ['Com que item Mario vira gato em Super Mario 3D World?', 'Super Sino', 'Super Peixe', 'Cogumelo Roxo', 'Super Folha'],
@@ -37,7 +37,7 @@ QMAIS('mario', [
   ['O que Mario coleta em Super Mario Odyssey?', 'Luas', 'Sóis', 'Estrelas verdes', 'Anéis'],
   ['Qual aparelho Mario usa em Super Mario Sunshine?', 'Um jato d\'água', 'Um aspirador', 'Um martelo', 'Uma vara de pesca'],
   ['Qual aparelho Luigi usa em Luigi\'s Mansion?', 'Um aspirador', 'Uma lanterna mágica', 'Uma rede', 'Um martelo'],
-  ['O que Mario faz ao entrar em um cano verde?', 'Vai para outro lugar', 'Perde uma vida', 'Fica gigante', 'Ganha um Yoshi'],
+  ['O que Mario faz ao entrar em um cano verde?', 'Vai para outro lugar', 'Perde uma vida', 'Fica gigante por um tempo', 'Ganha um Yoshi'],
   // Jogos
   ['Em que ano saiu Super Mario Bros. para o NES?', '1985', '1981', '1990', '1996'],
   ['Qual jogo de 1990 apresentou o Yoshi?', 'Super Mario World', 'Super Mario Bros. 3', 'Super Mario 64', 'Mario Kart 64'],
@@ -51,12 +51,12 @@ QMAIS('mario', [
   ['Em qual jogo Mario é de papel?', 'Paper Mario', 'Mario Kart', 'Mario Tennis', 'Dr. Mario'],
   ['Qual jogo de quebra-cabeça tem Mario jogando pílulas em vírus?', 'Dr. Mario', 'Mario Paint', 'Yoshi\'s Cookie', 'Mario Clash'],
   ['Qual jogo de 2007 leva Mario ao espaço?', 'Super Mario Galaxy', 'Super Mario Sunshine', 'New Super Mario Bros.', 'Mario Land'],
-  ['Qual jogo de 2023 tem as Flores Fenomenais (Wonder)?', 'Super Mario Bros. Wonder', 'Super Mario Odyssey', 'Super Mario 3D Land', 'Mario Kart World'],
+  ['Qual jogo de 2023 tem as Flores Fenomenais (Wonder)?', 'Super Mario Bros. Wonder', 'Super Mario Odyssey', 'Super Mario 3D Land', 'Super Mario Galaxy 2'],
   ['Qual Mario Kart saiu junto com o Nintendo Switch 2, em 2025?', 'Mario Kart World', 'Mario Kart 9', 'Mario Kart Tour', 'Mario Kart Live'],
   ['Qual ator dubla Mario em inglês no filme de 2023?', 'Chris Pratt', 'Jack Black', 'Charlie Day', 'Seth Rogen'],
   ['Qual ator dubla Bowser em inglês e canta "Peaches"?', 'Jack Black', 'Chris Pratt', 'Keegan-Michael Key', 'Seth Rogen'],
   ['Quem compôs a música-tema de Super Mario Bros.?', 'Koji Kondo', 'Junichi Masuda', 'Nobuo Uematsu', 'C418'],
-  ['Quem criou o Mario?', 'Shigeru Miyamoto', 'Satoru Iwata', 'Hideo Kojima', 'Yuji Naka'],
+  ['Quem criou o Mario?', 'Shigeru Miyamoto', 'Satoru Iwata', 'Hideo Kojima', 'Gunpei Yokoi'],
   ['De quem veio o nome Mario, segundo a história mais contada?', 'Do dono de um galpão', 'De um jogador de futebol', 'De um cantor italiano', 'Do pai do criador'],
   ['Quando se comemora o Dia do Mario, "MAR10"?', '10 de março', '1º de abril', '25 de dezembro', '13 de setembro']
 ]);
@@ -64,7 +64,7 @@ QMAIS('mario', [
 // Escritas em 22/12/2026.
 QMAIS('mario', [
   ['Qual é o nome do cogumelo que deixa Mario gigante de verdade?', 'Mega Cogumelo', 'Mini Cogumelo', 'Cogumelo Vida', 'Cogumelo Dourado'],
-  ['O que o Mini Cogumelo faz?', 'Deixa Mario bem pequeno', 'Deixa Mario gigante', 'Dá velocidade', 'Faz Mario voar'],
+  ['O que o Mini Cogumelo faz?', 'Deixa Mario bem pequeno', 'Deixa Mario gigante', 'Deixa Mario muito rápido', 'Faz Mario voar'],
   ['Que traje deixa Mario nadar melhor em Super Mario Bros. 3?', 'De sapo', 'De tanuki', 'De urso', 'De pinguim'],
   ['Que traje faz Mario virar estátua?', 'Tanuki', 'Sapo', 'Pinguim', 'Abelha'],
   ['Que traje faz Mario deslizar no gelo?', 'Pinguim', 'Sapo', 'Abelha', 'Gato'],
@@ -85,14 +85,14 @@ QMAIS('mario', [
   ['Qual Koopaling é a única menina?', 'Wendy', 'Larry', 'Roy', 'Morton'],
   ['Qual mago voa de vassoura e usa óculos?', 'Kamek', 'Lakitu', 'Wizpig', 'Boom Boom'],
   ['Em qual jogo o Yoshi carrega o bebê Mario?', 'Yoshi\'s Island', 'Yoshi\'s Story', 'Yoshi\'s Cookie', 'Yoshi\'s Woolly World'],
-  ['O que Yoshi faz com os inimigos?', 'Engole e transforma em ovo', 'Pisca para eles', 'Congela', 'Dá beijos'],
-  ['Quem são Mallow e Geno?', 'Heróis de Super Mario RPG', 'Vilões de Galaxy', 'Pistas de Mario Kart', 'Irmãos de Wario'],
+  ['O que Yoshi faz com os inimigos?', 'Transforma em ovos', 'Pisca para eles', 'Congela', 'Dá beijos'],
+  ['Quem são Mallow e Geno?', 'Heróis de Super Mario RPG', 'Vilões de Super Mario Galaxy', 'Pistas de Mario Kart', 'Irmãos de Wario'],
   ['Qual personagem de Mario Kart aparece na nuvem com o semáforo?', 'Lakitu', 'Toad', 'Boo', 'Kamek'],
-  ['O que a estrela faz em Mario Kart?', 'Deixa invencível e mais rápido', 'Deixa pequeno', 'Troca de pista', 'Tira pontos'],
+  ['O que a estrela faz em Mario Kart?', 'Deixa invencível', 'Deixa pequeno', 'Troca de pista', 'Tira pontos'],
   ['O que o raio faz em Mario Kart?', 'Encolhe os rivais', 'Dá um turbo', 'Congela a pista', 'Dá moedas'],
   ['Qual item em Mario Kart leva o último lugar para a frente voando?', 'Bullet Bill', 'Banana', 'Casco verde', 'Cogumelo dourado'],
-  ['O que é o "drift" em Mario Kart?', 'Derrapar na curva para ganhar turbo', 'Bater no rival', 'Pegar moeda', 'Cair da pista'],
+  ['O que é o "drift" em Mario Kart?', 'Derrapar na curva', 'Bater no rival', 'Pegar moedas', 'Cair da pista'],
   ['Qual lendário parceiro cachorro-fantasma acompanha Luigi em Luigi\'s Mansion?', 'Polterpup', 'Poochy', 'Chain Chomp', 'Toto'],
-  ['Quem criou os aparelhos de caçar fantasmas de Luigi?', 'Professor E. Gadd', 'Toadsworth', 'Dr. Mario', 'Lakitu'],
-  ['Qual parque temático tem uma área da Nintendo com o Reino Cogumelo?', 'Universal Studios', 'Disney', 'Beto Carrero', 'Legoland']
+  ['Quem criou os aparelhos de caçar fantasmas de Luigi?', 'Professor E. Gadd', 'Mestre Toadsworth', 'Dr. Mario', 'Lakitu'],
+  ['Qual parque temático tem uma área da Nintendo com o Reino Cogumelo?', 'Universal Studios', 'Disneylândia', 'Beto Carrero World', 'Legoland']
 ]);

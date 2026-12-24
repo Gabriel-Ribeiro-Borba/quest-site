@@ -13,7 +13,7 @@ QMAIS('divaspop', [
   ['Qual cantora beijou Madonna no VMA de 2003, junto com Christina Aguilera?', 'Britney Spears', 'Lady Gaga', 'Beyoncé', 'Kylie Minogue'],
   ['Qual é o sobrenome de Madonna?', 'Ciccone', 'Gaga', 'Spears', 'Lopez'],
   ['Qual álbum eletrônico de Madonna de 1998 ganhou Grammys?', 'Ray of Light', 'Bedtime Stories', 'Music', 'Erotica'],
-  ['Qual turnê de Madonna celebrou 40 anos de carreira, em 2023-2024?', 'The Celebration Tour', 'Blond Ambition', 'Sticky & Sweet', 'MDNA Tour']
+  ['Qual turnê de Madonna celebrou 40 anos de carreira, em 2023-2024?', 'The Celebration Tour', 'Blond Ambition World Tour', 'Sticky & Sweet', 'MDNA Tour']
 ]);
 
 // Veio da quest "Beyoncé", juntada em 22/12/2026.
@@ -35,7 +35,7 @@ QMAIS('divaspop', [
 // Veio da quest "Adele", juntada em 22/12/2026.
 QMAIS('divaspop', [
   ['De qual cidade é Adele?', 'Londres', 'Liverpool', 'Manchester', 'Dublin'],
-  ['Os álbuns de Adele têm nomes de quê?', 'A idade dela na época', 'Cidades', 'Cores', 'Meses'],
+  ['Os álbuns de Adele têm nomes de quê?', 'A idade dela na época', 'Cidades da Inglaterra', 'Cores', 'Meses'],
   ['Qual música de Adele, de 2015, parece uma ligação para alguém do passado?', 'Hello', 'Someone Like You', 'Rolling in the Deep', 'Easy on Me'],
   ['Qual música de Adele foi tema de James Bond e ganhou o Oscar?', 'Skyfall', 'Writing\'s on the Wall', 'No Time to Die', 'Spectre'],
   ['Qual álbum de 2011 é o mais vendido de Adele?', '21', '19', '25', '30'],
@@ -58,7 +58,7 @@ QMAIS('divaspop', [
   ['Qual é o nome verdadeiro de Lady Gaga?', 'Stefani Germanotta', 'Alecia Moore', 'Katheryn Hudson', 'Robyn Fenty'],
   ['De qual música do Queen veio o nome "Gaga"?', 'Radio Ga Ga', 'Bohemian Rhapsody', 'We Will Rock You', 'Don\'t Stop Me Now'],
   ['Em qual série de Tim Burton Lady Gaga apareceu na segunda temporada?', 'Wandinha', 'Stranger Things', 'Euphoria', 'The Crown'],
-  ['Qual dueto de Lady Gaga com Bruno Mars saiu em 2024?', 'Die With a Smile', 'Rain on Me', 'Telephone', 'Shallow'],
+  ['Qual dueto de Lady Gaga com Bruno Mars saiu em 2024?', 'Die With a Smile', 'Rain on Me', 'Telephone', 'Always Remember Us This Way'],
   ['Qual dueto de Lady Gaga com Beyoncé tem um clipe de prisão?', 'Telephone', 'Video Phone', 'Rain on Me', 'Paparazzi'],
   ['Em qual praia Lady Gaga fez um show gratuito gigante em 2025?', 'Copacabana', 'Miami Beach', 'Bondi', 'Ipanema']
 ]);
@@ -66,13 +66,13 @@ QMAIS('divaspop', [
 // Veio da quest "Shakira", juntada em 22/12/2026.
 QMAIS('divaspop', [
   ['De qual país é Shakira?', 'Colômbia', 'México', 'Espanha', 'Argentina'],
-  ['De qual cidade colombiana é Shakira?', 'Barranquilla', 'Bogotá', 'Medellín', 'Cali'],
+  ['De qual cidade colombiana é Shakira?', 'Barranquilla', 'Bogotá', 'Medellín', 'Bucaramanga'],
   ['Qual música de Shakira foi o hino da Copa de 2010?', 'Waka Waka', 'La La La', 'Hips Don\'t Lie', 'Dare'],
   ['Qual música de Shakira diz que "os quadris não mentem"?', 'Hips Don\'t Lie', 'Whenever, Wherever', 'She Wolf', 'Loca'],
-  ['Qual dança do Oriente Médio Shakira costuma fazer?', 'Dança do ventre', 'Flamenco', 'Samba', 'Tango'],
+  ['Qual dança do Oriente Médio Shakira costuma fazer?', 'Dança do ventre', 'Flamenco', 'Dança havaiana', 'Tango'],
   ['A família paterna de Shakira tem origem em qual país?', 'Líbano', 'Turquia', 'Egito', 'Marrocos'],
   ['Com qual jogador espanhol Shakira teve um longo relacionamento?', 'Gerard Piqué', 'Sergio Ramos', 'Iniesta', 'Xavi'],
-  ['Qual sessão com Bizarrap em 2023 bateu recordes com indiretas ao ex?', 'BZRP Session #53', 'Te Felicito', 'Monotonía', 'TQG'],
+  ['Qual sessão com Bizarrap em 2023 bateu recordes com indiretas ao ex?', 'BZRP Session #53', 'Te Felicito', 'Monotonía', 'Quevedo Session #52'],
   ['Qual foi o primeiro grande sucesso de Shakira em inglês, em 2001?', 'Whenever, Wherever', 'She Wolf', 'Underneath Your Clothes', 'Objection'],
   ['Qual programa americano de talentos Shakira foi jurada?', 'The Voice', 'American Idol', 'X Factor', 'America\'s Got Talent'],
   ['Qual show do intervalo do Super Bowl Shakira dividiu com Jennifer Lopez?', 'Super Bowl 2020', 'Super Bowl 2010', 'Super Bowl 2024', 'Super Bowl 2000'],

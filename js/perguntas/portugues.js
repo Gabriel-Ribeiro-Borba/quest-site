@@ -14,18 +14,18 @@ QMAIS('portugues', [
   ['Qual é o feminino de "bode"?', 'Cabra', 'Boda', 'Bodona', 'Ovelha'],
   ['Qual é o aumentativo de "nariz"?', 'Narigão', 'Narizão', 'Narizaço', 'Nariguda'],
   ['Qual é o diminutivo de "homem"?', 'Homenzinho', 'Homemzinho', 'Homezinho', 'Homeninho'],
-  ['Quando se usa "porque" junto e sem acento?', 'Em respostas e explicações', 'Em perguntas', 'No fim da frase', 'Como substantivo'],
-  ['Quando se usa "por quê" separado e com acento?', 'No fim de frase, como em "Você saiu por quê?"', 'No início de pergunta', 'Em explicações', 'Como substantivo'],
+  ['Quando se usa "porque" junto e sem acento?', 'Em respostas e explicações', 'Em perguntas diretas', 'No fim da frase', 'Como substantivo'],
+  ['Quando se usa "por quê" separado e com acento?', 'No fim da frase', 'No início da pergunta', 'Em explicações', 'Como substantivo'],
   ['Em qual frase "porquê" está correto?', 'Não sei o porquê da briga', 'Porquê você saiu?', 'Saí porquê estava cansado', 'Você chorou porquê?'],
-  ['Qual a diferença entre "mal" e "mau"?', '"Mal" é contrário de bem; "mau" é contrário de bom', 'São sinônimos', '"Mau" é advérbio', '"Mal" é só substantivo'],
+  ['Qual a diferença entre "mal" e "mau"?', '"Mal" é o contrário de bem', 'São palavras sinônimas', '"Mau" é advérbio de modo', '"Mal" é só substantivo'],
   ['Complete: "Ele se sentiu ___ depois do jantar."', 'mal', 'mau', 'mál', 'mao'],
-  ['Qual é a diferença entre "há" e "a" em expressões de tempo?', '"Há" indica passado; "a" indica futuro ou distância', 'São iguais', '"A" indica passado', '"Há" indica futuro'],
+  ['Qual é a diferença entre "há" e "a" em expressões de tempo?', '"Há" indica passado', 'São formas iguais', '"A" indica passado', '"Há" indica futuro'],
   ['Complete: "Ela saiu ___ duas horas."', 'há', 'a', 'à', 'á'],
   ['Complete: "Daqui ___ dois dias viajaremos."', 'a', 'há', 'à', 'á'],
   ['Qual frase usa "onde" corretamente?', 'A cidade onde moro é grande', 'Onde você vai amanhã?', 'O momento onde ele chegou', 'A reunião onde decidimos'],
-  ['Qual é a diferença entre "aonde" e "onde"?', '"Aonde" indica movimento, com verbos como ir', 'São iguais', '"Onde" indica movimento', '"Aonde" só se usa em perguntas'],
+  ['Qual é a diferença entre "aonde" e "onde"?', '"Aonde" indica movimento', 'São formas iguais', '"Onde" indica movimento', '"Aonde" só se usa em perguntas'],
   ['Qual frase usa a crase corretamente?', 'Fui à feira', 'Fui à pé', 'Comecei à estudar', 'Entreguei à ele'],
-  ['Por que não há crase antes de verbos, como em "começou a chover"?', 'Verbos não aceitam artigo feminino', 'Porque é informal', 'Porque é passado', 'Sempre há crase'],
+  ['Por que não há crase antes de verbos, como em "começou a chover"?', 'Verbos não aceitam artigo feminino', 'Porque é uma expressão informal', 'Porque é passado', 'Porque o verbo está no passado'],
   ['Qual frase está correta?', 'Vou a Roma', 'Vou à Roma', 'Vou á Roma', 'Vou há Roma'],
   ['Qual frase está correta?', 'Vou à Bahia', 'Vou a Bahia', 'Vou á Bahia', 'Vou há Bahia'],
   ['Qual destas palavras é oxítona?', 'Café', 'Mesa', 'Árvore', 'Lápis'],
@@ -54,18 +54,18 @@ QMAIS('portugues', [
   ['Qual figura de linguagem há em "Li Machado de Assis"?', 'Metonímia', 'Metáfora', 'Hipérbole', 'Antítese'],
   ['Qual figura de linguagem há em "Ele partiu desta para melhor"?', 'Eufemismo', 'Hipérbole', 'Ironia', 'Metáfora'],
   ['Qual figura de linguagem há em "Subir para cima"?', 'Pleonasmo', 'Antítese', 'Eufemismo', 'Metonímia'],
-  ['Qual figura de linguagem há em "O vento sussurrava"?', 'Personificação', 'Hipérbole', 'Comparação', 'Pleonasmo'],
+  ['Qual figura de linguagem há em "O vento sussurrava"?', 'Personificação', 'Antonomásia', 'Comparação', 'Pleonasmo'],
   ['Qual figura de linguagem há em "Amor é fogo que arde sem se ver"?', 'Metáfora', 'Pleonasmo', 'Onomatopeia', 'Eufemismo'],
   ['Qual figura de linguagem junta ideias opostas, como "alegria e tristeza"?', 'Antítese', 'Metonímia', 'Hipérbole', 'Pleonasmo'],
   ['Qual é o sinônimo de "loquaz"?', 'Falador', 'Calado', 'Lento', 'Tímido'],
   ['Qual é o sinônimo de "perspicaz"?', 'Esperto', 'Lento', 'Distraído', 'Ingênuo'],
   ['Qual é o sinônimo de "ímpeto"?', 'Impulso', 'Calma', 'Preguiça', 'Dúvida'],
   ['Qual é o sinônimo de "exíguo"?', 'Pequeno', 'Enorme', 'Largo', 'Abundante'],
-  ['Qual é o sinônimo de "prolixo"?', 'Que fala demais', 'Conciso', 'Rápido', 'Silencioso'],
+  ['Qual é o sinônimo de "prolixo"?', 'Que fala demais', 'Conciso', 'Que fala baixo', 'Silencioso'],
   ['Qual é o antônimo de "conciso"?', 'Prolixo', 'Breve', 'Curto', 'Resumido'],
-  ['Qual é a diferença entre "cessão", "sessão" e "seção"?', 'Ceder; reunião ou tempo de evento; divisão', 'São iguais', 'Reunião; ceder; divisão', 'Divisão; reunião; ceder'],
-  ['Qual é a diferença entre "concerto" e "conserto"?', 'Concerto é musical; conserto é reparo', 'São iguais', 'Concerto é reparo', 'Conserto é musical'],
-  ['Qual é a diferença entre "cela" e "sela"?', 'Cela é cômodo de prisão; sela vai no cavalo', 'São iguais', 'Sela é de prisão', 'Cela vai no cavalo'],
+  ['Qual é a diferença entre "cessão", "sessão" e "seção"?', 'Cessão é ato de ceder', 'São três formas iguais', 'Sessão é ato de ceder', 'Seção é reunião'],
+  ['Qual é a diferença entre "concerto" e "conserto"?', 'Concerto é musical', 'São formas iguais', 'Concerto é reparo', 'Conserto é musical'],
+  ['Qual é a diferença entre "cela" e "sela"?', 'Cela é cômodo de prisão', 'São formas iguais', 'Sela é cômodo de prisão', 'Cela vai no cavalo'],
   ['Como se chamam palavras com mesma pronúncia e escrita diferente, como "cela" e "sela"?', 'Homófonas', 'Sinônimas', 'Parônimas', 'Antônimas'],
   ['Como se chamam palavras parecidas na escrita mas com sentidos diferentes, como "comprimento" e "cumprimento"?', 'Parônimas', 'Homófonas', 'Sinônimas', 'Antônimas'],
   ['Qual destas é uma palavra de origem tupi?', 'Pipoca', 'Sofá', 'Algodão', 'Garagem'],
@@ -99,15 +99,15 @@ QMAIS('portugues', [
 QMAIS('portugues', [
   ['Qual é a grafia correta da palavra que indica algo fora da regra?', 'Exceção', 'Excessão', 'Esceção', 'Exseção'],
   ['Qual é a grafia correta de uma festa que ajuda instituições de caridade?', 'Beneficente', 'Beneficiente', 'Beneficinte', 'Benificente'],
-  ['Quando se usa "mas" (sem i)?', 'Para indicar oposição, como "porém"', 'Para indicar quantidade', 'Nunca', 'Só em perguntas'],
+  ['Quando se usa "mas" (sem i)?', 'Para indicar oposição', 'Para indicar quantidade', 'Nunca', 'Só em perguntas'],
   ['Qual "porquê" se usa no fim de uma pergunta, como em "Você foi, por quê?"', 'Por quê', 'Porque', 'Porquê', 'Por que'],
   ['Qual é o plural de "mão"?', 'Mãos', 'Mães', 'Mões', 'Mãoses'],
   ['Qual é o plural de "pão"?', 'Pães', 'Pãos', 'Pões', 'Pãoses'],
   ['Qual sinal indica crase?', 'Acento grave', 'Acento agudo', 'Til', 'Trema'],
   ['Qual sinal o Acordo Ortográfico, em vigor desde 2009, aboliu do português?', 'Trema', 'Til', 'Cedilha', 'Crase'],
   ['Qual palavra é proparoxítona?', 'Lâmpada', 'Café', 'Mesa', 'Jacaré'],
-  ['O que é um substantivo?', 'Palavra que dá nome a seres e coisas', 'Palavra de ação', 'Palavra que liga frases', 'Exclamação'],
-  ['O que é um verbo?', 'Palavra que indica ação ou estado', 'Nome de coisa', 'Qualidade', 'Número']
+  ['O que é um substantivo?', 'Palavra que nomeia seres e coisas', 'Palavra que indica uma ação', 'Palavra que liga duas frases', 'Palavra que exprime emoção'],
+  ['O que é um verbo?', 'Palavra que indica ação ou estado', 'Nome de coisa', 'Palavra que indica qualidade', 'Palavra que indica quantidade']
 ]);
 
 // Veio da quest "Sinônimos, Antônimos e Parônimos", juntada em 22/12/2026.
@@ -118,12 +118,12 @@ QMAIS('portugues', [
   ['Qual é o antônimo de "efêmero"?', 'Duradouro', 'Breve', 'Rápido', 'Frágil'],
   ['Qual é a diferença entre "cumprimento" e "comprimento"?', 'Saudação e medida', 'São iguais', 'Medida e saudação', 'Ambos são medidas'],
   ['Qual palavra significa "chamar a atenção, sobressair"?', 'Destacar', 'Descartar', 'Despertar', 'Desatar'],
-  ['Qual é a diferença entre "mal" e "mau"?', '"Mau" é o contrário de bom; "mal", de bem', 'São iguais', '"Mal" é adjetivo sempre', '"Mau" é advérbio'],
-  ['O que são palavras homônimas?', 'Iguais na escrita ou som, mas com sentidos diferentes', 'Sinônimas', 'Antônimas', 'Estrangeiras'],
-  ['Qual é a diferença entre "sessão" e "seção"?', 'Sessão é reunião; seção é divisão', 'São iguais', 'Seção é reunião', 'Sessão é divisão'],
+  ['Qual é a diferença entre "mal" e "mau"?', '"Mau" é o contrário de bom', 'São palavras sinônimas', '"Mal" é adjetivo sempre', '"Mau" é advérbio'],
+  ['O que são palavras homônimas?', 'Iguais na forma, não no sentido', 'Iguais no sentido, não na forma', 'Opostas no sentido', 'Vindas de outra língua'],
+  ['Qual é a diferença entre "sessão" e "seção"?', 'Sessão é reunião', 'São palavras iguais', 'Seção é reunião', 'Sessão é divisão'],
   ['Qual é um sinônimo de "célere"?', 'Rápido', 'Lento', 'Famoso', 'Celeste'],
   ['Qual é o antônimo de "ascender"?', 'Descer', 'Subir', 'Acender', 'Apagar'],
-  ['Qual é a diferença entre "acender" e "ascender"?', 'Acender é pôr fogo; ascender é subir', 'São iguais', 'Ascender é pôr fogo', 'Ambos significam subir']
+  ['Qual é a diferença entre "acender" e "ascender"?', 'Acender é pôr fogo', 'São palavras iguais', 'Ascender é pôr fogo', 'Ambos significam subir']
 ]);
 
 // Veio da quest "Coletivos e Curiosidades da Língua", juntada em 22/12/2026.
@@ -135,9 +135,9 @@ QMAIS('portugues', [
   ['Qual é o coletivo de estrelas?', 'Constelação', 'Galáxia', 'Arquipélago', 'Penca'],
   ['Qual é o coletivo de ilhas?', 'Arquipélago', 'Constelação', 'Cordilheira', 'Penca'],
   ['Qual é o coletivo de montanhas em linha?', 'Cordilheira', 'Serrania', 'Arquipélago', 'Cume'],
-  ['Qual é o coletivo de bananas?', 'Penca (ou cacho)', 'Molho', 'Feixe', 'Ramalhete'],
-  ['Qual é o coletivo de músicos?', 'Banda ou orquestra', 'Elenco', 'Tripulação', 'Plateia'],
+  ['Qual é o coletivo de bananas?', 'Penca', 'Molho', 'Feixe', 'Ramalhete'],
+  ['Qual é o coletivo de músicos?', 'Banda', 'Elenco', 'Tripulação', 'Plateia'],
   ['Qual é o coletivo de navios?', 'Frota (ou esquadra)', 'Cardume', 'Comboio de trem', 'Flotilha de aviões'],
   ['Qual é o coletivo de bois?', 'Boiada', 'Récua', 'Vara', 'Fato'],
-  ['Qual é o coletivo de flores?', 'Ramalhete ou buquê', 'Feixe', 'Cacho', 'Penca']
+  ['Qual é o coletivo de flores?', 'Ramalhete', 'Feixe', 'Cacho', 'Penca']
 ]);

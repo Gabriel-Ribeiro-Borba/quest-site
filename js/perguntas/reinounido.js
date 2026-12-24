@@ -13,7 +13,7 @@ QMAIS('reinounido', [
   ['Qual raça de cachorro Elizabeth II adorava?', 'Corgi', 'Labrador', 'Poodle', 'Buldogue'],
   ['Qual primeiro-ministro aparece na primeira temporada de The Crown?', 'Winston Churchill', 'Margaret Thatcher', 'Tony Blair', 'Harold Wilson'],
   ['Qual irmã rebelde da rainha tem destaque em The Crown?', 'Princesa Margaret', 'Princesa Anne', 'Princesa Beatrice', 'Lady Di'],
-  ['Por que Elizabeth virou herdeira do trono?', 'O tio Eduardo VIII abdicou', 'O pai foi deposto', 'O irmão morreu', 'Ganhou uma eleição']
+  ['Por que Elizabeth virou herdeira do trono?', 'O tio Eduardo VIII abdicou', 'O pai foi deposto pelo povo', 'O irmão morreu', 'Ganhou uma eleição']
 ]);
 
 // Escritas em 22/12/2026.
@@ -21,11 +21,11 @@ QMAIS('reinounido', [
   ['Qual é a capital da Escócia?', 'Edimburgo', 'Glasgow', 'Aberdeen', 'Dundee'],
   ['Qual é a capital do País de Gales?', 'Cardiff', 'Swansea', 'Bristol', 'Newport'],
   ['Qual é a capital da Irlanda do Norte?', 'Belfast', 'Dublin', 'Cork', 'Derry'],
-  ['Qual animal aparece na bandeira do País de Gales?', 'Dragão vermelho', 'Leão', 'Unicórnio', 'Cavalo'],
+  ['Qual animal aparece na bandeira do País de Gales?', 'Dragão vermelho', 'Leão dourado', 'Unicórnio', 'Cavalo'],
   ['Qual é o animal nacional da Escócia?', 'Unicórnio', 'Leão', 'Cervo', 'Dragão'],
   ['Qual saia xadrez os escoceses usam?', 'Kilt', 'Sari', 'Tartã de lã', 'Quimono'],
-  ['Qual instrumento é símbolo da Escócia?', 'Gaita de foles', 'Harpa', 'Violino', 'Flauta'],
-  ['Qual bebida destilada é o produto mais famoso da Escócia?', 'Uísque escocês', 'Gim', 'Rum', 'Conhaque'],
+  ['Qual instrumento é símbolo da Escócia?', 'Gaita de foles', 'Harpa celta', 'Violino', 'Flauta'],
+  ['Qual bebida destilada é o produto mais famoso da Escócia?', 'Uísque escocês', 'Gim', 'Rum caribenho', 'Conhaque'],
   ['De que cor são os ônibus tradicionais de Londres?', 'Vermelhos', 'Azuis', 'Verdes', 'Amarelos'],
   ['De que cor são as cabines telefônicas clássicas?', 'Vermelhas', 'Pretas', 'Azuis', 'Brancas'],
   ['Como os ingleses chamam o metrô de Londres?', 'Tube', 'Metro', 'Subway', 'Rail'],
@@ -37,11 +37,11 @@ QMAIS('reinounido', [
   ['Quem é o detetive da Baker Street, 221B?', 'Sherlock Holmes', 'Hercule Poirot', 'James Bond', 'Inspetor Clouseau'],
   ['Quem escreveu "Romeu e Julieta"?', 'William Shakespeare', 'Charles Dickens', 'Oscar Wilde', 'Jane Austen'],
   ['Quem escreveu "Orgulho e Preconceito"?', 'Jane Austen', 'Emily Brontë', 'Virginia Woolf', 'Agatha Christie'],
-  ['Qual assassino misterioso aterrorizou Londres em 1888?', 'Jack, o Estripador', 'Zodíaco', 'Barba Azul', 'Sweeney Todd'],
+  ['Qual assassino misterioso aterrorizou Londres em 1888?', 'Jack, o Estripador', 'Zodíaco', 'Barba Azul de Londres', 'Sweeney Todd'],
   ['Qual rei teve seis esposas?', 'Henrique VIII', 'Ricardo III', 'Jorge III', 'Carlos I'],
-  ['Por que Henrique VIII rompeu com o papa?', 'Queria anular o casamento', 'Queria mais terras', 'Perdeu uma guerra', 'Ficou doente'],
+  ['Por que Henrique VIII rompeu com o papa?', 'Queria anular o casamento', 'Queria mais terras', 'Queria ser o papa inglês', 'Ficou doente'],
   ['Qual rainha deu nome a uma era no século 19?', 'Vitória', 'Elizabeth I', 'Ana', 'Maria I'],
-  ['Quem foi a primeira mulher primeira-ministra britânica?', 'Margaret Thatcher', 'Theresa May', 'Liz Truss', 'Elizabeth II'],
+  ['Quem foi a primeira mulher primeira-ministra britânica?', 'Margaret Thatcher', 'Theresa May', 'Liz Truss', 'Rainha Elizabeth II'],
   ['Qual era o apelido de Margaret Thatcher?', 'Dama de Ferro', 'Rainha de Aço', 'Rosa Inglesa', 'Mãe da Nação'],
   ['Quem liderou o Reino Unido na Segunda Guerra?', 'Winston Churchill', 'Neville Chamberlain', 'Tony Blair', 'Clement Attlee'],
   ['Qual revolução com máquinas a vapor começou na Inglaterra?', 'Revolução Industrial', 'Revolução Gloriosa', 'Revolução Verde', 'Revolução Digital'],
@@ -52,18 +52,18 @@ QMAIS('reinounido', [
   ['Qual torneio de tênis exige roupa branca?', 'Wimbledon', 'US Open', 'Roland Garros', 'Queen\'s'],
   ['Qual fruta com creme é tradição em Wimbledon?', 'Morango', 'Cereja', 'Pêssego', 'Framboesa'],
   ['Quem é o príncipe herdeiro britânico hoje?', 'William', 'Harry', 'George', 'Andrew'],
-  ['Quem são os filhos de William e Kate?', 'George, Charlotte e Louis', 'Archie e Lilibet', 'Beatrice e Eugenie', 'Peter e Zara'],
+  ['Quem são os filhos de William e Kate?', 'George, Charlotte e Louis', 'Archie e Lilibet', 'Beatrice, Eugenie e Peter', 'Peter e Zara'],
   ['Qual é o nome da rainha consorte de Charles III?', 'Camilla', 'Diana', 'Kate', 'Sarah'],
-  ['Que chapéu usam os guardas do palácio?', 'De pele de urso preta', 'De palha', 'Capacete dourado', 'Boina vermelha'],
+  ['Que chapéu usam os guardas do palácio?', 'De pele de urso preta', 'De palha', 'Capacete dourado com pluma', 'Boina vermelha'],
   ['Onde ficam guardadas as Joias da Coroa?', 'Torre de Londres', 'Museu Britânico', 'Windsor', 'Westminster'],
   ['Qual pedra do Museu Britânico ajudou a decifrar os hieróglifos?', 'Pedra de Roseta', 'Pedra do Sol', 'Pedra de Scone', 'Pedra Filosofal'],
   ['Qual estação de trem de Londres tem a plataforma 9¾?', 'King\'s Cross', 'Paddington', 'Victoria', 'Waterloo'],
-  ['Qual ursinho peruano leva o nome de uma estação de Londres?', 'Paddington', 'Pooh', 'Baloo', 'Ted']
+  ['Qual ursinho peruano leva o nome de uma estação de Londres?', 'Paddington', 'Winnie-the-Pooh', 'Baloo', 'Ted']
 ]);
 
 // Escritas em 22/12/2026.
 QMAIS('reinounido', [
-  ['Quais são as cores da bandeira britânica?', 'Azul, vermelho e branco', 'Verde e branco', 'Azul e amarelo', 'Vermelho e preto'],
+  ['Quais são as cores da bandeira britânica?', 'Azul, vermelho e branco', 'Verde e branco', 'Azul e amarelo', 'Vermelho, preto e branco'],
   ['Como se chama a bandeira do Reino Unido?', 'Union Jack', 'Star-Spangled', 'Tricolore', 'Old Glory'],
   ['Quais cruzes se misturam na bandeira britânica?', 'São Jorge, Santo André e São Patrício', 'São Pedro, São Paulo e São João', 'Só a de São Jorge', 'Nenhuma'],
   ['Qual é a montanha mais alta do Reino Unido?', 'Ben Nevis', 'Snowdon', 'Scafell Pike', 'Slieve Donard'],

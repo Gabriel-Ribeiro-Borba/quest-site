@@ -1,7 +1,7 @@
 /* Quest — tópicos extras, lote 16: história, cotidiano, idiomas e curiosidades. */
 QTOPICOS([
   { id: 'vikings', name: 'Vikings', cat: 'hist', color: '#5A6E8C', icon: 'sailboat', titles: ['Camponês Nórdico', 'Remador', 'Guerreiro', 'Berserker', 'Jarl', 'Rei Viking'], q: [
-    ['Os vikings partiam de quais países atuais?', 'Noruega, Suécia e Dinamarca', 'Grécia e Turquia', 'Espanha e Portugal', 'Polônia e Hungria'],
+    ['Os vikings partiam de quais países atuais?', 'Noruega, Suécia e Dinamarca', 'Grécia e Turquia', 'Espanha e Portugal', 'Rússia, Polônia e Hungria'],
     ['Como se chamavam os barcos longos dos vikings?', 'Drakkar', 'Galeão', 'Caravela', 'Junco'],
     ['Qual explorador viking chegou à América do Norte por volta do ano 1000?', 'Leif Erikson', 'Erik, o Vermelho', 'Ragnar Lothbrok', 'Harald Hardrada'],
     ['Qual ilha foi colonizada pelos vikings e tem um dos parlamentos mais antigos?', 'Islândia', 'Irlanda', 'Groenlândia', 'Sicília'],
@@ -25,11 +25,11 @@ QTOPICOS([
     ['Qual lei de 1979 permitiu a volta dos exilados?', 'Lei da Anistia', 'Lei Áurea', 'Lei da Ficha Limpa', 'Lei Rouanet'],
     ['Qual foi o último presidente militar?', 'João Figueiredo', 'Ernesto Geisel', 'Médici', 'Castello Branco'],
     ['Quem foi o primeiro presidente eleito diretamente após a ditadura, em 1989?', 'Fernando Collor', 'Lula', 'Fernando Henrique', 'Itamar Franco'],
-    ['Qual canção de Geraldo Vandré, de 1968, virou hino contra a ditadura?', 'Pra Não Dizer que Não Falei das Flores', 'Cálice', 'Apesar de Você', 'O Bêbado e a Equilibrista'],
+    ['Qual canção de Geraldo Vandré, de 1968, virou hino contra a ditadura?', 'Pra Não Dizer que Não Falei das Flores', 'Cálice', 'Apesar de Você', 'Que as Crianças Cantem Livres'],
     ['Qual jornalista foi morto no DOI-Codi em 1975, caso que comoveu o país?', 'Vladimir Herzog', 'Rubens Paiva', 'Stuart Angel', 'Carlos Marighella']
   ] },
   { id: 'motos', name: 'Motos', cat: 'vida', color: '#C9302C', icon: 'lightning', titles: ['Garupa', 'Motoqueiro', 'Motociclista', 'Piloto', 'Estradeiro', 'Lenda das Duas Rodas'], q: [
-    ['Qual montadora americana é famosa pelas motos custom de ronco forte?', 'Harley-Davidson', 'Honda', 'Ducati', 'Kawasaki'],
+    ['Qual montadora americana é famosa pelas motos custom de ronco forte?', 'Harley-Davidson', 'Triumph Motors', 'Ducati', 'Kawasaki'],
     ['Qual moto da Honda é uma das mais vendidas do Brasil?', 'CG 160', 'Hornet', 'Gold Wing', 'CBR 1000'],
     ['Qual montadora italiana de motos esportivas é vermelha e de Bolonha?', 'Ducati', 'Aprilia', 'Benelli', 'MV Agusta'],
     ['Qual piloto italiano é lenda da MotoGP, com o número 46?', 'Valentino Rossi', 'Marc Márquez', 'Casey Stoner', 'Jorge Lorenzo'],
@@ -39,7 +39,7 @@ QTOPICOS([
     ['Qual montadora japonesa tem as motos verdes da linha Ninja?', 'Kawasaki', 'Yamaha', 'Suzuki', 'Honda'],
     ['Qual rali de longa distância passa por desertos com motos e carros?', 'Rali Dakar', 'Le Mans', 'Isle of Man TT', 'Rali Sertões apenas'],
     ['Qual montadora alemã faz motos da linha GS, de aventura?', 'BMW', 'Audi', 'KTM', 'Mercedes'],
-    ['O que é motocross?', 'Corrida de motos em pistas de terra com saltos', 'Corrida no asfalto', 'Passeio de estrada', 'Moto elétrica'],
+    ['O que é motocross?', 'Corrida em pista de terra', 'Corrida no asfalto', 'Passeio longo de estrada', 'Corrida só de elétricas'],
     ['Qual categoria de habilitação é exigida para dirigir moto no Brasil?', 'A', 'B', 'C', 'D']
   ] },
   { id: 'signos', name: 'Signos e Astrologia', cat: 'vida', color: '#7A4FA0', icon: 'star', titles: ['Curioso', 'Leitor de Horóscopo', 'Mapa Astral', 'Astrólogo', 'Místico', 'Senhor dos Astros'], q: [
@@ -52,7 +52,7 @@ QTOPICOS([
     ['Qual signo é representado por um arqueiro meio cavalo?', 'Sagitário', 'Áries', 'Capricórnio', 'Leão'],
     ['Qual é o signo de quem nasce no início de janeiro?', 'Capricórnio', 'Aquário', 'Sagitário', 'Peixes'],
     ['Qual signo é representado por dois peixes?', 'Peixes', 'Aquário', 'Câncer', 'Escorpião'],
-    ['Qual animal representa Capricórnio?', 'Cabra com cauda de peixe', 'Touro', 'Carneiro', 'Leão'],
+    ['Qual animal representa Capricórnio?', 'Cabra', 'Touro', 'Carneiro', 'Leão'],
     ['O horóscopo chinês tem quantos animais?', '12', '10', '8', '24'],
     ['Qual signo é de quem nasce no fim de março e começo de abril?', 'Áries', 'Touro', 'Peixes', 'Gêmeos']
   ] },
@@ -62,13 +62,13 @@ QTOPICOS([
     ['O que significa "sayonara"?', 'Adeus', 'Bom dia', 'Por favor', 'Desculpe'],
     ['Qual dos alfabetos japoneses é usado para palavras estrangeiras?', 'Katakana', 'Hiragana', 'Kanji', 'Romaji'],
     ['O que significa "kawaii"?', 'Fofo', 'Assustador', 'Rápido', 'Grande'],
-    ['O que significa "sensei"?', 'Professor ou mestre', 'Aluno', 'Amigo', 'Irmão'],
+    ['O que significa "sensei"?', 'Mestre', 'Aluno', 'Amigo', 'Irmão'],
     ['O que significa "neko"?', 'Gato', 'Cachorro', 'Peixe', 'Pássaro'],
-    ['Como se diz "bom dia" em japonês?', 'Ohayou gozaimasu', 'Konbanwa', 'Arigatou', 'Itadakimasu'],
+    ['Como se diz "bom dia" em japonês?', 'Ohayou gozaimasu', 'Oyasuminasai', 'Arigatou', 'Itadakimasu'],
     ['O que se diz antes de comer no Japão?', 'Itadakimasu', 'Kanpai', 'Gochisousama', 'Ganbatte'],
-    ['O que significa "kanpai"?', 'Saúde! (brinde)', 'Obrigado', 'Cuidado', 'Bem-vindo'],
-    ['O que significa o sufixo "-san" depois de um nome?', 'Senhor ou senhora (respeito)', 'Criança', 'Mestre', 'Irmão mais novo'],
-    ['O que significa "ganbatte"?', 'Força! / Boa sorte!', 'Boa noite', 'Com licença', 'Que pena']
+    ['O que significa "kanpai"?', 'Saúde!', 'Obrigado', 'Cuidado', 'Bem-vindo'],
+    ['O que significa o sufixo "-san" depois de um nome?', 'Senhor ou senhora', 'Criança pequena', 'Mestre de luta', 'Irmão mais novo'],
+    ['O que significa "ganbatte"?', 'Força!', 'Boa noite', 'Com licença', 'Que pena']
   ] },
   { id: 'marcas', name: 'Marcas Famosas', cat: 'gerais', color: '#E04F2E', icon: 'star', titles: ['Consumidor', 'Fã de Logo', 'Marqueteiro', 'Publicitário', 'Diretor de Marca', 'Lenda do Branding'], q: [
     ['Qual marca de tênis tem o "swoosh" como logo?', 'Nike', 'Adidas', 'Puma', 'Reebok'],
@@ -78,10 +78,10 @@ QTOPICOS([
     ['Qual cafeteria tem uma sereia verde no logo?', 'Starbucks', 'Nespresso', 'Costa Coffee', 'Dunkin\''],
     ['Qual marca brasileira de chinelos ficou famosa no mundo?', 'Havaianas', 'Rider', 'Ipanema', 'Melissa'],
     ['Qual marca de brinquedos dinamarquesa faz blocos de montar?', 'LEGO', 'Mattel', 'Hasbro', 'Estrela'],
-    ['Qual marca brasileira de perfumes nasceu numa farmácia de Curitiba em 1977?', 'O Boticário', 'Natura', 'Avon', 'Jequiti'],
-    ['Qual montadora tem um logo de "estrela de três pontas"?', 'Mercedes-Benz', 'BMW', 'Audi', 'Volvo'],
+    ['Qual marca brasileira de perfumes nasceu numa farmácia de Curitiba em 1977?', 'O Boticário', 'Natura', 'Água de Cheiro', 'Jequiti'],
+    ['Qual montadora tem um logo de "estrela de três pontas"?', 'Mercedes-Benz', 'BMW', 'Rolls-Royce', 'Alfa Romeo'],
     ['Qual empresa brasileira de aviões fica em São José dos Campos?', 'Embraer', 'Azul', 'Gol', 'Avibras'],
-    ['Qual marca de refrigerante brasileiro é de guaraná, da Ambev?', 'Guaraná Antarctica', 'Kuat', 'Dolly', 'Jesus'],
+    ['Qual marca de refrigerante brasileiro é de guaraná, da Ambev?', 'Guaraná Antarctica', 'Guaraná Jesus', 'Dolly Guaraná', 'Kuat'],
     ['Qual marca de boneca foi lançada pela Mattel em 1959?', 'Barbie', 'Susi', 'Polly', 'Bratz']
   ] },
   { id: 'curiosidades', name: 'Curiosidades do Mundo', cat: 'gerais', color: '#3EA8A8', icon: 'lightbulb', titles: ['Curioso', 'Perguntador', 'Sabichão', 'Enciclopédia', 'Gênio das Curiosidades', 'Você Sabia?'], q: [
@@ -92,9 +92,9 @@ QTOPICOS([
     ['Qual país tem mais ilhas no mundo?', 'Suécia', 'Indonésia', 'Filipinas', 'Japão'],
     ['Qual é o osso mais forte do corpo humano?', 'Fêmur', 'Crânio', 'Úmero', 'Tíbia'],
     ['Qual animal dorme de pé e só deita por pouco tempo?', 'Cavalo', 'Gato', 'Cachorro', 'Coelho'],
-    ['Qual planeta tem chuva de diamantes, segundo cientistas?', 'Netuno e Urano', 'Marte', 'Mercúrio', 'Vênus'],
+    ['Qual planeta tem chuva de diamantes, segundo cientistas?', 'Netuno', 'Marte', 'Mercúrio', 'Vênus'],
     ['Qual montanha é a mais alta do mundo medida da base, no fundo do mar, ao topo?', 'Mauna Kea', 'Everest', 'K2', 'Aconcágua'],
-    ['Os flamingos são cor-de-rosa por causa de quê?', 'Da alimentação com crustáceos e algas', 'Da genética apenas', 'Do sol', 'Da água salgada'],
+    ['Os flamingos são cor-de-rosa por causa de quê?', 'Da alimentação', 'Da genética', 'Do sol forte', 'Da água salgada'],
     ['Qual é a cor do sangue dos polvos?', 'Azul', 'Verde', 'Vermelho', 'Transparente'],
     ['Quantos dias, mais ou menos, uma pessoa consegue ficar sem dormir no recorde registrado?', 'Cerca de 11 dias', 'Cerca de 2 dias', 'Cerca de 30 dias', 'Cerca de 60 dias']
   ] }

@@ -2,7 +2,7 @@
 QMAIS('cidadesbr', [
   ['Qual é a maior cidade do Brasil que não é capital?', 'Guarulhos', 'Campinas', 'São Gonçalo', 'Duque de Caxias'],
   ['Qual cidade paulista é chamada de "Capital do Interior" e tem a Unicamp?', 'Campinas', 'Ribeirão Preto', 'Sorocaba', 'Bauru'],
-  ['Qual cidade paulista é famosa pelo agronegócio e é chamada de "Califórnia Brasileira"?', 'Ribeirão Preto', 'Campinas', 'Piracicaba', 'Franca'],
+  ['Qual cidade paulista é famosa pelo agronegócio e é chamada de "Califórnia Brasileira"?', 'Ribeirão Preto', 'Campinas', 'Piracicaba', 'São José do Rio Preto'],
   ['Qual cidade paulista é a "capital nacional do calçado masculino"?', 'Franca', 'Birigui', 'Jaú', 'Novo Hamburgo'],
   ['Qual cidade paulista tem o aeroporto internacional mais movimentado do Brasil?', 'Guarulhos', 'Campinas', 'São Paulo', 'Santos'],
   ['Qual cidade paulista tem o aeroporto de Viracopos?', 'Campinas', 'Guarulhos', 'Sorocaba', 'Jundiaí'],
@@ -10,12 +10,12 @@ QMAIS('cidadesbr', [
   ['Qual cidade paulista é famosa pelo exagero e pelo slogan "tudo é grande"?', 'Itu', 'Barretos', 'Bauru', 'Jundiaí'],
   ['Qual cidade paulista abriga a Festa do Peão mais famosa?', 'Barretos', 'Jaguariúna', 'Americana', 'Ribeirão Preto'],
   ['Qual cidade paulista é a "capital das flores", de colonização holandesa?', 'Holambra', 'Atibaia', 'Joanópolis', 'Pomerode'],
-  ['Qual cidade do ABC paulista é berço da indústria automobilística e de movimentos sindicais?', 'São Bernardo do Campo', 'Santo André', 'Diadema', 'Mauá'],
+  ['Qual cidade do ABC paulista é berço da indústria automobilística e de movimentos sindicais?', 'São Bernardo do Campo', 'São Caetano do Sul', 'Diadema', 'Mauá'],
   ['Qual cidade fluminense fica do outro lado da Baía de Guanabara, ligada ao Rio por uma ponte?', 'Niterói', 'São Gonçalo', 'Duque de Caxias', 'Petrópolis'],
   ['Qual museu de Niemeyer em forma de disco voador fica em Niterói?', 'MAC Niterói', 'MAM Rio', 'Museu do Amanhã', 'MASP'],
   ['Qual cidade fluminense tem praias famosas como Geribá e a Rua das Pedras?', 'Búzios', 'Cabo Frio', 'Arraial do Cabo', 'Angra dos Reis'],
   ['Qual atriz francesa tornou Búzios famosa nos anos 1960?', 'Brigitte Bardot', 'Catherine Deneuve', 'Audrey Hepburn', 'Sophia Loren'],
-  ['Qual cidade fluminense tem usinas nucleares e mais de 300 ilhas?', 'Angra dos Reis', 'Paraty', 'Cabo Frio', 'Macaé'],
+  ['Qual cidade fluminense tem usinas nucleares e mais de 300 ilhas?', 'Angra dos Reis', 'Paraty', 'Arraial do Cabo', 'Macaé'],
   ['Qual cidade fluminense é chamada de "capital do petróleo"?', 'Macaé', 'Campos dos Goytacazes', 'Niterói', 'Volta Redonda'],
   ['Qual cidade fluminense tem a sede da CSN, Companhia Siderúrgica Nacional?', 'Volta Redonda', 'Barra Mansa', 'Resende', 'Itatiaia'],
   ['Qual cidade fluminense tem colonização suíça e é famosa pela moda íntima?', 'Nova Friburgo', 'Teresópolis', 'Petrópolis', 'Paraty'],
@@ -39,14 +39,14 @@ QMAIS('cidadesbr', [
   ['Qual cidade capixaba é famosa pelas areias monazíticas?', 'Guarapari', 'Vila Velha', 'Linhares', 'Anchieta'],
   ['Qual cidade catarinense é a mais populosa do estado?', 'Joinville', 'Florianópolis', 'Blumenau', 'Itajaí'],
   ['Qual cidade catarinense sedia o Festival de Dança e a única escola do Bolshoi fora da Rússia?', 'Joinville', 'Blumenau', 'Florianópolis', 'Jaraguá do Sul'],
-  ['Qual cidade catarinense tem arranha-céus enormes à beira-mar e roda-gigante?', 'Balneário Camboriú', 'Itajaí', 'Florianópolis', 'Bombinhas'],
+  ['Qual cidade catarinense tem arranha-céus enormes à beira-mar e roda-gigante?', 'Balneário Camboriú', 'Balneário Piçarras', 'Florianópolis', 'Bombinhas'],
   ['Qual cidade catarinense é chamada de "cidade mais alemã do Brasil"?', 'Pomerode', 'Blumenau', 'Joinville', 'Brusque'],
   ['Qual cidade catarinense tem o parque Beto Carrero World?', 'Penha', 'Balneário Camboriú', 'Itajaí', 'Navegantes'],
   ['Qual cidade catarinense é famosa pelas maçãs e por ter neve em alguns invernos?', 'São Joaquim', 'Lages', 'Urubici', 'Chapecó'],
   ['Qual cidade catarinense tem o time que sofreu o acidente aéreo em 2016?', 'Chapecó', 'Criciúma', 'Joinville', 'Florianópolis'],
   ['Qual cidade paranaense é a segunda mais populosa do estado?', 'Londrina', 'Maringá', 'Ponta Grossa', 'Cascavel'],
   ['Qual cidade paranaense é famosa pelo planejamento e pela catedral alta em forma de cone?', 'Maringá', 'Londrina', 'Cascavel', 'Foz do Iguaçu'],
-  ['Qual cidade paranaense fica na tríplice fronteira com Paraguai e Argentina?', 'Foz do Iguaçu', 'Guaíra', 'Cascavel', 'Toledo'],
+  ['Qual cidade paranaense fica na tríplice fronteira com Paraguai e Argentina?', 'Foz do Iguaçu', 'Santa Terezinha de Itaipu', 'Cascavel', 'Toledo'],
   ['Qual cidade paraguaia, vizinha a Foz do Iguaçu, é famosa pelas compras?', 'Ciudad del Este', 'Assunção', 'Encarnación', 'Pedro Juan Caballero'],
   ['Qual cidade paranaense tem o parque estadual de Vila Velha, com arenitos?', 'Ponta Grossa', 'Castro', 'Guarapuava', 'Curitiba'],
   ['Qual cidade paranaense histórica fica na Serra do Mar e é famosa pelo barreado?', 'Morretes', 'Antonina', 'Paranaguá', 'Lapa'],
@@ -57,7 +57,7 @@ QMAIS('cidadesbr', [
   ['Qual cidade gaúcha é a "capital do vinho" com o Vale dos Vinhedos?', 'Bento Gonçalves', 'Caxias do Sul', 'Garibaldi', 'Flores da Cunha'],
   ['Qual cidade gaúcha tem a Boate Kiss, local da tragédia de 2013?', 'Santa Maria', 'Porto Alegre', 'Pelotas', 'Passo Fundo'],
   ['Qual cidade gaúcha tem o porto marítimo mais ao sul do Brasil?', 'Rio Grande', 'Pelotas', 'Tramandaí', 'Torres'],
-  ['Qual cidade gaúcha fica na fronteira com o Uruguai, dividindo a rua com Rivera?', 'Santana do Livramento', 'Uruguaiana', 'Chuí', 'Jaguarão'],
+  ['Qual cidade gaúcha fica na fronteira com o Uruguai, dividindo a rua com Rivera?', 'Santana do Livramento', 'Uruguaiana', 'Santa Vitória do Palmar', 'Jaguarão'],
   ['Qual cidade é o ponto mais ao sul do Brasil?', 'Chuí', 'Santa Vitória do Palmar', 'Jaguarão', 'Rio Grande'],
   ['Qual cidade baiana fica no extremo sul e foi onde Cabral desembarcou?', 'Porto Seguro', 'Ilhéus', 'Itacaré', 'Trancoso'],
   ['Qual cidade baiana é terra de Jorge Amado e do cacau?', 'Ilhéus', 'Itabuna', 'Porto Seguro', 'Feira de Santana'],
@@ -67,7 +67,7 @@ QMAIS('cidadesbr', [
   ['Qual cidade pernambucana é chamada de "capital do forró"?', 'Caruaru', 'Garanhuns', 'Petrolina', 'Arcoverde'],
   ['Qual cidade pernambucana vizinha de Recife tem ladeiras históricas e bonecos gigantes?', 'Olinda', 'Jaboatão', 'Paulista', 'Igarassu'],
   ['Qual cidade pernambucana é chamada de "Suíça pernambucana" pelo clima ameno?', 'Garanhuns', 'Triunfo', 'Gravatá', 'Caruaru'],
-  ['Qual cidade cearense é terra do Padre Cícero e destino de romarias?', 'Juazeiro do Norte', 'Crato', 'Sobral', 'Canindé'],
+  ['Qual cidade cearense é terra do Padre Cícero e destino de romarias?', 'Juazeiro do Norte', 'Limoeiro do Norte', 'Sobral', 'Canindé'],
   ['Qual vila cearense de dunas e pôr do sol é destino internacional?', 'Jericoacoara', 'Canoa Quebrada', 'Cumbuco', 'Morro Branco'],
   ['Qual cidade cearense foi onde se comprovou a teoria da relatividade num eclipse de 1919?', 'Sobral', 'Quixadá', 'Crato', 'Iguatu'],
   ['Qual praia potiguar tem o maior cajueiro do mundo?', 'Pirangi', 'Ponta Negra', 'Pipa', 'Genipabu'],
@@ -85,7 +85,7 @@ QMAIS('cidadesbr', [
   ['Qual cidade paraense fica perto de Carajás, a maior mina de ferro a céu aberto?', 'Parauapebas', 'Santarém', 'Altamira', 'Breves'],
   ['Qual cidade amazonense sedia o Festival dos bois Garantido e Caprichoso?', 'Parintins', 'Itacoatiara', 'Manacapuru', 'Tefé'],
   ['Qual cidade amazonense fica na tríplice fronteira com Colômbia e Peru?', 'Tabatinga', 'Tefé', 'Coari', 'São Gabriel da Cachoeira'],
-  ['Qual cidade amazonense tem a maior proporção de indígenas do Brasil?', 'São Gabriel da Cachoeira', 'Tabatinga', 'Parintins', 'Barcelos'],
+  ['Qual cidade amazonense tem a maior proporção de indígenas do Brasil?', 'São Gabriel da Cachoeira', 'Tabatinga', 'Parintins', 'Presidente Figueiredo'],
   ['Qual cidade do Amapá é citada com o Chuí para falar dos extremos do país?', 'Oiapoque', 'Macapá', 'Laranjal do Jari', 'Calçoene'],
   ['Qual cidade de Roraima fica no ponto mais ao norte do Brasil, perto do Monte Caburaí?', 'Uiramutã', 'Boa Vista', 'Pacaraima', 'Caracaraí'],
   ['Qual cidade roraimense na fronteira com a Venezuela recebe muitos migrantes?', 'Pacaraima', 'Uiramutã', 'Bonfim', 'Caracaraí'],
@@ -94,7 +94,7 @@ QMAIS('cidadesbr', [
   ['Qual cidade sul-mato-grossense é famosa pelas águas cristalinas e flutuação?', 'Bonito', 'Corumbá', 'Aquidauana', 'Coxim'],
   ['Qual cidade goiana histórica foi a antiga capital do estado, terra de Cora Coralina?', 'Cidade de Goiás', 'Pirenópolis', 'Anápolis', 'Caldas Novas'],
   ['Qual cidade goiana é famosa pelas águas quentes e resorts termais?', 'Caldas Novas', 'Pirenópolis', 'Anápolis', 'Rio Verde'],
-  ['Qual cidade goiana é a principal base para visitar a Chapada dos Veadeiros?', 'Alto Paraíso de Goiás', 'Pirenópolis', 'Formosa', 'Luziânia'],
+  ['Qual cidade goiana é a principal base para visitar a Chapada dos Veadeiros?', 'Alto Paraíso de Goiás', 'Pirenópolis', 'Aparecida de Goiânia', 'Luziânia'],
   ['Qual ilha tocantinense é a maior ilha fluvial do mundo?', 'Ilha do Bananal', 'Marajó', 'Ilha Grande', 'Ilha Comprida']
 ]);
 
@@ -135,8 +135,8 @@ QMAIS('cidadesbr', [
   ['Qual é a capital do Rio Grande do Sul?', 'Porto Alegre', 'Caxias do Sul', 'Pelotas', 'Santa Maria'],
   ['Qual bebida quente de erva-mate é tradição gaúcha?', 'Chimarrão', 'Tereré', 'Quentão', 'Café tropeiro'],
   ['Qual guerra gaúcha durou de 1835 a 1845?', 'Revolução Farroupilha', 'Guerra do Paraguai', 'Revolta da Chibata', 'Guerra dos Mascates'],
-  ['Qual região gaúcha produz vinhos, com imigrantes italianos?', 'Vale dos Vinhedos', 'Campanha', 'Missões', 'Litoral Norte'],
-  ['Quais ruínas jesuítas gaúchas são Patrimônio da Humanidade?', 'São Miguel das Missões', 'Santo Ângelo', 'Ruínas de Trindade', 'São Borja'],
+  ['Qual região gaúcha produz vinhos, com imigrantes italianos?', 'Vale dos Vinhedos', 'Campanha Gaúcha', 'Missões', 'Litoral Norte'],
+  ['Quais ruínas jesuítas gaúchas são Patrimônio da Humanidade?', 'São Miguel das Missões', 'Santo Ângelo', 'Ruínas de Trindade', 'São Luiz Gonzaga'],
   ['Qual bioma gaúcho é feito de campos abertos?', 'Pampa', 'Cerrado', 'Caatinga', 'Pantanal'],
   ['Qual é o clássico de futebol de Porto Alegre?', 'Grenal', 'Fla-Flu', 'Ba-Vi', 'Atletiba'],
   ['Qual cânion gaúcho fica no Parque de Aparados da Serra?', 'Itaimbezinho', 'Guartelá', 'Xingó', 'Fortaleza'],
@@ -156,7 +156,7 @@ QMAIS('cidadesbr', [
   ['Qual povo europeu ocupou Pernambuco no século XVII?', 'Holandeses', 'Franceses', 'Ingleses', 'Espanhóis'],
   ['Qual governante holandês trouxe artistas e cientistas para Recife?', 'Maurício de Nassau', 'Johan van Oldenbarnevelt', 'Calabar', 'Pieter Heyn'],
   ['Qual ritmo pernambucano tem reis, rainhas e tambores de origem africana?', 'Maracatu', 'Frevo', 'Ciranda', 'Forró'],
-  ['Qual praia pernambucana é famosa pelas piscinas naturais?', 'Porto de Galinhas', 'Boa Viagem', 'Maracaípe', 'Carneiros']
+  ['Qual praia pernambucana é famosa pelas piscinas naturais?', 'Porto de Galinhas', 'Boa Viagem', 'Maria Farinha', 'Praia de Itamaracá']
 ]);
 
 // Veio da quest "Paraná", juntada em 22/12/2026.
@@ -166,9 +166,9 @@ QMAIS('cidadesbr', [
   ['Qual árvore com pinhão é símbolo do Paraná?', 'Araucária', 'Ipê', 'Jacarandá', 'Pau-brasil'],
   ['Qual prato paranaense de carne é cozido em panela de barro lacrada?', 'Barreado', 'Arroz de carreteiro', 'Moqueca', 'Picadinho'],
   ['Qual teatro de Curitiba é feito de tubos de aço e vidro?', 'Ópera de Arame', 'Teatro Guaíra', 'Teatro Paiol', 'Teatro Positivo'],
-  ['Qual sistema de ônibus de Curitiba ficou famoso no mundo?', 'Estações-tubo e canaletas exclusivas', 'Bondes elétricos', 'Metrô subterrâneo', 'Teleférico'],
+  ['Qual sistema de ônibus de Curitiba ficou famoso no mundo?', 'Estações-tubo', 'Bondes elétricos', 'Metrô subterrâneo', 'Teleférico'],
   ['Qual parque estadual paranaense tem formações de arenito?', 'Vila Velha', 'Guartelá', 'Ilha do Mel', 'Superagui'],
-  ['Qual trem turístico desce a Serra do Mar até Morretes?', 'Serra Verde Express', 'Trem do Vinho', 'Maria Fumaça', 'Trem de Prata'],
+  ['Qual trem turístico desce a Serra do Mar até Morretes?', 'Serra Verde Express', 'Trem do Vinho', 'Trem do Corcovado', 'Trem de Prata'],
   ['Qual ilha paranaense não permite carros?', 'Ilha do Mel', 'Ilhabela', 'Ilha Grande', 'Ilha do Cardoso'],
   ['Qual povo imigrante deixou forte marca em Prudentópolis, no Paraná?', 'Ucranianos', 'Japoneses', 'Holandeses', 'Árabes']
 ]);
@@ -179,12 +179,12 @@ QMAIS('cidadesbr', [
   ['Qual apelido tem Florianópolis?', 'Ilha da Magia', 'Cidade Maravilhosa', 'Terra da Garoa', 'Cidade Sorriso'],
   ['Qual ponte pênsil é cartão-postal de Florianópolis?', 'Ponte Hercílio Luz', 'Ponte Colombo Salles', 'Ponte JK', 'Ponte da Amizade'],
   ['Qual cidade catarinense tem grande Oktoberfest?', 'Blumenau', 'Joinville', 'Lages', 'Itajaí'],
-  ['Qual parque temático fica em Penha?', 'Beto Carrero World', 'Hopi Hari', 'Beach Park', 'Playcenter'],
+  ['Qual parque temático fica em Penha?', 'Beto Carrero World', 'Hopi Hari', 'Beach Park', 'Parque da Mônica'],
   ['Qual cidade serrana catarinense é das mais frias do Brasil?', 'Urubici', 'Florianópolis', 'Balneário Camboriú', 'Itajaí'],
-  ['Santa Catarina: qual cidade litorânea tem prédios altíssimos à beira-mar?', 'Balneário Camboriú', 'Bombinhas', 'Garopaba', 'Laguna'],
+  ['Santa Catarina: qual cidade litorânea tem prédios altíssimos à beira-mar?', 'Balneário Camboriú', 'Governador Celso Ramos', 'Garopaba', 'Laguna'],
   ['Como se chama o morador nativo de Florianópolis?', 'Manezinho', 'Barriga-verde', 'Ilhéu', 'Catarina'],
   ['Qual fruto do mar, criado em fazendas marinhas, é famoso em Florianópolis?', 'Ostra', 'Lagosta', 'Siri', 'Lula'],
-  ['Qual cidade catarinense de colonização açoriana tem rendeiras?', 'Florianópolis (Lagoa da Conceição)', 'Blumenau', 'Pomerode', 'Joinville']
+  ['Qual cidade catarinense de colonização açoriana tem rendeiras?', 'Florianópolis', 'Blumenau', 'Pomerode', 'Joinville']
 ]);
 
 // Veio da quest "Ceará", juntada em 22/12/2026.
@@ -194,7 +194,7 @@ QMAIS('cidadesbr', [
   ['Qual padre é venerado em Juazeiro do Norte?', 'Padre Cícero', 'Frei Damião', 'Padre Ibiapina', 'Padre Anchieta'],
   ['Qual prato cearense mistura arroz, feijão e queijo coalho?', 'Baião de dois', 'Arroz carreteiro', 'Mungunzá', 'Paçoca'],
   ['O Ceará foi pioneiro em abolir a escravidão em que ano?', '1884', '1888', '1871', '1850'],
-  ['Como se chamava o jangadeiro herói da abolição no Ceará?', 'Dragão do Mar (Chico da Matilde)', 'Zumbi', 'Luís Gama', 'André Rebouças'],
+  ['Como se chamava o jangadeiro herói da abolição no Ceará?', 'Dragão do Mar', 'Zumbi', 'Luís Gama', 'André Rebouças'],
   ['Qual parque aquático de Fortaleza é um dos maiores da América Latina?', 'Beach Park', 'Wet\'n Wild', 'Hot Park', 'Thermas dos Laranjais'],
   ['Qual embarcação de madeira com vela é símbolo do Ceará?', 'Jangada', 'Canoa', 'Saveiro', 'Gaiola'],
   ['Qual escritora cearense escreveu "O Quinze"?', 'Rachel de Queiroz', 'Clarice Lispector', 'Cecília Meireles', 'Lygia Fagundes Telles'],

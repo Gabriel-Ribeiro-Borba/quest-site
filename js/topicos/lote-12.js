@@ -17,7 +17,7 @@ QTOPICOS([
   { id: 'china', name: 'China', cat: 'geo', color: '#D4261E', icon: 'flag-banner', titles: ['Turista', 'Viajante da Seda', 'Conhecedor de Pequim', 'Sinólogo', 'Mandarim', 'Filho do Céu'], q: [
     ['Qual é a capital da China?', 'Pequim', 'Xangai', 'Hong Kong', 'Cantão'],
     ['Qual é o maior rio da China?', 'Yangtzé', 'Rio Amarelo', 'Mekong', 'Pérola'],
-    ['Qual é a moeda chinesa?', 'Yuan (renminbi)', 'Iene', 'Won', 'Rúpia'],
+    ['Qual é a moeda chinesa?', 'Yuan', 'Iene', 'Won', 'Rúpia'],
     ['Qual tesouro com milhares de estátuas em tamanho real foi achado perto de Xi\'an?', 'Exército de Terracota', 'Guardas de Jade', 'Soldados de Bronze', 'Legião de Pedra'],
     ['Qual animal símbolo da China vive nas florestas de bambu?', 'Panda-gigante', 'Tigre-branco', 'Grou', 'Dragão-de-komodo'],
     ['Qual é o antigo palácio imperial no centro de Pequim?', 'Cidade Proibida', 'Palácio de Verão', 'Templo do Céu', 'Potala'],
@@ -25,13 +25,13 @@ QTOPICOS([
     ['Qual feriado é o mais importante da China?', 'Ano-Novo Lunar', 'Natal', 'Dia da Lua', 'Festival dos Barcos'],
     ['Qual antiga rota comercial ligava a China à Europa?', 'Rota da Seda', 'Rota do Chá', 'Rota das Especiarias', 'Caminho do Rei'],
     ['Qual ex-colônia portuguesa foi devolvida à China em 1999?', 'Macau', 'Hong Kong', 'Taiwan', 'Goa'],
-    ['Qual é a maior usina hidrelétrica do mundo, na China?', 'Três Gargantas', 'Itaipu', 'Xiluodu', 'Baihetan'],
+    ['Qual é a maior usina hidrelétrica do mundo, na China?', 'Três Gargantas', 'Grand Coulee', 'Xiluodu', 'Baihetan'],
     ['Qual filósofo chinês ensinou sobre respeito aos pais e à ordem social?', 'Confúcio', 'Lao Tsé', 'Sun Tzu', 'Mêncio']
   ] },
   { id: 'portugal', name: 'Portugal', cat: 'geo', color: '#1E7A3E', icon: 'sailboat', titles: ['Turista', 'Comedor de Pastel de Nata', 'Ouvinte de Fado', 'Navegador', 'Conhecedor de Lisboa', 'Lusitano'], q: [
     ['Qual é a capital de Portugal?', 'Lisboa', 'Porto', 'Coimbra', 'Braga'],
     ['Qual gênero musical português é Patrimônio da Humanidade?', 'Fado', 'Vira', 'Corridinho', 'Malhão'],
-    ['Qual é o famoso doce de Belém, em Lisboa?', 'Pastel de nata', 'Quindim', 'Pão de ló', 'Queijada'],
+    ['Qual é o famoso doce de Belém, em Lisboa?', 'Pastel de nata', 'Quindim', 'Pão de ló', 'Queijada de Sintra'],
     ['Qual vinho fortificado leva o nome de uma cidade portuguesa?', 'Vinho do Porto', 'Vinho de Braga', 'Vinho de Faro', 'Vinho de Évora'],
     ['Qual arquipélago português fica no meio do Atlântico?', 'Açores', 'Canárias', 'Cabo Verde', 'Baleares'],
     ['Qual ilha portuguesa é terra natal de Cristiano Ronaldo?', 'Madeira', 'São Miguel', 'Porto Santo', 'Terceira'],
@@ -39,7 +39,7 @@ QTOPICOS([
     ['Qual peixe seco e salgado é símbolo da culinária portuguesa?', 'Bacalhau', 'Sardinha', 'Atum', 'Robalo'],
     ['Qual região do sul de Portugal é famosa pelas praias?', 'Algarve', 'Alentejo', 'Minho', 'Trás-os-Montes'],
     ['Qual revolução de 1974 acabou com a ditadura em Portugal?', 'Revolução dos Cravos', 'Revolução Liberal', 'Revolução de Outubro', 'Revolução do Porto'],
-    ['Qual cantora é a "Rainha do Fado"?', 'Amália Rodrigues', 'Mariza', 'Dulce Pontes', 'Ana Moura'],
+    ['Qual cantora é a "Rainha do Fado"?', 'Amália Rodrigues', 'Teresa Salgueiro', 'Dulce Pontes', 'Ana Moura'],
     ['Quais peças de cerâmica pintada cobrem muitas fachadas em Portugal?', 'Azulejos', 'Mosaicos', 'Ladrilhos hidráulicos', 'Pastilhas']
   ] },
   { id: 'italia', name: 'Itália', cat: 'geo', color: '#2E8B57', icon: 'map-trifold', titles: ['Turista', 'Comedor de Gelato', 'Gondoleiro', 'Romano', 'Florentino', 'Imperador'], q: [
@@ -65,32 +65,32 @@ QTOPICOS([
     ['Qual famosa avenida termina no Arco do Triunfo?', 'Champs-Élysées', 'Rue de Rivoli', 'Boulevard Haussmann', 'Avenue Montaigne'],
     ['Qual ilha francesa no Mediterrâneo é terra de Napoleão?', 'Córsega', 'Sardenha', 'Malta', 'Creta'],
     ['Qual cidade francesa recebe um famoso festival de cinema?', 'Cannes', 'Nice', 'Lyon', 'Marselha'],
-    ['Qual território francês faz fronteira com o Brasil?', 'Guiana Francesa', 'Martinica', 'Guadalupe', 'Suriname'],
+    ['Qual território francês faz fronteira com o Brasil?', 'Guiana Francesa', 'Martinica', 'Guadalupe', 'Nova Caledônia'],
     ['Qual é a montanha mais alta da França e da Europa Ocidental?', 'Mont Blanc', 'Matterhorn', 'Mont Ventoux', 'Monte Rosa'],
     ['Qual é a cidade francesa conhecida como capital gastronômica?', 'Lyon', 'Lille', 'Nantes', 'Toulouse'],
-    ['Qual é o lema da França?', 'Liberdade, igualdade, fraternidade', 'Ordem e progresso', 'Deus e o direito', 'Unidade na diversidade']
+    ['Qual é o lema da França?', 'Liberdade, igualdade, fraternidade', 'Ordem e progresso', 'Deus, pátria, família e liberdade', 'Unidade na diversidade']
   ] },
   { id: 'mexico', name: 'México', cat: 'geo', color: '#1E7A4E', icon: 'flag', titles: ['Turista', 'Comedor de Taco', 'Mariachi', 'Explorador Maia', 'Conhecedor de Oaxaca', 'Imperador Asteca'], q: [
-    ['Qual é a capital do México?', 'Cidade do México', 'Guadalajara', 'Monterrey', 'Cancún'],
+    ['Qual é a capital do México?', 'Cidade do México', 'Guadalajara', 'Monterrey', 'Puebla de los Ángeles'],
     ['Qual cidade antiga asteca ficava onde hoje é a capital mexicana?', 'Tenochtitlán', 'Teotihuacán', 'Chichén Itzá', 'Tulum'],
     ['Qual pirâmide maia fica em Yucatán e é uma das Sete Maravilhas modernas?', 'Chichén Itzá', 'Pirâmide do Sol', 'Palenque', 'Tikal'],
     ['Qual banda de músicos com sombreros é típica do México?', 'Mariachi', 'Banda de frevo', 'Charanga', 'Tamborzada'],
     ['Qual pintora mexicana é famosa pelos autorretratos?', 'Frida Kahlo', 'Tarsila do Amaral', 'Remedios Varo', 'Leonora Carrington'],
-    ['Qual moeda se usa para pagar tacos em Cancún?', 'Peso mexicano', 'Dólar', 'Sol', 'Colón'],
+    ['Qual moeda se usa para pagar tacos em Cancún?', 'Peso mexicano', 'Dólar mexicano', 'Real mexicano', 'Colón'],
     ['Qual balneário caribenho mexicano é muito turístico?', 'Cancún', 'Acapulco', 'Tijuana', 'Mazatlán'],
     ['Qual luta livre mexicana tem lutadores mascarados?', 'Lucha libre', 'Capoeira', 'Sumô', 'Muay thai'],
-    ['Qual animal aparece no brasão da bandeira mexicana?', 'Águia comendo uma serpente', 'Onça', 'Condor', 'Quetzal'],
+    ['Qual animal aparece no brasão da bandeira mexicana?', 'Águia', 'Onça', 'Condor', 'Quetzal'],
     ['O México sediou a Copa do Mundo de 1970. Quem foi campeão?', 'Brasil', 'Itália', 'Alemanha', 'México'],
     ['Qual é a língua oficial de fato do México?', 'Espanhol', 'Náuatle', 'Inglês', 'Português'],
-    ['Qual feriado de 2 de novembro tem altares com caveiras de açúcar?', 'Dia de los Muertos', 'Cinco de Mayo', 'Navidad', 'Semana Santa']
+    ['Qual feriado de 2 de novembro tem altares com caveiras de açúcar?', 'Dia de los Muertos', 'Cinco de Mayo', 'Día de la Virgen', 'Semana Santa']
   ] },
   { id: 'reinounido', name: 'Reino Unido', cat: 'geo', color: '#1E3A8C', icon: 'crown-simple', titles: ['Turista', 'Tomador de Chá', 'Guarda Real', 'Londrino', 'Lorde', 'Majestade'], q: [
-    ['Quais quatro nações formam o Reino Unido?', 'Inglaterra, Escócia, País de Gales e Irlanda do Norte', 'Inglaterra, Irlanda, Escócia e Gales', 'Inglaterra, Escócia, Gales e Cornualha', 'Inglaterra, Escócia, Irlanda e Ilha de Man'],
+    ['Quais quatro nações formam o Reino Unido?', 'Inglaterra, Escócia, Gales e Irlanda do Norte', 'Inglaterra, Irlanda, Escócia e Gales', 'Inglaterra, Escócia, Gales e Cornualha', 'Inglaterra, Escócia, Irlanda e Ilha de Man'],
     ['Qual é o famoso relógio do Parlamento de Londres?', 'Big Ben', 'Tower Clock', 'Greenwich', 'Westminster Bell'],
     ['Qual é a residência oficial do monarca em Londres?', 'Palácio de Buckingham', 'Castelo de Windsor', 'Torre de Londres', 'Kensington'],
     ['Qual rio corta Londres?', 'Tâmisa', 'Severn', 'Mersey', 'Clyde'],
     ['Qual monumento pré-histórico de pedras fica na Inglaterra?', 'Stonehenge', 'Avebury Henge', 'Callanish', 'Newgrange'],
-    ['Qual moeda se usa para pagar o metrô de Londres?', 'Libra esterlina', 'Euro', 'Xelim', 'Coroa'],
+    ['Qual moeda se usa para pagar o metrô de Londres?', 'Libra esterlina', 'Euro britânico', 'Xelim', 'Coroa inglesa'],
     ['Qual monarca britânica reinou por 70 anos?', 'Elizabeth II', 'Vitória', 'Elizabeth I', 'Ana'],
     ['Qual cidade inglesa é a terra dos Beatles?', 'Liverpool', 'Manchester', 'Birmingham', 'Leeds'],
     ['Qual lago escocês teria um monstro famoso?', 'Lago Ness', 'Lago Lomond', 'Lago Tay', 'Lago Awe'],
@@ -108,7 +108,7 @@ QTOPICOS([
     ['Qual festival espanhol tem uma guerra de tomates?', 'La Tomatina', 'San Fermín', 'Las Fallas', 'Feria de Abril'],
     ['Qual festa de Pamplona tem a corrida de touros pelas ruas?', 'San Fermín', 'La Tomatina', 'Semana Santa', 'Las Fallas'],
     ['Qual ilha espanhola é famosa pelas festas eletrônicas?', 'Ibiza', 'Tenerife', 'Gran Canária', 'Menorca'],
-    ['Qual rota de peregrinos cruza o norte da Espanha até o túmulo de um apóstolo?', 'Caminho de Santiago', 'Rota de Fátima', 'Via Francigena', 'Caminho Real'],
+    ['Qual rota de peregrinos cruza o norte da Espanha até o túmulo de um apóstolo?', 'Caminho de Santiago', 'Caminho de Fátima', 'Via Francigena', 'Caminho Real'],
     ['Qual pintor espanhol criou "Guernica"?', 'Pablo Picasso', 'Salvador Dalí', 'Joan Miró', 'Goya'],
     ['Qual é a sopa fria espanhola de tomate?', 'Gaspacho', 'Cozido', 'Caldo verde', 'Minestrone']
   ] }

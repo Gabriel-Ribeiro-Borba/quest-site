@@ -14,7 +14,7 @@ QTOPICOS([
     ['Quem descobriu que os planetas giram em órbitas elípticas?', 'Johannes Kepler', 'Galileu Galilei', 'Nicolau Copérnico', 'Tycho Brahe'],
     ['Qual é a unidade de pressão no Sistema Internacional?', 'Pascal', 'Bar', 'Newton', 'Atmosfera'],
     ['Qual é a unidade de potência?', 'Watt', 'Joule', 'Volt', 'Hertz'],
-    ['O arco-íris se forma por causa de quê?', 'Refração da luz nas gotas de chuva', 'Reflexo do mar no céu', 'Poluição do ar', 'Ondas de rádio'],
+    ['O arco-íris se forma por causa de quê?', 'Refração da luz nas gotas de chuva', 'Reflexo do mar no céu', 'Poluição na camada de ozônio', 'Ondas de rádio'],
     ['Qual partícula do núcleo do átomo não tem carga elétrica?', 'Nêutron', 'Próton', 'Elétron', 'Íon']
   ] },
   { id: 'biologia', name: 'Biologia', cat: 'ciencia', color: '#3D9A4A', icon: 'microscope', titles: ['Observador', 'Coletor', 'Monitor de Lab', 'Biólogo', 'Evolucionista', 'Mestre da Vida'], q: [
@@ -46,7 +46,7 @@ QTOPICOS([
     ['Que proporção do corpo de uma água-viva é água?', 'Cerca de 95%', 'Cerca de 50%', 'Cerca de 70%', 'Cerca de 30%'],
     ['Qual oceano banha o litoral brasileiro?', 'Atlântico', 'Pacífico', 'Índico', 'Antártico'],
     ['Que parte da superfície da Terra é coberta por oceanos?', 'Cerca de 71%', 'Cerca de 50%', 'Cerca de 85%', 'Cerca de 60%'],
-    ['Onde o peixe-palhaço costuma viver?', 'Entre os tentáculos das anêmonas', 'Em cavernas profundas', 'Em rios', 'Dentro de conchas'],
+    ['Onde o peixe-palhaço costuma viver?', 'Entre os tentáculos das anêmonas', 'Em cavernas profundas', 'Em rios de água doce e fria', 'Dentro de conchas'],
     ['Qual é o maior peixe do mundo?', 'Tubarão-baleia', 'Tubarão-branco', 'Peixe-lua', 'Pirarucu'],
     ['Onde as tartarugas marinhas põem seus ovos?', 'Na areia da praia', 'No fundo do mar', 'Em recifes de coral', 'Em manguezais'],
     ['Qual projeto brasileiro protege as tartarugas marinhas desde 1980?', 'Projeto Tamar', 'Projeto Baleia Jubarte', 'SOS Mata Atlântica', 'Projeto Peixe-Boi']

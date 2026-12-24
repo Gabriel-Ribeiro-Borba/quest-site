@@ -9,9 +9,9 @@ QMAIS('nba', [
   ['Qual série documental de 2020 conta a era de Jordan nos Bulls?', 'Arremesso Final', 'Hoop Dreams', 'Space Jam', 'Last Chance U'],
   ['Qual filme de 1996 juntou Jordan com o Pernalonga?', 'Space Jam', 'Looney Tunes de Novo', 'Quem Vai Ficar com Mary', 'Celtics'],
   ['Qual jogador dos Lakers usava 8 e 24 e morreu num acidente de helicóptero em 2020?', 'Kobe Bryant', 'Shaquille O\'Neal', 'Magic Johnson', 'Kareem'],
-  ['Qual jogador marcou 100 pontos num único jogo em 1962?', 'Wilt Chamberlain', 'Bill Russell', 'Jordan', 'Kobe'],
+  ['Qual jogador marcou 100 pontos num único jogo em 1962?', 'Wilt Chamberlain', 'Bill Russell', 'Michael Jordan', 'Kobe Bryant'],
   ['Qual era o apelido de Shaquille O\'Neal?', 'Shaq', 'The Mailman', 'Air', 'King'],
-  ['Qual "Dream Team" encantou o mundo nas Olimpíadas de 1992?', 'O time dos EUA em Barcelona', 'O time do Brasil', 'O time da Iugoslávia', 'O time da Lituânia']
+  ['Qual "Dream Team" encantou o mundo nas Olimpíadas de 1992?', 'O time dos EUA em Barcelona', 'O time do Brasil de Oscar', 'O time da Iugoslávia', 'O time da Lituânia']
 ]);
 
 // Escritas em 22/12/2026.
@@ -25,7 +25,7 @@ QMAIS('nba', [
   ['Em qual cidade jogam os Lakers?', 'Los Angeles', 'São Francisco', 'San Diego', 'Phoenix'],
   ['Em qual cidade jogam os Bulls?', 'Chicago', 'Detroit', 'Boston', 'Houston'],
   ['Em qual cidade jogam os Knicks?', 'Nova York', 'Filadélfia', 'Boston', 'Newark'],
-  ['Em qual ginásio famoso jogam os Knicks?', 'Madison Square Garden', 'Staples Center', 'United Center', 'TD Garden'],
+  ['Em qual ginásio famoso jogam os Knicks?', 'Madison Square Garden', 'Staples Center', 'United Center', 'Crypto.com Arena'],
   ['Qual é o único time canadense da NBA?', 'Toronto Raptors', 'Vancouver Grizzlies', 'Montreal Bears', 'Ottawa Kings'],
   ['Em que ano o Toronto Raptors foi campeão?', '2019', '2010', '2015', '2021'],
   ['Quem foi o herói do título dos Raptors em 2019?', 'Kawhi Leonard', 'Kyle Lowry', 'Vince Carter', 'DeMar DeRozan'],
@@ -41,7 +41,7 @@ QMAIS('nba', [
   ['Quem foi o parceiro de Jordan nos seis títulos?', 'Scottie Pippen', 'Dennis Rodman', 'Charles Barkley', 'Horace Grant'],
   ['Qual ala do Bulls pintava o cabelo e brigava por rebotes?', 'Dennis Rodman', 'Toni Kukoc', 'Luc Longley', 'Steve Kerr'],
   ['Quem era o técnico dos Bulls campeões?', 'Phil Jackson', 'Pat Riley', 'Gregg Popovich', 'Red Auerbach'],
-  ['Quais craques marcaram a rivalidade dos anos 1980?', 'Magic Johnson e Larry Bird', 'Jordan e Kobe', 'Shaq e Duncan', 'Wilt e Russell'],
+  ['Quais craques marcaram a rivalidade dos anos 1980?', 'Magic Johnson e Larry Bird', 'Michael Jordan e Kobe Bryant', 'Shaq e Duncan', 'Wilt e Russell'],
   ['Quem tem 11 títulos da NBA, recorde entre jogadores?', 'Bill Russell', 'Michael Jordan', 'Kareem Abdul-Jabbar', 'Robert Horry'],
   ['Quem é a silhueta do logotipo da NBA?', 'Jerry West', 'Michael Jordan', 'Larry Bird', 'Oscar Robertson'],
   ['Qual armador baixinho era "The Answer"?', 'Allen Iverson', 'Steve Nash', 'John Stockton', 'Chris Paul'],
@@ -54,10 +54,10 @@ QMAIS('nba', [
   ['Quantos pontos Kobe fez em um jogo contra os Raptors em 2006?', '81', '60', '100', '70'],
   ['Quantos pontos Kobe fez no jogo de despedida em 2016?', '60', '50', '81', '40'],
   ['Quantos títulos Kobe ganhou?', '5', '3', '4', '6'],
-  ['Qual prêmio de cinema Kobe ganhou em 2018?', 'Oscar de curta de animação', 'Globo de Ouro', 'Emmy', 'Palma de Ouro'],
-  ['O que é um "triple-double"?', 'Dois dígitos em três estatísticas', 'Três cestas de três', 'Três vitórias seguidas', 'Trinta pontos'],
-  ['O que é uma "enterrada"?', 'Cravar a bola na cesta', 'Arremesso do meio', 'Passe sem olhar', 'Roubo de bola'],
-  ['O que é o draft?', 'Escolha de novos jogadores', 'Final do campeonato', 'Troca de técnicos', 'Jogo das estrelas'],
+  ['Qual prêmio de cinema Kobe ganhou em 2018?', 'Oscar', 'Globo de Ouro', 'Emmy', 'Palma de Ouro'],
+  ['O que é um "triple-double"?', 'Dois dígitos em três estatísticas', 'Três cestas de três', 'Três prorrogações no jogo', 'Trinta pontos'],
+  ['O que é uma "enterrada"?', 'Cravar a bola na cesta', 'Arremessar do meio da quadra', 'Passe sem olhar', 'Roubo de bola'],
+  ['O que é o draft?', 'Escolha de novos jogadores', 'Final do campeonato universitário', 'Troca de técnicos', 'Jogo das estrelas'],
   ['Qual é o jogo festivo com os melhores da temporada?', 'All-Star Game', 'Super Bowl', 'Summer League', 'Play-in'],
   ['Quantas vitórias são necessárias para vencer uma série dos playoffs?', '4', '3', '5', '7'],
   ['Qual brasileiro foi o primeiro campeão da NBA, em 2014?', 'Tiago Splitter', 'Leandrinho', 'Nenê', 'Anderson Varejão'],
@@ -70,13 +70,13 @@ QMAIS('nba', [
 // Escritas em 22/12/2026.
 QMAIS('nba', [
   ['Qual time venceu o título da NBA de 2024?', 'Boston Celtics', 'Dallas Mavericks', 'Denver Nuggets', 'Miami Heat'],
-  ['Qual time venceu o título da NBA de 2025?', 'Oklahoma City Thunder', 'Indiana Pacers', 'Boston Celtics', 'New York Knicks'],
-  ['Quem foi o MVP da temporada e das finais de 2025?', 'Shai Gilgeous-Alexander', 'Nikola Jokic', 'Jayson Tatum', 'Luka Doncic'],
+  ['Qual time venceu o título da NBA de 2025?', 'Oklahoma City Thunder', 'Los Angeles Lakers', 'Boston Celtics', 'New York Knicks'],
+  ['Quem foi o MVP da temporada e das finais de 2025?', 'Shai Gilgeous-Alexander', 'Nikola Jokic', 'Jayson Tatum', 'Giannis Antetokounmpo'],
   ['De qual país é Shai Gilgeous-Alexander?', 'Canadá', 'Estados Unidos', 'Austrália', 'França'],
   ['Qual time venceu o título da NBA de 2023?', 'Denver Nuggets', 'Miami Heat', 'Phoenix Suns', 'Milwaukee Bucks'],
   ['Qual time venceu o título da NBA de 2021?', 'Milwaukee Bucks', 'Phoenix Suns', 'Los Angeles Lakers', 'Brooklyn Nets'],
   ['Quantos pontos Giannis fez no jogo do título de 2021?', '50', '30', '40', '60'],
-  ['Onde foram as finais de 2020, por causa da pandemia?', 'Em uma bolha na Disney', 'Em Las Vegas', 'Em Londres', 'Em Nova York'],
+  ['Onde foram as finais de 2020, por causa da pandemia?', 'Na Disney', 'Em Las Vegas', 'Em Londres', 'Em Nova York'],
   ['De qual país é Giannis?', 'Grécia', 'Nigéria', 'Turquia', 'Sérvia'],
   ['De qual país é Joel Embiid de nascimento?', 'Camarões', 'Senegal', 'Nigéria', 'Congo'],
   ['De qual país é Nikola Jokic?', 'Sérvia', 'Croácia', 'Eslovênia', 'Montenegro'],

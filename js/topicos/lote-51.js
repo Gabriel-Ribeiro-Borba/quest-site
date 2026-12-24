@@ -2,13 +2,13 @@
 QTOPICOS([
   { id: 'neymar', name: 'Neymar', cat: 'esportes', color: '#E0C21E', icon: 'soccer-ball', titles: ['Torcedor', 'Menino da Vila', 'Driblador', 'Craque', 'Camisa 10', 'Ney'], q: [
     ['Em qual clube Neymar foi revelado?', 'Santos', 'São Paulo', 'Flamengo', 'Corinthians'],
-    ['Por qual valor recorde o PSG contratou Neymar em 2017?', '222 milhões de euros', '100 milhões', '50 milhões', '500 milhões'],
+    ['Por qual valor recorde o PSG contratou Neymar em 2017?', '222 milhões de euros', '100 milhões de euros', '50 milhões de euros', '500 milhões de euros'],
     ['Com quais dois atacantes Neymar formou o trio "MSN" no Barcelona?', 'Messi e Suárez', 'Messi e Ronaldinho', 'Suárez e Mbappé', 'Messi e Eto\'o'],
     ['Qual título olímpico Neymar ganhou com o Brasil, no Maracanã?', 'Ouro no Rio 2016', 'Prata em Londres', 'Ouro em Tóquio', 'Bronze em Pequim'],
     ['Neymar se tornou o maior artilheiro da seleção brasileira, superando quem?', 'Pelé', 'Ronaldo', 'Romário', 'Zico'],
     ['Qual título continental Neymar ganhou com o Santos em 2011?', 'Libertadores', 'Copa Sul-Americana', 'Recopa', 'Mundial'],
     ['Em qual clube saudita Neymar jogou a partir de 2023?', 'Al-Hilal', 'Al-Nassr', 'Al-Ittihad', 'Al-Ahli'],
-    ['Qual lesão tirou Neymar da Copa de 2014?', 'Fratura numa vértebra', 'Joelho', 'Tornozelo', 'Ombro'],
+    ['Qual lesão tirou Neymar da Copa de 2014?', 'Numa vértebra', 'No joelho', 'No tornozelo', 'No ombro'],
     ['Qual clube brasileiro Neymar voltou a defender em 2025?', 'Santos', 'Flamengo', 'Palmeiras', 'Corinthians'],
     ['Qual é o número que Neymar usa na seleção?', '10', '11', '9', '7'],
     ['Qual prêmio de gol mais bonito da FIFA Neymar ganhou em 2011?', 'Prêmio Puskás', 'Bola de Ouro', 'Chuteira de Ouro', 'The Best'],
@@ -26,6 +26,6 @@ QTOPICOS([
     ['Qual lutador brasileiro de Guarujá ganhou o cinturão leve em 2021?', 'Charles do Bronx', 'José Aldo', 'Rafael dos Anjos', 'Renan Barão'],
     ['O que significa MMA?', 'Artes marciais mistas', 'Muay Mais Agressivo', 'Mestres de Muitas Artes', 'Movimento Marcial Avançado'],
     ['Qual evento de MMA japonês dos anos 2000 lançou estrelas como Wanderlei Silva?', 'Pride', 'Bellator', 'One', 'Strikeforce'],
-    ['O que significa vencer por "finalização"?', 'O adversário desiste por chave ou estrangulamento', 'Nocaute', 'Decisão dos juízes', 'Desclassificação']
+    ['O que significa vencer por "finalização"?', 'O adversário desiste', 'O adversário apaga com um soco', 'Os juízes decidem', 'O rival é desclassificado']
   ] }
 ]);

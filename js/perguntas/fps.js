@@ -6,12 +6,12 @@ QMAIS('fps', [
   ['Qual subsérie de CoD tem o Capitão Price e a "Task Force 141"?', 'Modern Warfare', 'Black Ops', 'World at War', 'Ghosts'],
   ['Qual modo de CoD tem ondas de zumbis?', 'Zombies', 'Warzone', 'Gunfight', 'Domination'],
   ['Qual série de tiro da EA se passa em grandes guerras com veículos?', 'Battlefield', 'Medal of Honor', 'Halo', 'Rainbow Six'],
-  ['Qual jogo de tiro tático tem operadores e paredes destrutíveis?', 'Rainbow Six Siege', 'Valorant', 'CS2', 'Overwatch'],
+  ['Qual jogo de tiro tático tem operadores e paredes destrutíveis?', 'Rainbow Six Siege', 'Valorant', 'CS2', 'Counter-Strike 2'],
   ['Qual jogo de tiro com heróis da Blizzard tem Tracer e Mercy?', 'Overwatch', 'Apex Legends', 'Paladins', 'Valorant'],
   ['Qual série tem um fuzileiro que enfrenta demônios em Marte?', 'Doom', 'Quake', 'Wolfenstein', 'Serious Sam'],
   ['Qual jogo da Valve tem Gordon Freeman e um pé de cabra?', 'Half-Life', 'Portal', 'Left 4 Dead', 'Team Fortress'],
   ['Qual jogo da Valve usa uma arma que cria portais?', 'Portal', 'Half-Life', 'Prey', 'Bioshock'],
-  ['O que significa "headshot"?', 'Tiro na cabeça', 'Tiro no pé', 'Granada', 'Facada'],
+  ['O que significa "headshot"?', 'Tiro na cabeça', 'Tiro no pé', 'Granada', 'Tiro no peito'],
   ['Qual sigla indica a relação entre abates e mortes?', 'K/D', 'FPS', 'XP', 'HP']
 ]);
 
@@ -20,21 +20,21 @@ QMAIS('fps', [
   ['Qual loja digital de jogos para PC pertence à Valve?', 'Steam', 'Epic Games Store', 'GOG', 'Origin'],
   ['Qual cientista mudo de óculos e pé de cabra estrela Half-Life?', 'Gordon Freeman', 'Master Chief', 'Doomguy', 'Duke Nukem'],
   ['Qual inteligência artificial vilã de Portal promete bolo?', 'GLaDOS', 'HAL 9000', 'SHODAN', 'Cortana'],
-  ['Qual frase de Portal virou meme sobre promessas falsas?', 'O bolo é uma mentira', 'Não há colher', 'Isso é Esparta', 'Tudo está bem'],
+  ['Qual frase de Portal virou meme sobre promessas falsas?', 'O bolo é uma mentira', 'Não há colher', 'Isso é Esparta', 'Tudo está bem agora'],
   ['Qual jogo de tiro da Valve tem terroristas e contraterroristas e é um eSport enorme?', 'Counter-Strike', 'Valorant', 'Rainbow Six', 'Call of Duty'],
   ['Qual MOBA da Valve tem um dos maiores prêmios dos eSports, o The International?', 'Dota 2', 'League of Legends', 'Smite', 'Heroes of the Storm'],
   ['Qual console portátil para PC a Valve lançou em 2022?', 'Steam Deck', 'Switch', 'ROG Ally', 'PS Vita'],
   ['Qual promoção da Steam é famosa por descontos enormes no verão?', 'Steam Summer Sale', 'Black Friday Steam', 'Steam Days', 'Prime Day'],
   ['Qual jogo cooperativo de zumbis da Valve tem quatro sobreviventes?', 'Left 4 Dead', 'Dead Rising', 'Days Gone', 'State of Decay'],
   ['Qual presidente da Valve virou meme nas promoções da Steam?', 'Gabe Newell', 'Gabe Logan', 'Gabriel Knight', 'Gabe Kaplan'],
-  ['Qual jogo de VR da Valve de 2020 continuou a história de Half-Life?', 'Half-Life: Alyx', 'Half-Life 3', 'Portal 3', 'Black Mesa']
+  ['Qual jogo de VR da Valve de 2020 continuou a história de Half-Life?', 'Half-Life: Alyx', 'Half-Life 3', 'Half-Life: Source', 'Black Mesa']
 ]);
 
 // Escritas em 22/12/2026.
 QMAIS('fps', [
   // Counter-Strike e Valorant
   ['O que os terroristas plantam em Counter-Strike?', 'A C4', 'Uma mina', 'Um rastreador', 'Uma bandeira'],
-  ['O que os contraterroristas usam para desarmar a bomba mais rápido?', 'Um kit de desarme', 'Uma chave', 'Um rádio', 'Um martelo'],
+  ['O que os contraterroristas usam para desarmar a bomba mais rápido?', 'Um kit de desarme', 'Uma chave de fenda', 'Um rádio', 'Um martelo'],
   ['Qual fuzil é o símbolo dos terroristas em Counter-Strike?', 'AK-47', 'M4A4', 'AWP', 'FAMAS'],
   ['Qual rifle de precisão verde elimina com um tiro em Counter-Strike?', 'AWP', 'Scout', 'AK-47', 'Galil'],
   ['Qual foi o jogo de onde nasceu o mod Counter-Strike?', 'Half-Life', 'Quake', 'Doom', 'Unreal'],
@@ -73,16 +73,16 @@ QMAIS('fps', [
   ['Qual cidade voadora aparece em BioShock Infinite?', 'Columbia', 'Rapture', 'Cloudbank', 'Laputa'],
   ['Qual cientista gorila inteligente é de Overwatch?', 'Winston', 'Reinhardt', 'Roadhog', 'Doomfist'],
   ['Qual herói brasileiro de Overwatch é um DJ de patins?', 'Lúcio', 'Genji', 'Junkrat', 'Hanzo'],
-  ['Qual jogo da Valve tem classes como Scout, Heavy e Spy?', 'Team Fortress 2', 'Left 4 Dead', 'Portal 2', 'Ricochet'],
+  ['Qual jogo da Valve tem classes como Scout, Heavy e Spy?', 'Team Fortress 2', 'Left 4 Dead 2', 'Portal 2', 'Ricochet'],
   ['Qual jogo de tiro da Nintendo usa tinta no lugar de balas?', 'Splatoon', 'Metroid Prime', 'ARMS', 'Pikmin'],
   // Termos
-  ['O que é "spawn" em um jogo de tiro?', 'O lugar onde se nasce', 'A troca de arma', 'O fim da rodada', 'O tiro perdido'],
+  ['O que é "spawn" em um jogo de tiro?', 'O lugar onde se nasce', 'A troca de arma', 'O fim de uma rodada', 'O tiro perdido'],
   ['O que é "ace" em uma rodada?', 'Eliminar todo o time rival', 'Perder sem atirar', 'Defender sozinho a base', 'Acertar o primeiro tiro'],
-  ['O que é "clutch"?', 'Vencer sozinho contra vários', 'Trocar de time', 'Fugir da rodada', 'Comprar armadura'],
-  ['O que é "bunny hop"?', 'Pular seguido para ganhar velocidade', 'Agachar e atirar', 'Jogar granada alta', 'Correr de costas'],
-  ['O que é "wallhack"?', 'Trapaça para ver pelas paredes', 'Parede destrutível', 'Modo de treino', 'Mapa fechado'],
+  ['O que é "clutch"?', 'Vencer sozinho contra vários', 'Trocar de time', 'Fugir da bomba até o fim', 'Comprar armadura'],
+  ['O que é "bunny hop"?', 'Pular várias vezes seguidas', 'Agachar e atirar', 'Lançar uma granada para o alto', 'Correr de costas'],
+  ['O que é "wallhack"?', 'Trapaça para ver pelas paredes', 'Parede que pode ser destruída', 'Modo de treino', 'Mapa fechado'],
   ['O que é "recoil"?', 'O recuo da arma', 'O tempo de recarga', 'O alcance do tiro', 'O som do disparo'],
-  ['O que é "respawn"?', 'Voltar depois de morrer', 'Recarregar a arma', 'Trocar de mapa', 'Pedir ajuda']
+  ['O que é "respawn"?', 'Voltar depois de morrer', 'Recarregar a sua arma', 'Trocar de mapa', 'Pedir ajuda']
 ]);
 
 // Escritas em 22/12/2026.
@@ -100,13 +100,13 @@ QMAIS('fps', [
   ['Qual clássico de tiro da id Software nasceu em 1996?', 'Quake', 'Unreal', 'Duke Nukem', 'Blood'],
   ['Qual jogo cooperativo de 2024 é sobre espalhar a "democracia" contra insetos?', 'Helldivers 2', 'Destiny 2', 'Warframe', 'Deep Rock Galactic'],
   ['Qual jogo de tiro e saque tem o robô Claptrap?', 'Borderlands', 'Destiny', 'The Division', 'Warframe'],
-  ['Quem é o vilão mascarado de Borderlands 2, chefe da Hyperion?', 'Handsome Jack', 'Troy', 'Typhon', 'Vaas'],
+  ['Quem é o vilão mascarado de Borderlands 2, chefe da Hyperion?', 'Handsome Jack', 'Troy', 'Typhon', 'Vaas Montenegro'],
   ['Qual jogo da Bohemia simula a guerra com muito realismo?', 'Arma', 'Splatoon', 'Fortnite', 'Overwatch'],
   ['Qual jogo de tiro russo se passa no metrô depois da guerra nuclear?', 'Metro 2033', 'Stalker', 'Atomic Heart', 'Escape from Tarkov'],
-  ['Qual jogo russo é sobre sair vivo com o equipamento?', 'Escape from Tarkov', 'Metro Exodus', 'War Thunder', 'Atomic Heart']
+  ['Qual jogo russo é sobre sair vivo com o equipamento?', 'Escape from Tarkov', 'Metro 2033 Redux', 'War Thunder', 'Atomic Heart']
 ]);
 
 // Escritas em 22/12/2026.
 QMAIS('fps', [
-  ['O que é "camperar" em um jogo de tiro?', 'Ficar parado esperando o rival', 'Correr sem parar', 'Trocar tiros de longe', 'Defender o aliado']
+  ['O que é "camperar" em um jogo de tiro?', 'Ficar parado esperando o rival', 'Correr sem parar', 'Trocar tiros sempre de muito longe', 'Defender o aliado']
 ]);
