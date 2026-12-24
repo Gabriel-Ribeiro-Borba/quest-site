@@ -118,6 +118,7 @@
         ${socialBlock('ou')}
         <button type="button" class="btn ghost block" data-email>${MAIL_ICO}Criar conta com e-mail</button>
         <p class="onb-alt">Já tem uma conta com e-mail? <button type="button" class="link-btn" data-login>Entrar</button></p>
+        <p class="onb-alt">Por enquanto, os rivais são simulados pelo jogo.</p>
         ${testButton()}
       </div></section></div>`;
     $('[data-email]', root).addEventListener('click', () => screens.onboarding(root));

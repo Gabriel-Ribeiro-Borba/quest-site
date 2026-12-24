@@ -57,7 +57,7 @@
       <div class="seek" aria-live="polite">
         ${Q.orbi('pensa', { size: 168, cls: 'orbi-float' })}
         <div><h2>${me.opp && me.opp.bot ? 'Preparando o Robô de Treino' : me.opp ? `Chamando ${nome}` : 'Sorteando um rival'}</h2>
-        <p>${me.opp && me.opp.bot ? 'No modo visitante, o rival é sempre ele.' : `Partida de ${esc(me.t.name)}`}</p></div>
+        <p>${me.opp && me.opp.bot ? 'No modo visitante, o rival é sempre ele.' : `Partida de ${esc(me.t.name)}. Por enquanto, os rivais são simulados pelo jogo.`}</p></div>
         <button class="btn light" data-cancel>Cancelar</button>
       </div>`;
     bindQuit(); $('[data-cancel]', me.inner).onclick = () => close();
