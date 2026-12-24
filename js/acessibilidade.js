@@ -40,7 +40,7 @@
     html.classList.toggle('a11y-focus', !!P.focus);
     if (P.cvd && P.cvd !== 'none') html.dataset.cvd = P.cvd; else delete html.dataset.cvd;
     let m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = isDark() ? (P.contrast ? '#000000' : '#14161B') : '#FFFFFF';
+    if (m) m.content = isDark() ? (P.contrast ? '#000000' : '#0B0C10') : '#14161B';
     if (!P.speak && window.speechSynthesis) speechSynthesis.cancel();
     refreshButtons();
   }

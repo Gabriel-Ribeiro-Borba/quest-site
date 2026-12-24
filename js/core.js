@@ -257,10 +257,11 @@
   }
   const DOMINADA = 10; // nível em que o escudo da quest fica dourado
   const calm = () => document.documentElement.classList.contains('a11y-calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const escudo = '<svg viewBox="0 0 48 56" aria-hidden="true"><path class="n-base" d="M24 5 45 11V31C45 43 35 51 24 55 13 51 3 43 3 31V11Z"/><path class="n-face" d="M24 1 45 7V27C45 39 35 47 24 51 13 47 3 39 3 27V7Z"/><path class="n-luz" d="M24 1V51C13 47 3 39 3 27V7Z"/></svg>';
   // Escudo de nível: bronze até o 4, prata do 5 ao 9, ouro a partir do 10. É a peça que mostra todo nível.
   function nivel(n, { cls = '', ler = 'Nível ' } = {}) {
     const metal = n >= DOMINADA ? 'ouro' : n >= 5 ? 'prata' : 'bronze';
-    return `<span class="nivel ${metal} ${cls}"><svg viewBox="0 0 48 56" aria-hidden="true"><path class="n-base" d="M24 5 45 11V31C45 43 35 51 24 55 13 51 3 43 3 31V11Z"/><path class="n-face" d="M24 1 45 7V27C45 39 35 47 24 51 13 47 3 39 3 27V7Z"/><path class="n-luz" d="M24 1V51C13 47 3 39 3 27V7Z"/></svg><span class="sr-only">${ler}</span><b>${n}</b></span>`;
+    return `<span class="nivel ${metal} ${cls}">${escudo}<span class="sr-only">${ler}</span><b>${n}</b></span>`;
   }
   // Placar pequeno das listas: o lado de quem venceu fica aceso na cor dele (você azul, rival vermelho).
   function duelo(meu, dele) {
@@ -319,6 +320,6 @@
     get S() { return S; }, load, save, reset, isGuest, startGuest, endGuest,
     levelInfo, xpStep, gStep, titleFor, globalTitle, myXp, myTotalXp, myGlobal, botXp,
     buildQuestions, play,
-    icon, flag, avatar, badge, nivel, duelo, conta, calm, linha, ago, fmt, tom, questionCount, toast, notify, unreadNotifs, unreadChats
+    icon, flag, avatar, badge, nivel, escudo, duelo, conta, calm, linha, ago, fmt, tom, questionCount, toast, notify, unreadNotifs, unreadChats
   };
 })();

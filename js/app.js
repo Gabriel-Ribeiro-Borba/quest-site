@@ -31,7 +31,7 @@
         <header class="topbar">
           <a class="logo" href="#/inicio" aria-label="Quest, início"><span class="logo-mark" aria-hidden="true"></span>Quest</a>
           <nav class="topnav" aria-label="Seções">${(guest ? GUEST_NAV : NAV).map(([h, , l, k]) => `<a href="${h}" data-nav="${h}">${l}${k ? `<span class="count" data-count="${k}" hidden></span>` : ''}</a>`).join('')}<button type="button" data-open aria-controls="side" aria-expanded="false">Mais</button></nav>
-          ${guest ? `<button class="btn sm" data-guest-exit>Criar conta</button>` : `<a class="icon-btn" href="#/topicos?buscar=1" aria-label="Buscar quests">${icon('magnifying-glass')}</a>`}
+          ${guest ? `<button class="btn sm claro" data-guest-exit>Criar conta</button>` : `<a class="icon-btn" href="#/topicos?buscar=1" aria-label="Buscar quests">${icon('magnifying-glass')}</a>`}
         </header>
         <div class="scrim" data-close></div>
         <nav class="sidebar" id="side" aria-label="Menu completo"></nav>
