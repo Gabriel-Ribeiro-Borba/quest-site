@@ -15,18 +15,18 @@ QTOPICOS([
     ['Quem criou muitos heróis da Marvel e fazia pontas nos filmes?', 'Stan Lee', 'Jack Kirby', 'Kevin Feige', 'Steve Ditko', { d: 1 }]
   ] },
   { id: 'batman', name: 'Batman e DC', cat: 'tv', color: '#2B2B3A', icon: 'shield', titles: ['Cidadão de Gotham', 'Policial do Gordon', 'Robin', 'Asa Noturna', 'Liga da Justiça', 'Cavaleiro das Trevas'], q: [
-    ['Qual é a identidade secreta do Batman?', 'Bruce Wayne', 'Clark Kent', 'Peter Parker', 'Oliver Queen'],
-    ['Em qual cidade o Batman atua?', 'Gotham', 'Metrópolis', 'Star City', 'Central City'],
-    ['Qual é o nome do mordomo de Bruce Wayne?', 'Alfred', 'Jarvis', 'Lucius', 'Gordon'],
-    ['Qual vilão palhaço é o maior inimigo do Batman?', 'Coringa', 'Pinguim', 'Charada', 'Duas-Caras'],
-    ['Qual é o planeta natal de Kal-El, destruído quando ele era bebê?', 'Krypton', 'Apokolips', 'Thanagar', 'Oa'],
-    ['Qual mineral enfraquece o Superman?', 'Kryptonita', 'Vibranium', 'Adamantium', 'Ônix'],
-    ['Qual heroína é princesa das amazonas?', 'Mulher-Maravilha', 'Supergirl', 'Mulher-Gato', 'Canário Negro'],
-    ['Qual herói é o homem mais rápido do mundo?', 'Flash', 'Superman', 'Aquaman', 'Ciborgue'],
-    ['Qual diretor fez a trilogia "O Cavaleiro das Trevas"?', 'Christopher Nolan', 'Joel Schumacher', 'Zack Snyder', 'Matt Reeves'],
-    ['Qual ator ganhou Oscar póstumo como Coringa em 2009?', 'Heath Ledger', 'Joaquin Phoenix', 'Jack Nicholson', 'Jared Leto'],
-    ['Qual é o nome de herói de Hal Jordan, dono de um anel de poder?', 'Lanterna Verde', 'Arqueiro Verde', 'Gavião Negro', 'Anel Solar'],
-    ['Como os pais de Bruce Wayne morreram?', 'Assassinados num assalto', 'Num acidente de carro', 'Num incêndio', 'De doença']
+    ['Qual é a identidade secreta do Batman?', 'Bruce Wayne', 'Clark Kent', 'Peter Parker', 'Oliver Queen', { d: 1 }],
+    ['Em qual cidade o Batman atua?', 'Gotham', 'Metrópolis', 'Star City', 'Central City', { d: 1 }],
+    ['Qual é o nome do mordomo de Bruce Wayne?', 'Alfred', 'Jarvis', 'Lucius', 'Gordon', { d: 1 }],
+    ['Qual vilão palhaço é o maior inimigo do Batman?', 'Coringa', 'Pinguim', 'Charada', 'Duas-Caras', { d: 1 }],
+    ['Qual é o planeta natal de Kal-El, destruído quando ele era bebê?', 'Krypton', 'Apokolips', 'Thanagar', 'Oa', { d: 1 }],
+    ['Qual mineral enfraquece o Superman?', 'Kryptonita', 'Vibranium', 'Adamantium', 'Ônix', { d: 1, c: 'A kryptonita apareceu primeiro em um programa de rádio, em 1943, e só depois nos quadrinhos.' }],
+    ['Qual heroína é princesa das amazonas?', 'Mulher-Maravilha', 'Supergirl', 'Mulher-Gato', 'Canário Negro', { d: 1 }],
+    ['Qual herói é o homem mais rápido do mundo?', 'Flash', 'Superman', 'Aquaman', 'Ciborgue', { d: 1 }],
+    ['Qual diretor fez a trilogia "O Cavaleiro das Trevas"?', 'Christopher Nolan', 'Joel Schumacher', 'Zack Snyder', 'Matt Reeves', { d: 2 }],
+    ['Qual ator ganhou Oscar póstumo como Coringa em 2009?', 'Heath Ledger', 'Joaquin Phoenix', 'Jack Nicholson', 'Jared Leto', { d: 1 }],
+    ['Qual é o nome de herói de Hal Jordan, dono de um anel de poder?', 'Lanterna Verde', 'Arqueiro Verde', 'Gavião Negro', 'Anel Solar', { d: 1 }],
+    ['Como os pais de Bruce Wayne morreram?', 'Assassinados num assalto', 'Num acidente de carro', 'Num incêndio', 'De doença', { d: 1 }]
   ] },
   { id: 'turmadamonica', name: 'Turma da Mônica', cat: 'tv', color: '#C9302C', icon: 'book-bookmark', titles: ['Leitor de Gibi', 'Morador do Limoeiro', 'Cascão', 'Cebolinha', 'Plano Infalível', 'Dona da Rua'], q: [
     ['Qual cartunista paulista desenhou a Mônica pela primeira vez em 1963?', 'Mauricio de Sousa', 'Ziraldo', 'Monteiro Lobato', 'Henfil', { d: 1, c: 'A Mônica estreou em uma tirinha do Cebolinha.' }],
