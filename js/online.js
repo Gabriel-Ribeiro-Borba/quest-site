@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   const { D, $, esc, icon, avatar, topicById } = Q;
-  const S = () => Q.S, SESSAO = 'quest:conta';
+  const S = () => Q.S, SESSAO = 'quest:conta', COMO = 'quest:conta-como';
 
   // ---------- Conexão ----------
   let vindo = null;
@@ -15,7 +15,10 @@
   const tem = () => { try { return !!localStorage.getItem(SESSAO); } catch { return false; } };
   // Entra com o nome e o avatar do jogo; reaproveita a sessão deste navegador.
   async function entra() {
-    const s = await conecta(), se = await s.conta.sessao(); if (!se || !se.perfil) await s.conta.convidado({ nome: S().me.name.slice(0, 20), visual: Q.visual('me') }); return s;
+    const s = await conecta(), se = await s.conta.sessao(); eu = { nome: S().me.name.slice(0, 20), visual: Q.visual('me') }, igual = JSON.stringify(eu);
+    let antes = null; try { antes = localStorage.getItem(COMO); } catch { /* sem armazenamento */ }
+    if (!se || !se.perfil) await s.conta.convidado(eu); else if (antes !== igual) await s.conta.salvarPerfil(eu); // o amigo vê sempre o nome e o avatar de agora
+    try { localStorage.setItem(COMO, igual); } catch { /* manda de novo na próxima */ } return s;
   }
 
   // ---------- Quem está do outro lado ----------
@@ -57,7 +60,7 @@
     if (botao) { botao.disabled = true; botao.classList.add('indo'); }
     try { const s = await entra(), r = await s.partidas.criarSala(tid); location.hash = '#/sala/' + r.codigo; }
     catch (e) {
-      if (e.code === 'calma' || e.code === 'suspenso') Q.toast(e.message);
+      if (e.code && e.code !== 'sem_rede' && e.code !== 'erro') Q.toast(e.message);
       else { Q.toast('A sala ao vivo não abriu. Jogue agora e mande o link com as suas respostas.'); Q.convite.comeca(tid); }
     } finally { if (botao) { botao.disabled = false; botao.classList.remove('indo'); } }
   }
