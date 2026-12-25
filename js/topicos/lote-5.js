@@ -86,20 +86,20 @@ QTOPICOS([
     ['Qual desenho animado mostra a eterna briga de um gato com um rato?', 'Tom e Jerry', 'Frajola e Piu-Piu', 'Garfield', 'Os Aristogatas', { d: 1 }]
   ] },
   { id: 'doces', name: 'Doces e Sobremesas', cat: 'vida', color: '#D9557A', icon: 'cake', titles: ['Formiguinha', 'Lambedor de Colher', 'Confeiteiro', 'Doceiro', 'Pâtissier', 'Rei do Brigadeiro'], q: [
-    ['Qual doce brasileiro leva leite condensado, chocolate e granulado?', 'Brigadeiro', 'Beijinho', 'Quindim', 'Cajuzinho'],
-    ['O brigadeiro homenageia qual brigadeiro, candidato a presidente em 1945?', 'Eduardo Gomes', 'Juscelino Kubitschek', 'Getúlio Vargas', 'Eurico Dutra'],
-    ['O que vai por cima do pudim de leite tradicional?', 'Calda de caramelo', 'Calda de chocolate', 'Coco ralado', 'Chantilly'],
-    ['Qual sobremesa junta goiabada com queijo?', 'Romeu e Julieta', 'Pé-de-moleque', 'Cartola', 'Bolo de rolo'],
-    ['O pastel de nata é um doce típico de qual país?', 'Portugal', 'Espanha', 'França', 'Itália'],
-    ['O tiramisu é uma sobremesa de qual país?', 'Itália', 'França', 'Áustria', 'Suíça'],
-    ['O macaron é um doce de qual país?', 'França', 'Bélgica', 'Itália', 'Espanha'],
-    ['Qual é o ingrediente principal do pé-de-moleque?', 'Amendoim', 'Coco', 'Castanha-de-caju', 'Nozes'],
-    ['Quais ingredientes fazem o quindim?', 'Gema, açúcar e coco', 'Chocolate e leite', 'Banana e canela', 'Clara e limão'],
-    ['A cocada é feita principalmente com qual ingrediente?', 'Coco', 'Amendoim', 'Leite em pó', 'Mandioca'],
-    ['Qual é o recheio mais comum dos churros no Brasil?', 'Doce de leite', 'Goiabada', 'Queijo', 'Creme de avelã'],
-    ['O brownie surgiu em qual país?', 'Estados Unidos', 'Inglaterra', 'Alemanha', 'Austrália'],
-    ['Qual ingrediente é a base do recheio do cheesecake?', 'Queijo cremoso', 'Leite condensado', 'Iogurte', 'Manteiga'],
-    ['O bolo de rolo, de camadas finas com goiabada, é típico de qual estado?', 'Pernambuco', 'Bahia', 'Minas Gerais', 'Pará'],
-    ['Qual doce do Nordeste é feito com banana assada, queijo coalho, açúcar e canela?', 'Cartola', 'Bolo de rolo', 'Cocada', 'Quindim']
+    ['Qual doce brasileiro leva leite condensado, chocolate e granulado?', 'Brigadeiro', 'Beijinho', 'Quindim', 'Cajuzinho', { d: 1 }],
+    ['O brigadeiro homenageia qual brigadeiro, candidato a presidente em 1945?', 'Eduardo Gomes', 'Juscelino Kubitschek', 'Getúlio Vargas', 'Eurico Dutra', { d: 2 }],
+    ['O que vai por cima do pudim de leite tradicional?', 'Calda de caramelo', 'Calda de chocolate', 'Coco ralado', 'Chantilly', { d: 1 }],
+    ['Qual sobremesa junta goiabada com queijo?', 'Romeu e Julieta', 'Pé-de-moleque', 'Cartola', 'Bolo de rolo', { d: 1 }],
+    ['O pastel de nata é um doce típico de qual país?', 'Portugal', 'Espanha', 'França', 'Itália', { d: 1 }],
+    ['O tiramisu é uma sobremesa de qual país?', 'Itália', 'França', 'Áustria', 'Suíça', { d: 1 }],
+    ['O macaron é um doce de qual país?', 'França', 'Bélgica', 'Itália', 'Espanha', { d: 1 }],
+    ['Qual é o ingrediente principal do pé-de-moleque?', 'Amendoim', 'Coco', 'Castanha-de-caju', 'Nozes', { d: 1 }],
+    ['Quais ingredientes fazem o quindim?', 'Gema, açúcar e coco', 'Chocolate e leite', 'Banana e canela', 'Clara e limão', { d: 2 }],
+    ['A cocada é feita principalmente com qual ingrediente?', 'Coco', 'Amendoim', 'Leite em pó', 'Mandioca', { d: 1 }],
+    ['Qual é o recheio mais comum dos churros no Brasil?', 'Doce de leite', 'Goiabada', 'Queijo', 'Creme de avelã', { d: 1 }],
+    ['O brownie surgiu em qual país?', 'Estados Unidos', 'Inglaterra', 'Alemanha', 'Austrália', { d: 2 }],
+    ['Qual ingrediente é a base do recheio do cheesecake?', 'Queijo cremoso', 'Leite condensado', 'Iogurte', 'Manteiga', { d: 2 }],
+    ['O bolo de rolo, de camadas finas com goiabada, é típico de qual estado?', 'Pernambuco', 'Bahia', 'Minas Gerais', 'Pará', { d: 2 }],
+    ['Qual doce do Nordeste é feito com banana assada, queijo coalho, açúcar e canela?', 'Cartola', 'Bolo de rolo', 'Cocada', 'Quindim', { d: 2 }]
   ] }
 ]);

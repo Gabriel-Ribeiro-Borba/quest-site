@@ -71,18 +71,18 @@ QTOPICOS([
     ['Qual é a cor do Sonic?', 'Azul', 'Vermelho', 'Verde', 'Amarelo', { d: 1 }]
   ] },
   { id: 'jogosdeluta', name: 'Jogos de Luta', cat: 'games', color: '#C9302C', icon: 'hand-fist', titles: ['Apertador de Botão', 'Combo Básico', 'Especialista', 'Fliperama', 'Campeão do Torneio', 'K.O. Perfeito'], q: [
-    ['Qual lutador brasileiro e verde aparece em Street Fighter?', 'Blanka', 'Dhalsim', 'Guile', 'Zangief'],
-    ['Qual golpe de Ryu é lançado com "Hadouken"?', 'Uma bola de energia', 'Um chute giratório', 'Um soco voador', 'Uma rasteira'],
-    ['Qual jogo é famoso pelos "Fatalities"?', 'Mortal Kombat', 'Tekken', 'King of Fighters', 'Soulcalibur'],
-    ['Qual ninja amarelo de Mortal Kombat grita "Get over here!"?', 'Scorpion', 'Sub-Zero', 'Raiden', 'Reptile'],
-    ['Qual ninja de gelo é rival de Scorpion?', 'Sub-Zero', 'Smoke', 'Noob Saibot', 'Kitana'],
-    ['Qual empresa criou Street Fighter?', 'Capcom', 'SNK', 'Namco', 'Midway'],
-    ['Qual jogo de luta da Nintendo reúne Mario, Link e Pikachu?', 'Super Smash Bros.', 'Mario Kart', 'PlayStation All-Stars', 'Brawlhalla'],
-    ['Qual série tem os lutadores Terry Bogard e Kyo Kusanagi?', 'The King of Fighters', 'Street Fighter', 'Samurai Shodown', 'Virtua Fighter'],
-    ['Qual série da Namco tem a família Mishima?', 'Tekken', 'Soulcalibur', 'Dead or Alive', 'Bloody Roar'],
-    ['Qual lutadora chinesa de Street Fighter tem chutes rápidos?', 'Chun-Li', 'Cammy', 'Juri', 'Sakura'],
-    ['Qual lutador indiano estica os braços em Street Fighter?', 'Dhalsim', 'Blanka', 'Balrog', 'Vega'],
-    ['Qual mestre do trovão é deus em Mortal Kombat?', 'Raiden', 'Shang Tsung', 'Shao Kahn', 'Liu Kang']
+    ['Qual lutador brasileiro e verde aparece em Street Fighter?', 'Blanka', 'Dhalsim', 'Guile', 'Zangief', { d: 1 }],
+    ['Qual golpe de Ryu é lançado com "Hadouken"?', 'Uma bola de energia', 'Um chute giratório', 'Um soco voador', 'Uma rasteira', { d: 1 }],
+    ['Qual jogo é famoso pelos "Fatalities"?', 'Mortal Kombat', 'Tekken', 'King of Fighters', 'Soulcalibur', { d: 1 }],
+    ['Qual ninja amarelo de Mortal Kombat grita "Get over here!"?', 'Scorpion', 'Sub-Zero', 'Raiden', 'Reptile', { d: 1 }],
+    ['Qual ninja de gelo é rival de Scorpion?', 'Sub-Zero', 'Smoke', 'Noob Saibot', 'Kitana', { d: 1 }],
+    ['Qual empresa criou Street Fighter?', 'Capcom', 'SNK', 'Namco', 'Midway', { d: 2 }],
+    ['Qual jogo de luta da Nintendo reúne Mario, Link e Pikachu?', 'Super Smash Bros.', 'Mario Kart', 'PlayStation All-Stars', 'Brawlhalla', { d: 1 }],
+    ['Qual série tem os lutadores Terry Bogard e Kyo Kusanagi?', 'The King of Fighters', 'Street Fighter', 'Samurai Shodown', 'Virtua Fighter', { d: 2 }],
+    ['Qual série da Namco tem a família Mishima?', 'Tekken', 'Soulcalibur', 'Dead or Alive', 'Bloody Roar', { d: 2 }],
+    ['Qual lutadora chinesa de Street Fighter tem chutes rápidos?', 'Chun-Li', 'Cammy', 'Juri', 'Sakura', { d: 1 }],
+    ['Qual lutador indiano estica os braços em Street Fighter?', 'Dhalsim', 'Blanka', 'Balrog', 'Vega', { d: 1 }],
+    ['Qual mestre do trovão é deus em Mortal Kombat?', 'Raiden', 'Shang Tsung', 'Shao Kahn', 'Liu Kang', { d: 2 }]
   ] },
   { id: 'gta', name: 'GTA e Mundo Aberto', cat: 'games', color: '#4A8B3E', icon: 'car-profile', titles: ['Pedestre', 'Motorista', 'Fugitivo', 'Mafioso', 'Chefão', 'Lenda do Mundo Aberto'], q: [
     ['Qual empresa desenvolve GTA?', 'Rockstar Games', 'Ubisoft', 'Electronic Arts', 'Activision', { d: 1 }],

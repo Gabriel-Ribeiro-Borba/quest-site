@@ -42,18 +42,18 @@ QTOPICOS([
     ['Qual categoria de habilitação é exigida para dirigir moto no Brasil?', 'A', 'B', 'C', 'D']
   ] },
   { id: 'signos', name: 'Signos e Astrologia', cat: 'vida', color: '#7A4FA0', icon: 'star', titles: ['Curioso', 'Leitor de Horóscopo', 'Mapa Astral', 'Astrólogo', 'Místico', 'Senhor dos Astros'], q: [
-    ['Quantos signos tem o zodíaco ocidental?', '12', '10', '13', '7'],
-    ['De qual signo é quem nasce em 15 de novembro?', 'Escorpião', 'Libra', 'Sagitário', 'Virgem'],
-    ['Qual signo é representado por uma balança?', 'Libra', 'Virgem', 'Aquário', 'Gêmeos'],
-    ['Qual signo é representado pelos irmãos Castor e Pólux?', 'Gêmeos', 'Peixes', 'Câncer', 'Libra'],
-    ['Qual signo é representado por um caranguejo?', 'Câncer', 'Escorpião', 'Peixes', 'Capricórnio'],
-    ['Quais são os quatro elementos da astrologia?', 'Fogo, terra, ar e água', 'Sol, lua, terra e mar', 'Madeira, metal, fogo e água', 'Luz, sombra, céu e terra'],
-    ['Qual signo é representado por um arqueiro meio cavalo?', 'Sagitário', 'Áries', 'Capricórnio', 'Leão'],
-    ['Qual é o signo de quem nasce no início de janeiro?', 'Capricórnio', 'Aquário', 'Sagitário', 'Peixes'],
-    ['Qual signo é representado por dois peixes?', 'Peixes', 'Aquário', 'Câncer', 'Escorpião'],
-    ['Qual animal representa Capricórnio?', 'Cabra', 'Touro', 'Carneiro', 'Leão'],
-    ['O horóscopo chinês tem quantos animais?', '12', '10', '8', '24'],
-    ['Qual signo é de quem nasce no fim de março e começo de abril?', 'Áries', 'Touro', 'Peixes', 'Gêmeos']
+    ['Quantos signos tem o zodíaco ocidental?', '12', '10', '13', '7', { d: 1 }],
+    ['De qual signo é quem nasce em 15 de novembro?', 'Escorpião', 'Libra', 'Sagitário', 'Virgem', { d: 2 }],
+    ['Qual signo é representado por uma balança?', 'Libra', 'Virgem', 'Aquário', 'Gêmeos', { d: 1 }],
+    ['Qual signo é representado pelos irmãos Castor e Pólux?', 'Gêmeos', 'Peixes', 'Câncer', 'Libra', { d: 2 }],
+    ['Qual signo é representado por um caranguejo?', 'Câncer', 'Escorpião', 'Peixes', 'Capricórnio', { d: 1 }],
+    ['Quais são os quatro elementos da astrologia?', 'Fogo, terra, ar e água', 'Sol, lua, terra e mar', 'Madeira, metal, fogo e água', 'Luz, sombra, céu e terra', { d: 1 }],
+    ['Qual signo é representado por um arqueiro meio cavalo?', 'Sagitário', 'Áries', 'Capricórnio', 'Leão', { d: 2 }],
+    ['Qual é o signo de quem nasce no início de janeiro?', 'Capricórnio', 'Aquário', 'Sagitário', 'Peixes', { d: 2 }],
+    ['Qual signo é representado por dois peixes?', 'Peixes', 'Aquário', 'Câncer', 'Escorpião', { d: 1 }],
+    ['Qual animal representa Capricórnio?', 'Cabra', 'Touro', 'Carneiro', 'Leão', { d: 2 }],
+    ['O horóscopo chinês tem quantos animais?', '12', '10', '8', '24', { d: 1 }],
+    ['Qual signo é de quem nasce no fim de março e começo de abril?', 'Áries', 'Touro', 'Peixes', 'Gêmeos', { d: 1 }]
   ] },
   { id: 'japones', name: 'Japonês Básico', cat: 'idiomas', color: '#C9302C', icon: 'translate', titles: ['Iniciante', 'Aprendiz de Hiragana', 'Estudante', 'Fluente em Anime', 'Nihongo Jouzu', 'Sensei'], q: [
     ['Como se diz "obrigado" em japonês?', 'Arigatou', 'Konnichiwa', 'Sayonara', 'Sumimasen'],
@@ -70,17 +70,17 @@ QTOPICOS([
     ['O que significa "ganbatte"?', 'Força!', 'Boa noite', 'Com licença', 'Que pena']
   ] },
   { id: 'marcas', name: 'Marcas Famosas', cat: 'gerais', color: '#E04F2E', icon: 'star', titles: ['Consumidor', 'Fã de Logo', 'Marqueteiro', 'Publicitário', 'Diretor de Marca', 'Lenda do Branding'], q: [
-    ['Qual marca de tênis tem o "swoosh" como logo?', 'Nike', 'Adidas', 'Puma', 'Reebok'],
-    ['Qual marca tem três listras como símbolo?', 'Adidas', 'Nike', 'Mizuno', 'Fila'],
-    ['Qual refrigerante foi criado em 1886 em Atlanta?', 'Coca-Cola', 'Pepsi', 'Guaraná Antarctica', 'Fanta'],
-    ['Qual cafeteria tem uma sereia verde no logo?', 'Starbucks', 'Nespresso', 'Costa Coffee', 'Dunkin\''],
-    ['Qual marca brasileira de chinelos ficou famosa no mundo?', 'Havaianas', 'Rider', 'Ipanema', 'Melissa'],
-    ['Qual marca de brinquedos dinamarquesa faz blocos de montar?', 'LEGO', 'Mattel', 'Hasbro', 'Estrela'],
-    ['Qual marca brasileira de perfumes nasceu numa farmácia de Curitiba em 1977?', 'O Boticário', 'Natura', 'Água de Cheiro', 'Jequiti'],
-    ['Qual montadora tem um logo de "estrela de três pontas"?', 'Mercedes-Benz', 'BMW', 'Rolls-Royce', 'Alfa Romeo'],
-    ['Qual empresa brasileira de aviões fica em São José dos Campos?', 'Embraer', 'Azul', 'Gol', 'Avibras'],
-    ['Qual marca de refrigerante brasileiro é de guaraná, da Ambev?', 'Guaraná Antarctica', 'Guaraná Jesus', 'Dolly Guaraná', 'Kuat'],
-    ['Qual marca de boneca foi lançada pela Mattel em 1959?', 'Barbie', 'Susi', 'Polly', 'Bratz']
+    ['Qual marca de tênis tem o "swoosh" como logo?', 'Nike', 'Adidas', 'Puma', 'Reebok', { d: 1 }],
+    ['Qual marca tem três listras como símbolo?', 'Adidas', 'Nike', 'Mizuno', 'Fila', { d: 1 }],
+    ['Qual refrigerante foi criado em 1886 em Atlanta?', 'Coca-Cola', 'Pepsi', 'Guaraná Antarctica', 'Fanta', { d: 1 }],
+    ['Qual cafeteria tem uma sereia verde no logo?', 'Starbucks', 'Nespresso', 'Costa Coffee', 'Dunkin\'', { d: 1 }],
+    ['Qual marca brasileira de chinelos ficou famosa no mundo?', 'Havaianas', 'Rider', 'Ipanema', 'Melissa', { d: 1 }],
+    ['Qual marca de brinquedos dinamarquesa faz blocos de montar?', 'LEGO', 'Mattel', 'Hasbro', 'Estrela', { d: 1 }],
+    ['Qual marca brasileira de perfumes nasceu numa farmácia de Curitiba em 1977?', 'O Boticário', 'Natura', 'Água de Cheiro', 'Jequiti', { d: 2 }],
+    ['Qual montadora tem um logo de "estrela de três pontas"?', 'Mercedes-Benz', 'BMW', 'Rolls-Royce', 'Alfa Romeo', { d: 1 }],
+    ['Qual empresa brasileira de aviões fica em São José dos Campos?', 'Embraer', 'Azul', 'Gol', 'Avibras', { d: 2 }],
+    ['Qual marca de refrigerante brasileiro é de guaraná, da Ambev?', 'Guaraná Antarctica', 'Guaraná Jesus', 'Dolly Guaraná', 'Kuat', { d: 1 }],
+    ['Qual marca de boneca foi lançada pela Mattel em 1959?', 'Barbie', 'Susi', 'Polly', 'Bratz', { d: 1 }]
   ] },
   { id: 'curiosidades', name: 'Curiosidades do Mundo', cat: 'gerais', color: '#3EA8A8', icon: 'lightbulb', titles: ['Curioso', 'Perguntador', 'Sabichão', 'Enciclopédia', 'Gênio das Curiosidades', 'Você Sabia?'], q: [
     ['Qual animal tem impressões digitais muito parecidas com as humanas?', 'Coala', 'Macaco-prego', 'Panda', 'Urso', { d: 2, c: 'São tão parecidas que, no microscópio, até peritos podem se confundir.' }],

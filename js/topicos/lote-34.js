@@ -15,18 +15,18 @@ QTOPICOS([
     ['Qual filme foi a maior bilheteria da história?', 'Avatar', 'Vingadores: Ultimato', 'Titanic', 'Star Wars: O Despertar da Força']
   ] },
   { id: 'memes', name: 'Memes e Internet', cat: 'gerais', color: '#3A8CE0', icon: 'smiley', titles: ['Lurker', 'Compartilhador', 'Meme Lord', 'Viral', 'Influencer', 'Lenda da Internet'], q: [
-    ['Qual cachorro shiba inu virou meme e até criptomoeda?', 'Doge', 'Cheems', 'Hachiko', 'Bidu'],
-    ['Qual vídeo coreano foi o primeiro a passar de 1 bilhão de visualizações no YouTube?', 'Gangnam Style', 'Despacito', 'Baby Shark', 'Bad Romance'],
-    ['Qual vídeo infantil é o mais visto da história do YouTube?', 'Baby Shark Dance', 'Despacito', 'Johny Johny', 'See You Again'],
-    ['Qual sapo verde virou meme na internet?', 'Pepe', 'Caco', 'Kermit Jr.', 'Freddy'],
-    ['Qual gato mal-humorado virou meme famoso?', 'Grumpy Cat', 'Nyan Cat', 'Garfield', 'Keyboard Cat'],
-    ['Qual gato de biscoito voa deixando um arco-íris?', 'Nyan Cat', 'Grumpy Cat', 'Pusheen', 'Hello Kitty'],
-    ['O que é "rickroll"?', 'Enganar alguém com um clipe', 'Um passo de dança', 'Um vírus', 'Um jogo'],
-    ['Qual desafio de 2014 jogava balde de gelo para uma causa?', 'Ice Bucket Challenge', 'Mannequin Challenge', 'Harlem Shake', 'Planking'],
-    ['Qual desafio de 2016 deixava todos parados como estátuas?', 'Mannequin Challenge', 'Ice Bucket Challenge', 'Kiki Challenge', 'Planking'],
-    ['Qual palavra em inglês define quem fica só olhando o fórum sem postar?', 'Lurker', 'Troll', 'Hater', 'Noob'],
-    ['Qual expressão significa "sem graça" ou "constrangedor" na internet?', 'Cringe', 'Based', 'Hype', 'Flex'],
-    ['O que é um "GIF"?', 'Uma imagem animada curta', 'Um tipo de vírus antigo', 'Um jogo online', 'Uma rede social']
+    ['Qual cachorro shiba inu virou meme e até criptomoeda?', 'Doge', 'Cheems', 'Hachiko', 'Bidu', { d: 2 }],
+    ['Qual vídeo coreano foi o primeiro a passar de 1 bilhão de visualizações no YouTube?', 'Gangnam Style', 'Despacito', 'Baby Shark', 'Bad Romance', { d: 1 }],
+    ['Qual vídeo infantil é o mais visto da história do YouTube?', 'Baby Shark Dance', 'Despacito', 'Johny Johny', 'See You Again', { d: 2 }],
+    ['Qual sapo verde virou meme na internet?', 'Pepe', 'Caco', 'Kermit Jr.', 'Freddy', { d: 1 }],
+    ['Qual gato mal-humorado virou meme famoso?', 'Grumpy Cat', 'Nyan Cat', 'Garfield', 'Keyboard Cat', { d: 1 }],
+    ['Qual gato de biscoito voa deixando um arco-íris?', 'Nyan Cat', 'Grumpy Cat', 'Pusheen', 'Hello Kitty', { d: 2 }],
+    ['O que é "rickroll"?', 'Enganar alguém com um clipe', 'Um passo de dança', 'Um vírus', 'Um jogo', { d: 2 }],
+    ['Qual desafio de 2014 jogava balde de gelo para uma causa?', 'Ice Bucket Challenge', 'Mannequin Challenge', 'Harlem Shake', 'Planking', { d: 2 }],
+    ['Qual desafio de 2016 deixava todos parados como estátuas?', 'Mannequin Challenge', 'Ice Bucket Challenge', 'Kiki Challenge', 'Planking', { d: 2 }],
+    ['Qual palavra em inglês define quem fica só olhando o fórum sem postar?', 'Lurker', 'Troll', 'Hater', 'Noob', { d: 3 }],
+    ['Qual expressão significa "sem graça" ou "constrangedor" na internet?', 'Cringe', 'Based', 'Hype', 'Flex', { d: 2 }],
+    ['O que é um "GIF"?', 'Uma imagem animada curta', 'Um tipo de vírus antigo', 'Um jogo online', 'Uma rede social', { d: 1 }]
   ] },
   { id: 'emojis', name: 'Emojis', cat: 'gerais', color: '#E0C21E', icon: 'smiley', titles: ['Usuário', 'Teclador', 'Expressivo', 'Emoji Master', 'Tradutor de Emoji', 'Rei do 😂'], q: [
     ['De qual país vieram os emojis?', 'Japão', 'Estados Unidos', 'Coreia do Sul', 'China'],
