@@ -3,7 +3,7 @@
 Banco Postgres no Supabase (projeto `quest`, São Paulo). O navegador fala só com funções `public.*`; as tabelas ficam no esquema `app`, fora da API.
 
 - `migracoes/`: tabelas, contas, feed e partidas. Mudança nova = arquivo novo com o próximo número; não edite os já aplicados.
-- `gerar-banco.js`: gera `banco/*.json` a partir das perguntas do jogo; vai para a branch `online/banco`. Recarga: `select app.carregar(<json>, lote)` por arquivo e, no fim, `select app.fechar_carga(lote)`. Perguntas que sumiram ficam inativas, sem apagar.
+- `gerar-banco.js`: gera `banco/*.json` a partir de `dados/` (rode antes `node ferramentas/empacota.cjs`); vai para a branch `online/banco`. Recarga: `select app.carregar(<json>, lote)` por arquivo e, no fim, `select app.fechar_carga(lote)`. Perguntas que sumiram ficam inativas, sem apagar.
 - `funcoes/enviar-avisos`: envia os avisos no celular; o banco a chama a cada minuto.
 - `testes/`: em um Postgres 16 vazio, rode `base_local.sql`, as migrações 01 a 04 e, depois do banco, a 05, o banco de perguntas, `testes.sql` e depois `node cliente.js`.
 - `../js/api-servidor.js`: o que as telas usam (`Q.servidor`).
