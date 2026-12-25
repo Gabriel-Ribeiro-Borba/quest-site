@@ -30,7 +30,6 @@ QTOPICOS([
   ] },
   { id: 'shakespeare', name: 'Shakespeare', cat: 'letras', color: '#7A2E3A', icon: 'mask-happy', titles: ['Plateia do Globe', 'Ator Amador', 'Dramaturgo', 'Bardo', 'Cisne de Avon', 'Ser ou Não Ser'], q: [
     ['Qual peça tem a frase "Ser ou não ser, eis a questão"?', 'Hamlet', 'Macbeth', 'Otelo', 'Rei Lear'],
-    ['Em qual cidade italiana se passa "Romeu e Julieta"?', 'Verona', 'Veneza', 'Florença', 'Milão'],
     ['Qual peça tem três bruxas que profetizam que um general será rei?', 'Macbeth', 'Hamlet', 'A Tempestade', 'Júlio César'],
     ['Qual general mouro é enganado por Iago?', 'Otelo', 'Macbeth', 'Shylock', 'Próspero'],
     ['Qual era o teatro londrino da companhia de Shakespeare?', 'Globe Theatre', 'Old Vic', 'Royal Albert Hall', 'Covent Garden'],
