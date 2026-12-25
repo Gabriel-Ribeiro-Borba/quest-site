@@ -26,7 +26,6 @@
     return c;
   }
   D.TOPICS.forEach((t) => { t.color = legivel(t.color); });
-  D.PLAYERS.forEach((p) => { p.color = legivel(p.color); });
 
   // ---------- Lookups ----------
   const topicById = Object.fromEntries(D.TOPICS.map((t) => [t.id, t]));
@@ -38,14 +37,20 @@
 
   // ---------- Estado persistido ----------
   const KEY = 'quest:v1';
+  // volume de 0 a 1; tempoTreino em segundos (0 = sem relógio). No duelo o tempo é sempre 10 s, igual para todos.
+  const AJUSTES = { sound: true, vol: .7, music: false, volMus: .5, vibra: true, nChallenges: true, nMessages: true, nFeed: true, confirma: false, falas: true, tempoTreino: 0, mesa: 'manteiga' };
+  const VISUAL = { cor: 'azul', rosto: 'fofo', chapeu: 'broto', padrao: 'liso', anel: 'nenhum' };
   let S = null;
   function blank() {
     return {
       me: null, interests: [], followsTopics: [], followsPlayers: [],
       xp: {}, stats: { played: 0, wins: 0, losses: 0, draws: 0, streak: 0, bestStreak: 0, perfect: 0, correct: 0, answered: 0 },
       topicStats: {}, chats: {}, chatRead: {}, notifs: [],
-      settings: { sound: true, nChallenges: true, nMessages: true },
-      suggestions: [], history: [], rivais: {}, seenQ: {}, lastTopic: null
+      settings: { ...AJUSTES },
+      suggestions: [], history: [], rivais: {}, seenQ: {}, lastTopic: null,
+      // casa do jogador: moedas, peças compradas, personagem, ajudas, missões do dia, dias jogados, recordes e feed
+      moedas: 100, itens: [], visual: null, ajudas: { meio: 3, tempo: 3, troca: 3 }, missoes: null, dias: {}, diaria: {},
+      recordes: { relampago: 0, vidas: 0 }, modos: {}, posts: [], reacoes: {}, bloqueados: [], ocultos: []
     };
   }
   // ---------- Modo visitante ----------
@@ -58,6 +63,7 @@
   function guestState() {
     const g = blank();
     g.me = { name: 'Visitante', code: '', country: 'br', color: '#6F6D78', bio: '', guest: true, createdAt: Date.now() };
+    g.visual = { ...VISUAL };
     g.followsTopics = ['capitais', 'cinema', 'futebol', 'ciencia']; g.interests = g.followsTopics.slice();
     return g;
   }
@@ -81,6 +87,7 @@
   function load() {
     if (isGuest()) { S = guestState(); return S; }
     try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = blank(); }
+    S.settings = { ...AJUSTES, ...S.settings }; S.visual = S.visual || { ...VISUAL };
     S.notifs = S.notifs.filter((n) => n.type !== 'follow'); // versões antigas inventavam seguidores
     migraQuests();
     if (!Object.keys(S.rivais).length) S.history.forEach((h) => contaRival(h.opp, h.res));
@@ -120,8 +127,20 @@
     if (id === 'me') return (S.me && S.me.code) || '';
     return String(10000000 + (hash('code:' + id) % 90000000));
   }
+  // O personagem de cada um. O do rival sai sempre igual, com o acessório da quest preferida dele.
+  const visuais = { robo: { cor: 'carvao', rosto: 'grandao', chapeu: 'antena', padrao: 'liso', anel: 'nenhum' } };
+  function visual(id) {
+    if (id === 'me') return S.visual || VISUAL;
+    if (id === 'orbi') return Q.VISUAL_ORBI;
+    if (!visuais[id]) {
+      const r = rng('visual:' + id), p = playerById[id], de = (k) => pick(Q.PECAS[k].itens, r).id;
+      const g = p && p.favs.length ? Q.GUIAS[topicById[p.favs[0]].cat] : {};
+      visuais[id] = { cor: de('cor'), rosto: de('rosto'), padrao: de('padrao'), chapeu: r() < .55 ? g.chapeu : de('chapeu'), anel: r() < .2 ? de('anel') : 'nenhum' };
+    }
+    return visuais[id];
+  }
   function person(id) {
-    if (id === 'me') return { id: 'me', ...S.me, color: legivel(S.me.color), skill: 0 };
+    if (id === 'me') return { id: 'me', ...S.me, skill: 0 };
     return playerById[id];
   }
   function personXp(id, tid) { return id === 'me' ? myXp(tid) : botXp(playerById[id], tid); }
@@ -208,46 +227,43 @@
   function ctx() { if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); } if (ac.state === 'suspended') ac.resume(); return ac; }
   function tone(freq, dur, { type = 'square', vol = .08, at = 0, slide = 0 } = {}) {
     const c = ctx(); if (!c) return;
+    vol = Math.max(.0002, vol * 1.4 * S.settings.vol);
     const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, t);
     if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), t + dur);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .02);
   }
+  // Timbre de brinquedo de madeira: notas curtas e redondas, sem nada estridente.
+  const T3 = 'triangle';
+  const seq = (notas, dur, passo, vol = .08, type = T3) => notas.forEach((f, i) => tone(f, dur, { type, vol, at: i * passo }));
   const sfx = {
-    tap() { tone(660, .05, { type: 'triangle', vol: .05 }); },
-    tick() { tone(1200, .04, { type: 'square', vol: .035 }); },
-    right() { tone(660, .09, { type: 'square', vol: .06 }); tone(990, .16, { type: 'square', vol: .06, at: .08 }); },
-    wrong() { tone(180, .28, { type: 'sawtooth', vol: .06, slide: -80 }); },
-    opp() { tone(420, .06, { type: 'triangle', vol: .04 }); },
-    whoosh() { tone(220, .35, { type: 'sawtooth', vol: .04, slide: 700 }); tone(110, .5, { type: 'square', vol: .05, at: .32, slide: -40 }); },
-    found() { [523, 659, 784].forEach((f, i) => tone(f, .1, { vol: .05, at: i * .07 })); },
-    final() { [392, 392, 523].forEach((f, i) => tone(f, .12, { vol: .06, at: i * .12 })); },
-    win() { [523, 659, 784, 1046, 784, 1046].forEach((f, i) => tone(f, .14, { vol: .06, at: i * .09 })); },
-    lose() { [392, 330, 262, 196].forEach((f, i) => tone(f, .2, { type: 'triangle', vol: .07, at: i * .14 })); },
-    lvl() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, .1, { type: 'triangle', vol: .07, at: i * .06 })); }
+    tap() { tone(520, .07, { type: T3, vol: .06, slide: 180 }); },
+    tick() { tone(880, .05, { type: T3, vol: .06 }); },
+    right() { seq([659, 880, 1319], .16, .07, .08); },
+    wrong() { tone(233, .18, { type: T3, vol: .1, slide: -60 }); tone(175, .26, { type: T3, vol: .1, at: .12, slide: -50 }); },
+    opp() { tone(420, .06, { type: T3, vol: .05 }); },
+    whoosh() { tone(200, .3, { type: 'sine', vol: .08, slide: 500 }); seq([392, 523], .14, .1, .07); },
+    found() { seq([523, 659, 784], .12, .08); },
+    final() { seq([392, 392, 523, 659], .14, .12, .08); },
+    win() { seq([523, 659, 784, 1046, 880, 1046, 1319], .2, .1, .08); },
+    lose() { seq([440, 392, 330, 294], .24, .15, .07); },
+    lvl() { seq([784, 988, 1175, 1568], .16, .07, .08); },
+    coin() { seq([988, 1319], .12, .06, .07); },
+    roda() { tone(700 + Math.random() * 120, .03, { type: T3, vol: .05 }); },
+    magia() { seq([587, 740, 880, 1175], .12, .05, .06, 'sine'); }
   };
   function play(name) { if (S && S.settings.sound) try { sfx[name](); } catch { /* áudio indisponível */ } }
+  function vibra(p) { if (S && S.settings.vibra && navigator.vibrate) try { navigator.vibrate(p); } catch { /* sem vibração */ } }
 
   // ---------- Componentes (HTML) ----------
   function icon(name, cls = 'ico') { const p = window.QICONS[name]; return p ? `<svg class="${cls}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${p}</svg>` : ''; }
   function flag(code, lg) { const src = window.QFLAGS[code]; return src ? `<img class="flag${lg ? ' lg' : ''}" src="${src}" alt="${esc(countryName(code))}" title="${esc(countryName(code))}" width="20" height="15">` : ''; }
-  // Emblema: o ícone da quest preferida, na cor do jogador. Entre os rivais não há dois iguais.
-  const EMBLEMAS = {};
-  { const usados = new Set();
-    D.PLAYERS.forEach((p) => { const f = p.favs.find((id) => !usados.has(topicById[id].icon + p.color)) || p.favs[0]; usados.add(topicById[f].icon + p.color); EMBLEMAS[p.id] = topicById[f].icon + '-fill'; }); }
-  function emblema(id) {
-    if (id !== 'me') return EMBLEMAS[id] || 'robot-fill';
-    if (S.me.guest) return 'user-fill';
-    const melhor = Object.entries(S.xp).filter(([k]) => topicById[k]).sort((a, b) => b[1] - a[1])[0], t = topicById[melhor ? melhor[0] : S.followsTopics[0]];
-    return t ? t.icon + '-fill' : 'user-fill';
-  }
-  function avatar(id, { size, link = false, cls = '' } = {}) {
-    const p = person(id); if (!p) return '';
-    const photo = p.photo && /^https:\/\//.test(p.photo) ? `background-image:url(&quot;${esc(p.photo)}&quot;);background-size:cover;background-position:center;color:transparent;` : '';
-    const style = `--c:${p.color};${size ? `--sz:${size}px;` : ''}${photo}`, k = `avatar${tom(p.color)} ${cls}`, inner = icon(emblema(id));
-    return link ? `<a class="${k}" style="${style}" href="#/perfil/${id}" aria-label="Perfil de ${esc(p.name)}">${inner}</a>`
-      : `<span class="${k}" style="${style}" aria-hidden="true">${inner}</span>`;
+  // Avatar é o personagem da pessoa; quem entrou com foto do Google ou do Facebook continua com o boneco no jogo.
+  function avatar(id, { size, link = false, cls = '', cara = 'normal' } = {}) {
+    const p = id === 'orbi' ? { name: 'Quest' } : person(id); if (!p) return '';
+    const b = Q.boneco(visual(id), { size, cara, cls: 'avatar ' + cls });
+    return link ? `<a class="av-link" href="#/perfil/${id}" aria-label="Perfil de ${esc(p.name)}">${b}</a>` : b;
   }
   // Quest de cor clara: o texto claro ficaria abaixo de 3:1, então o CSS (.tom-claro) usa texto escuro.
   const tons = {};
@@ -279,6 +295,7 @@
     };
     requestAnimationFrame(passo);
   }
+  const moeda = (n, cls = '') => `<span class="moeda ${cls}"><i aria-hidden="true"></i><b>${fmt(n)}</b><span class="sr-only"> moedas</span></span>`;
   // Uma quest em uma linha: ícone, nome, apoio e, se já foi jogada, o escudo do nível.
   function linha(t, { sub = '', prog = false } = {}) {
     const xp = myXp(t.id), l = levelInfo(xp), top = xp > 0 && l.level >= DOMINADA;
@@ -306,7 +323,7 @@
 
   // ---------- Notificações ----------
   function notify(type, data) {
-    const map = { challenge: 'nChallenges', message: 'nMessages' };
+    const map = { challenge: 'nChallenges', message: 'nMessages', feed: 'nFeed' };
     if (map[type] && !S.settings[map[type]]) return;
     S.notifs.unshift({ id: uid(), type, ts: Date.now(), read: false, ...data });
     S.notifs = S.notifs.slice(0, 60);
@@ -314,12 +331,12 @@
   const unreadNotifs = () => S.notifs.filter((n) => !n.read).length;
   function unreadChats() { return Object.keys(S.chats).filter((id) => { const log = S.chats[id]; const last = log[log.length - 1]; return last && last.from !== 'me' && last.ts > (S.chatRead[id] || 0); }).length; }
 
-  window.Q = {
+  window.Q = Object.defineProperties(window.Q || {}, Object.getOwnPropertyDescriptors({
     D, $, $$, esc, rng, rand, pick, shuffle, clamp, uid, hash,
     topicById, playerById, countryName, person, playerCode, personXp, contaRival,
-    get S() { return S; }, load, save, reset, isGuest, startGuest, endGuest,
+    get S() { return S; }, visual, audio: ctx, vibra, moeda, AJUSTES, load, save, reset, isGuest, startGuest, endGuest,
     levelInfo, xpStep, gStep, titleFor, globalTitle, myXp, myTotalXp, myGlobal, botXp,
     buildQuestions, play,
     icon, flag, avatar, badge, nivel, escudo, duelo, conta, calm, linha, ago, fmt, tom, questionCount, toast, notify, unreadNotifs, unreadChats
-  };
+  }));
 })();

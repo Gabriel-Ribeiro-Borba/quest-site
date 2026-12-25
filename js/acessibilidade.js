@@ -40,7 +40,7 @@
     html.classList.toggle('a11y-focus', !!P.focus);
     if (P.cvd && P.cvd !== 'none') html.dataset.cvd = P.cvd; else delete html.dataset.cvd;
     let m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = isDark() ? (P.contrast ? '#000000' : '#0B0C10') : '#14161B';
+    if (m) m.content = isDark() ? (P.contrast ? '#000000' : '#2B1C2E') : '#FFF0D2';
     if (!P.speak && window.speechSynthesis) speechSynthesis.cancel();
     refreshButtons();
   }
@@ -104,7 +104,7 @@
           <dl class="a11y-keys">
             <div><dt><kbd>Tab</kbd> <kbd>Shift</kbd>+<kbd>Tab</kbd></dt><dd>Anda pelos botões e links</dd></div>
             <div><dt><kbd>Enter</kbd> <kbd>Espaço</kbd></dt><dd>Aperta o botão selecionado</dd></div>
-            <div><dt><kbd>1</kbd> a <kbd>4</kbd></dt><dd>Escolhe a resposta na partida</dd></div>
+            <div><dt><kbd>A</kbd> a <kbd>D</kbd> ou <kbd>1</kbd> a <kbd>4</kbd></dt><dd>Escolhe a resposta na partida</dd></div>
             <div><dt><kbd>Esc</kbd></dt><dd>Fecha janelas e o menu, ou sai da partida</dd></div>
           </dl>
         </section>
