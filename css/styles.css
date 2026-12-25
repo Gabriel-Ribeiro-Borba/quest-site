@@ -399,3 +399,8 @@ button.partida { width: 100%; border: 0; background: none; font: inherit; color:
 .dia-meu { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-5); } .dia-meu .num { font: 800 3.2rem/1 "Bricolage Grotesque", sans-serif; } .dia-meu small { display: block; opacity: .8; }
 .caixa > p + .btn { margin-top: var(--s-4); } .pede-nome { display: grid; gap: var(--s-4); }
 @media (max-height: 700px) and (max-width: 639px) { .question:has(.q-img) { padding-bottom: 14px; } .q-img { margin-top: 0; } .q-img img { max-height: 62px; margin-bottom: 2px; } .question:has(.q-img) h2 { font-size: 1.1rem; line-height: 1.2; } .mesa:has(.q-img) .ans { min-height: 44px; margin-bottom: 2px; } }
+/* Imagem maior no celular: respostas curtas em duas colunas quando a tela é baixa. */
+@media (min-height: 701px) and (max-height: 900px) and (max-width: 639px) { .q-img { margin-top: 5px; } .q-img img { max-height: 18dvh; } }
+@media (min-height: 701px) and (max-height: 810px) and (max-width: 639px) { .q-img img { max-height: 13dvh; } }
+@media (max-height: 810px) and (max-width: 639px) { .answers.curtas { grid-template-columns: 1fr 1fr; gap: 8px; } .mesa .answers.curtas .ans { min-height: 56px; gap: 7px; padding: 4px 7px; font-size: 1rem; line-height: 1.12; } .answers.curtas .tecla { width: 28px; height: 28px; border-radius: 9px; font-size: .95rem; } .mesa:has(.curtas) .q-img img { max-height: 22dvh; margin-bottom: 6px; } }
+@media (max-height: 600px) and (max-width: 639px) { .mesa:has(.curtas) .q-img img { max-height: 90px; } }

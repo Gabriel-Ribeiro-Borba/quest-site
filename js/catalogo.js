@@ -214,5 +214,6 @@ window.QDATA.TOPICS = [
 {"id":"neymar","name":"Neymar","cat":"esportes","color":"#E0C21E","icon":"soccer-ball","titles":["Torcedor","Menino da Vila","Driblador","Craque","Camisa 10","Ney"],"n":101,"d":[32,16,53],"v":"b16ab83d"},
 {"id":"ufc","name":"UFC e MMA","cat":"esportes","color":"#2B2B2B","icon":"hand-fist","titles":["Espectador","Lutador Amador","Faixa Preta","Contender","Campeão","GOAT do Octógono"],"n":100,"d":[17,48,35],"v":"1c734ffc"},
 {"id":"pinturasfamosas","name":"Pinturas Famosas","cat":"arte","color":"#3A5FA8","icon":"image","titles":["Visitante","Admirador","Colecionador","Curador","Crítico","Museu Ambulante"],"n":91,"d":[27,61,3],"v":"7213b789"},
-{"id":"carnavalbr","name":"Carnaval pelo Brasil","cat":"br","color":"#E0457A","icon":"mask-happy","titles":["Folião","Pierrô","Colombina","Rei Momo","Mestre-sala","Rei do Carnaval"],"n":101,"d":[30,58,13],"v":"8e18bdf9"}
+{"id":"carnavalbr","name":"Carnaval pelo Brasil","cat":"br","color":"#E0457A","icon":"mask-happy","titles":["Folião","Pierrô","Colombina","Rei Momo","Mestre-sala","Rei do Carnaval"],"n":101,"d":[30,58,13],"v":"8e18bdf9"},
+{"id":"engenharia","name":"Engenharia","cat":"tec","color":"#1F6F9E","icon":"bridge","titles":["Ajudante de Obra","Estagiário","Projetista","Engenheiro Júnior","Engenheiro-chefe","Mestre das Máquinas"],"n":124,"d":[26,57,41],"v":"6e7b343d"}
 ];

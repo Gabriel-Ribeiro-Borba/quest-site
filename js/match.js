@@ -223,6 +223,8 @@
     const luz = $$('.varal i', me.inner)[me.i]; if (luz) luz.className = 'agora';
     const total = cfg.total || 0, quem = me.turma ? `${esc(me.vez.nome)}, pergunta ${me.vez.n + 1} de ${me.porPessoa}` : total ? `Pergunta ${me.i + 1} de ${total}` : `Pergunta ${me.i + 1}`;
     $('.question', me.inner).innerHTML = `<p class="q-num"><span class="q-cat">${esc(t ? t.name : me.nome)}</span><span>${quem}${t && t.d ? `<i class="dif d${q.d}"><span class="sr-only">, </span>${['Fácil', 'Média', 'Difícil'][q.d - 1]}</i>` : ''}</span></p>${q.img ? `<div class="q-img${q.foto ? ' foto' : ''}"><img src="${esc(q.img)}" alt="${esc(q.imgAlt || '')}"></div>${q.credito ? `<small class="q-credito">${esc(q.credito)}</small>` : ''}` : ''}${q.som ? `<div class="q-som"><button type="button" class="btn" data-ouvir>${icon('speaker-high-fill')}Ouvir de novo</button><small>${esc(q.somAlt || '')}</small></div>${q.credito ? `<small class="q-credito">${esc(q.credito)}</small>` : ''}` : ''}<h2${q.q.length > 90 ? ' class="longa"' : ''}>${esc(q.q)}</h2>`;
+    // com imagem e respostas curtas, o celular de tela baixa usa duas colunas para a imagem ficar maior
+    $('.answers', me.inner).classList.toggle('curtas', !!q.img && q.opts.every((o) => o.text.length <= 26 && !/\S{14}/.test(o.text)));
     $('.answers', me.inner).innerHTML = q.opts.map((o, k) => `<button class="ans" data-k="${k}"><kbd class="tecla" aria-hidden="true">${LETRAS[k]}</kbd><span class="ans-t"><span class="sr-only">Opção ${LETRAS[k]}: </span>${esc(o.text)}</span></button>`).join('');
     $('.mesa', me.inner).classList.remove('troca'); void me.inner.offsetWidth; $('.mesa', me.inner).classList.add('chega');
     if (q.som) { tocaSom(q.som); $('[data-ouvir]', me.inner).onclick = () => tocaSom(q.som); }
