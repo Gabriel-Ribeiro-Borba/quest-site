@@ -1,18 +1,18 @@
 /* Quest — tópicos extras, lote 16: história, cotidiano, idiomas e curiosidades. */
 QTOPICOS([
   { id: 'vikings', name: 'Vikings', cat: 'hist', color: '#5A6E8C', icon: 'sailboat', titles: ['Camponês Nórdico', 'Remador', 'Guerreiro', 'Berserker', 'Jarl', 'Rei Viking'], q: [
-    ['Os vikings partiam de quais países atuais?', 'Noruega, Suécia e Dinamarca', 'Grécia e Turquia', 'Espanha e Portugal', 'Rússia, Polônia e Hungria'],
-    ['Como se chamavam os barcos longos dos vikings?', 'Drakkar', 'Galeão', 'Caravela', 'Junco'],
-    ['Qual explorador viking chegou à América do Norte por volta do ano 1000?', 'Leif Erikson', 'Erik, o Vermelho', 'Ragnar Lothbrok', 'Harald Hardrada'],
-    ['Qual ilha foi colonizada pelos vikings e tem um dos parlamentos mais antigos?', 'Islândia', 'Irlanda', 'Groenlândia', 'Sicília'],
-    ['Como se chamavam as letras do alfabeto viking?', 'Runas', 'Hieróglifos', 'Cuneiformes', 'Ogham'],
-    ['Qual mosteiro inglês foi atacado em 793, marcando o início da Era Viking?', 'Lindisfarne', 'Westminster', 'Canterbury', 'Iona'],
-    ['Os vikings realmente usavam capacetes com chifres em batalha?', 'Não, é um mito', 'Sim, sempre', 'Só os reis', 'Só no inverno'],
-    ['Qual guerreiro viking lutava em fúria, sem medo?', 'Berserker', 'Valquíria', 'Jarl', 'Skald'],
-    ['Qual era o salão dos mortos em batalha, segundo os nórdicos?', 'Valhalla', 'Asgard', 'Midgard', 'Helheim'],
-    ['Qual região da França recebeu o nome dos "homens do norte"?', 'Normandia', 'Bretanha', 'Provença', 'Borgonha'],
-    ['Qual série de TV conta a saga de Ragnar Lothbrok?', 'Vikings', 'The Last Kingdom', 'Game of Thrones', 'Norsemen'],
-    ['Qual rei viking dá nome à tecnologia sem fio Bluetooth?', 'Harald Dente-Azul', 'Canuto', 'Olavo', 'Sueno Barba-Bifurcada']
+    ['Os vikings partiam de quais países atuais?', 'Noruega, Suécia e Dinamarca', 'Grécia e Turquia', 'Espanha e Portugal', 'Rússia, Polônia e Hungria', { d: 1 }],
+    ['Como se chamavam os barcos longos dos vikings?', 'Drakkar', 'Galeão', 'Caravela', 'Junco', { d: 1, c: 'O fundo raso deixava esses barcos subirem rios e pararem direto na praia.' }],
+    ['Qual explorador viking chegou à América do Norte por volta do ano 1000?', 'Leif Erikson', 'Erik, o Vermelho', 'Ragnar Lothbrok', 'Harald Hardrada', { d: 1, c: 'O pai dele, Erik, o Vermelho, tinha colonizado a Groenlândia.' }],
+    ['Qual ilha foi colonizada pelos vikings e tem um dos parlamentos mais antigos?', 'Islândia', 'Irlanda', 'Groenlândia', 'Sicília', { d: 2 }],
+    ['Como se chamavam as letras do alfabeto viking?', 'Runas', 'Hieróglifos', 'Cuneiformes', 'Ogham', { d: 1, c: 'Muitas foram gravadas em pedras, em memória de parentes e viajantes.' }],
+    ['Qual mosteiro inglês foi atacado em 793, marcando o início da Era Viking?', 'Lindisfarne', 'Westminster', 'Canterbury', 'Iona', { d: 2 }],
+    ['Os vikings realmente usavam capacetes com chifres em batalha?', 'Não, é um mito', 'Sim, sempre', 'Só os reis', 'Só no inverno', { d: 1, c: 'A imagem se espalhou no século 19, com pinturas e figurinos de ópera.' }],
+    ['Qual guerreiro viking lutava em fúria, sem medo?', 'Berserker', 'Valquíria', 'Jarl', 'Skald', { d: 2 }],
+    ['Qual era o salão dos mortos em batalha, segundo os nórdicos?', 'Valhalla', 'Asgard', 'Midgard', 'Helheim', { d: 1 }],
+    ['Qual região da França recebeu o nome dos "homens do norte"?', 'Normandia', 'Bretanha', 'Provença', 'Borgonha', { d: 2 }],
+    ['Qual série de TV conta a saga de Ragnar Lothbrok?', 'Vikings', 'The Last Kingdom', 'Game of Thrones', 'Norsemen', { d: 1 }],
+    ['Qual rei viking dá nome à tecnologia sem fio Bluetooth?', 'Harald Dente-Azul', 'Canuto', 'Olavo', 'Sueno Barba-Bifurcada', { d: 2, c: 'O símbolo do Bluetooth junta as runas das iniciais do rei, H e B.' }]
   ] },
   { id: 'ditadura', name: 'Ditadura Militar', full: 'Ditadura e Redemocratização', cat: 'hist', color: '#4A4A4A', icon: 'newspaper', titles: ['Estudante', 'Leitor de Jornal', 'Militante', 'Jornalista', 'Constituinte', 'Diretas Já'], q: [
     ['Em que ano começou o regime militar no Brasil?', '1964', '1955', '1968', '1970'],
