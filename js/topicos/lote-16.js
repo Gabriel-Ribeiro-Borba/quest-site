@@ -28,18 +28,18 @@ QTOPICOS([
     ['Qual jornalista foi morto no DOI-Codi em 1975, caso que comoveu o país?', 'Vladimir Herzog', 'Rubens Paiva', 'Stuart Angel', 'Carlos Marighella', { d: 2, c: 'O culto em memória dele reuniu milhares de pessoas na Catedral da Sé.' }]
   ] },
   { id: 'motos', name: 'Motos', cat: 'vida', color: '#C9302C', icon: 'lightning', titles: ['Garupa', 'Motoqueiro', 'Motociclista', 'Piloto', 'Estradeiro', 'Lenda das Duas Rodas'], q: [
-    ['Qual montadora americana é famosa pelas motos custom de ronco forte?', 'Harley-Davidson', 'Triumph Motors', 'Ducati', 'Kawasaki'],
-    ['Qual moto da Honda é uma das mais vendidas do Brasil?', 'CG 160', 'Hornet', 'Gold Wing', 'CBR 1000'],
-    ['Qual montadora italiana de motos esportivas é vermelha e de Bolonha?', 'Ducati', 'Aprilia', 'Benelli', 'MV Agusta'],
-    ['Qual piloto italiano é lenda da MotoGP, com o número 46?', 'Valentino Rossi', 'Marc Márquez', 'Casey Stoner', 'Jorge Lorenzo'],
-    ['Qual equipamento de proteção é obrigatório por lei para motociclistas?', 'Capacete', 'Luvas', 'Botas', 'Jaqueta de couro'],
-    ['Qual campeonato é a "Fórmula 1 das motos"?', 'MotoGP', 'Superbike', 'Motocross', 'Dakar'],
-    ['Qual scooter italiana virou símbolo de estilo nos anos 1950?', 'Vespa', 'Lambretta', 'Biz', 'Burgman'],
-    ['Qual montadora japonesa tem as motos verdes da linha Ninja?', 'Kawasaki', 'Yamaha', 'Suzuki', 'Honda'],
-    ['Qual rali de longa distância passa por desertos com motos e carros?', 'Rali Dakar', 'Le Mans', 'Isle of Man TT', 'Rali Sertões apenas'],
-    ['Qual montadora alemã faz motos da linha GS, de aventura?', 'BMW', 'Audi', 'KTM', 'Mercedes'],
-    ['O que é motocross?', 'Corrida em pista de terra', 'Corrida no asfalto', 'Passeio longo de estrada', 'Corrida só de elétricas'],
-    ['Qual categoria de habilitação é exigida para dirigir moto no Brasil?', 'A', 'B', 'C', 'D']
+    ['Qual montadora americana é famosa pelas motos custom de ronco forte?', 'Harley-Davidson', 'Triumph Motors', 'Ducati', 'Kawasaki', { d: 1, c: 'A empresa tentou registrar o som do motor como marca e desistiu.' }],
+    ['Qual moto da Honda é uma das mais vendidas do Brasil?', 'CG 160', 'Hornet', 'Gold Wing', 'CBR 1000', { d: 1 }],
+    ['Qual montadora italiana de motos esportivas é vermelha e de Bolonha?', 'Ducati', 'Aprilia', 'Benelli', 'MV Agusta', { d: 2, c: 'A marca nasceu fazendo peças para rádio.' }],
+    ['Qual piloto italiano é lenda da MotoGP, com o número 46?', 'Valentino Rossi', 'Marc Márquez', 'Casey Stoner', 'Jorge Lorenzo', { d: 1, c: 'O pai dele, Graziano, corria com o mesmo número.' }],
+    ['Qual equipamento de proteção é obrigatório por lei para motociclistas?', 'Capacete', 'Luvas', 'Botas', 'Jaqueta de couro', { d: 1 }],
+    ['Qual campeonato é a "Fórmula 1 das motos"?', 'MotoGP', 'Superbike', 'Motocross', 'Dakar', { d: 1 }],
+    ['Qual scooter italiana virou símbolo de estilo nos anos 1950?', 'Vespa', 'Lambretta', 'Biz', 'Burgman', { d: 1, c: 'O criador, Corradino D\'Ascanio, era projetista de helicópteros.' }],
+    ['Qual montadora japonesa tem as motos verdes da linha Ninja?', 'Kawasaki', 'Yamaha', 'Suzuki', 'Honda', { d: 1 }],
+    ['Qual rali de longa distância passa por desertos com motos e carros?', 'Rali Dakar', 'Le Mans', 'Isle of Man TT', 'Rali Sertões apenas', { d: 2, c: 'A primeira edição ligou Paris à capital do Senegal, no fim de 1978.' }],
+    ['Qual montadora alemã faz motos da linha GS, de aventura?', 'BMW', 'Audi', 'KTM', 'Mercedes', { d: 2 }],
+    ['O que é motocross?', 'Corrida em pista de terra', 'Corrida no asfalto', 'Passeio longo de estrada', 'Corrida só de elétricas', { d: 1 }],
+    ['Qual categoria de habilitação é exigida para dirigir moto no Brasil?', 'A', 'B', 'C', 'D', { d: 1 }]
   ] },
   { id: 'signos', name: 'Signos e Astrologia', cat: 'vida', color: '#7A4FA0', icon: 'star', titles: ['Curioso', 'Leitor de Horóscopo', 'Mapa Astral', 'Astrólogo', 'Místico', 'Senhor dos Astros'], q: [
     ['Quantos signos tem o zodíaco ocidental?', '12', '10', '13', '7', { d: 1 }],
@@ -56,18 +56,18 @@ QTOPICOS([
     ['Qual signo é de quem nasce no fim de março e começo de abril?', 'Áries', 'Touro', 'Peixes', 'Gêmeos', { d: 1 }]
   ] },
   { id: 'japones', name: 'Japonês Básico', cat: 'idiomas', color: '#C9302C', icon: 'translate', titles: ['Iniciante', 'Aprendiz de Hiragana', 'Estudante', 'Fluente em Anime', 'Nihongo Jouzu', 'Sensei'], q: [
-    ['Como se diz "obrigado" em japonês?', 'Arigatou', 'Konnichiwa', 'Sayonara', 'Sumimasen'],
-    ['Como se diz "olá / boa tarde" em japonês?', 'Konnichiwa', 'Ohayou', 'Konbanwa', 'Oyasumi'],
-    ['O que significa "sayonara"?', 'Adeus', 'Bom dia', 'Por favor', 'Desculpe'],
-    ['Qual dos alfabetos japoneses é usado para palavras estrangeiras?', 'Katakana', 'Hiragana', 'Kanji', 'Romaji'],
-    ['O que significa "kawaii"?', 'Fofo', 'Assustador', 'Rápido', 'Grande'],
-    ['O que significa "sensei"?', 'Mestre', 'Aluno', 'Amigo', 'Irmão'],
-    ['O que significa "neko"?', 'Gato', 'Cachorro', 'Peixe', 'Pássaro'],
-    ['Como se diz "bom dia" em japonês?', 'Ohayou gozaimasu', 'Oyasuminasai', 'Arigatou', 'Itadakimasu'],
-    ['O que se diz antes de comer no Japão?', 'Itadakimasu', 'Kanpai', 'Gochisousama', 'Ganbatte'],
-    ['O que significa "kanpai"?', 'Saúde!', 'Obrigado', 'Cuidado', 'Bem-vindo'],
-    ['O que significa o sufixo "-san" depois de um nome?', 'Senhor ou senhora', 'Criança pequena', 'Mestre de luta', 'Irmão mais novo'],
-    ['O que significa "ganbatte"?', 'Força!', 'Boa noite', 'Com licença', 'Que pena']
+    ['Como se diz "obrigado" em japonês?', 'Arigatou', 'Konnichiwa', 'Sayonara', 'Sumimasen', { d: 1, c: 'A semelhança com "obrigado" é coincidência: a palavra japonesa é mais antiga que o contato com os portugueses.' }],
+    ['Como se diz "olá / boa tarde" em japonês?', 'Konnichiwa', 'Ohayou', 'Konbanwa', 'Oyasumi', { d: 1 }],
+    ['O que significa "sayonara"?', 'Adeus', 'Bom dia', 'Por favor', 'Desculpe', { d: 1, c: 'No dia a dia, os japoneses usam pouco essa palavra, porque soa como despedida longa.' }],
+    ['Qual dos alfabetos japoneses é usado para palavras estrangeiras?', 'Katakana', 'Hiragana', 'Kanji', 'Romaji', { d: 2 }],
+    ['O que significa "kawaii"?', 'Fofo', 'Assustador', 'Rápido', 'Grande', { d: 1, c: 'A palavra virou nome de um estilo inteiro, com roupas, bichinhos e objetos.' }],
+    ['O que significa "sensei"?', 'Mestre', 'Aluno', 'Amigo', 'Irmão', { d: 1, c: 'Ela também é usada para médicos, escritores e advogados.' }],
+    ['O que significa "neko"?', 'Gato', 'Cachorro', 'Peixe', 'Pássaro', { d: 1 }],
+    ['Como se diz "bom dia" em japonês?', 'Ohayou gozaimasu', 'Oyasuminasai', 'Arigatou', 'Itadakimasu', { d: 1 }],
+    ['O que se diz antes de comer no Japão?', 'Itadakimasu', 'Kanpai', 'Gochisousama', 'Ganbatte', { d: 2, c: 'A frase quer dizer algo como "eu recebo com humildade".' }],
+    ['O que significa "kanpai"?', 'Saúde!', 'Obrigado', 'Cuidado', 'Bem-vindo', { d: 1, c: 'A palavra quer dizer, ao pé da letra, "copo seco".' }],
+    ['O que significa o sufixo "-san" depois de um nome?', 'Senhor ou senhora', 'Criança pequena', 'Mestre de luta', 'Irmão mais novo', { d: 1, c: 'Ninguém usa "-san" para falar de si mesmo.' }],
+    ['O que significa "ganbatte"?', 'Força!', 'Boa noite', 'Com licença', 'Que pena', { d: 2, c: 'É o que se diz a alguém antes de uma prova ou de um jogo.' }]
   ] },
   { id: 'marcas', name: 'Marcas Famosas', cat: 'gerais', color: '#E04F2E', icon: 'star', titles: ['Consumidor', 'Fã de Logo', 'Marqueteiro', 'Publicitário', 'Diretor de Marca', 'Lenda do Branding'], q: [
     ['Qual marca de tênis tem o "swoosh" como logo?', 'Nike', 'Adidas', 'Puma', 'Reebok', { d: 1 }],
