@@ -29,17 +29,17 @@ QTOPICOS([
     ['Como os pais de Bruce Wayne morreram?', 'Assassinados num assalto', 'Num acidente de carro', 'Num incêndio', 'De doença']
   ] },
   { id: 'turmadamonica', name: 'Turma da Mônica', cat: 'tv', color: '#C9302C', icon: 'book-bookmark', titles: ['Leitor de Gibi', 'Morador do Limoeiro', 'Cascão', 'Cebolinha', 'Plano Infalível', 'Dona da Rua'], q: [
-    ['Qual cartunista paulista desenhou a Mônica pela primeira vez em 1963?', 'Mauricio de Sousa', 'Ziraldo', 'Monteiro Lobato', 'Henfil'],
-    ['Qual é o coelhinho de pelúcia da Mônica?', 'Sansão', 'Bidu', 'Floquinho', 'Mingau'],
-    ['Qual personagem troca o R pelo L?', 'Cebolinha', 'Cascão', 'Magali', 'Chico Bento'],
-    ['Qual personagem tem medo de água e não toma banho?', 'Cascão', 'Cebolinha', 'Franjinha', 'Xaveco'],
-    ['Qual personagem é comilona e adora melancia?', 'Magali', 'Mônica', 'Marina', 'Denise'],
-    ['Qual personagem caipira mora na roça?', 'Chico Bento', 'Zé Lelé', 'Rosinha', 'Papa-Capim'],
-    ['Como se chama o bairro da turma?', 'Bairro do Limoeiro', 'Vila Sésamo', 'Bairro da Laranjeira', 'Vila Mariana'],
-    ['Qual é o cachorro do Cebolinha?', 'Floquinho', 'Bidu', 'Rex', 'Monicão'],
-    ['Qual é o gato da Magali?', 'Mingau', 'Garfield', 'Félix', 'Tom'],
-    ['Qual personagem é um homem das cavernas?', 'Piteco', 'Horácio', 'Penadinho', 'Astronauta'],
-    ['Qual versão adolescente da turma ganhou revista própria em 2008?', 'Turma da Mônica Jovem', 'Mônica e a Turma Teen', 'Turma 2.0', 'Mônica Adulta'],
-    ['Qual filme live-action de 2019 adaptou a graphic novel da turma?', 'Turma da Mônica: Laços', 'Turma da Mônica: Lições', 'Mônica e a Sereia', 'O Plano Infalível']
+    ['Qual cartunista paulista desenhou a Mônica pela primeira vez em 1963?', 'Mauricio de Sousa', 'Ziraldo', 'Monteiro Lobato', 'Henfil', { d: 1, c: 'A Mônica estreou em uma tirinha do Cebolinha.' }],
+    ['Qual é o coelhinho de pelúcia da Mônica?', 'Sansão', 'Bidu', 'Floquinho', 'Mingau', { d: 1 }],
+    ['Qual personagem troca o R pelo L?', 'Cebolinha', 'Cascão', 'Magali', 'Chico Bento', { d: 1 }],
+    ['Qual personagem tem medo de água e não toma banho?', 'Cascão', 'Cebolinha', 'Franjinha', 'Xaveco', { d: 1 }],
+    ['Qual personagem é comilona e adora melancia?', 'Magali', 'Mônica', 'Marina', 'Denise', { d: 1 }],
+    ['Qual personagem caipira mora na roça?', 'Chico Bento', 'Zé Lelé', 'Rosinha', 'Papa-Capim', { d: 1, c: 'Chico Bento foi inspirado em um tio-avô de Mauricio de Sousa.' }],
+    ['Como se chama o bairro da turma?', 'Bairro do Limoeiro', 'Vila Sésamo', 'Bairro da Laranjeira', 'Vila Mariana', { d: 1 }],
+    ['Qual é o cachorro do Cebolinha?', 'Floquinho', 'Bidu', 'Rex', 'Monicão', { d: 1, c: 'Floquinho é um cachorro da raça lhasa apso.' }],
+    ['Qual é o gato da Magali?', 'Mingau', 'Garfield', 'Félix', 'Tom', { d: 1 }],
+    ['Qual personagem é um homem das cavernas?', 'Piteco', 'Horácio', 'Penadinho', 'Astronauta', { d: 1 }],
+    ['Qual versão adolescente da turma ganhou revista própria em 2008?', 'Turma da Mônica Jovem', 'Mônica e a Turma Teen', 'Turma 2.0', 'Mônica Adulta', { d: 1 }],
+    ['Qual filme live-action de 2019 adaptou a graphic novel da turma?', 'Turma da Mônica: Laços', 'Turma da Mônica: Lições', 'Mônica e a Sereia', 'O Plano Infalível', { d: 2 }]
   ] }
 ]);
