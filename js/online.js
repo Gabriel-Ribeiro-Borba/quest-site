@@ -15,7 +15,7 @@
   const tem = () => { try { return !!localStorage.getItem(SESSAO); } catch { return false; } };
   // Entra com o nome e o avatar do jogo; reaproveita a sessão deste navegador.
   async function entra() {
-    const s = await conecta(), se = await s.conta.sessao(); eu = { nome: S().me.name.slice(0, 20), visual: Q.visual('me') }, igual = JSON.stringify(eu);
+    const s = await conecta(), se = await s.conta.sessao(), eu = { nome: S().me.name.slice(0, 20), visual: Q.visual('me') }, igual = JSON.stringify(eu);
     let antes = null; try { antes = localStorage.getItem(COMO); } catch { /* sem armazenamento */ }
     if (!se || !se.perfil) await s.conta.convidado(eu); else if (antes !== igual) await s.conta.salvarPerfil(eu); // o amigo vê sempre o nome e o avatar de agora
     try { localStorage.setItem(COMO, igual); } catch { /* manda de novo na próxima */ } return s;
