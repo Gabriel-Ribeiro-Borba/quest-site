@@ -32,7 +32,7 @@
     const d = Q.caixa('O que há de errado?', `<p class="muted">${esc(q.q)}</p><div class="menu-lista">${ERROS.map(([k, l]) => `<button type="button" data-erro="${k}">${l}</button>`).join('')}</div>`);
     d.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-erro]'); if (!b) return; const certa = q.opts[q.correct].text; d.close();
-      try { await Q.api.perguntas.avisar({ quest: q.tid, chave: Q.chaveDe(q.q, certa), q: q.q, certa, motivo: b.dataset.erro }); Q.toast('Aviso enviado. Obrigado por ajudar.'); } catch (er) { Q.toast(er.message); }
+      try { await Q.api.perguntas.avisar({ quest: q.tid, chave: Q.chaveDe(q.q, certa), q: q.q, certa, midia: [q.img, q.som].find((x) => x && x.startsWith('assets/perguntas/')), motivo: b.dataset.erro }); Q.toast('Aviso enviado. Obrigado por ajudar.'); } catch (er) { Q.toast(er.message); }
     });
   };
 

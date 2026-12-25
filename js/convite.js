@@ -60,7 +60,8 @@
     return `<ol class="rank-list">${l.map((x) => `<li class="${x.id === 'me' ? 'me' : ''}"><div class="linha-r"><span class="pos">${l.findIndex((y) => y.pts === x.pts) + 1}</span>${avatar(x.id, { size: 44 })}<span class="who"><b>${esc(x.id === 'me' ? 'Você' : Q.person(x.id).name)}</b><small>${certas(x.resp)} de 7 certas</small></span>${luzes(x.resp)}<span class="pts">${x.pts}</span></div></li>`).join('')}</ol>`;
   }
   // Manda o link com as próprias respostas: serve de convite e de resposta.
-  function manda(g) {
+  async function manda(g) {
+    if (!(await pedeNome())) return;
     const pts = soma(g.meu.resp), c = certas(g.meu.resp), outros = Object.entries(g.outros), nome = nomeDe(g);
     const t = outros.length === 1 ? `Joguei seu desafio de ${nome} no Quest e fiz ${pts} pontos, contra ${soma(outros[0][1].resp)} seus. Abra para ver a comparação:` : `Fiz ${pts} pontos em ${nome} no Quest, com ${c} de 7 certas. Você joga as mesmas perguntas. Consegue passar?`;
     return Q.feed.compartilha(`${t}\n${link(g)}`);
@@ -68,7 +69,17 @@
 
   // ---------- Telas ----------
   const novoId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => (b % 36).toString(36)).join('').replace(/^d/, 'e');
-  function comeca(tid) { Q.match.start(tid, { modo: 'amigo', convite: { id: novoId(), tid } }); }
+  // O amigo precisa reconhecer quem convidou: sem nome escolhido, pergunta antes de criar o link. Devolve false se a pessoa desistir.
+  function pedeNome() {
+    if (!Q.isGuest() || S().me.name !== 'Visitante') return Promise.resolve(true);
+    return new Promise((ok) => {
+      const d = Q.caixa('Como seu amigo conhece você?', '<form class="pede-nome"><div class="field"><label for="pn-n">Seu nome ou apelido</label><input id="pn-n" minlength="2" maxlength="20" autocomplete="nickname" required><small class="hint">Aparece no convite, para a pessoa saber que é você.</small></div><button class="btn zap block" type="submit">Continuar</button></form>');
+      let feito = false; $('#pn-n', d).focus();
+      $('form', d).onsubmit = (e) => { e.preventDefault(); const n = $('#pn-n', d).value.replace(/[<>]/g, '').trim(); if (n.length < 2) { $('#pn-n', d).focus(); return; } S().me.name = n; Q.save(); Q.app.renderSide(); feito = true; d.close(); ok(true); };
+      d.addEventListener('close', () => { if (!feito) ok(false); });
+    });
+  }
+  async function comeca(tid) { if (!(await pedeNome())) return; Q.match.start(tid, { modo: 'amigo', convite: { id: novoId(), tid } }); }
 
   // Chegada pelo link.
   function chegada(root, txt) {
@@ -108,5 +119,5 @@
     $('form', root).onsubmit = (e) => { e.preventDefault(); Q.online.convida($('#am-t', root).value, $('[type=submit]', root)); }; $('[data-grupo]', root).onclick = () => comeca($('#am-t', root).value); Q.ligaLado(root);
     Q.online.lista($('[data-online]', root)).catch(() => { /* sem servidor, ficam só os desafios guardados aqui */ });
   }
-  Q.convite = { le, link, perguntas, joguei, chegada, tela, placar, manda, comeca, soma, certas, lista, item, guarda, novoId };
+  Q.convite = { le, link, perguntas, joguei, chegada, tela, placar, manda, comeca, pedeNome, soma, certas, lista, item, guarda, novoId };
 })();

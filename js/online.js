@@ -57,6 +57,7 @@
 
   // ---------- Convidar ----------
   async function convida(tid, botao) {
+    if (!(await Q.convite.pedeNome())) return;
     if (botao) { botao.disabled = true; botao.classList.add('indo'); }
     try { const s = await entra(), r = await s.partidas.criarSala(tid); location.hash = '#/sala/' + r.codigo; }
     catch (e) {
@@ -152,7 +153,7 @@
     async liga(lembrete = false) { const s = await entra(); await s.push.ligar({ lembrete }); },
     async desliga() { const s = await conecta(); await s.push.desligar(); }
   };
-  async function avisaErro(a) { const s = await entra(); await s.erros.avisar({ topic: a.quest, enunciado: a.q, motivo: a.motivo }); }
+  async function avisaErro(a) { const s = await entra(); await s.erros.avisar({ topic: a.quest, enunciado: a.q, motivo: a.motivo, midia: a.midia, certa: a.certa }); }
 
   Q.online = { tem, conecta, fonte, sala, convida, revanche, ouveRevanche, lista, avisos, avisaErro };
 })();
