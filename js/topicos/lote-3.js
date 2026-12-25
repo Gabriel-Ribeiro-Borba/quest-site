@@ -35,19 +35,19 @@ QTOPICOS([
     ['O girino é a fase jovem de qual animal?', 'Sapo', 'Peixe', 'Lagarto', 'Tartaruga']
   ] },
   { id: 'oceanos', name: 'Oceanos e Vida Marinha', cat: 'ciencia', color: '#1565A8', icon: 'fish', titles: ['Banhista', 'Mergulhador', 'Marinheiro', 'Oceanógrafo', 'Capitão', 'Senhor dos Mares'], q: [
-    ['Qual é o ponto mais profundo dos oceanos?', 'Fossa das Marianas', 'Fossa de Porto Rico', 'Fossa de Java', 'Fossa das Tonga'],
-    ['Qual é o maior animal que já existiu?', 'Baleia-azul', 'Tubarão-baleia', 'Cachalote', 'Lula-gigante'],
-    ['Qual destes animais solta tinta para fugir dos predadores?', 'Polvo', 'Tubarão', 'Golfinho', 'Estrela-do-mar'],
-    ['Onde fica o maior sistema de recifes de coral do mundo?', 'Austrália', 'Caribe', 'Maldivas', 'Mar Vermelho'],
-    ['De que é feito o esqueleto do tubarão?', 'Cartilagem', 'Osso', 'Calcário', 'Quitina'],
-    ['O golfinho é um...', 'Mamífero', 'Peixe', 'Réptil', 'Anfíbio'],
-    ['No cavalo-marinho, quem carrega os ovos até nascerem os filhotes?', 'O macho', 'A fêmea', 'Os dois, em turnos', 'Ninguém, ficam no fundo'],
-    ['Que proporção do corpo de uma água-viva é água?', 'Cerca de 95%', 'Cerca de 50%', 'Cerca de 70%', 'Cerca de 30%'],
-    ['Qual oceano banha o litoral brasileiro?', 'Atlântico', 'Pacífico', 'Índico', 'Antártico'],
-    ['Que parte da superfície da Terra é coberta por oceanos?', 'Cerca de 71%', 'Cerca de 50%', 'Cerca de 85%', 'Cerca de 60%'],
-    ['Onde o peixe-palhaço costuma viver?', 'Entre os tentáculos das anêmonas', 'Em cavernas profundas', 'Em rios de água doce e fria', 'Dentro de conchas'],
-    ['Onde as tartarugas marinhas põem seus ovos?', 'Na areia da praia', 'No fundo do mar', 'Em recifes de coral', 'Em manguezais'],
-    ['Qual projeto brasileiro protege as tartarugas marinhas desde 1980?', 'Projeto Tamar', 'Projeto Baleia Jubarte', 'SOS Mata Atlântica', 'Projeto Peixe-Boi']
+    ['Qual é o ponto mais profundo dos oceanos?', 'Fossa das Marianas', 'Fossa de Porto Rico', 'Fossa de Java', 'Fossa das Tonga', { d: 2, c: 'Se o Everest fosse colocado lá dentro, o topo ainda ficaria mais de 2 mil metros embaixo da água.' }],
+    ['Qual é o maior animal que já existiu?', 'Baleia-azul', 'Tubarão-baleia', 'Cachalote', 'Lula-gigante', { d: 1, c: 'O coração de uma baleia-azul pesa cerca de 180 quilos.' }],
+    ['Qual destes animais solta tinta para fugir dos predadores?', 'Polvo', 'Tubarão', 'Golfinho', 'Estrela-do-mar', { d: 1 }],
+    ['Onde fica o maior sistema de recifes de coral do mundo?', 'Austrália', 'Caribe', 'Maldivas', 'Mar Vermelho', { d: 2, c: 'A Grande Barreira de Corais é formada por quase 3 mil recifes.' }],
+    ['De que é feito o esqueleto do tubarão?', 'Cartilagem', 'Osso', 'Calcário', 'Quitina', { d: 2, c: 'Como a cartilagem se desfaz, quase tudo o que resta dos tubarões antigos são dentes.' }],
+    ['O golfinho é um...', 'Mamífero', 'Peixe', 'Réptil', 'Anfíbio', { d: 1 }],
+    ['No cavalo-marinho, quem carrega os ovos até nascerem os filhotes?', 'O macho', 'A fêmea', 'Os dois, em turnos', 'Ninguém, ficam no fundo', { d: 2, c: 'A fêmea coloca os ovos em uma bolsa na barriga do macho, e é ele quem dá à luz.' }],
+    ['Que proporção do corpo de uma água-viva é água?', 'Cerca de 95%', 'Cerca de 50%', 'Cerca de 70%', 'Cerca de 30%', { d: 2 }],
+    ['Qual oceano banha o litoral brasileiro?', 'Atlântico', 'Pacífico', 'Índico', 'Antártico', { d: 1 }],
+    ['Que parte da superfície da Terra é coberta por oceanos?', 'Cerca de 71%', 'Cerca de 50%', 'Cerca de 85%', 'Cerca de 60%', { d: 2 }],
+    ['Onde o peixe-palhaço costuma viver?', 'Entre os tentáculos das anêmonas', 'Em cavernas profundas', 'Em rios de água doce e fria', 'Dentro de conchas', { d: 2, c: 'Todo peixe-palhaço nasce macho. O maior do grupo pode virar fêmea.' }],
+    ['Onde as tartarugas marinhas põem seus ovos?', 'Na areia da praia', 'No fundo do mar', 'Em recifes de coral', 'Em manguezais', { d: 1, c: 'A temperatura da areia define o sexo: areia mais quente gera mais fêmeas.' }],
+    ['Qual projeto brasileiro protege as tartarugas marinhas desde 1980?', 'Projeto Tamar', 'Projeto Baleia Jubarte', 'SOS Mata Atlântica', 'Projeto Peixe-Boi', { d: 1, c: 'Tamar é a junção de tartaruga e marinha.' }]
   ] },
   { id: 'mat', name: 'Matemática', cat: 'ciencia', color: '#0F7F88', icon: 'math-operations', titles: ['Contador de Dedos', 'Tabuadeiro', 'Algebrista', 'Geômetra', 'Matemático', 'Mestre dos Números'], q: [
     ['Qual é o valor aproximado de π (pi)?', '3,14', '2,71', '1,61', '3,41'],
