@@ -15,17 +15,17 @@ QTOPICOS([
     ['Qual rei viking dá nome à tecnologia sem fio Bluetooth?', 'Harald Dente-Azul', 'Canuto', 'Olavo', 'Sueno Barba-Bifurcada', { d: 2, c: 'O símbolo do Bluetooth junta as runas das iniciais do rei, H e B.' }]
   ] },
   { id: 'ditadura', name: 'Ditadura Militar', full: 'Ditadura e Redemocratização', cat: 'hist', color: '#4A4A4A', icon: 'newspaper', titles: ['Estudante', 'Leitor de Jornal', 'Militante', 'Jornalista', 'Constituinte', 'Diretas Já'], q: [
-    ['Em que ano começou o regime militar no Brasil?', '1964', '1955', '1968', '1970'],
-    ['Qual ato institucional de 1968 endureceu a ditadura?', 'AI-5', 'AI-1', 'AI-2', 'AI-13'],
-    ['Quem foi eleito presidente indiretamente em 1985, mas morreu antes de tomar posse?', 'Tancredo Neves', 'José Sarney', 'Ulysses Guimarães', 'Paulo Maluf'],
-    ['Quem assumiu a presidência em 1985 no lugar de Tancredo?', 'José Sarney', 'Fernando Collor', 'Itamar Franco', 'Figueiredo'],
-    ['Em que ano foi promulgada a Constituição atual, chamada de "Cidadã"?', '1988', '1985', '1990', '1946'],
-    ['Quem presidiu a Assembleia Constituinte de 1988?', 'Ulysses Guimarães', 'Tancredo Neves', 'Mário Covas', 'Franco Montoro'],
-    ['Qual lei de 1979 permitiu a volta dos exilados?', 'Lei da Anistia', 'Lei Áurea', 'Lei da Ficha Limpa', 'Lei Rouanet'],
-    ['Qual foi o último presidente militar?', 'João Figueiredo', 'Ernesto Geisel', 'Médici', 'Castello Branco'],
-    ['Quem foi o primeiro presidente eleito diretamente após a ditadura, em 1989?', 'Fernando Collor', 'Lula', 'Fernando Henrique', 'Itamar Franco'],
-    ['Qual canção de Geraldo Vandré, de 1968, virou hino contra a ditadura?', 'Pra Não Dizer que Não Falei das Flores', 'Cálice', 'Apesar de Você', 'Que as Crianças Cantem Livres'],
-    ['Qual jornalista foi morto no DOI-Codi em 1975, caso que comoveu o país?', 'Vladimir Herzog', 'Rubens Paiva', 'Stuart Angel', 'Carlos Marighella']
+    ['Em que ano começou o regime militar no Brasil?', '1964', '1955', '1968', '1970', { d: 1 }],
+    ['Qual ato institucional de 1968 endureceu a ditadura?', 'AI-5', 'AI-1', 'AI-2', 'AI-13', { d: 1, c: 'O ato fechou o Congresso por quase um ano.' }],
+    ['Quem foi eleito presidente indiretamente em 1985, mas morreu antes de tomar posse?', 'Tancredo Neves', 'José Sarney', 'Ulysses Guimarães', 'Paulo Maluf', { d: 2, c: 'O hospital e o país acompanharam a agonia dele por mais de um mês.' }],
+    ['Quem assumiu a presidência em 1985 no lugar de Tancredo?', 'José Sarney', 'Fernando Collor', 'Itamar Franco', 'Figueiredo', { d: 2 }],
+    ['Em que ano foi promulgada a Constituição atual, chamada de "Cidadã"?', '1988', '1985', '1990', '1946', { d: 1 }],
+    ['Quem presidiu a Assembleia Constituinte de 1988?', 'Ulysses Guimarães', 'Tancredo Neves', 'Mário Covas', 'Franco Montoro', { d: 2 }],
+    ['Qual lei de 1979 permitiu a volta dos exilados?', 'Lei da Anistia', 'Lei Áurea', 'Lei da Ficha Limpa', 'Lei Rouanet', { d: 1 }],
+    ['Qual foi o último presidente militar?', 'João Figueiredo', 'Ernesto Geisel', 'Médici', 'Castello Branco', { d: 2 }],
+    ['Quem foi o primeiro presidente eleito diretamente após a ditadura, em 1989?', 'Fernando Collor', 'Lula', 'Fernando Henrique', 'Itamar Franco', { d: 2 }],
+    ['Qual canção de Geraldo Vandré, de 1968, virou hino contra a ditadura?', 'Pra Não Dizer que Não Falei das Flores', 'Cálice', 'Apesar de Você', 'Que as Crianças Cantem Livres', { d: 2, c: 'A canção ficou em segundo lugar no festival e o público vaiou o resultado.' }],
+    ['Qual jornalista foi morto no DOI-Codi em 1975, caso que comoveu o país?', 'Vladimir Herzog', 'Rubens Paiva', 'Stuart Angel', 'Carlos Marighella', { d: 2, c: 'O culto em memória dele reuniu milhares de pessoas na Catedral da Sé.' }]
   ] },
   { id: 'motos', name: 'Motos', cat: 'vida', color: '#C9302C', icon: 'lightning', titles: ['Garupa', 'Motoqueiro', 'Motociclista', 'Piloto', 'Estradeiro', 'Lenda das Duas Rodas'], q: [
     ['Qual montadora americana é famosa pelas motos custom de ronco forte?', 'Harley-Davidson', 'Triumph Motors', 'Ducati', 'Kawasaki'],

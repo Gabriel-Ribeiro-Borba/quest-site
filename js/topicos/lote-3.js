@@ -1,21 +1,21 @@
 /* Quest — tópicos extras, lote 3: Ciência. */
 QTOPICOS([
   { id: 'fisica', name: 'Física', cat: 'ciencia', color: '#2563C9', icon: 'magnet', titles: ['Curioso', 'Aprendiz de Newton', 'Experimentador', 'Físico', 'Teórico', 'Gênio da Relatividade'], q: [
-    ['Quem formulou a lei da gravitação universal?', 'Isaac Newton', 'Galileu Galilei', 'Albert Einstein', 'Johannes Kepler'],
-    ['Qual é a unidade de frequência?', 'Hertz', 'Watt', 'Pascal', 'Decibel'],
-    ['Quem formulou a teoria da relatividade?', 'Albert Einstein', 'Isaac Newton', 'Niels Bohr', 'Max Planck'],
-    ['Na fórmula E = mc², o que é o "c"?', 'A velocidade da luz', 'A carga elétrica', 'O calor', 'A constante da gravidade'],
-    ['Qual é a unidade de resistência elétrica?', 'Ohm', 'Volt', 'Ampere', 'Watt'],
-    ['Qual é, aproximadamente, a aceleração da gravidade na superfície da Terra?', '9,8 m/s²', '3,7 m/s²', '15 m/s²', '1,6 m/s²'],
-    ['Qual lei diz que um corpo tende a manter seu estado de repouso ou movimento?', 'Lei da inércia', 'Lei da ação e reação', 'Lei de Ohm', 'Lei de Hooke'],
-    ['Em qual destes meios o som NÃO se propaga?', 'Vácuo', 'Água', 'Ar', 'Aço'],
-    ['Qual é a unidade de energia no Sistema Internacional?', 'Joule', 'Newton', 'Caloria', 'Watt'],
-    ['Quanto vale o zero absoluto em graus Celsius?', '−273,15 °C', '−100 °C', '−459,67 °C', '0 °C'],
-    ['Quem descobriu que os planetas giram em órbitas elípticas?', 'Johannes Kepler', 'Galileu Galilei', 'Nicolau Copérnico', 'Tycho Brahe'],
-    ['Qual é a unidade de pressão no Sistema Internacional?', 'Pascal', 'Bar', 'Newton', 'Atmosfera'],
-    ['Qual é a unidade de potência?', 'Watt', 'Joule', 'Volt', 'Hertz'],
-    ['O arco-íris se forma por causa de quê?', 'Refração da luz nas gotas de chuva', 'Reflexo do mar no céu', 'Poluição na camada de ozônio', 'Ondas de rádio'],
-    ['Qual partícula do núcleo do átomo não tem carga elétrica?', 'Nêutron', 'Próton', 'Elétron', 'Íon']
+    ['Quem formulou a lei da gravitação universal?', 'Isaac Newton', 'Galileu Galilei', 'Albert Einstein', 'Johannes Kepler', { d: 1, c: 'Ele também construiu um telescópio com espelho e foi diretor da Casa da Moeda inglesa.' }],
+    ['Qual é a unidade de frequência?', 'Hertz', 'Watt', 'Pascal', 'Decibel', { d: 2 }],
+    ['Quem formulou a teoria da relatividade?', 'Albert Einstein', 'Isaac Newton', 'Niels Bohr', 'Max Planck', { d: 1 }],
+    ['Na fórmula E = mc², o que é o "c"?', 'A velocidade da luz', 'A carga elétrica', 'O calor', 'A constante da gravidade', { d: 1 }],
+    ['Qual é a unidade de resistência elétrica?', 'Ohm', 'Volt', 'Ampere', 'Watt', { d: 2 }],
+    ['Qual é, aproximadamente, a aceleração da gravidade na superfície da Terra?', '9,8 m/s²', '3,7 m/s²', '15 m/s²', '1,6 m/s²', { d: 2 }],
+    ['Qual lei diz que um corpo tende a manter seu estado de repouso ou movimento?', 'Lei da inércia', 'Lei da ação e reação', 'Lei de Ohm', 'Lei de Hooke', { d: 2 }],
+    ['Em qual destes meios o som NÃO se propaga?', 'Vácuo', 'Água', 'Ar', 'Aço', { d: 1, c: 'Por isso, as explosões de batalhas espaciais no cinema deveriam ser mudas.' }],
+    ['Qual é a unidade de energia no Sistema Internacional?', 'Joule', 'Newton', 'Caloria', 'Watt', { d: 2 }],
+    ['Quanto vale o zero absoluto em graus Celsius?', '−273,15 °C', '−100 °C', '−459,67 °C', '0 °C', { d: 2 }],
+    ['Quem descobriu que os planetas giram em órbitas elípticas?', 'Johannes Kepler', 'Galileu Galilei', 'Nicolau Copérnico', 'Tycho Brahe', { d: 2 }],
+    ['Qual é a unidade de pressão no Sistema Internacional?', 'Pascal', 'Bar', 'Newton', 'Atmosfera', { d: 2 }],
+    ['Qual é a unidade de potência?', 'Watt', 'Joule', 'Volt', 'Hertz', { d: 1 }],
+    ['O arco-íris se forma por causa de quê?', 'Refração da luz nas gotas de chuva', 'Reflexo do mar no céu', 'Poluição na camada de ozônio', 'Ondas de rádio', { d: 1, c: 'Quem vê o arco-íris está sempre de costas para o Sol.' }],
+    ['Qual partícula do núcleo do átomo não tem carga elétrica?', 'Nêutron', 'Próton', 'Elétron', 'Íon', { d: 1 }]
   ] },
   { id: 'biologia', name: 'Biologia', cat: 'ciencia', color: '#3D9A4A', icon: 'microscope', titles: ['Observador', 'Coletor', 'Monitor de Lab', 'Biólogo', 'Evolucionista', 'Mestre da Vida'], q: [
     ['Qual é a unidade básica da vida?', 'Célula', 'Átomo', 'Tecido', 'Órgão'],
