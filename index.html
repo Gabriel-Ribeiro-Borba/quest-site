@@ -2,285 +2,52 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Quest: jogo de perguntas</title>
-  <meta name="description" content="Duelos de perguntas em mais de 200 assuntos, com sete modos de jogo, missões e um feed. Jogue, aprenda e evolua a cada pergunta.">
-  <meta name="theme-color" content="#FFF0D2">
+  <meta name="description" content="Duelos de perguntas em mais de 200 assuntos. Desafie um amigo por link, sem criar conta. Jogue, aprenda e evolua a cada pergunta.">
+  <meta name="theme-color" content="#F8F0E1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Quest">
+  <meta property="og:title" content="Quest: você sabe mais que seus amigos?">
+  <meta property="og:description" content="Sete perguntas, as mesmas para os dois. Abra e jogue, sem criar conta.">
+  <meta property="og:url" content="https://gabriel-ribeiro-borba.github.io/quest-site/">
+  <meta property="og:image" content="https://gabriel-ribeiro-borba.github.io/quest-site/assets/app/capa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/app/icone-180.png">
+  <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='translate(1 0) scale(.98)'%3E%3Cellipse cx='50' cy='54' rx='46' ry='11' transform='rotate(-14 50 54)' fill='none' stroke='%23FFC61A' stroke-width='5'/%3E %3Ccircle cx='50' cy='57' r='29' fill='%232A47A8'/%3E%3Ccircle cx='50' cy='54' r='29' fill='%233E63DD'/%3E %3Ccircle cx='67' cy='38' r='4' fill='%235677E6'/%3E%3Ccircle cx='34' cy='70' r='3' fill='%235677E6'/%3E %3Cellipse cx='38' cy='36' rx='7' ry='4' fill='%23fff' opacity='.22' transform='rotate(-35 38 36)'/%3E %3Cellipse cx='39' cy='50' rx='4.93' ry='7.54' fill='%23FCFBF8'/%3E%3Cellipse cx='61' cy='50' rx='4.93' ry='7.54' fill='%23FCFBF8'/%3E%3Cpath d='M45.65 61.6Q50 65.37 54.35 61.6' fill='none' stroke='%23FCFBF8' stroke-width='2.9' stroke-linecap='round'/%3E %3Cpath d='M4 54A46 11 0 0 0 96 54' transform='rotate(-14 50 54)' fill='none' stroke='%23FFC61A' stroke-width='5'/%3E %3Cpath class='orbi-spark' d='M86 13Q86 18 91 18Q86 18 86 23Q86 18 81 18Q86 18 86 13Z' fill='%23FFC61A'/%3E%3C/g%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=2026122510">
-  <link rel="stylesheet" href="css/idioma.css?v=2026122510">
-  <link rel="stylesheet" href="css/acessibilidade.css?v=2026122510">
-  <script src="js/acessibilidade.js?v=2026122510"></script>
+  <link rel="stylesheet" href="css/styles.css?v=0581549c">
+  <link rel="stylesheet" href="css/idioma.css?v=921f7408">
+  <link rel="stylesheet" href="css/acessibilidade.css?v=44c91a3d">
+  <script src="js/acessibilidade.js?v=7e5eb448"></script>
 </head>
 <body>
-  <div id="app"></div>
+  <div id="app"><div class="abrindo"><span class="logo-mark" aria-hidden="true"></span><p>Quest</p></div></div>
   <noscript><p style="padding:24px">O Quest precisa de JavaScript para funcionar.</p></noscript>
-  <script src="js/icons.js?v=2026121710"></script>
-  <script src="js/icons-extra.js?v=2026121710"></script>
-  <script src="js/icons-jogo.js?v=2026122510"></script>
-  <script src="js/boneco.js?v=2026122510"></script>
-  <script src="js/flags.js?v=2026121710"></script>
-  <script src="js/data.js?v=2026122330"></script>
-  <script src="js/topicos/registrar.js?v=2026122272"></script>
-  <script src="js/topicos/lote-1.js?v=2026122330"></script>
-  <script src="js/topicos/lote-2.js?v=2026122330"></script>
-  <script src="js/topicos/lote-3.js?v=2026122320"></script>
-  <script src="js/topicos/lote-4.js?v=2026122330"></script>
-  <script src="js/topicos/lote-5.js?v=2026122330"></script>
-  <script src="js/topicos/lote-6.js?v=2026122330"></script>
-  <script src="js/topicos/lote-7.js?v=2026122330"></script>
-  <script src="js/topicos/lote-8.js?v=2026122330"></script>
-  <script src="js/topicos/lote-9.js?v=2026122330"></script>
-  <script src="js/topicos/lote-10.js?v=2026122330"></script>
-  <script src="js/topicos/lote-11.js?v=2026122330"></script>
-  <script src="js/topicos/lote-12.js?v=2026122330"></script>
-  <script src="js/topicos/lote-13.js?v=2026122330"></script>
-  <script src="js/topicos/lote-14.js?v=2026122330"></script>
-  <script src="js/topicos/lote-15.js?v=2026122330"></script>
-  <script src="js/topicos/lote-16.js?v=2026122330"></script>
-  <script src="js/topicos/lote-18.js?v=2026122330"></script>
-  <script src="js/topicos/lote-19.js?v=2026122330"></script>
-  <script src="js/topicos/lote-21.js?v=2026122320"></script>
-  <script src="js/topicos/lote-22.js?v=2026122330"></script>
-  <script src="js/topicos/lote-25.js?v=2026122330"></script>
-  <script src="js/topicos/lote-26.js?v=2026122250"></script>
-  <script src="js/topicos/lote-29.js?v=2026122320"></script>
-  <script src="js/topicos/lote-31.js?v=2026122330"></script>
-  <script src="js/topicos/lote-34.js?v=2026122330"></script>
-  <script src="js/topicos/lote-35.js?v=2026122320"></script>
-  <script src="js/topicos/lote-40.js?v=2026122330"></script>
-  <script src="js/topicos/lote-42.js?v=2026122330"></script>
-  <script src="js/topicos/lote-49.js?v=2026122320"></script>
-  <script src="js/topicos/lote-51.js?v=2026122320"></script>
-  <script src="js/topicos/lote-52.js?v=2026122330"></script>
-  <script src="js/topicos/lote-71.js?v=2026122330"></script>
-  <script src="js/perguntas/cinema.js?v=2026122330"></script>
-  <script src="js/perguntas/musicabr.js?v=2026122330"></script>
-  <script src="js/perguntas/rockpop.js?v=2026122330"></script>
-  <script src="js/perguntas/futebol.js?v=2026122330"></script>
-  <script src="js/perguntas/olimpiadas.js?v=2026122330"></script>
-  <script src="js/perguntas/ciencia.js?v=2026122330"></script>
-  <script src="js/perguntas/corpo.js?v=2026122330"></script>
-  <script src="js/perguntas/espaco.js?v=2026122330"></script>
-  <script src="js/perguntas/animais.js?v=2026122330"></script>
-  <script src="js/perguntas/brasil.js?v=2026122330"></script>
-  <script src="js/perguntas/games.js?v=2026122330"></script>
-  <script src="js/perguntas/historia.js?v=2026122330"></script>
-  <script src="js/perguntas/mitologia.js?v=2026122330"></script>
-  <script src="js/perguntas/literatura.js?v=2026122330"></script>
-  <script src="js/perguntas/culinaria.js?v=2026122330"></script>
-  <script src="js/perguntas/series.js?v=2026122330"></script>
-  <script src="js/perguntas/novelas.js?v=2026122330"></script>
-  <script src="js/perguntas/animacao.js?v=2026122330"></script>
-  <script src="js/perguntas/classica.js?v=2026122330"></script>
-  <script src="js/perguntas/f1.js?v=2026122330"></script>
-  <script src="js/perguntas/basquete.js?v=2026122330"></script>
-  <script src="js/perguntas/tenis.js?v=2026122330"></script>
-  <script src="js/perguntas/dinos.js?v=2026122330"></script>
-  <script src="js/perguntas/quimica.js?v=2026122330"></script>
-  <script src="js/perguntas/tecnologia.js?v=2026122330"></script>
-  <script src="js/perguntas/invencoes.js?v=2026122330"></script>
-  <script src="js/perguntas/maravilhas.js?v=2026122330"></script>
-  <script src="js/perguntas/arte.js?v=2026122330"></script>
-  <script src="js/perguntas/arquitetura.js?v=2026122330"></script>
-  <script src="js/perguntas/portugues.js?v=2026122330"></script>
-  <script src="js/perguntas/ingles.js?v=2026122330"></script>
-  <script src="js/perguntas/moda.js?v=2026122330"></script>
-  <script src="js/perguntas/carros.js?v=2026122330"></script>
-  <script src="js/perguntas/filosofia.js?v=2026122330"></script>
-  <script src="js/perguntas/economia.js?v=2026122330"></script>
-  <script src="js/perguntas/superherois.js?v=2026122330"></script>
-  <script src="js/perguntas/disney.js?v=2026122330"></script>
-  <script src="js/perguntas/starwars.js?v=2026122330"></script>
-  <script src="js/perguntas/harrypotter.js?v=2026122330"></script>
-  <script src="js/perguntas/anime.js?v=2026122330"></script>
-  <script src="js/perguntas/oscar.js?v=2026122330"></script>
-  <script src="js/perguntas/terror.js?v=2026122330"></script>
-  <script src="js/perguntas/scifi.js?v=2026122330"></script>
-  <script src="js/perguntas/beatles.js?v=2026122330"></script>
-  <script src="js/perguntas/rap.js?v=2026122330"></script>
-  <script src="js/perguntas/sertanejo.js?v=2026122330"></script>
-  <script src="js/perguntas/samba.js?v=2026122330"></script>
-  <script src="js/perguntas/instrumentos.js?v=2026122330"></script>
-  <script src="js/perguntas/kpop.js?v=2026122330"></script>
-  <script src="js/perguntas/rocknacional.js?v=2026122330"></script>
-  <script src="js/perguntas/copa.js?v=2026122330"></script>
-  <script src="js/perguntas/volei.js?v=2026122330"></script>
-  <script src="js/perguntas/clubesbr.js?v=2026122330"></script>
-  <script src="js/perguntas/futamericano.js?v=2026122330"></script>
-  <script src="js/perguntas/fisica.js?v=2026122330"></script>
-  <script src="js/perguntas/biologia.js?v=2026122330"></script>
-  <script src="js/perguntas/oceanos.js?v=2026122330"></script>
-  <script src="js/perguntas/mat.js?v=2026122330"></script>
-  <script src="js/perguntas/programacao.js?v=2026122330"></script>
-  <script src="js/perguntas/redessociais.js?v=2026122330"></script>
-  <script src="js/perguntas/ia.js?v=2026122330"></script>
-  <script src="js/perguntas/aviacao.js?v=2026122330"></script>
-  <script src="js/perguntas/europa.js?v=2026122330"></script>
-  <script src="js/perguntas/africa.js?v=2026122330"></script>
-  <script src="js/perguntas/asia.js?v=2026122330"></script>
-  <script src="js/perguntas/americalatina.js?v=2026122330"></script>
-  <script src="js/perguntas/eua.js?v=2026122330"></script>
-  <script src="js/perguntas/cidades.js?v=2026122330"></script>
-  <script src="js/perguntas/nintendo.js?v=2026122330"></script>
-  <script src="js/perguntas/pokemon.js?v=2026122330"></script>
-  <script src="js/perguntas/retro.js?v=2026122330"></script>
-  <script src="js/perguntas/xadrez.js?v=2026122330"></script>
-  <script src="js/perguntas/tabuleiro.js?v=2026122330"></script>
-  <script src="js/perguntas/consoles.js?v=2026122330"></script>
-  <script src="js/perguntas/quadrinhos.js?v=2026122330"></script>
-  <script src="js/perguntas/espanhol.js?v=2026122330"></script>
-  <script src="js/perguntas/expressoes.js?v=2026122330"></script>
-  <script src="js/perguntas/caes.js?v=2026122330"></script>
-  <script src="js/perguntas/gatos.js?v=2026122330"></script>
-  <script src="js/perguntas/doces.js?v=2026122330"></script>
-  <script src="js/perguntas/colonia.js?v=2026122330"></script>
-  <script src="js/perguntas/imperio.js?v=2026122330"></script>
-  <script src="js/perguntas/republica.js?v=2026122330"></script>
-  <script src="js/perguntas/egito.js?v=2026122330"></script>
-  <script src="js/perguntas/roma.js?v=2026122330"></script>
-  <script src="js/perguntas/grecia.js?v=2026122330"></script>
-  <script src="js/perguntas/medieval.js?v=2026122330"></script>
-  <script src="js/perguntas/ww1.js?v=2026122330"></script>
-  <script src="js/perguntas/ww2.js?v=2026122330"></script>
-  <script src="js/perguntas/guerrafria.js?v=2026122330"></script>
-  <script src="js/perguntas/presidentesbr.js?v=2026122330"></script>
-  <script src="js/perguntas/mulheres.js?v=2026122330"></script>
-  <script src="js/perguntas/religioes.js?v=2026122330"></script>
-  <script src="js/perguntas/nordica.js?v=2026122330"></script>
-  <script src="js/perguntas/biblia.js?v=2026122330"></script>
-  <script src="js/perguntas/capitaisbr.js?v=2026122330"></script>
-  <script src="js/perguntas/folclore.js?v=2026122330"></script>
-  <script src="js/perguntas/culinariabr.js?v=2026122330"></script>
-  <script src="js/perguntas/tvbrasil.js?v=2026122330"></script>
-  <script src="js/perguntas/cidadesbr.js?v=2026122330"></script>
-  <script src="js/perguntas/tubaroes.js?v=2026122330"></script>
-  <script src="js/perguntas/felinos.js?v=2026122330"></script>
-  <script src="js/perguntas/animaisbr.js?v=2026122330"></script>
-  <script src="js/perguntas/peconhentos.js?v=2026122330"></script>
-  <script src="js/perguntas/amazonia.js?v=2026122330"></script>
-  <script src="js/perguntas/italiana.js?v=2026122330"></script>
-  <script src="js/perguntas/japonesa.js?v=2026122330"></script>
-  <script src="js/perguntas/frutas.js?v=2026122330"></script>
-  <script src="js/perguntas/chocolate.js?v=2026122330"></script>
-  <script src="js/perguntas/churrasco.js?v=2026122330"></script>
-  <script src="js/perguntas/mpb.js?v=2026122330"></script>
-  <script src="js/perguntas/funk.js?v=2026122330"></script>
-  <script src="js/perguntas/forro.js?v=2026122330"></script>
-  <script src="js/perguntas/pixar.js?v=2026122330"></script>
-  <script src="js/perguntas/shrek.js?v=2026122330"></script>
-  <script src="js/perguntas/divaspop.js?v=2026122330"></script>
-  <script src="js/perguntas/lendasfutebol.js?v=2026122330"></script>
-  <script src="js/perguntas/nba.js?v=2026122330"></script>
-  <script src="js/perguntas/champions.js?v=2026122330"></script>
-  <script src="js/perguntas/sistemasolar.js?v=2026122330"></script>
-  <script src="js/perguntas/cientistas.js?v=2026122330"></script>
-  <script src="js/perguntas/youtubers.js?v=2026122330"></script>
-  <script src="js/perguntas/italia.js?v=2026122330"></script>
-  <script src="js/perguntas/reinounido.js?v=2026122330"></script>
-  <script src="js/perguntas/fortnite.js?v=2026122330"></script>
-  <script src="js/perguntas/fps.js?v=2026122330"></script>
-  <script src="js/perguntas/terrorgames.js?v=2026122330"></script>
-  <script src="js/perguntas/pinturasfamosas.js?v=2026122330"></script>
-  <script src="js/perguntas/contosdefadas.js?v=2026122330"></script>
-  <script src="js/perguntas/motos.js?v=2026122330"></script>
-  <script src="js/perguntas/signos.js?v=2026122330"></script>
-  <script src="js/perguntas/fastfood.js?v=2026122330"></script>
-  <script src="js/perguntas/marcas.js?v=2026122330"></script>
-  <script src="js/perguntas/lendasurbanas.js?v=2026122330"></script>
-  <script src="js/perguntas/charadas.js?v=2026122330"></script>
-  <script src="js/perguntas/sinaistransito.js?v=2026122330"></script>
-  <script src="js/perguntas/minecraft.js?v=2026122330"></script>
-  <script src="js/perguntas/roblox.js?v=2026122330"></script>
-  <script src="js/perguntas/gta.js?v=2026122330"></script>
-  <script src="js/perguntas/mario.js?v=2026122330"></script>
-  <script src="js/perguntas/zelda.js?v=2026122330"></script>
-  <script src="js/perguntas/sonic.js?v=2026122330"></script>
-  <script src="js/perguntas/jogosdeluta.js?v=2026122330"></script>
-  <script src="js/perguntas/lol.js?v=2026122330"></script>
-  <script src="js/perguntas/fifa.js?v=2026122330"></script>
-  <script src="js/perguntas/jogosmobile.js?v=2026122330"></script>
-  <script src="js/perguntas/senhoraneis.js?v=2026122330"></script>
-  <script src="js/perguntas/simpsons.js?v=2026122330"></script>
-  <script src="js/perguntas/friends.js?v=2026122330"></script>
-  <script src="js/perguntas/chaves.js?v=2026122330"></script>
-  <script src="js/perguntas/cinemabr.js?v=2026122330"></script>
-  <script src="js/perguntas/dragonball.js?v=2026122330"></script>
-  <script src="js/perguntas/naruto.js?v=2026122330"></script>
-  <script src="js/perguntas/onepiece.js?v=2026122330"></script>
-  <script src="js/perguntas/got.js?v=2026122330"></script>
-  <script src="js/perguntas/strangerthings.js?v=2026122330"></script>
-  <script src="js/perguntas/breakingbad.js?v=2026122330"></script>
-  <script src="js/perguntas/bbb.js?v=2026122330"></script>
-  <script src="js/perguntas/bobesponja.js?v=2026122330"></script>
-  <script src="js/perguntas/doramas.js?v=2026122330"></script>
-  <script src="js/perguntas/mcu.js?v=2026122330"></script>
-  <script src="js/perguntas/batman.js?v=2026122330"></script>
-  <script src="js/perguntas/turmadamonica.js?v=2026122330"></script>
-  <script src="js/perguntas/animesmodernos.js?v=2026122330"></script>
-  <script src="js/perguntas/flamengo.js?v=2026122330"></script>
-  <script src="js/perguntas/corinthians.js?v=2026122330"></script>
-  <script src="js/perguntas/palmeiras.js?v=2026122330"></script>
-  <script src="js/perguntas/saopaulofc.js?v=2026122330"></script>
-  <script src="js/perguntas/santos.js?v=2026122330"></script>
-  <script src="js/perguntas/vasco.js?v=2026122330"></script>
-  <script src="js/perguntas/gremio.js?v=2026122330"></script>
-  <script src="js/perguntas/internacional.js?v=2026122330"></script>
-  <script src="js/perguntas/cruzeiro.js?v=2026122330"></script>
-  <script src="js/perguntas/atleticomg.js?v=2026122330"></script>
-  <script src="js/perguntas/botafogo.js?v=2026122330"></script>
-  <script src="js/perguntas/fluminense.js?v=2026122330"></script>
-  <script src="js/perguntas/libertadores.js?v=2026122330"></script>
-  <script src="js/perguntas/selecaobr.js?v=2026122330"></script>
-  <script src="js/perguntas/premierleague.js?v=2026122330"></script>
-  <script src="js/perguntas/futfeminino.js?v=2026122330"></script>
-  <script src="js/perguntas/messi.js?v=2026122330"></script>
-  <script src="js/perguntas/cristianoronaldo.js?v=2026122330"></script>
-  <script src="js/perguntas/neymar.js?v=2026122330"></script>
-  <script src="js/perguntas/ufc.js?v=2026122330"></script>
-  <script src="js/perguntas/gospel.js?v=2026122330"></script>
-  <script src="js/perguntas/michaeljackson.js?v=2026122330"></script>
-  <script src="js/perguntas/queen.js?v=2026122330"></script>
-  <script src="js/perguntas/anos80.js?v=2026122330"></script>
-  <script src="js/perguntas/rapnacional.js?v=2026122330"></script>
-  <script src="js/perguntas/taylorswift.js?v=2026122330"></script>
-  <script src="js/perguntas/japao.js?v=2026122330"></script>
-  <script src="js/perguntas/china.js?v=2026122330"></script>
-  <script src="js/perguntas/portugal.js?v=2026122330"></script>
-  <script src="js/perguntas/franca.js?v=2026122330"></script>
-  <script src="js/perguntas/mexico.js?v=2026122330"></script>
-  <script src="js/perguntas/espanha.js?v=2026122330"></script>
-  <script src="js/perguntas/saopaulo.js?v=2026122330"></script>
-  <script src="js/perguntas/rio.js?v=2026122330"></script>
-  <script src="js/perguntas/carnavalbr.js?v=2026122330"></script>
-  <script src="js/perguntas/machado.js?v=2026122330"></script>
-  <script src="js/perguntas/shakespeare.js?v=2026122330"></script>
-  <script src="js/perguntas/livrosjovens.js?v=2026122330"></script>
-  <script src="js/perguntas/vikings.js?v=2026122330"></script>
-  <script src="js/perguntas/ditadura.js?v=2026122330"></script>
-  <script src="js/perguntas/piratashist.js?v=2026122330"></script>
-  <script src="js/perguntas/titanic.js?v=2026122330"></script>
-  <script src="js/perguntas/japones.js?v=2026122330"></script>
-  <script src="js/perguntas/tabelaperiodica.js?v=2026122320"></script>
-  <script src="js/perguntas/curiosidades.js?v=2026122330"></script>
-  <script src="js/perguntas/guinness.js?v=2026122330"></script>
-  <script src="js/perguntas/memes.js?v=2026122330"></script>
-  <script src="js/perguntas/emojis.js?v=2026122330"></script>
-  <script src="js/topicos/juntadas.js?v=2026122250"></script>
-  <script src="js/core.js?v=2026122510"></script>
-  <script src="js/auth-config.js?v=2026121710"></script>
-  <script src="js/auth.js?v=2026121710"></script>
-  <script src="js/account.js?v=2026121710"></script>
-  <script src="js/social.js?v=2026122231"></script>
-  <script src="js/jogo.js?v=2026122510"></script>
-  <script src="js/api.js?v=2026122510"></script>
-  <script src="js/casa.js?v=2026122510"></script>
-  <script src="js/feed.js?v=2026122510"></script>
-  <script src="js/screens.js?v=2026122510"></script>
-  <script src="js/match.js?v=2026122510"></script>
-  <script src="js/app.js?v=2026122510"></script>
-  <script src="js/idioma.js?v=2026122231"></script>
+  <script src="js/base.js?v=96257ad3"></script>
+  <script src="js/catalogo.js?v=69816187"></script>
+  <script src="js/icones.js?v=1abd91cb"></script>
+  <script src="js/boneco.js?v=0d735fbf"></script>
+  <script src="js/core.js?v=cc685f52"></script>
+  <script src="js/auth-config.js?v=24b901fc"></script>
+  <script src="js/auth.js?v=4e95a0de"></script>
+  <script src="js/account.js?v=1c2b07f6"></script>
+  <script src="js/social.js?v=1c5a175b"></script>
+  <script src="js/jogo.js?v=e60ab020"></script>
+  <script src="js/liga.js?v=5c4c3bec"></script>
+  <script src="js/convite.js?v=84d2bd2b"></script>
+  <script src="js/api.js?v=30f408c0"></script>
+  <script src="js/casa.js?v=7ac57cd4"></script>
+  <script src="js/feed.js?v=da3151cd"></script>
+  <script src="js/screens.js?v=e54fc1fc"></script>
+  <script src="js/match.js?v=a350f9dc"></script>
+  <script src="js/instala.js?v=251f125b"></script>
+  <script src="js/app.js?v=d063ab11"></script>
+  <script src="js/idioma.js?v=6a67be4d"></script>
 </body>
 </html>

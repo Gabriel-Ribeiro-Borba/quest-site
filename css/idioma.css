@@ -21,7 +21,7 @@
 .lang-dlg[open] { display: flex; flex-direction: column; }
 .lang-dlg::backdrop { background: rgb(23 32 74 / .5); }
 .lang-head { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s-3); align-items: start; margin-bottom: var(--s-4); padding: var(--s-4) var(--s-5); background: var(--pri); color: #FFF; }
-.lang-head h2 { font: 400 var(--t-24)/1.1 var(--f-display); }
+.lang-head h2 { font: 700 var(--t-24)/1.1 var(--f-display); }
 .lang-head h2 span { font-weight: 600; }
 .lang-head p { margin-top: 4px; color: #FFF; font-size: var(--t-14); }
 .lang-head .icon-btn { margin: -8px -8px 0 0; }
@@ -37,7 +37,7 @@
 .lang-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: var(--t-16); }
 
 .lang-scroll { overflow-y: auto; padding: 0 var(--s-3) var(--s-3); overscroll-behavior: contain; }
-.lang-scroll h3 { margin: var(--s-3) var(--s-2) var(--s-2); font: 400 var(--t-20)/1.2 var(--f-display); }
+.lang-scroll h3 { margin: var(--s-3) var(--s-2) var(--s-2); font: 700 var(--t-20)/1.2 var(--f-display); }
 .lang-count { margin-left: 4px; padding: 2px 7px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--ink-2); letter-spacing: 0; }
 .lang-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2px; }
 .lang-item {

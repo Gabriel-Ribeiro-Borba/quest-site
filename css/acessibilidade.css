@@ -28,7 +28,7 @@ html.a11y-contrast .match { background: color-mix(in srgb, var(--cat) 60%, #000)
 html.a11y-contrast .ans.dim { opacity: .75; }
 
 /* ---------- Fonte para dislexia e espaço no texto ---------------------- */
-html.a11y-dys { --f-body: 'OpenDyslexic', 'Nunito', 'Segoe UI', sans-serif; }
+html.a11y-dys { --f-body: 'OpenDyslexic', 'Figtree', 'Segoe UI', sans-serif; }
 html.a11y-dys .question h2 { font-family: var(--f-body); font-weight: 700; font-size: 1.25rem; line-height: 1.45; }
 html.a11y-dys .ans { font-size: var(--t-16); }
 html.a11y-space body { letter-spacing: .05em; word-spacing: .16em; }
@@ -84,7 +84,7 @@ body:has(.shell) .a11y-fab { display: none; }
 .a11y-dlg[open] { display: flex; flex-direction: column; }
 .a11y-dlg::backdrop { background: rgb(14 13 18 / .55); }
 .a11y-head { display: grid; grid-template-columns: auto 1fr auto; gap: var(--s-3); align-items: start; padding: var(--s-4) var(--s-5); background: var(--pri); color: #FFF; }
-.a11y-head h2 { font: 400 var(--t-24)/1.1 var(--f-display); }
+.a11y-head h2 { font: 700 var(--t-24)/1.1 var(--f-display); }
 .a11y-head p { margin-top: 4px; color: #FFF; font-size: var(--t-14); }
 .a11y-head .icon-btn { margin: -8px -8px 0 0; }
 .a11y-badge { width: 40px; height: 40px; border-radius: var(--r-sm); display: grid; place-items: center; background: #FFF; color: var(--pri); }
@@ -93,7 +93,7 @@ body:has(.shell) .a11y-fab { display: none; }
 .a11y-scroll { overflow-y: auto; padding: 0 var(--s-5) var(--s-3); overscroll-behavior: contain; }
 .a11y-scroll section { padding: var(--s-4) 0 var(--s-2); border-bottom: 1px solid var(--line); }
 .a11y-scroll section:last-child { border-bottom: 0; }
-.a11y-scroll h3 { font: 400 var(--t-20)/1.2 var(--f-display); margin-bottom: var(--s-2); }
+.a11y-scroll h3 { font: 700 var(--t-20)/1.2 var(--f-display); margin-bottom: var(--s-2); }
 
 .a11y-field { border: 0; margin: 0; padding: var(--s-2) 0 var(--s-3); min-width: 0; }
 .a11y-field legend { padding: 0; font-weight: 750; margin-bottom: var(--s-2); }

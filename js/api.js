@@ -21,21 +21,20 @@
     ['Errou a última, que vale o dobro. E agora?', ['Revanche na hora', 'Vou estudar', 'Troco de quest', 'Culpo a internet']], ['Com quem você joga em casa?', ['Família', 'Amigos', 'Colegas', 'Sozinho mesmo']], ['Qual ajuda salva mais?', ['Meio a meio', 'Mais tempo', 'Trocar', 'Não uso ajuda']]
   ];
   const CHAMADAS = ['Pergunta relâmpago!', 'Essa derruba muita gente.', 'Valendo o respeito da mesa:', 'Sem pesquisar, hein?', 'Quem sabe, sabe:', 'Rapidinha antes do próximo duelo:'];
-  function doDia(d) {
+  async function doDia(d) {
     const k = Q.dia(d), r = rng('feed:' + k), base = new Date(d); base.setHours(0, 0, 0, 0);
-    const at = (h) => base.getTime() + h * HORA + Math.floor(r() * 50) * 6e4, qs = Q.mistura(5, { r }), quest = pick(D.TOPICS, rng('dia:' + k)), out = [];
-    qs.slice(0, 4).forEach((q, i) => out.push({ id: `o-${k}-q${i}`, ts: at([1, 9, 15, 20][i]), de: 'orbi', texto: pick(CHAMADAS, r), anexo: { tipo: 'pergunta', quest: q.tid, q: q.q, img: q.img, opcoes: q.opts.map((o) => o.text), certa: q.correct } }));
-    out.push({ id: `o-${k}-d`, ts: at(0), de: 'orbi', texto: `A quest de hoje é ${quest.full || quest.name}. Todo mundo joga a mesma, bora?`, anexo: { tipo: 'quest', quest: quest.id } });
-    const c = qs[4]; out.push({ id: `o-${k}-c`, ts: at(12), de: 'orbi', texto: `Você sabia?\n${c.q}\nResposta: ${c.opts[c.correct].text}.`, anexo: { tipo: 'quest', quest: c.tid } });
+    const at = (h) => base.getTime() + h * HORA + Math.floor(r() * 50) * 6e4, qs = await Q.mistura(2, { r, metas: [2, 2] }), quest = pick(D.TOPICS, rng('dia:' + k)), out = [];
+    qs.slice(0, 1).forEach((q, i) => out.push({ id: `o-${k}-q${i}`, ts: at(9), de: 'orbi', texto: pick(CHAMADAS, r), anexo: { tipo: 'pergunta', quest: q.tid, q: q.q, img: q.img, opcoes: q.opts.map((o) => o.text), certa: q.correct } }));
+    out.push({ id: `o-${k}-d`, ts: at(0), de: 'orbi', texto: `A quest de hoje é ${quest.full || quest.name}. É a mesma para todo mundo.`, anexo: { tipo: 'quest', quest: quest.id } });
+    const c = qs[1]; out.push({ id: `o-${k}-c`, ts: at(12), de: 'orbi', texto: `${c.saiba ? `Você sabia?\n${c.saiba}` : `${c.q}\nResposta: ${c.opts[c.correct].text}.`}`, anexo: { tipo: 'quest', quest: c.tid } });
     const [t, ops] = pick(ENQUETES, r);
     out.push({ id: `o-${k}-e`, ts: at(18), de: 'orbi', texto: t, anexo: { tipo: 'enquete', opcoes: ops || Q.shuffle(D.TOPICS, r).slice(0, 4).map((x) => x.name) } });
     return out;
   }
-  let guardados = null, guardadosEm = '';
-  function doJogo() {
-    if (guardadosEm !== Q.dia()) { guardadosEm = Q.dia(); guardados = [0, 1, 2, 3, 4].flatMap((n) => { const d = new Date(); d.setDate(d.getDate() - n); return doDia(d); }); }
-    return guardados.filter((p) => p.ts <= Date.now());
-  }
+  // Os quatro últimos dias. Sem internet para baixar as perguntas, o feed segue só com o que é das pessoas.
+  let guardados = [], guardadosEm = '';
+  async function carregaJogo() { if (guardadosEm === Q.dia()) return; try { guardados = (await Promise.all([0, 1, 2, 3].map((n) => doDia(Q.diasAtras(n))))).flat(); guardadosEm = Q.dia(); } catch { /* tenta de novo na próxima visita */ } }
+  const doJogo = () => guardados.filter((p) => p.ts <= Date.now());
 
   // Forma que as telas recebem. A resposta certa só vai junto depois que a pessoa responde.
   function monta(p) {
@@ -53,7 +52,7 @@
   const PAG = 12;
   const feed = {
     async listar({ aba = 'tudo', cursor = 0, autor: de } = {}) {
-      const s = S(); let l = todos();
+      await carregaJogo(); const s = S(); let l = todos();
       if (de) l = l.filter((p) => p.de === de || (de === 'me' && (s.reacoes[p.id] || {}).repostei));
       else if (aba === 'meus') l = l.filter((p) => p.de === 'me' || (s.reacoes[p.id] || {}).repostei);
       else if (aba === 'seguindo') l = l.filter((p) => p.de === 'me' || s.followsPlayers.includes(p.de));
@@ -61,7 +60,7 @@
       l.sort((a, b) => quando(b) - quando(a));
       return { posts: l.slice(cursor, cursor + PAG).map(monta), proximo: cursor + PAG < l.length ? cursor + PAG : null };
     },
-    async ver(id) { return monta(acha(id)); },
+    async ver(id) { await carregaJogo(); return monta(acha(id)); },
     async publicar({ texto = '', anexo = null }) {
       texto = texto.trim().slice(0, 280); if (!texto && !anexo) throw new Error('Escreva alguma coisa antes de publicar.');
       if (/https?:\/\/|www\.|\S+@\S+\.\S+|\(?\d{2}\)?[\s-]?9?\d{4}[\s-]?\d{4}/i.test(texto)) throw new Error('Para a segurança de todos, posts não podem ter links, e-mails nem telefones.');
@@ -103,5 +102,7 @@
     async desbloquear(id) { S().bloqueados = S().bloqueados.filter((x) => x !== id); Q.save(); },
     async bloqueados() { return S().bloqueados.map(autor); }
   };
-  Q.api = { local: true, feed, pessoas, rivalPosta, rivalResponde };
+  // Avisos de erro em perguntas: guardados aqui até existir para onde mandar.
+  const perguntas = { async avisar(a) { S().avisos.push({ ...a, ts: Date.now() }); S().avisos = S().avisos.slice(-100); Q.save(); } };
+  Q.api = { local: true, feed, pessoas, perguntas, rivalPosta, rivalResponde };
 })();

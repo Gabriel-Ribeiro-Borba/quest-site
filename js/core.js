@@ -35,11 +35,24 @@
   playerById[ROBOT.id] = ROBOT;
   const countryName = (c) => (D.COUNTRIES[c] || ['—'])[0];
 
+  // ---------- Perguntas sob demanda ----------
+  // Cada quest tem um arquivo (dados/<id>.js, gerado por ferramentas/empacota.cjs), baixado só quando alguém vai jogar.
+  const GERADAS = ['capitais', 'bandeiras', 'matematica'];
+  const pedidos = {};
+  window.QP = (id, linhas) => { D.Q[id] = linhas; };
+  function traz(id) {
+    if (GERADAS.includes(id) || D.Q[id]) return Promise.resolve();
+    return pedidos[id] = pedidos[id] || new Promise((ok, falha) => {
+      const el = document.createElement('script'), erro = () => { delete pedidos[id]; el.remove(); falha(new Error(navigator.onLine === false ? 'Você está sem internet, e esta quest ainda não foi baixada neste aparelho.' : 'Não deu para baixar as perguntas. Confira a internet e tente de novo.')); };
+      el.src = `dados/${id}.js?v=${topicById[id].v}`; el.onload = () => (D.Q[id] ? ok() : erro()); el.onerror = erro; document.head.append(el);
+    });
+  }
+
   // ---------- Estado persistido ----------
   const KEY = 'quest:v1';
   // volume de 0 a 1; tempoTreino em segundos (0 = sem relógio). No duelo o tempo é sempre 10 s, igual para todos.
-  const AJUSTES = { sound: true, vol: .7, music: false, volMus: .5, vibra: true, nChallenges: true, nMessages: true, nFeed: true, confirma: false, falas: true, tempoTreino: 0, mesa: 'manteiga' };
-  const VISUAL = { cor: 'azul', rosto: 'fofo', chapeu: 'broto', padrao: 'liso', anel: 'nenhum' };
+  const AJUSTES = { dif: 0, saiba: true, segue: true, sound: true, vol: .7, music: false, volMus: .5, vibra: true, nChallenges: true, nMessages: true, nFeed: true, confirma: false, falas: true, tempoTreino: 0, mesa: 'manteiga' }; // dif: 0 crescente, 1 fácil, 2 médio, 3 difícil
+  const VISUAL = { cor: 'azul', rosto: 'fofo', chapeu: 'nada', padrao: 'crateras', anel: 'branco' };
   let S = null;
   function blank() {
     return {
@@ -50,22 +63,44 @@
       suggestions: [], history: [], rivais: {}, seenQ: {}, lastTopic: null,
       // casa do jogador: moedas, peças compradas, personagem, ajudas, missões do dia, dias jogados, recordes e feed
       moedas: 100, itens: [], visual: null, ajudas: { meio: 3, tempo: 3, troca: 3 }, missoes: null, dias: {}, diaria: {},
-      recordes: { relampago: 0, vidas: 0 }, modos: {}, posts: [], reacoes: {}, bloqueados: [], ocultos: []
+      recordes: { relampago: 0, vidas: 0 }, modos: {}, posts: [], reacoes: {}, bloqueados: [], ocultos: [],
+      // liga da semana, partidas por link (quem jogou e quanto fez), amigos que já apareceram nelas e avisos de erro em perguntas
+      liga: null, convites: {}, amigos: {}, avisos: []
     };
   }
   // ---------- Modo visitante ----------
-  // Entra sem conta: o estado fica só na memória (nada vai para o localStorage) e
-  // o aviso de visitante dura só nesta aba (sessionStorage).
-  const GUEST = 'quest:guest';
-  function isGuest() { try { return sessionStorage.getItem(GUEST) === '1'; } catch { return false; } }
-  function startGuest() { try { sessionStorage.setItem(GUEST, '1'); } catch { /* sem armazenamento */ } }
-  function endGuest() { try { sessionStorage.removeItem(GUEST); } catch { /* sem armazenamento */ } }
+  // Entra sem conta, e o progresso fica guardado neste navegador, separado do de uma conta.
+  // Quando a pessoa cria a conta ou entra, juntaVisitante() leva tudo junto.
+  const GUEST = 'quest:guest', KEY_V = 'quest:visitante';
+  let visitante = null; // sem armazenamento no navegador, vale só para esta aba
+  function isGuest() { if (visitante !== null) return visitante; try { return localStorage.getItem(GUEST) === '1'; } catch { return false; } }
+  function startGuest() { visitante = true; try { localStorage.setItem(GUEST, '1'); } catch { /* sem armazenamento */ } }
+  function endGuest() { visitante = false; try { localStorage.removeItem(GUEST); } catch { /* sem armazenamento */ } }
+  function lido(chave) { try { return JSON.parse(localStorage.getItem(chave)) || null; } catch { return null; } }
   function guestState() {
     const g = blank();
     g.me = { name: 'Visitante', code: '', country: 'br', color: '#6F6D78', bio: '', guest: true, createdAt: Date.now() };
     g.visual = { ...VISUAL };
-    g.followsTopics = ['capitais', 'cinema', 'futebol', 'ciencia']; g.interests = g.followsTopics.slice();
-    return g;
+    g.followsTopics = ['cinema', 'capitais', 'futebol', 'musicabr', 'ciencia', 'animais']; g.interests = g.followsTopics.slice();
+    return Object.assign(g, lido(KEY_V));
+  }
+  // Soma o que a pessoa ganhou como visitante ao que já existe na conta e esvazia o visitante.
+  function juntaVisitante() {
+    const v = lido(KEY_V); if (!v) return false;
+    const soma = (a, b) => Object.keys(b || {}).forEach((k) => { a[k] = (a[k] || 0) + b[k]; });
+    soma(S.xp, v.xp); soma(S.dias, v.dias); soma(S.modos, v.modos);
+    ['played', 'wins', 'losses', 'draws', 'perfect', 'correct', 'answered'].forEach((k) => { S.stats[k] += (v.stats || {})[k] || 0; });
+    S.stats.bestStreak = Math.max(S.stats.bestStreak, (v.stats || {}).bestStreak || 0);
+    Object.entries(v.topicStats || {}).forEach(([id, a]) => { const b = S.topicStats[id] || { played: 0, wins: 0, best: 0 }; S.topicStats[id] = { played: b.played + a.played, wins: b.wins + a.wins, best: Math.max(b.best, a.best) }; });
+    Object.keys(S.recordes).forEach((k) => { S.recordes[k] = Math.max(S.recordes[k], (v.recordes || {})[k] || 0); });
+    Object.entries(v.rivais || {}).forEach(([id, r]) => { S.rivais[id] = (S.rivais[id] || [0, 0, 0]).map((n, i) => n + r[i]); });
+    S.moedas += Math.max(0, (v.moedas || 0) - 100); S.itens = [...new Set(S.itens.concat(v.itens || []))];
+    S.history = (v.history || []).concat(S.history).sort((a, b) => b.ts - a.ts).slice(0, 50);
+    S.convites = { ...v.convites, ...S.convites }; S.amigos = { ...v.amigos, ...S.amigos }; S.avisos = (v.avisos || []).concat(S.avisos);
+    if (!S.lastTopic) S.lastTopic = v.lastTopic; if (!S.diaria.dia) S.diaria = v.diaria || {}; if (!S.missoes) S.missoes = v.missoes || null;
+    if (v.liga && (!S.liga || S.liga.semana !== v.liga.semana)) S.liga = v.liga; else if (v.liga) S.liga.xp += v.liga.xp;
+    try { localStorage.removeItem(KEY_V); } catch { /* sem armazenamento */ }
+    save(); return true;
   }
   // Quests reduzidas em 22/12/2026: leva o progresso das que foram juntadas (js/topicos/juntadas.js) para a que ficou.
   // O XP das guardadas continua salvo e contando no nível geral, para o dia em que elas voltarem.
@@ -85,17 +120,16 @@
     }
   }
   function load() {
-    if (isGuest()) { S = guestState(); return S; }
-    try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { S = blank(); }
+    S = isGuest() ? guestState() : Object.assign(blank(), lido(KEY));
     S.settings = { ...AJUSTES, ...S.settings }; S.visual = S.visual || { ...VISUAL };
     S.notifs = S.notifs.filter((n) => n.type !== 'follow'); // versões antigas inventavam seguidores
-    migraQuests();
+    migraQuests(); Object.entries(S.amigos).forEach(([id, a]) => registraAmigo(id, a));
     if (!Object.keys(S.rivais).length) S.history.forEach((h) => contaRival(h.opp, h.res));
     return S;
   }
   // Retrospecto contra cada rival: { id: [vitórias, derrotas, empates] }
   function contaRival(id, res) { const r = S.rivais[id] = S.rivais[id] || [0, 0, 0]; r[{ win: 0, lose: 1, draw: 2 }[res]]++; }
-  function save() { if (isGuest()) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* armazenamento cheio ou bloqueado */ } }
+  function save() { try { localStorage.setItem(isGuest() ? KEY_V : KEY, JSON.stringify(S)); } catch { /* armazenamento cheio ou bloqueado */ } }
   function reset() { localStorage.removeItem(KEY); S = blank(); }
 
   // ---------- Progressão: XP, níveis e títulos ----------
@@ -135,15 +169,17 @@
     if (!visuais[id]) {
       const r = rng('visual:' + id), p = playerById[id], de = (k) => pick(Q.PECAS[k].itens, r).id;
       const g = p && p.favs.length ? Q.GUIAS[topicById[p.favs[0]].cat] : {};
-      visuais[id] = { cor: de('cor'), rosto: de('rosto'), padrao: de('padrao'), chapeu: r() < .55 ? g.chapeu : de('chapeu'), anel: r() < .2 ? de('anel') : 'nenhum' };
+      visuais[id] = { cor: de('cor'), rosto: de('rosto'), padrao: de('padrao'), chapeu: r() < .4 ? 'nada' : r() < .5 ? g.chapeu || 'nada' : de('chapeu'), anel: r() < .2 ? de('anel') : 'nenhum' };
     }
     return visuais[id];
   }
+  // Quem jogou por link: é uma pessoa de verdade, com o nome e o avatar que vieram no convite.
+  function registraAmigo(id, a) { playerById[id] = { id, name: a.nome, country: '', color: '#3459CF', skill: .7, bio: '', favs: [], amigo: true }; visuais[id] = a.visual; }
   function person(id) {
     if (id === 'me') return { id: 'me', ...S.me, skill: 0 };
     return playerById[id];
   }
-  function personXp(id, tid) { return id === 'me' ? myXp(tid) : botXp(playerById[id], tid); }
+  function personXp(id, tid) { return id === 'me' ? myXp(tid) : playerById[id].amigo ? 0 : botXp(playerById[id], tid); }
 
   // ---------- Perguntas ----------
   function genCapital(r) {
@@ -158,13 +194,13 @@
   // Bandeiras iguais ou quase iguais: a gêmea da resposta certa não entra nas alternativas.
   const GEMEAS = [['td', 'ro'], ['id', 'mc'], ['nl', 'lu']];
   function genFlag(r) {
-    const todas = Object.entries(D.COUNTRIES).filter(([c]) => window.QFLAGS[c]);
+    const todas = Object.entries(D.COUNTRIES);
     const [code, [name, , cont]] = pick(r() < .5 ? todas.filter(([c]) => D.CONHECIDOS.includes(c)) : todas, r);
     const gemeas = GEMEAS.find((g) => g.includes(code)) || [], pool = todas.filter(([c]) => !gemeas.includes(c));
     const same = shuffle(pool.filter(([c, v]) => c !== code && v[2] === cont), r);
     const other = shuffle(pool.filter(([c, v]) => c !== code && v[2] !== cont), r);
     const wrong = same.slice(0, 2).concat(other).slice(0, 3);
-    return { q: 'De onde é esta bandeira?', img: window.QFLAGS[code], imgAlt: 'Bandeira a identificar', a: [name, ...wrong.map(([, v]) => v[0])] };
+    return { q: 'De onde é esta bandeira?', img: `assets/flags/${code}.svg`, imgAlt: 'Bandeira a identificar', a: [name, ...wrong.map(([, v]) => v[0])] };
   }
   function near(ans, r, n = 3, spread = 10) {
     const s = new Set([ans]); let guard = 0;
@@ -180,46 +216,44 @@
     else { const a = 4 + Math.floor(r() * 12); q = `${a}²`; ans = a * a; spread = 2 * a; }
     return { q: `Quanto é ${q}?`, a: [String(ans), ...near(ans, r, 3, spread).map(String)] };
   }
-  // A resposta certa costuma ser a mais comprida, e isso entrega o jogo: em cada partida, no máximo uma
-  // pergunta assim. As outras ficam para as próximas partidas.
+  // A resposta certa costuma ser a mais comprida, e isso entrega o jogo: em cada partida, no máximo uma pergunta assim.
   const entrega = (a) => String(a[0]).length > Math.max(...a.slice(1).map((x) => String(x).length));
-  function equilibra(filas, n) {
-    const out = [], usadas = new Set(); let longas = 0;
-    const poe = (x) => { out.push(x); usadas.add(x.i); };
-    filas.forEach((fila) => fila.forEach((x) => {
-      if (out.length >= n || usadas.has(x.i) || (entrega(x.a) && longas++ >= 1)) return;
-      poe(x);
-    }));
-    filas.forEach((fila) => fila.forEach((x) => { if (out.length < n && !usadas.has(x.i)) poe(x); })); // quest pequena: completa com o que houver
-    return shuffle(out);
+  // Dificuldade pedida em cada pergunta: no modo crescente a partida começa leve e aperta no fim.
+  // `jaForam` conta as que já passaram, para os modos sem fim continuarem subindo.
+  function alvos(n, jaForam = 0, total = n) {
+    const dif = S.settings.dif;
+    return Array.from({ length: n }, (_, i) => { if (dif) return dif; const k = (i + jaForam + .5) / total; return k < .3 ? 1 : k < .72 ? 2 : 3; });
   }
-  // Imagem de uma pergunta escrita à mão: sexto item da linha, { img, alt, credito }.
-  const foto = (f) => (f ? { img: f.img, imgAlt: f.alt, credito: f.credito, foto: true } : {});
-  function buildQuestions(tid, n = 7) {
-    const r = rand;
-    let list;
-    if (tid === 'capitais') list = Array.from({ length: n * 3 }, () => genCapital(r));
-    else if (tid === 'bandeiras') list = Array.from({ length: n * 3 }, () => genFlag(r));
-    else if (tid === 'matematica') list = Array.from({ length: n * 3 }, () => genMath(r)); // sobra: as repetidas são descartadas abaixo
-    else {
-      // prioriza perguntas ainda não vistas pelo jogador
-      const seen = new Set(S.seenQ[tid] || []);
-      const all = D.Q[tid].map((row, i) => ({ i, q: row[0], a: row.slice(1, 5), ...foto(row[5]) }));
-      const novas = shuffle(all.filter((x) => !seen.has(x.i))), vistas = shuffle(all.filter((x) => seen.has(x.i)));
-      if (novas.length < n) S.seenQ[tid] = [];
-      list = equilibra([novas, vistas], n);
-      S.seenQ[tid] = [...new Set((S.seenQ[tid] || []).concat(list.map((x) => x.i)))];
-    }
-    // remove repetidas (perguntas geradas) e embaralha as alternativas
-    const out = [], keys = new Set();
-    for (const x of list) {
-      const key = x.q + (x.img || '') + x.a[0];
-      if (keys.has(key)) continue; keys.add(key);
-      const opts = shuffle(x.a.map((text, k) => ({ text, ok: k === 0 })));
-      out.push({ q: x.q, img: x.img, imgAlt: x.imgAlt, credito: x.credito, foto: x.foto, opts, correct: opts.findIndex((o) => o.ok) });
-      if (out.length === n) break;
-    }
+  // Para cada lugar da partida, a pergunta que melhor serve: ainda não vista, na dificuldade certa e sem entregar a resposta.
+  function escolhe(cands, metas) {
+    const out = []; let longas = 0;
+    metas.forEach((alvo) => {
+      let melhor = null, nota = 99;
+      cands.forEach((x) => { if (x.usada) return; const k = (x.vista ? 9 : 0) + Math.abs(x.d - alvo) * 4 + (longas && x.longa ? 3 : 0); if (k < nota) { nota = k; melhor = x; } });
+      if (melhor) { melhor.usada = true; longas += melhor.longa; out.push(melhor); }
+    });
     return out;
+  }
+  // Uma linha do banco pronta para a tela, com as alternativas embaralhadas. `k` guarda a posição original (0 é a certa).
+  // O sexto item é opcional: { d: dificuldade, c: curiosidade, img, som, alt, credito }.
+  function monta(tid, row, r = rand) {
+    const f = row[5] || {}, opts = shuffle(row.slice(1, 5).map((text, k) => ({ text, ok: k === 0, k })), r);
+    return { tid, q: row[0], opts, correct: opts.findIndex((o) => o.ok), d: f.d || 2, saiba: f.c || '', credito: f.credito, ...(f.img ? { img: f.img, imgAlt: f.alt, foto: true } : {}), ...(f.som ? { som: f.som, somAlt: f.alt } : {}) };
+  }
+  // Identifica uma pergunta pelo texto, para os convites por link e os avisos de erro.
+  const chaveDe = (q, certa) => hash(q + '|' + certa).toString(36);
+  const GERA = { capitais: genCapital, bandeiras: genFlag, matematica: genMath };
+  // Precisa de traz(tid) antes. Com `r` semeado, as quests geradas na hora saem iguais para as duas pessoas de um convite.
+  function buildQuestions(tid, n = 7, { r = rand, metas = alvos(n) } = {}) {
+    if (GERA[tid]) {
+      const out = [], keys = new Set(); let guarda = 0;
+      while (out.length < n && guarda++ < n * 12) { const x = GERA[tid](r), key = x.q + (x.img || '') + x.a[0]; if (keys.has(key)) continue; keys.add(key); out.push({ ...monta(tid, [x.q, ...x.a], r), ...(x.img ? { img: x.img, imgAlt: x.imgAlt } : {}) }); }
+      return out;
+    }
+    const linhas = D.Q[tid]; let seen = new Set(S.seenQ[tid] || []); if (linhas.length - seen.size < n) seen = new Set();
+    const cands = shuffle(linhas.map((row, i) => ({ i, row, d: (row[5] || {}).d || 2, longa: +entrega(row.slice(1, 5)), vista: seen.has(i) })).filter((x) => S.settings.sound || !(x.row[5] || {}).som));
+    const list = escolhe(cands, metas); list.forEach((x) => seen.add(x.i)); S.seenQ[tid] = [...seen];
+    return list.map((x) => monta(tid, x.row));
   }
 
   // ---------- Som (sintetizado na hora, sem arquivos) ----------
@@ -249,6 +283,7 @@
     win() { seq([523, 659, 784, 1046, 880, 1046, 1319], .2, .1, .08); },
     lose() { seq([440, 392, 330, 294], .24, .15, .07); },
     lvl() { seq([784, 988, 1175, 1568], .16, .07, .08); },
+    carta() { tone(260, .05, { type: T3, vol: .05, slide: 220 }); },
     coin() { seq([988, 1319], .12, .06, .07); },
     roda() { tone(700 + Math.random() * 120, .03, { type: T3, vol: .05 }); },
     magia() { seq([587, 740, 880, 1175], .12, .05, .06, 'sine'); }
@@ -258,7 +293,7 @@
 
   // ---------- Componentes (HTML) ----------
   function icon(name, cls = 'ico') { const p = window.QICONS[name]; return p ? `<svg class="${cls}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${p}</svg>` : ''; }
-  function flag(code, lg) { const src = window.QFLAGS[code]; return src ? `<img class="flag${lg ? ' lg' : ''}" src="${src}" alt="${esc(countryName(code))}" title="${esc(countryName(code))}" width="20" height="15">` : ''; }
+  function flag(code, lg) { const src = `assets/flags/${code}.svg`; return D.COUNTRIES[code] ? `<img class="flag${lg ? ' lg' : ''}" src="${src}" alt="${esc(countryName(code))}" title="${esc(countryName(code))}" width="20" height="15" loading="lazy">` : ''; }
   // Avatar é o personagem da pessoa; quem entrou com foto do Google ou do Facebook continua com o boneco no jogo.
   function avatar(id, { size, link = false, cls = '', cara = 'normal' } = {}) {
     const p = id === 'orbi' ? { name: 'Quest' } : person(id); if (!p) return '';
@@ -310,8 +345,7 @@
   }
   const fmt = (n) => Number(n).toLocaleString('pt-BR');
   // Total real de perguntas; 0 nas quests que geram as perguntas na hora (capitais, bandeiras, matemática).
-  const GERADAS = ['capitais', 'bandeiras', 'matematica'];
-  const questionCount = (tid) => (GERADAS.includes(tid) ? 0 : (D.Q[tid] || []).length);
+  const questionCount = (tid) => (topicById[tid] || {}).n || 0;
 
   function toast(text, action) {
     let w = $('.toast-wrap'); if (!w) { w = document.createElement('div'); w.className = 'toast-wrap'; w.setAttribute('role', 'status'); document.body.append(w); }
@@ -336,7 +370,7 @@
     topicById, playerById, countryName, person, playerCode, personXp, contaRival,
     get S() { return S; }, visual, audio: ctx, vibra, moeda, AJUSTES, load, save, reset, isGuest, startGuest, endGuest,
     levelInfo, xpStep, gStep, titleFor, globalTitle, myXp, myTotalXp, myGlobal, botXp,
-    buildQuestions, play,
+    traz, GERADAS, buildQuestions, monta, alvos, chaveDe, juntaVisitante, registraAmigo, play,
     icon, flag, avatar, badge, nivel, escudo, duelo, conta, calm, linha, ago, fmt, tom, questionCount, toast, notify, unreadNotifs, unreadChats
   }));
 })();

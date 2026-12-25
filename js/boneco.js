@@ -1,5 +1,5 @@
-/* Quest — os planetinhas: cada pessoa, cada rival e cada categoria é um personagem da família do Orbi.
-   Q.boneco(visual, { size, cara, cls, corpo }) devolve o SVG. visual = { cor, padrao, rosto, chapeu, anel }.
+/* Quest — avatares: cada pessoa e cada rival é um planeta, com ou sem rosto. As categorias usam emblemas de cartas (Q.guia).
+   Q.boneco(visual, { size, cara, cls }) devolve o SVG. visual = { cor, padrao, rosto, chapeu, anel }.
    cara: normal | feliz | triste | pensa | surpresa | pisca. As peças ficam em Q.PECAS (id, nome, preço). */
 (function () {
   'use strict';
@@ -24,18 +24,19 @@
     coracao: ['Coração', 150, (e, c) => `<path d="M60 102l-9-9a6 6 0 0 1 9-8 6 6 0 0 1 9 8Z" fill="${c}"/>`],
     raios: ['Raios', 150, (e, c) => `<path d="M60 68L40 20H52ZM60 68L68 20H82ZM60 68L110 44V60ZM60 68L10 50V66ZM60 68L30 120H46ZM60 68L78 120H94Z" fill="${c}"/>`]
   };
-  const olho = (x, y = 66, rx = 4.6, ry = 7) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${T}"/><circle cx="${x + 1.6}" cy="${y - 2.6}" r="1.7" fill="#FFF"/>`;
-  const arco = (x, y, w, h, s = 3.4) => `<path d="M${x - w} ${y}Q${x} ${y - h} ${x + w} ${y}" fill="none" stroke="${T}" stroke-width="${s}" stroke-linecap="round"/>`;
+  const olho = (x, y = 66, rx = 3.3, ry = 4.9) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${T}"/>`;
+  const arco = (x, y, w, h, s = 2.8) => `<path d="M${x - w} ${y}Q${x} ${y - h} ${x + w} ${y}" fill="none" stroke="${T}" stroke-width="${s}" stroke-linecap="round"/>`;
   const ROSTOS = {
-    fofo: ['Fofo', 0, () => olho(47) + olho(73)],
-    alegre: ['Alegre', 0, () => arco(47, 67, 6, 9) + arco(73, 67, 6, 9)],
+    fofo: ['Clássico', 0, () => olho(48) + olho(72)],
+    nenhum: ['Sem rosto', 0, () => ''],
+    alegre: ['Sorriso', 0, () => arco(48, 67, 5, 8) + arco(72, 67, 5, 8)],
     esperto: ['Esperto', 60, () => `${olho(47)}${olho(73)}<path d="M39 56l13 3M81 53l-13 5" stroke="${T}" stroke-width="3" stroke-linecap="round"/>`],
-    sono: ['Soninho', 60, () => arco(47, 64, 6, -7) + arco(73, 64, 6, -7)],
-    grandao: ['Olhão', 80, () => [47, 73].map((x) => `<circle cx="${x}" cy="65" r="9.5" fill="#FFF"/><circle cx="${x + 1}" cy="66" r="5.4" fill="${T}"/><circle cx="${x + 3}" cy="63.6" r="1.8" fill="#FFF"/>`).join('')],
-    ciclope: ['Um olho só', 120, () => `<circle cx="60" cy="63" r="13" fill="#FFF"/><circle cx="61" cy="64" r="7" fill="${T}"/><circle cx="64" cy="61" r="2.3" fill="#FFF"/>`],
-    estrela: ['Deslumbrado', 150, () => [47, 73].map((x) => `<path d="M${x} 56l2.6 6 6.4.6-4.9 4.2 1.5 6.4L${x} 69.8l-5.6 3.4 1.5-6.4-4.9-4.2 6.4-.6Z" fill="#FFF6D6" stroke="${T}" stroke-width="2" stroke-linejoin="round"/>`).join('')]
+    sono: ['Sereno', 60, () => arco(47, 64, 6, -7) + arco(73, 64, 6, -7)],
+    grandao: ['Atento', 80, () => [47, 73].map((x) => `<circle cx="${x}" cy="65" r="9.5" fill="#FFF"/><circle cx="${x + 1}" cy="66" r="5.4" fill="${T}"/><circle cx="${x + 3}" cy="63.6" r="1.8" fill="#FFF"/>`).join('')],
+    ciclope: ['Ciclope', 120, () => `<circle cx="60" cy="63" r="13" fill="#FFF"/><circle cx="61" cy="64" r="7" fill="${T}"/><circle cx="64" cy="61" r="2.3" fill="#FFF"/>`],
+    estrela: ['Estrelado', 150, () => [47, 73].map((x) => `<path d="M${x} 56l2.6 6 6.4.6-4.9 4.2 1.5 6.4L${x} 69.8l-5.6 3.4 1.5-6.4-4.9-4.2 6.4-.6Z" fill="#FFF6D6" stroke="${T}" stroke-width="2" stroke-linejoin="round"/>`).join('')]
   };
-  const p = (d, f, x = '') => `<path d="${d}" fill="${f}" stroke="${T}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+  const p = (d, f, x = '') => `<path d="${d}" fill="${f}" stroke="${T}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
   const CHAPEUS = {
     nada: ['Sem nada', 0, ''],
     broto: ['Broto', 0, p('M60 34V20', 'none') + p('M60 22C52 24 45 19 44 11 53 10 60 14 60 22Z', '#58B947') + p('M60 22C66 23 74 19 76 12 68 9 61 13 60 22Z', '#7ED15C')],
@@ -68,19 +69,20 @@
   };
   function anel(id, frente) {
     const cs = (ANEIS[id] || ANEIS.nenhum)[2]; if (!cs) return '';
-    return cs.map((c, i) => { const rx = 55 - i * 5.4, ry = 14 - i * 2.4; return [[T, 7], [c, 4.4]].map(([k, w]) => frente ? `<path d="M${60 - rx} 80A${rx} ${ry} 0 0 0 ${60 + rx} 80" fill="none" stroke="${k}" stroke-width="${w}"/>` : `<path d="M${60 - rx} 80A${rx} ${ry} 0 0 1 ${60 + rx} 80" fill="none" stroke="${k}" stroke-width="${w}"/>`).join(''); }).join('');
+    return cs.map((c, i) => { const rx = 55 - i * 5.4, ry = 14 - i * 2.4; return [[T, 5.4], [c, 4]].map(([k, w]) => frente ? `<path d="M${60 - rx} 80A${rx} ${ry} 0 0 0 ${60 + rx} 80" fill="none" stroke="${k}" stroke-width="${w}"/>` : `<path d="M${60 - rx} 80A${rx} ${ry} 0 0 1 ${60 + rx} 80" fill="none" stroke="${k}" stroke-width="${w}"/>`).join(''); }).join('');
   }
   function boca(cara) {
-    if (cara === 'feliz') return `<path d="M51 78Q60 80 69 78 69 91 60 91T51 78Z" fill="${T}"/><path d="M55 87q5-4 10 0-2 4-5 4t-5-4Z" fill="#FF7F7F"/>`;
+    if (cara === 'feliz') return arco(60, 79, 8, -10, 3);
     if (cara === 'triste') return arco(60, 86, 6, 7);
     if (cara === 'pensa') return `<path d="M56 83h9" stroke="${T}" stroke-width="3.2" stroke-linecap="round"/>`;
     if (cara === 'surpresa') return `<ellipse cx="60" cy="84" rx="4.4" ry="5.6" fill="${T}"/>`;
-    return arco(60, 80, 6, -7, 3.2);
+    return arco(60, 80, 5, -5, 2.6);
   }
   function rosto(id, cara) {
+    if (id === 'nenhum') return '';
     if (cara === 'feliz') return ROSTOS.alegre[2]();
-    if (cara === 'triste') return olho(47, 68, 4.4, 5.6) + olho(73, 68, 4.4, 5.6) + `<path d="M39 60l11-4M81 60l-11-4" stroke="${T}" stroke-width="3" stroke-linecap="round"/>`;
-    if (cara === 'surpresa') return olho(47, 64, 5.4, 8.4) + olho(73, 64, 5.4, 8.4);
+    if (cara === 'triste') return olho(48, 68) + olho(72, 68) + `<path d="M41 60l9-3M79 60l-9-3" stroke="${T}" stroke-width="2.4" stroke-linecap="round"/>`;
+    if (cara === 'surpresa') return olho(48, 64, 4, 6) + olho(72, 64, 4, 6);
     if (cara === 'pisca') return olho(47) + arco(73, 67, 6, 7);
     return (ROSTOS[id] || ROSTOS.fofo)[2]();
   }
@@ -89,10 +91,8 @@
     const c = cor(v.cor), k = 'b' + (++n), ch = CHAPEUS[v.chapeu] || CHAPEUS.nada, porCima = /^oculos|^fone$/.test(v.chapeu || '');
     return `<svg viewBox="0 0 120 120" aria-hidden="true"><clipPath id="${k}"><circle cx="60" cy="68" r="36"/></clipPath>
       ${anel(v.anel, false)}<circle cx="60" cy="68" r="36" fill="${c}"/><g clip-path="url(#${k})">${(PADROES[v.padrao] || PADROES.liso)[2](mix(c, '#2C1A35', .2), mix(c, '#FFFFFF', .42))}
-      <path d="M20 60Q24 108 100 88V120H10Z" fill="${mix(c, '#2C1A35', .3)}" opacity=".42"/><ellipse cx="42" cy="44" rx="10" ry="5.5" transform="rotate(-36 42 44)" fill="#FFF" opacity=".4"/></g>
-      <circle cx="60" cy="68" r="36" fill="none" stroke="${T}" stroke-width="3"/>
-      <ellipse cx="37" cy="77" rx="5.4" ry="3.4" fill="#FF6E7E" opacity=".55"/><ellipse cx="83" cy="77" rx="5.4" ry="3.4" fill="#FF6E7E" opacity=".55"/>
-      ${porCima ? '' : ch[2]}<g class="olhos">${rosto(v.rosto, cara)}</g>${boca(cara)}${porCima ? ch[2] : ''}${anel(v.anel, true)}</svg>`;
+      <path d="M20 60Q24 108 100 88V120H10Z" fill="${mix(c, '#2C1A35', .3)}" opacity=".42"/><ellipse cx="42" cy="44" rx="9" ry="4" transform="rotate(-36 42 44)" fill="#FFF" opacity=".22"/></g>
+      ${porCima ? '' : ch[2]}<g class="olhos">${rosto(v.rosto, cara)}</g>${v.rosto === 'nenhum' ? '' : boca(cara)}${porCima ? ch[2] : ''}${anel(v.anel, true)}</svg>`;
   }
   Q.boneco = (v, { size, cara = 'normal', cls = '' } = {}) => `<span class="boneco ${cls}" data-cara="${cara}"${size ? ` style="--sz:${size}px"` : ''} aria-hidden="true">${svg(v, cara)}</span>`;
   // Troca a expressão de um personagem já na tela, com um pulinho.
@@ -105,16 +105,21 @@
     padrao: { nome: 'Superfície', itens: lista(PADROES) }, anel: { nome: 'Anel', itens: lista(ANEIS) }
   };
   Q.VISUAL_ORBI = { cor: 'azul', padrao: 'crateras', rosto: 'fofo', chapeu: 'nada', anel: 'amarelo' };
-  // Um guia para cada categoria, com a cor que ela usa no jogo inteiro.
+  // Símbolo de cada categoria, para os emblemas.
+  const CAT_ICO = { tv: 'film-slate-fill', musica: 'music-notes-fill', esportes: 'trophy-fill', ciencia: 'flask-fill', natureza: 'leaf-fill', tec: 'cpu-fill', geo: 'globe-hemisphere-west-fill', br: 'flag-banner-fill', games: 'game-controller-fill', arte: 'palette-fill', letras: 'book-open-fill', idiomas: 'translate-fill', vida: 'sun-fill', comida: 'fork-knife-fill', hist: 'bank-fill', gerais: 'lightbulb-fill', tudo: 'cards-fill' };
+  // Peças que combinam com cada categoria: os rivais tendem a usar a da quest preferida deles.
   Q.GUIAS = {
     tv: { cor: 'coral', chapeu: 'pipoca' }, musica: { cor: 'chiclete', chapeu: 'fone', rosto: 'alegre' }, esportes: { cor: 'menta', chapeu: 'faixa', rosto: 'esperto' }, ciencia: { cor: 'ceu', chapeu: 'jaleco', padrao: 'crateras' },
     natureza: { cor: 'oliva', chapeu: 'broto', padrao: 'pintas' }, tec: { cor: 'carvao', chapeu: 'antena', rosto: 'grandao' }, geo: { cor: 'turquesa', chapeu: 'explorador', padrao: 'ondas' }, br: { cor: 'sol', chapeu: 'palha' },
     games: { cor: 'uva', chapeu: 'oculos3d', padrao: 'raios' }, arte: { cor: 'pessego', chapeu: 'boina', rosto: 'sono' }, letras: { cor: 'cacau', chapeu: 'oculos' }, idiomas: { cor: 'azul', chapeu: 'cartola', padrao: 'listras' },
     vida: { cor: 'chiclete', chapeu: 'flor', rosto: 'sono', padrao: 'pintas' }, comida: { cor: 'pessego', chapeu: 'cozinheiro', rosto: 'alegre' }, hist: { cor: 'lava', chapeu: 'romano', rosto: 'esperto' }, gerais: { cor: 'nuvem', chapeu: 'formatura', anel: 'amarelo' }
   };
-  const CAT_COR = { tv: '#CB3A28', musica: '#C93A78', esportes: '#16805C', ciencia: '#1B78B0', natureza: '#5F7A14', tec: '#4F4A6B', geo: '#0B7C82', br: '#A86200', games: '#7143C2', arte: '#C2542A', letras: '#855036', idiomas: '#3459CF', vida: '#B8407F', comida: '#BE5416', hist: '#B22C2C', gerais: '#5A5F7D' };
+  const CAT_COR = { tv: '#B5402F', musica: '#A83A6E', esportes: '#16805C', ciencia: '#22709E', natureza: '#5F7A14', tec: '#4F4A6B', geo: '#0B7C82', br: '#A86200', games: '#6845A8', arte: '#C2542A', letras: '#855036', idiomas: '#3459CF', vida: '#B8407F', comida: '#BE5416', hist: '#B22C2C', gerais: '#5A5F7D' };
   Q.catCor = (id) => CAT_COR[id] || '#3459CF';
-  Q.guia = (id, o) => Q.boneco({ padrao: 'liso', rosto: 'fofo', anel: 'nenhum', ...(Q.GUIAS[id] || Q.GUIAS.gerais) }, o);
-  // O Orbi é o primeiro da família. Mantém a assinatura antiga: Q.orbi(expressão, { size, cls }).
+  // Emblema: três cartas em leque com o símbolo por cima. Q.guia usa o da categoria; Q.baralho, o da quest.
+  const cartas = (cor, ic, size) => `<span class="emblema" style="--c:${cor};--sz:${size}px" aria-hidden="true"><i></i><i></i><span>${Q.icon(ic)}</span></span>`;
+  Q.guia = (id, { size = 96 } = {}) => cartas(Q.catCor(id), CAT_ICO[id] || CAT_ICO.gerais, size);
+  Q.baralho = (t, { size = 96 } = {}) => cartas(Q.catCor(t.cat), t.icon + '-fill', size);
+  // O Orbi, o planeta da marca: Q.orbi(expressão, { size, cls }).
   Q.orbi = (cara = 'normal', o = {}) => Q.boneco(Q.VISUAL_ORBI, { size: o.size || 96, cara, cls: 'orbi ' + (o.cls || '') });
 })();

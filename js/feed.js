@@ -103,7 +103,7 @@
   function escrever({ anexo: ax = null, texto: t0 = '', onde, feito }) {
     const jaTem = ax; let modo = null;
     onde.innerHTML = `<form class="escreve"><span class="escreve-foto">${avatar('me', { size: 56 })}</span><div>
-      <label class="sr-only" for="esc-t">O que você quer contar?</label><textarea id="esc-t" rows="2" maxlength="${MAX}" placeholder="Conte uma vitória, faça uma pergunta…">${esc(t0)}</textarea>
+      <label class="sr-only" for="esc-t">O que você quer contar?</label><textarea id="esc-t" rows="2" maxlength="${MAX}" placeholder="Conte uma vitória ou faça uma pergunta">${esc(t0)}</textarea>
       <div data-ax></div><p class="err" role="alert" hidden></p>
       <div class="escreve-pe">${jaTem ? '' : `<button type="button" class="chip" data-add="pergunta" aria-pressed="false">${icon('question-fill')}Pergunta</button><button type="button" class="chip" data-add="enquete" aria-pressed="false">${icon('chart-bar-horizontal-fill')}Enquete</button>${S().history.length ? `<button type="button" class="chip" data-add="resultado" aria-pressed="false">${icon('trophy-fill')}Partida</button>` : ''}`}
         <span class="conta-l" aria-hidden="true">${MAX}</span><button class="btn" type="submit">Publicar</button></div></div></form>`;

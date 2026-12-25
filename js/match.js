@@ -8,9 +8,10 @@
   let M = null; // partida corrente
 
   const MODOS = {
-    duelo: { nome: 'Duelo', txt: 'Você contra um rival. São 7 perguntas e a última vale o dobro.', dur: 10000, total: 7, ajudas: true },
+    duelo: { nome: 'Duelo', txt: 'Você contra um rival. São 7 perguntas e a última vale o dobro.', dur: 10000, total: 7, dobra: true, ajudas: true },
+    amigo: { nome: 'Com um amigo', txt: 'Jogue, mande o link e comparem as respostas.', dur: 10000, total: 7, dobra: true },
     roleta: { nome: 'Roleta', txt: 'Gire, descubra a categoria e jogue um duelo surpresa.' },
-    relampago: { nome: 'Relâmpago', txt: 'Um minuto no relógio. Quantas você acerta?', corrida: 60000 },
+    relampago: { nome: 'Relâmpago', txt: 'Um minuto no relógio. Quantas você acerta?', dur: 0, corrida: 60000 },
     vidas: { nome: 'Três vidas', txt: 'Vá até errar três. Cada resposta tem 12 segundos.', dur: 12000, vidas: 3, ajudas: true },
     turma: { nome: 'Turma', txt: 'De 2 a 4 pessoas no mesmo aparelho, uma de cada vez.', dur: 15000 },
     treino: { nome: 'Treino', txt: 'Dez perguntas no seu ritmo, sem rival e sem pressa.', total: 10, ajudas: true },
@@ -20,31 +21,39 @@
   const wait = (ms) => new Promise((ok) => { const id = setTimeout(ok, ms); if (M) M.timers.push(id); });
   const nome1 = (p) => esc(p.name.split(' ')[0]);
 
-  // ---------- Fonte local: sorteia as perguntas, confere a resposta e decide a jogada do rival ----------
+  // ---------- Fonte local: baixa e sorteia as perguntas, confere a resposta e decide a jogada do rival ----------
   function fonteLocal(me) {
-    const { tid, cat } = me, cfg = MODOS[me.modo]; let fila = [];
-    const abastece = (n) => {
-      const novas = me.modo === 'diaria' ? Q.doDia() : tid ? Q.buildQuestions(tid, n).map((q) => ({ ...q, tid })) : Q.mistura(n, { cat, fora: me.vistas });
-      novas.forEach((q) => me.vistas.push(q.q)); fila = fila.concat(novas);
-    };
-    const pts = (ms, dur, mult) => Math.max(1, Math.ceil((dur - ms) / dur * 20)) * mult;
+    const { tid, cat } = me, cfg = MODOS[me.modo], N = cfg.total || (me.gente ? me.porPessoa * me.gente.length : 10); let fila = [], feitas = 0, indo = null;
+    async function busca() {
+      let novas;
+      if (me.modo === 'diaria') novas = await Q.doDia();
+      else if (me.convite) novas = await Q.convite.perguntas(me.convite);
+      else {
+        const metas = Q.alvos(N, feitas, cfg.total || me.gente ? N : 26);
+        if (tid) { await Q.traz(tid); novas = Q.buildQuestions(tid, N, { metas }); } else novas = await Q.mistura(N, { cat, fora: me.vistas, metas });
+      }
+      feitas += novas.length; novas.forEach((q) => me.vistas.push(q.q)); fila = fila.concat(novas); Q.save();
+    }
+    const abastece = () => (indo = indo || busca().finally(() => { indo = null; }));
+    // imagens e sons entram antes de o relógio correr
+    const carrega = (q) => (q.img ? new Promise((ok) => { const im = new Image(); im.onload = im.onerror = ok; im.src = q.img; }) : q.som ? new Promise((ok) => { const a = new Audio(); a.preload = 'auto'; a.oncanplaythrough = a.onerror = ok; a.src = q.som; }) : null);
     let q, plano, mult;
     return {
+      async prepara() { if (!fila.length) await abastece(); await Promise.race([Promise.all(fila.map(carrega)), new Promise((ok) => setTimeout(ok, 4000))]); },
       async pergunta(i) {
-        if (!fila.length) abastece(cfg.total || 10);
-        q = fila.shift(); mult = me.modo === 'duelo' && i === cfg.total - 1 ? 2 : 1; plano = null;
-        if (me.opp) {
-          const sk = me.opp.skill, dur = cfg.dur, certo = Math.random() < clamp(sk * (tid === 'matematica' ? .92 : 1), .2, .95);
+        if (!fila.length) await abastece(); else if (!cfg.total && !me.gente && fila.length < 4) abastece().catch(() => { /* tenta de novo quando a fila acabar */ });
+        q = fila.shift(); mult = cfg.dobra && i === cfg.total - 1 ? 2 : 1; plano = null;
+        if (me.resp) { const r = me.resp[i], k = r.k === null ? null : q.opts.findIndex((o) => o.k === r.k); plano = { nada: k === null, em: Math.min(r.ms, cfg.dur - 100), escolha: k, pontos: r.k === 0 ? Q.pontos(r.ms, cfg.dur, mult) : 0 }; }
+        else if (me.opp) {
+          const sk = me.opp.skill, dur = cfg.dur, certo = Math.random() < clamp(sk * (tid === 'matematica' ? .92 : 1) + (2 - q.d) * .1, .2, .95);
           plano = { nada: !certo && Math.random() < .18, em: clamp(1300 + (1 - sk) * 4200 + Math.random() * 3200, 900, dur - 400) };
           plano.escolha = plano.nada ? null : certo ? q.correct : Q.pick([0, 1, 2, 3].filter((k) => k !== q.correct));
-          plano.pontos = certo ? pts(plano.em, dur, mult) : 0;
+          plano.pontos = certo ? Q.pontos(plano.em, dur, mult) : 0;
         }
         return { q, mult, rivalEm: plano && !plano.nada ? plano.em : null };
       },
-      responde: (k, ms) => ({ certa: q.correct, pontos: k === q.correct ? (cfg.dur ? pts(Math.min(ms, cfg.dur - 1), cfg.dur, mult) : 10) : 0, rival: plano }),
-      metade: () => Q.shuffle([0, 1, 2, 3].filter((k) => k !== q.correct)).slice(0, 2),
-      devolve: () => { if (!fila.length) abastece(cfg.total || 10); },
-      imagens: () => { if (!fila.length) abastece(cfg.total || 10); return fila.filter((x) => x.img).map((x) => x.img); }
+      responde: (k, ms) => ({ certa: q.correct, pontos: k === q.correct ? (cfg.dur ? Q.pontos(ms, cfg.dur, mult) : 10) : 0, rival: plano }),
+      metade: () => Q.shuffle([0, 1, 2, 3].filter((k) => k !== q.correct)).slice(0, 2)
     };
   }
 
@@ -70,20 +79,22 @@
     document.body.append(root); // quem trava a rolagem do fundo é o CSS, enquanto .match existir
     const C = cat && D.CATEGORIES.find((c) => c.id === cat);
     M = { modo, tid: t ? t.id : null, t, cat, nome: t ? t.name : C ? C.name : modo === 'diaria' ? 'Desafio do dia' : 'Tudo misturado', root, inner: $('.match-inner', root), opts, timers: [], raf: 0, phase: 'seek', alive: true, back: document.activeElement, hash: location.hash, vistas: [], log: [], my: 0, their: 0, i: 0, usadas: {}, seguidas: 0, maiorSeq: 0, opp: null };
+    if (opts.gente) M.gente = opts.gente;
     M.primeira = !!t && !Q.S.topicStats[t.id];
     corDaCategoria(cat || 'gerais');
     M.keyHandler = (e) => onKey(e); document.addEventListener('keydown', M.keyHandler);
     if (modo === 'roleta') return roleta();
     if (modo === 'turma') return turma();
     M.fonte = fonteLocal(M);
-    if (modo === 'duelo') { M.opp = Q.isGuest() ? playerById.robo : opts.opponent ? playerById[opts.opponent] : null; return seek(); }
+    if (modo === 'duelo') { M.opp = opts.opponent ? playerById[opts.opponent] : null; return seek(); }
+    if (modo === 'amigo') { M.convite = opts.convite; M.nome = t ? t.name : 'Desafio do dia'; if (opts.opponent) { M.opp = playerById[opts.opponent]; M.resp = opts.resp; return seek(); } }
     largada();
   }
   const corDaCategoria = (cat) => M.root.style.setProperty('--cat', Q.catCor(cat));
 
   function close(to) {
     if (!M) return;
-    M.alive = false; M.timers.forEach(clearTimeout); cancelAnimationFrame(M.raf); clearInterval(M.giro);
+    M.alive = false; calaSom(); M.timers.forEach(clearTimeout); cancelAnimationFrame(M.raf); clearInterval(M.giro);
     document.removeEventListener('keydown', M.keyHandler);
     const r = M.root; if (calm()) r.remove(); else { r.classList.add('saindo'); r.inert = true; setTimeout(() => r.remove(), 220); }
     const back = M.back; M = null;
@@ -106,41 +117,44 @@
 
   // ---------- Duelo: sorteio e confronto ----------
   async function seek() {
-    const me = M, bot = me.opp && me.opp.bot;
+    const me = M, pronto = me.fonte.prepara(); pronto.catch(() => {});
     me.inner.innerHTML = `${topBar()}<div class="seek" aria-live="polite">
         <div class="seek-dupla">${avatar('me', { size: 150, cara: 'pensa', cls: 'gira' })}</div>
-        <div><h2>${bot ? 'Ligando o Robô de Treino' : me.opp ? `Chamando ${nome1(me.opp)}` : 'Procurando um rival'}</h2>
-        <p>${bot ? 'No modo visitante, o rival é sempre ele.' : 'Por enquanto, os rivais são simulados pelo jogo.'}</p></div>
+        <div><h2>${me.resp ? `Preparando as perguntas de ${nome1(me.opp)}` : me.opp ? `Chamando ${nome1(me.opp)}` : 'Procurando um rival'}</h2>
+        <p>${me.resp ? 'Vocês respondem às mesmas sete.' : 'Por enquanto, os rivais são simulados pelo jogo.'}</p></div>
         <button class="btn claro" data-cancel>Cancelar</button></div>`;
     bindQuit(); $('[data-cancel]', me.inner).onclick = () => close(); $('[data-cancel]', me.inner).focus();
-    await wait(1300); if (!me.alive) return;
+    await wait(me.resp ? 700 : 1300); if (!me.alive) return;
+    if (!(await deuCerto(me, pronto))) return;
     if (!me.opp) me.opp = chooseOpponent();
     Q.play('found'); versus();
   }
   function fighter(id, side) {
-    const p = person(id), L = Q.levelInfo(Q.personXp(id, M.tid)).level;
+    const p = person(id), L = M.tid && !p.amigo ? Q.levelInfo(Q.personXp(id, M.tid)).level : 0;
     return `<div class="fighter ${side}">${avatar(id, { size: 170, cara: side === 'l' ? 'feliz' : 'normal' })}<div><h3>${esc(p.name)} ${flag(p.country)}</h3>
-      <p class="meta">${p.bot ? 'Adversário de treino' : `${nivel(L, { cls: 'p' })}${esc(Q.titleFor(M.tid, L))}`}</p></div></div>`;
+      <p class="meta">${p.amigo ? 'Já respondeu' : L ? `${nivel(L, { cls: 'p' })}${esc(Q.titleFor(M.tid, L))}` : ''}</p></div></div>`;
   }
   async function versus() {
     const me = M; me.phase = 'vs';
     me.inner.innerHTML = `${topBar()}<div class="versus" aria-live="polite">${fighter('me', 'l')}<span class="vs" translate="no"><span class="sr-only">contra</span><b aria-hidden="true">VS</b></span>${fighter(me.opp.id, 'r')}</div>`;
     bindQuit(); Q.play('whoosh'); await wait(2300); if (!me.alive) return;
-    await imagens(me); if (!me.alive) return;
     quadroDuelo(); rodada();
   }
-  // as imagens carregam antes da primeira pergunta, para o relógio não correr com a tela vazia
-  async function imagens(me) {
-    const l = me.fonte.imagens(); Q.save(); if (!l.length) return;
-    await Promise.race([Promise.all(l.map((src) => new Promise((ok) => { const im = new Image(); im.onload = im.onerror = ok; im.src = src; }))), wait(4000)]);
+  // Espera as perguntas chegarem. Sem internet, explica e oferece tentar de novo.
+  async function deuCerto(me, promessa) {
+    try { await promessa; return me.alive; } catch (e) {
+      if (!me.alive) return false; const { tid, opts } = me;
+      me.inner.innerHTML = `${topBar()}<div class="seek"><div><h2>As perguntas não chegaram</h2><p>${esc(e.message)}</p></div><div class="acts"><button class="btn zap" data-de-novo>Tentar de novo</button><button class="btn claro" data-sai>Voltar</button></div></div>`;
+      bindQuit(); $('[data-sai]', me.inner).onclick = () => close(); $('[data-de-novo]', me.inner).onclick = () => { close(location.hash); start(tid, opts); }; $('[data-de-novo]', me.inner).focus(); return false;
+    }
   }
   // Contagem curta dos modos sem rival.
   async function largada() {
     const me = M, cfg = MODOS[me.modo];
-    me.inner.innerHTML = `${topBar()}<div class="seek" aria-live="polite">${Q.guia(me.cat || 'gerais', { size: 170, cara: 'feliz' })}<div><h2>${cfg.nome}</h2><p>${cfg.txt}</p></div><b class="tres num" data-tres aria-hidden="true">3</b></div>`;
-    bindQuit(); const carrega = imagens(me);
+    me.inner.innerHTML = `${topBar()}<div class="seek" aria-live="polite">${me.t ? Q.baralho(me.t, { size: 150 }) : Q.guia(me.cat || 'gerais', { size: 150 })}<div><h2>${cfg.nome}</h2><p>${cfg.txt}</p></div><b class="tres num" data-tres aria-hidden="true">3</b></div>`;
+    bindQuit(); const pronto = me.fonte.prepara(); pronto.catch(() => {});
     for (const n of [3, 2, 1]) { $('[data-tres]', me.inner).textContent = n; $('[data-tres]', me.inner).classList.remove('salta'); void me.inner.offsetWidth; $('[data-tres]', me.inner).classList.add('salta'); Q.play('tick'); await wait(650); if (!me.alive) return; }
-    await carrega; if (!me.alive) return;
+    if (!(await deuCerto(me, pronto))) return;
     if (cfg.vidas) me.vidas = cfg.vidas;
     if (cfg.corrida) me.prazo = performance.now() + cfg.corrida;
     quadroSolo(); rodada();
@@ -150,8 +164,8 @@
   const RELOGIO = '<div class="relogio" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle class="anda" cx="40" cy="40" r="34" pathLength="100"/></svg><b data-secs></b></div>';
   function corpo() {
     const aj = MODOS[M.modo].ajudas;
-    return `<div class="mesa"><div class="pergunta-wrap"><div class="apresenta" data-guia></div><div class="question" aria-live="polite"></div></div><div class="answers"></div>
-      ${aj || M.opp ? `<div class="mao">${aj ? Q.AJUDAS.map((a) => `<button type="button" class="ajuda" data-ajuda="${a.id}" title="${a.txt}" aria-label="${a.nome}: ${a.txt}">${icon(a.ic)}<span>${a.nome}</span><b data-n></b></button>`).join('') : ''}${M.opp && Q.S.settings.falas ? `<button type="button" class="ajuda falar" data-falar aria-haspopup="true" aria-expanded="false">${icon('smiley-fill')}<span>Reagir</span></button>` : ''}</div>` : ''}</div>`;
+    return `<div class="mesa"><div class="pergunta-wrap"><div class="question" aria-live="polite"></div></div><div class="answers"></div>
+      ${aj || (M.opp && Q.S.settings.falas && !M.resp) ? `<div class="mao">${aj ? Q.AJUDAS.map((a) => `<button type="button" class="ajuda" data-ajuda="${a.id}" title="${a.txt}" aria-label="${a.nome}: ${a.txt}">${icon(a.ic)}<span>${a.nome}</span><b data-n></b></button>`).join('') : ''}${M.opp && !M.resp && Q.S.settings.falas ? `<button type="button" class="ajuda falar" data-falar aria-haspopup="true" aria-expanded="false">${icon('smiley-fill')}<span>Reagir</span></button>` : ''}</div>` : ''}</div>`;
   }
   function quadroDuelo() {
     const me = M;
@@ -180,8 +194,8 @@
     const f = $(`.lado-j.${lado} .foto`, M.inner); if (!f) return; const v = $('.balao', f); if (v) v.remove();
     const b = document.createElement('span'); b.className = 'balao'; b.textContent = texto; f.append(b); setTimeout(() => b.remove(), 2200);
   }
-  const FALAS = ['Boa!', 'Essa eu sabia', 'Eita!', 'Quase!', 'Bora!'];
-  const REPLICA = { boa: ['Fácil!', 'Essa é minha', 'Opa!'], ruim: ['Ai, ai…', 'Confundi tudo', 'Essa doeu'], volta: ['Haha', 'Veremos!', 'Calma aí', 'Boa!'] };
+  const FALAS = ['Boa!', 'Essa eu sabia', 'Por pouco', 'Essa foi difícil', 'Bora!'];
+  const REPLICA = { boa: ['Essa eu sabia', 'Mais uma', 'Na mosca'], ruim: ['Confundi', 'Essa doeu', 'Boa pergunta'], volta: ['Haha', 'Veremos', 'Ainda dá', 'Boa!'] };
   function ligaMao() {
     const m = $('.mao', M.inner); if (!m) return; pintaAjudas();
     m.addEventListener('click', (e) => {
@@ -196,7 +210,8 @@
   // ---------- Uma rodada ----------
   async function rodada() {
     const me = M; if (!me.alive) return; const cfg = MODOS[me.modo], S = Q.S;
-    const { q, mult, rivalEm } = await me.fonte.pergunta(me.i); if (!me.alive) return;
+    let vem; try { vem = await me.fonte.pergunta(me.i); } catch { if (me.alive) { Q.toast('A internet caiu, e a partida terminou aqui.'); finish(); } return; }
+    const { q, mult, rivalEm } = vem; if (!me.alive) return;
     if (mult > 1) {
       Q.play('final'); const b = document.createElement('div'); b.className = 'aviso-final'; b.innerHTML = '<div><b class="num" aria-hidden="true">×2</b><p>Última pergunta<small>Vale pontos em dobro</small></p></div>';
       me.root.append(b); await wait(1500); b.remove(); if (!me.alive) return;
@@ -205,11 +220,11 @@
     corDaCategoria(t ? t.cat : me.cat || 'gerais');
     me.phase = 'q'; me.temRelogio = !!dur || !!me.prazo;
     const luz = $$('.varal i', me.inner)[me.i]; if (luz) luz.className = 'agora';
-    const G = { padrao: 'liso', rosto: 'fofo', anel: 'nenhum', ...(Q.GUIAS[t ? t.cat : 'gerais']) }, guia = $('[data-guia]', me.inner); guia.innerHTML = Q.boneco(G, { size: 96, cara: 'normal' });
     const total = cfg.total || 0, quem = me.turma ? `${esc(me.vez.nome)}, pergunta ${me.vez.n + 1} de ${me.porPessoa}` : total ? `Pergunta ${me.i + 1} de ${total}` : `Pergunta ${me.i + 1}`;
-    $('.question', me.inner).innerHTML = `<p class="q-num"><span class="q-cat">${esc(t ? t.name : me.nome)}</span><span>${quem}${mult > 1 ? ', vale o dobro' : ''}</span></p>${q.img ? `<div class="q-img${q.foto ? ' foto' : ''}"><img src="${esc(q.img)}" alt="${esc(q.imgAlt || '')}"></div>${q.credito ? `<small class="q-credito">${esc(q.credito)}</small>` : ''}` : ''}<h2${q.q.length > 90 ? ' class="longa"' : ''}>${esc(q.q)}</h2>`;
+    $('.question', me.inner).innerHTML = `<p class="q-num"><span class="q-cat">${esc(t ? t.name : me.nome)}</span><span>${quem}${t && t.d ? `<i class="dif d${q.d}"><span class="sr-only">, </span>${['Fácil', 'Média', 'Difícil'][q.d - 1]}</i>` : ''}</span></p>${q.img ? `<div class="q-img${q.foto ? ' foto' : ''}"><img src="${esc(q.img)}" alt="${esc(q.imgAlt || '')}"></div>${q.credito ? `<small class="q-credito">${esc(q.credito)}</small>` : ''}` : ''}${q.som ? `<div class="q-som"><button type="button" class="btn" data-ouvir>${icon('speaker-high-fill')}Ouvir de novo</button><small>${esc(q.somAlt || '')}</small></div>${q.credito ? `<small class="q-credito">${esc(q.credito)}</small>` : ''}` : ''}<h2${q.q.length > 90 ? ' class="longa"' : ''}>${esc(q.q)}</h2>`;
     $('.answers', me.inner).innerHTML = q.opts.map((o, k) => `<button class="ans" data-k="${k}"><kbd class="tecla" aria-hidden="true">${LETRAS[k]}</kbd><span class="ans-t"><span class="sr-only">Opção ${LETRAS[k]}: </span>${esc(o.text)}</span></button>`).join('');
     $('.mesa', me.inner).classList.remove('troca'); void me.inner.offsetWidth; $('.mesa', me.inner).classList.add('chega');
+    if (q.som) { tocaSom(q.som); $('[data-ouvir]', me.inner).onclick = () => tocaSom(q.som); }
     const relogio = $('.relogio', me.inner), clock = $('[data-secs]', me.inner), anda = $('.relogio .anda', me.inner);
     if (me.opp) { cara('eu', 'normal'); cara('ri', 'pensa'); $('.lado-j.ri', me.inner).classList.remove('pronto'); } else cara('eu', 'normal');
     if (relogio) relogio.classList.remove('low');
@@ -234,7 +249,7 @@
       if (me.phase !== 'q' || st.mine !== null || st.fim || me.usadas[k] || !S.ajudas[k]) return; S.ajudas[k]--; me.usadas[k] = true; Q.play('magia'); Q.save();
       if (k === 'meio') me.fonte.metade().forEach((x) => { eliminadas.push(x); const b = $(`.ans[data-k="${x}"]`, me.inner); b.disabled = true; b.classList.add('fora'); });
       if (k === 'tempo') { if (me.prazo) me.prazo += 5000; else extra += 5000; }
-      if (k === 'troca') { st.fim = true; cancelAnimationFrame(me.raf); clearTimeout(tr); me.choose = null; me.ajuda = null; me.fonte.devolve(); rodada(); return; }
+      if (k === 'troca') { st.fim = true; cancelAnimationFrame(me.raf); clearTimeout(tr); me.choose = null; me.ajuda = null; calaSom(); rodada(); return; }
       pintaAjudas();
     };
     const foco = $('.ans', me.inner); if (foco) foco.focus({ preventScroll: true });
@@ -249,7 +264,7 @@
     if (me.temRelogio) me.raf = requestAnimationFrame(loop);
 
     async function revela(acabou) {
-      me.phase = 'reveal'; me.choose = null; me.ajuda = null; pintaAjudas(); const pop = $('.falas', me.inner); if (pop) pop.remove();
+      me.phase = 'reveal'; me.choose = null; me.ajuda = null; calaSom(); pintaAjudas(); const pop = $('.falas', me.inner); if (pop) pop.remove();
       const r = me.fonte.responde(st.mine, st.at), ok = st.mine === r.certa, btns = $$('.ans', me.inner), corrida = me.modo === 'relampago';
       if (corrida && acabou && st.mine === null) return finish();
       btns.forEach((b) => { b.disabled = true; b.classList.remove('presa', 'marcada'); });
@@ -259,27 +274,46 @@
       Q.play(ok ? 'right' : 'wrong'); Q.vibra(ok ? 20 : [30, 50, 30]);
       me.seguidas = ok ? me.seguidas + 1 : 0; me.maiorSeq = Math.max(me.maiorSeq, me.seguidas);
       me.log.push({ right: ok, got: r.pontos, q, mine: st.mine, ms: st.at }); if (luz) luz.className = ok ? 'ok' : 'nao';
-      Q.reage($('.boneco', guia), G, ok ? 'feliz' : 'triste'); cara('eu', ok ? 'feliz' : 'triste');
+      cara('eu', ok ? 'feliz' : 'triste');
       const certas = me.log.filter((x) => x.right).length;
       if (me.opp) {
         if (r.pontos) { me.my += r.pontos; pontua('[data-my]', me.my - r.pontos, me.my); }
         const rv = r.rival; if (rv && rv.escolha !== null) { btns[rv.escolha].classList.remove('dim'); btns[rv.escolha].insertAdjacentHTML('beforeend', avatar(me.opp.id, { size: 44, cls: 'opp' })); }
         if (rv && rv.pontos) { me.their += rv.pontos; pontua('[data-their]', me.their - rv.pontos, me.their); }
         cara('ri', rv && rv.pontos ? 'feliz' : 'triste'); corda(); $('[data-fala]', me.inner).textContent = `Você ${me.my}, rival ${me.their}`;
-        if (S.settings.falas && Math.random() < .22) balao('ri', Q.pick(REPLICA[rv && rv.pontos ? 'boa' : 'ruim']));
+        if (S.settings.falas && !me.resp && Math.random() < .22) balao('ri', Q.pick(REPLICA[rv && rv.pontos ? 'boa' : 'ruim']));
       } else if (me.turma) { me.vez.pontos += r.pontos; me.vez.certas += ok; me.vez.n++; if (r.pontos) pontua('[data-my]', me.vez.pontos - r.pontos, me.vez.pontos); } else {
         me.my += r.pontos; if (me.modo !== 'treino') pontua('[data-my]', certas - (ok ? 1 : 0), certas);
         const l = $('[data-lado]', me.inner); if (l) l.textContent = corrida ? me.seguidas : me.modo === 'treino' ? certas : me.my;
         if (cfg.vidas && !ok) { me.vidas--; pintaVidas(); }
         $('[data-fala]', me.inner).textContent = ok ? 'Certo' : 'Errado';
       }
-      await wait(corrida ? (ok ? 420 : 900) : ok ? 1500 : 2100); if (!me.alive) return;
+      await pausa(me, q, ok, corrida); if (!me.alive) return;
       $('.mesa', me.inner).classList.remove('chega'); $('.mesa', me.inner).classList.add('troca'); await wait(corrida ? 90 : 180); if (!me.alive) return;
       me.i++;
       if (me.turma) return proximoDaTurma();
       if (cfg.total ? me.i < cfg.total : cfg.vidas ? me.vidas > 0 : performance.now() < me.prazo) rodada(); else finish();
     }
   }
+
+  // Depois da resposta: a curiosidade, quando a pergunta tem uma, o botão de avisar erro e o de seguir.
+  function pausa(me, q, ok, corrida) {
+    if (corrida) return wait(ok ? 420 : 900);
+    const cfg = MODOS[me.modo], s = Q.S.settings, saiba = s.saiba && q.saiba, ms = saiba ? Math.min(9500, 2800 + q.saiba.length * 38) : ok ? 1700 : 2400;
+    const acaba = cfg.total ? me.i + 1 >= cfg.total : cfg.vidas ? !me.vidas : false, mesa = $('.mesa', me.inner), pe = document.createElement('div');
+    pe.className = 'pe-resp'; pe.innerHTML = `${saiba ? `<p class="saiba"><b>${ok ? 'Isso mesmo.' : 'Para lembrar:'}</b> ${esc(q.saiba)}</p>` : ''}<div><button type="button" class="link-btn" data-avisa>${icon('flag-fill')}Avisar erro</button><button type="button" class="btn zap" data-segue style="--ms:${ms}ms">${acaba ? 'Ver resultado' : 'Próxima'}</button></div>`;
+    mesa.classList.add('respondida'); mesa.classList.toggle('com-saiba', !!saiba); mesa.append(pe);
+    return new Promise((fim) => {
+      const b = $('[data-segue]', pe), vai = () => { clearTimeout(id); pe.remove(); mesa.classList.remove('respondida', 'com-saiba'); fim(); }; let id = 0;
+      const aberta = performance.now(); b.onclick = () => { if (performance.now() - aberta > 300) vai(); };
+      if (s.segue) { id = setTimeout(vai, ms); me.timers.push(id); b.classList.add('conta'); }
+      $('[data-avisa]', pe).onclick = () => { clearTimeout(id); b.classList.remove('conta'); Q.avisaErro(q); };
+      b.focus({ preventScroll: true });
+    });
+  }
+  let som = null;
+  function calaSom() { if (som) { som.pause(); som = null; } }
+  function tocaSom(src) { calaSom(); som = new Audio(src); som.volume = clamp(Q.S.settings.vol, 0, 1); som.play().catch(() => { /* o botão de ouvir de novo continua ali */ }); }
 
   // ---------- Roleta ----------
   function roleta() {
@@ -295,7 +329,7 @@
       await wait(calm() ? 100 : 3700); if (!me.alive) return;
       const c = cats[k], ts = Q.shuffle(D.TOPICS.filter((t) => t.cat === c.id)).slice(0, 3); corDaCategoria(c.id); Q.play('found'); Q.vibra(30); b.disabled = false; b.textContent = 'De novo';
       $('.roleta-txt', me.inner).textContent = `Deu ${c.name}! Escolha a quest do duelo:`;
-      $('[data-saiu]', me.inner).innerHTML = `<div class="saiu">${Q.guia(c.id, { size: 104, cara: 'feliz' })}<div>${ts.map((t) => `<button type="button" class="btn claro" data-vai="${t.id}">${badge(t, 34)}${esc(t.name)}</button>`).join('')}</div></div>`; $('[data-vai]', me.inner).focus();
+      $('[data-saiu]', me.inner).innerHTML = `<div class="saiu">${Q.guia(c.id, { size: 92 })}<div>${ts.map((t) => `<button type="button" class="btn claro" data-vai="${t.id}">${badge(t, 34)}${esc(t.name)}</button>`).join('')}</div></div>`; $('[data-vai]', me.inner).focus();
     };
     $('[data-saiu]', me.inner).onclick = (e) => { const v = e.target.closest('[data-vai]'); if (!v) return; const h = location.hash; close(h); Q.conta_missao('roleta').forEach(avisaMissao); start(v.dataset.vai); };
   }
@@ -308,7 +342,7 @@
     me.phase = 'turma'; me.gente = me.opts.gente || [{ nome: Q.isGuest() ? NOMES[0] : person('me').name.split(' ')[0], v: Q.visual('me') }, { nome: '', v: sorte() }]; me.porPessoa = me.opts.porPessoa || 5;
     const desenha = () => {
       me.inner.innerHTML = `${topBar()}<form class="turma"><h2 class="titulo">Quem vai jogar?</h2><p>Um aparelho só, passando de mão em mão. Cada pessoa responde ${me.porPessoa} perguntas.</p>
-        <ul>${me.gente.map((g, i) => `<li><button type="button" class="troca-b" data-sorte="${i}" aria-label="Trocar o boneco">${Q.boneco(g.v, { size: 72 })}</button><input maxlength="14" value="${esc(g.nome)}" placeholder="${NOMES[i]}" aria-label="Nome do jogador ${i + 1}" data-nome="${i}">${me.gente.length > 2 ? `<button type="button" class="icon-btn" data-tira="${i}" aria-label="Tirar jogador ${i + 1}">${icon('x')}</button>` : ''}</li>`).join('')}</ul>
+        <ul>${me.gente.map((g, i) => `<li><button type="button" class="troca-b" data-sorte="${i}" aria-label="Trocar o avatar">${Q.boneco(g.v, { size: 72 })}</button><input maxlength="14" value="${esc(g.nome)}" placeholder="${NOMES[i]}" aria-label="Nome do jogador ${i + 1}" data-nome="${i}">${me.gente.length > 2 ? `<button type="button" class="icon-btn" data-tira="${i}" aria-label="Tirar jogador ${i + 1}">${icon('x')}</button>` : ''}</li>`).join('')}</ul>
         ${me.gente.length < 4 ? `<button type="button" class="btn ghost" data-mais>${icon('plus')}Mais uma pessoa</button>` : ''}<fieldset class="seg"><legend class="sr-only">Perguntas por pessoa</legend>${[3, 5, 7].map((n) => `<label><input type="radio" name="pp" value="${n}"${n === me.porPessoa ? ' checked' : ''}><span>${n} perguntas</span></label>`).join('')}</fieldset><button class="btn zap xl block" type="submit">Começar</button></form>`;
       bindQuit(); const f = $('.turma', me.inner);
       f.oninput = (e) => { if (e.target.dataset.nome) me.gente[e.target.dataset.nome].nome = e.target.value; };
@@ -320,10 +354,12 @@
   }
   function proximoDaTurma() {
     const me = M, g = me.gente[me.i % me.gente.length]; if (g.n >= me.porPessoa) return fimDaTurma();
+    if (!me.fonte) { me.fonte = fonteLocal(me); }
+    const pronto = me.fonte.prepara(); pronto.catch(() => {});
     me.vez = g; me.phase = 'passa';
     me.inner.innerHTML = `${topBar()}<div class="seek passa">${Q.boneco(g.v, { size: 170, cara: 'feliz' })}<div><h2>Vez de ${esc(g.nome)}</h2><p>Passe o aparelho e toque quando estiver pronto.</p></div><button class="btn zap xl" data-pronto>Estou pronto</button><ul class="mesa-pontos">${me.gente.map((x) => `<li${x === g ? ' class="on"' : ''}>${Q.boneco(x.v, { size: 48 })}<b>${x.pontos}</b><small>${esc(x.nome)}</small></li>`).join('')}</ul></div>`;
     bindQuit(); $('[data-pronto]', me.inner).focus(); Q.play('found');
-    $('[data-pronto]', me.inner).onclick = () => { me.inner.innerHTML = `${topBar()}<div class="placar solo"><div class="lado-j eu"><span class="foto">${Q.boneco(g.v, { size: 92 })}</span><div><small>${esc(g.nome)}</small><b class="num" data-my>${g.pontos}</b></div></div>${RELOGIO}<div class="lado-n"><small>Rodada</small><b class="num">${g.n + 1}</b></div></div>${corpo()}`; bindQuit(); rodada(); };
+    $('[data-pronto]', me.inner).onclick = async (e) => { e.currentTarget.disabled = true; if (!(await deuCerto(me, pronto))) return; me.inner.innerHTML = `${topBar()}<div class="placar solo"><div class="lado-j eu"><span class="foto">${Q.boneco(g.v, { size: 92 })}</span><div><small>${esc(g.nome)}</small><b class="num" data-my>${g.pontos}</b></div></div>${RELOGIO}<div class="lado-n"><small>Rodada</small><b class="num">${g.n + 1}</b></div></div>${corpo()}`; bindQuit(); rodada(); };
   }
   function fimDaTurma() {
     const me = M, l = me.gente.slice().sort((a, b) => b.pontos - a.pontos), top = l.filter((x) => x.pontos === l[0].pontos); me.phase = 'result'; Q.play('win');
@@ -338,46 +374,49 @@
   // ---------- Resultado ----------
   function finish() {
     const me = M, s = Q.S, { tid, modo } = me; me.phase = 'result'; if (!me.log.length) return close();
-    const certas = me.log.filter((x) => x.right).length, total = me.log.length, guest = Q.isGuest(), duelo = modo === 'duelo', cfg = MODOS[modo];
+    const certas = me.log.filter((x) => x.right).length, total = me.log.length, guest = Q.isGuest(), duelo = !!me.opp, link = !!me.resp, cfg = MODOS[modo];
     const res = duelo ? (me.my > me.their ? 'win' : me.my < me.their ? 'lose' : 'draw') : null, perfeito = cfg.total && certas === cfg.total;
     const before = tid && Q.levelInfo(Q.myXp(tid)), gBefore = Q.myGlobal().level;
     // XP: o duelo soma pontos e bônus na quest; nos outros modos cada acerto soma na quest da pergunta.
     const linhas = []; let xp = 0;
-    const add = (id, n) => { s.xp[id] = (s.xp[id] || 0) + n; xp += n; };
-    if (duelo) { const b = res === 'win' ? 50 : res === 'draw' ? 25 : 0; linhas.push(['Pontos na partida', me.my], ['Partida concluída', 10]); if (b) linhas.push([res === 'win' ? 'Bônus de vitória' : 'Bônus de empate', b]); if (perfeito) linhas.push(['Gabarito: 7 de 7', 30]); add(tid, me.my + 10 + b + (perfeito ? 30 : 0)); }
-    else { const cada = { relampago: 6, vidas: 7, treino: 3, diaria: 12 }[modo]; me.log.forEach((x) => { if (x.right) add(x.q.tid, cada); }); linhas.push([`${certas} ${certas === 1 ? 'acerto' : 'acertos'} no ${cfg.nome}`, xp]); }
-    const moedas = duelo ? { win: 20, draw: 12, lose: 8 }[res] + (perfeito ? 10 : 0) : { relampago: certas, vidas: Math.min(40, certas), treino: 3, diaria: 20 }[modo];
+    const add = (id, n) => { Q.somaXp(id, n); xp += n; };
+    const ligaAntes = Q.liga.posicao();
+    if (duelo && tid) { const b = res === 'win' ? 50 : res === 'draw' ? 25 : 0; linhas.push(['Pontos na partida', me.my], ['Partida concluída', 10]); if (b) linhas.push([res === 'win' ? 'Bônus de vitória' : 'Bônus de empate', b]); if (perfeito) linhas.push(['Gabarito: 7 de 7', 30]); add(tid, me.my + 10 + b + (perfeito ? 30 : 0)); }
+    else { const cada = { relampago: 6, vidas: 7, treino: 3, diaria: 12, amigo: 10 }[modo]; me.log.forEach((x) => { if (x.right) add(x.q.tid, cada); }); linhas.push([`${certas} ${certas === 1 ? 'acerto' : 'acertos'} no ${cfg.nome}`, xp]); }
+    const moedas = duelo ? { win: 20, draw: 12, lose: 8 }[res] + (perfeito ? 10 : 0) : { relampago: certas, vidas: Math.min(40, certas), treino: 3, diaria: 20, amigo: 12 }[modo];
     const depois = tid && Q.levelInfo(s.xp[tid] || 0), st = s.stats; st.correct += certas; st.answered += total;
     let recorde = false, hist = null;
     if (duelo) {
       st.played++; if (res === 'win') { st.wins++; st.streak++; st.bestStreak = Math.max(st.bestStreak, st.streak); } else { st.streak = 0; res === 'lose' ? st.losses++ : st.draws++; } if (perfeito) st.perfect++;
-      const ts = s.topicStats[tid] = s.topicStats[tid] || { played: 0, wins: 0, best: 0 }; ts.played++; if (res === 'win') ts.wins++; ts.best = Math.max(ts.best, me.my);
-      hist = { id: Q.uid(), topic: tid, opp: me.opp.id, my: me.my, their: me.their, res, ts: Date.now() }; s.history.unshift(hist); s.history = s.history.slice(0, 50);
-      if (!me.opp.bot) Q.contaRival(me.opp.id, res); s.lastTopic = tid;
+      if (tid) { const ts = s.topicStats[tid] = s.topicStats[tid] || { played: 0, wins: 0, best: 0 }; ts.played++; if (res === 'win') ts.wins++; ts.best = Math.max(ts.best, me.my); }
+      if (tid) hist = { id: Q.uid(), topic: tid, opp: me.opp.id, my: me.my, their: me.their, res, ts: Date.now() }; if (hist) { s.history.unshift(hist); s.history = s.history.slice(0, 50); }
+      if (tid) { if (!me.opp.bot) Q.contaRival(me.opp.id, res); s.lastTopic = tid; }
     } else if (modo in s.recordes) { recorde = certas > s.recordes[modo]; if (recorde) s.recordes[modo] = certas; }
-    if (modo === 'diaria') s.diaria = { dia: Q.dia(), luzes: me.log.map((x) => x.right), pontos: me.my };
+    const jogo = modo === 'amigo' ? Q.convite.joguei(me.convite, me.log) : modo === 'diaria' ? Q.convite.joguei({ id: 'd' + Q.dia().replace(/-/g, ''), tid: null, dia: Q.dia() }, me.log) : null;
+    if (modo === 'diaria') s.diaria = { resp: jogo.meu.resp, dia: Q.dia(), luzes: me.log.map((x) => x.right), pontos: me.my };
     s.modos[modo] = (s.modos[modo] || 0) + 1; s.dias[Q.dia()] = (s.dias[Q.dia()] || 0) + 1; Q.ganha(moedas);
-    const novas = [['partida', 1], ['certa', certas], ['rapida', me.log.filter((x) => x.right && x.ms <= 3000).length], ['seguidas', me.maiorSeq], ...(res === 'win' ? [['vitoria', 1]] : []), ...(me.primeira ? [['nova', 1]] : []), ...(['relampago', 'vidas'].includes(modo) ? [[modo, certas]] : []), ...(modo === 'diaria' ? [['diaria', 1]] : [])].flatMap(([k, n]) => (n ? Q.conta_missao(k, n) : []));
-    if (duelo && !guest) {
+    const novas = [['partida', 1], ['certa', certas], ['rapida', me.log.filter((x) => x.right && x.ms <= 3000).length], ['seguidas', me.maiorSeq], ...(res === 'win' ? [['vitoria', 1]] : []), ...(me.primeira ? [['nova', 1]] : []), ...(['relampago', 'vidas'].includes(modo) ? [[modo, certas]] : []), ...(modo === 'diaria' ? [['diaria', 1]] : []), ...(modo === 'amigo' ? [['amigo', 1]] : [])].flatMap(([k, n]) => (n ? Q.conta_missao(k, n) : []));
+    if (duelo && !link && !guest) {
       // o rival às vezes comenta a partida no feed, e outro rival às vezes manda um desafio
       if (Math.random() < .5) Q.api.rivalPosta && Q.api.rivalPosta(hist);
       if (Math.random() < .3) { const c = Q.pick(D.PLAYERS.filter((p) => p.id !== me.opp.id && !s.bloqueados.includes(p.id))); if (c) setTimeout(() => { if (!Q.S.me || Q.isGuest()) return; Q.notify('challenge', { from: c.id, topic: Q.pick(c.favs) }); Q.save(); Q.app.refreshBadges(); }, 9000); }
     }
     Q.save();
 
-    const nome = duelo && nome1(me.opp), bom = duelo ? res === 'win' : certas / total >= .5 || recorde;
-    const H = duelo ? { win: 'Você venceu!', lose: me.their - me.my <= 20 ? 'Quase!' : 'Não foi hoje!', draw: 'Empate!' }[res] : recorde ? 'Novo recorde!' : perfeito ? 'Gabaritou!' : modo === 'diaria' ? 'Desafio feito!' : bom ? 'Mandou bem!' : 'Boa tentativa!';
-    const sub = duelo ? { win: `${nome} vai querer revanche.`, lose: `${nome} levou essa. A próxima é sua.`, draw: 'Ninguém cedeu um ponto.' }[res] + ` Você acertou ${certas} de ${total}.` : modo in s.recordes ? `${certas} ${certas === 1 ? 'acerto' : 'acertos'}. Seu recorde é ${s.recordes[modo]}.` : `Você acertou ${certas} de ${total}${modo === 'diaria' ? `, com ${me.my} pontos. Amanhã tem outro.` : '.'}`;
+    const ligaDepois = Q.liga.posicao(), nome = duelo && nome1(me.opp), bom = duelo ? res === 'win' : certas / total >= .5 || recorde;
+    const H = duelo ? { win: 'Você venceu!', lose: me.their - me.my <= 20 ? 'Quase!' : 'Não foi hoje', draw: 'Empate' }[res] : recorde ? 'Novo recorde!' : perfeito ? 'Gabaritou!' : modo === 'diaria' ? 'Desafio feito' : modo === 'amigo' ? 'Agora é com eles' : bom ? 'Mandou bem!' : 'Boa tentativa';
+    const sub = duelo ? { win: link ? `Mande o resultado para ${nome} ver.` : `${nome} vai querer revanche.`, lose: `${nome} levou essa.`, draw: 'Ninguém cedeu um ponto.' }[res] + ` Você acertou ${certas} de ${total}.` : modo in s.recordes ? `${certas} ${certas === 1 ? 'acerto' : 'acertos'}. Seu recorde é ${s.recordes[modo]}.` : `Você acertou ${certas} de ${total}${modo === 'diaria' ? `, com ${me.my} pontos. Amanhã tem outro.` : modo === 'amigo' ? ` e fez ${me.my} pontos. Mande o link: quem abrir joga as mesmas perguntas.` : '.'}`;
     const luzes = `<div class="varal pronto" aria-hidden="true">${me.log.slice(-10).map((x) => `<i class="${x.right ? 'ok' : 'nao'}"></i>`).join('')}</div>`, erros = me.log.filter((x) => !x.right).slice(0, 12);
-    const revisao = erros.length ? `<section class="cartao revisao"><h2 class="h-section">${erros.length === 1 ? 'A que você errou' : 'As que você errou'}</h2><ol>${erros.map((x) => `<li>${x.q.img ? `<img${x.q.foto ? ' class="foto"' : ''} src="${esc(x.q.img)}" alt="">` : ''}<div><p>${esc(x.q.q)}</p><b>${icon('check')}${esc(x.q.opts[x.q.correct].text)}</b><small>${x.mine === null ? 'O tempo acabou' : `Você marcou ${esc(x.q.opts[x.mine].text)}`}</small></div></li>`).join('')}</ol></section>` : '';
+    const revisao = erros.length ? `<section class="cartao revisao"><h2 class="h-section">${erros.length === 1 ? 'A que você errou' : 'As que você errou'}</h2><ol>${erros.map((x) => `<li>${x.q.img ? `<img${x.q.foto ? ' class="foto"' : ''} src="${esc(x.q.img)}" alt="">` : ''}<div><p>${esc(x.q.q)}</p><b>${icon('check')}${esc(x.q.opts[x.q.correct].text)}</b><small>${x.mine === null ? 'O tempo acabou' : `Você marcou ${esc(x.q.opts[x.mine].text)}`}</small>${x.q.saiba ? `<p class="saiba-r">${esc(x.q.saiba)}</p>` : ''}</div></li>`).join('')}</ol></section>` : '';
     me.root.classList.add('fim', res || (bom ? 'win' : 'lose'));
     me.inner.innerHTML = `${topBar()}<div class="fim-topo">${bom ? '<div class="confetti" aria-hidden="true"></div>' : ''}<h1>${H}</h1><p class="sub">${sub}</p>
         ${duelo ? `<div class="fim-duelo"><div class="${res === 'win' ? 'v' : ''}">${avatar('me', { size: 132, cara: res === 'lose' ? 'triste' : 'feliz' })}<small>Você</small><b class="num" data-final="${me.my}">${me.my}</b></div><div class="${res === 'lose' ? 'v' : ''}">${avatar(me.opp.id, { size: 132, cara: res === 'win' ? 'triste' : 'feliz' })}<small>${nome}</small><b class="num" data-final="${me.their}">${me.their}</b></div></div>` : `<div class="fim-solo">${avatar('me', { size: 150, cara: bom ? 'feliz' : 'normal' })}<b class="num" data-final="${certas}">${certas}</b></div>`}${luzes}</div>
-      <div class="fim-acoes">${modo === 'diaria' ? '<button class="btn zap xl" data-share>Compartilhar</button>' : `<button class="btn zap xl" data-de-novo>${duelo && !guest ? 'Revanche' : 'Jogar de novo'}</button>`}
-        <button class="btn claro" data-posta>${icon('megaphone-fill')}Publicar no feed</button>${duelo && !guest ? '<button class="btn claro" data-outro>Outro rival</button>' : ''}<button class="btn claro" data-sai>${modo === 'diaria' ? 'Voltar ao início' : 'Outro modo'}</button>${guest ? '<button class="btn claro" data-guest-exit>Criar conta</button>' : ''}</div>
+      <div class="fim-acoes">${jogo ? `<button class="btn zap xl" data-manda>${icon('share-network-fill')}${link ? 'Mandar minha resposta' : modo === 'amigo' ? 'Mandar o link' : 'Desafiar amigos'}</button>` : `<button class="btn zap xl" data-de-novo>${duelo ? 'Revanche' : 'Jogar de novo'}</button>`}
+        ${duelo && !link ? '<button class="btn claro" data-outro>Outro rival</button>' : ''}${jogo && tid ? '<button class="btn claro" data-nova>Nova partida com amigo</button>' : ''}<button class="btn claro" data-sai>${jogo ? 'Voltar ao início' : 'Outro modo'}</button><button class="btn vidro" data-posta>${icon('megaphone-fill')}Publicar no feed</button></div>
+      ${jogo && Object.keys(jogo.outros).length ? `<section class="cartao comparacao"><h2 class="h-section">Quem já jogou estas perguntas</h2>${Q.convite.placar(jogo)}</section>` : ''}
       <div class="fim-grade"><section class="cartao premio"><h2 class="h-section">O que você ganhou</h2><div class="premios"><span class="p-xp"><b>+<span data-final="${xp}">${xp}</span></b> XP</span>${Q.moeda(moedas, 'g')}</div>
           ${tid ? `<div class="xp-linha"><span data-lv>${nivel(before.level)}</span><div><b data-tt>${esc(Q.titleFor(tid, before.level))}</b><div class="bar" role="progressbar" aria-label="Progresso do nível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(depois.pct * 100)}"><i style="width:${(before.pct * 100).toFixed(1)}%"></i></div></div></div><div data-up></div>` : ''}
-          <dl class="contas">${linhas.map(([a, b]) => `<div><dt>${a}</dt><dd>${b} XP</dd></div>`).join('')}</dl>${guest ? '<p class="muted">No modo visitante, tudo some quando você fecha a aba.</p>' : ''}</section>
+          <dl class="contas">${linhas.map(([a, b]) => `<div><dt>${a}</dt><dd>${b} XP</dd></div>`).join('')}</dl><a class="fim-liga" href="#/liga" data-liga>${Q.liga.escudo(Q.liga.atual().div)}<span><b>${ligaDepois}º na liga ${Q.liga.DIVISOES[Q.liga.atual().div].nome}</b><small>${ligaDepois < ligaAntes ? `Subiu ${ligaAntes - ligaDepois} ${ligaAntes - ligaDepois === 1 ? 'posição' : 'posições'} com esta partida` : Q.liga.falta()}</small></span>${icon('caret-right')}</a>${guest ? '<p class="muted">Seu progresso está guardado neste navegador. <button type="button" class="link-btn" data-guest-exit>Criar uma conta</button></p>' : ''}</section>
         <section class="cartao"><h2 class="h-section">Missões de hoje</h2>${Q.missoesHtml()}</section></div>${revisao}`;
     const x = $('[data-quit]', me.inner); x.onclick = () => close(); x.setAttribute('aria-label', 'Fechar resultado'); Q.ligaMissoes(me.inner);
     Q.play(bom ? 'win' : duelo && res === 'lose' ? 'lose' : 'found'); if (bom) confetti($('.confetti', me.inner));
@@ -393,25 +432,23 @@
     }, 450);
     if (Q.myGlobal().level > gBefore) Q.toast(`Nível geral ${Q.myGlobal().level}: ${Q.globalTitle(Q.myGlobal().level)}`);
     const opp = me.opp, cat = me.cat, on = (sel, fn) => { const b = $(sel, me.inner); if (b) b.onclick = fn; }, volta = (fn) => () => { close(location.hash); fn(); };
-    on('[data-de-novo]', volta(() => start(tid, { modo, cat: tid ? null : cat, opponent: duelo && !guest ? opp.id : undefined })));
-    on('[data-outro]', volta(() => start(tid))); on('[data-sai]', modo === 'diaria' ? () => close('#/inicio') : volta(() => Q.jogar(tid)));
-    on('[data-share]', () => Q.feed.compartilha(textoDiaria(s.diaria))); on('[data-guest-exit]', () => Q.app.leaveGuest());
-    on('[data-posta]', () => Q.feed.janela(duelo ? { tipo: 'resultado', partida: hist.id, quest: tid, meus: me.my, deles: me.their, rival: me.opp.name, rivalId: me.opp.id, res } : { tipo: 'recorde', ic: ICO[modo], titulo: modo === 'diaria' ? `${certas} de 7 no Desafio do dia` : `${certas} ${certas === 1 ? 'acerto' : 'acertos'} no ${cfg.nome}`, sub: me.nome, ...(cfg.total === 7 ? { luzes: me.log.map((y) => y.right) } : {}) }, ''));
+    on('[data-de-novo]', volta(() => start(tid, { modo, cat: tid ? null : cat, opponent: duelo ? opp.id : undefined })));
+    on('[data-outro]', volta(() => start(tid))); on('[data-sai]', jogo ? () => close('#/inicio') : volta(() => Q.jogar(tid)));
+    on('[data-manda]', () => Q.convite.manda(jogo)); on('[data-nova]', volta(() => Q.convite.comeca(tid))); on('[data-liga]', (e) => { e.preventDefault(); close('#/liga'); }); on('[data-guest-exit]', () => Q.app.leaveGuest());
+    on('[data-posta]', () => Q.feed.janela(hist ? { tipo: 'resultado', partida: hist.id, quest: tid, meus: me.my, deles: me.their, rival: me.opp.name, rivalId: me.opp.id, res } : { tipo: 'recorde', ic: ICO[modo], titulo: modo === 'diaria' ? `${certas} de 7 no Desafio do dia` : modo === 'amigo' ? `${certas} de 7 em ${me.nome}` : `${certas} ${certas === 1 ? 'acerto' : 'acertos'} no ${cfg.nome}`, sub: me.nome, ...(cfg.total === 7 ? { luzes: me.log.map((y) => y.right) } : {}) }, ''));
     me.root.scrollTop = 0; $('.btn.zap', me.inner).focus({ preventScroll: true });
   }
-  const ICO = { duelo: 'lightning-fill', relampago: 'timer-fill', vidas: 'heart-fill', treino: 'barbell-fill', diaria: 'calendar-check-fill', turma: 'users-three-fill', roleta: 'arrows-clockwise-fill' };
-  const textoDiaria = (d) => `Quest, desafio de ${new Date().toLocaleDateString('pt-BR')}\n${d.luzes.map((x) => (x ? '🟩' : '🟥')).join('')} ${d.luzes.filter(Boolean).length}/7\n${location.origin}${location.pathname}`;
-
+  const ICO = { duelo: 'lightning-fill', amigo: 'users-fill', relampago: 'timer-fill', vidas: 'heart-fill', treino: 'barbell-fill', diaria: 'calendar-check-fill', turma: 'users-three-fill', roleta: 'arrows-clockwise-fill' };
   function confetti(box) {
-    if (!box || calm()) return; const cores = ['#FFC93C', '#F2604B', '#2FB58C', '#4A74F0', '#EE6CA4'];
-    box.innerHTML = Array.from({ length: 60 }, () => `<i style="left:${Math.random() * 100}%;background:${Q.pick(cores)};animation-duration:${1.8 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s;--g:${Math.random() * 360}deg"></i>`).join('');
+    if (!box || calm()) return; const cores = ['#FFC93C', '#FFF3D6', '#E4572E', '#5BC0A5'];
+    box.innerHTML = Array.from({ length: 44 }, () => `<i style="left:${Math.random() * 100}%;background:${Q.pick(cores)};animation-duration:${1.8 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s;--g:${Math.random() * 360}deg"></i>`).join('');
   }
 
   // ---------- Sair no meio ----------
   function askQuit() {
     if (!M) return; if (!emJogo()) return close(); if ($('.quit-ask', M.inner)) return;
     const perde = M.modo === 'duelo', d = document.createElement('div'); d.className = 'quit-ask';
-    d.innerHTML = `<div class="caixa" role="alertdialog" aria-labelledby="qa-t">${avatar('me', { size: 96, cara: 'triste' })}<h2 id="qa-t">Sair agora?</h2><p class="muted">${perde ? 'O tempo continua correndo, e sair conta como derrota.' : M.modo === 'diaria' ? 'Você pode recomeçar o desafio mais tarde, com as mesmas perguntas.' : 'Os acertos desta partida não contam.'}</p><div class="acts"><button class="btn zap" data-stay>Continuar</button><button class="btn ghost" data-leave>Sair</button></div></div>`;
+    d.innerHTML = `<div class="caixa" role="alertdialog" aria-labelledby="qa-t">${avatar('me', { size: 96, cara: 'triste' })}<h2 id="qa-t">Sair agora?</h2><p class="muted">${perde ? 'O tempo continua correndo, e sair conta como derrota.' : M.modo === 'diaria' || M.modo === 'amigo' ? 'Você pode recomeçar mais tarde, com as mesmas perguntas.' : 'Os acertos desta partida não contam.'}</p><div class="acts"><button class="btn zap" data-stay>Continuar</button><button class="btn ghost" data-leave>Sair</button></div></div>`;
     M.inner.append(d); $('[data-stay]', d).focus(); $('[data-stay]', d).onclick = () => d.remove();
     $('[data-leave]', d).onclick = () => { if (perde) { const s = Q.S; s.stats.played++; s.stats.losses++; s.stats.streak = 0; Q.save(); } close(); };
   }
@@ -422,5 +459,5 @@
     const k = /^[1-4]$/.test(e.key) ? +e.key - 1 : 'abcd'.indexOf(e.key.toLowerCase()); if (e.key.length === 1 && k >= 0) M.choose(k);
   }
 
-  Q.match = { start, close, voltou, MODOS, ICO, textoDiaria, get active() { return !!M; } };
+  Q.match = { start, close, voltou, MODOS, ICO, get active() { return !!M; } };
 })();

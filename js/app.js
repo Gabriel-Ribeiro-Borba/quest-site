@@ -5,18 +5,18 @@
   const app = {};
   let root, main;
 
-  // rota, ícone, nome, contador e se o visitante pode abrir
+  // rota, ícone, nome, contador, se o visitante pode abrir e se fica no grupo de baixo
   const NAV = [
-    ['#/inicio', 'house-fill', 'Início', '', 1], ['#/topicos', 'squares-four-fill', 'Quests', '', 1], ['#/feed', 'megaphone-fill', 'Feed', '', 1], ['#/estudio', 't-shirt-fill', 'Estúdio', '', 1],
-    ['#/perfil/me', 'user-fill', 'Perfil'], ['#/mensagens', 'chat-circle-fill', 'Mensagens', 'chats'], ['#/notificacoes', 'bell-fill', 'Avisos', 'notifs'], ['#/sugerir', 'lightbulb-fill', 'Sugerir pergunta'], ['#/ajustes', 'gear-fill', 'Ajustes', '', 1]
+    ['#/inicio', 'house-fill', 'Início', '', 1], ['#/topicos', 'cards-fill', 'Quests', '', 1], ['#/liga', 'trophy-fill', 'Liga', '', 1], ['#/amigos', 'users-fill', 'Com amigos', '', 1], ['#/perfil/me', 'user-fill', 'Perfil', '', 1],
+    ['#/estudio', 'palette-fill', 'Estúdio', '', 1, 1], ['#/mensagens', 'chat-circle-fill', 'Mensagens', 'chats', 0, 1], ['#/notificacoes', 'bell-fill', 'Avisos', 'notifs', 0, 1], ['#/feed', 'megaphone-fill', 'Feed', '', 1, 1], ['#/sugerir', 'lightbulb-fill', 'Sugerir pergunta', '', 0, 1], ['#/ajustes', 'gear-fill', 'Ajustes', '', 1, 1]
   ];
-  const nav = () => NAV.filter((n) => !Q.isGuest() || n[4]);
-  const ABA = ['#/inicio', '#/topicos', '', '#/feed', '#/perfil/me'];
+  const nav = (baixo) => NAV.filter((n) => (!Q.isGuest() || n[4]) && !!n[5] === baixo);
+  const ABA = ['#/inicio', '#/topicos', '', '#/liga', '#/perfil/me'];
   const navLink = ([h, ic, l, k]) => `<a href="${h}" data-nav="${h}">${icon(ic)}<span>${l}</span>${k ? `<span class="count" data-count="${k}" hidden></span>` : ''}</a>`;
   // Idioma e acessibilidade entram aqui (js/idioma.js e js/acessibilidade.js)
   const SIDE_TOOLS = '<div class="side-tools"><p class="side-foot" aria-hidden="true"></p></div>';
   // No modo visitante, o que depende de conta fica fechado.
-  const GUEST_OPEN = ['inicio', 'topicos', 't', 'feed', 'estudio', 'ajustes'];
+  const GUEST_OPEN = ['inicio', 'topicos', 't', 'feed', 'estudio', 'ajustes', 'liga', 'amigos', 'perfil', 'j'];
 
   function shell() {
     const guest = Q.isGuest();
@@ -27,7 +27,7 @@
         <header class="topbar">
           <button type="button" class="icon-btn" data-open aria-controls="side" aria-expanded="false" aria-label="Menu">${icon('list')}<span class="ponto" data-count="tudo" hidden></span></button>
           <a class="logo" href="#/inicio" aria-label="Quest, início"><span class="logo-mark" aria-hidden="true"></span>Quest</a>
-          <a class="saldo" href="#/estudio" aria-label="Suas moedas, abrir o Estúdio" data-saldo></a>${guest ? '<button class="btn sm" data-guest-exit>Criar conta</button>' : `<a class="icon-btn sino" href="#/notificacoes" aria-label="Avisos">${icon('bell-fill')}<span class="count" data-count="notifs" hidden></span></a>`}
+          <a class="saldo" href="#/estudio" aria-label="Suas moedas, abrir o Estúdio" data-saldo></a>${guest ? '<button class="btn sm ghost" data-guest-exit>Criar conta</button>' : `<a class="icon-btn sino" href="#/notificacoes" aria-label="Avisos">${icon('bell-fill')}<span class="count" data-count="notifs" hidden></span></a>`}
         </header>
         <div class="scrim" data-close></div>
         <nav class="sidebar" id="side" aria-label="Menu"></nav>
@@ -58,8 +58,8 @@
     $('#side').innerHTML = `
       <div class="side-head"><a class="logo" href="#/inicio"><span class="logo-mark" aria-hidden="true"></span>Quest</a><button class="icon-btn side-close" data-x aria-label="Fechar menu">${icon('x')}</button></div>
       <button type="button" class="btn zap block" data-jogar-ja>${icon('play-fill')}Jogar</button>
-      <div class="nav">${nav().map(navLink).join('')}</div>
-      <div class="me-card"><a href="${guest ? '#/estudio' : '#/perfil/me'}">${avatar('me', { size: 60 })}<span><b>${esc(s.me.name)}</b><small>${guest ? 'Nada fica salvo' : `Nível ${G.level}, ${esc(Q.globalTitle(G.level))}`}</small></span></a>${guest ? '<button class="btn sm block" data-guest-exit>Criar conta</button>' : `<i class="mini-xp" aria-hidden="true"><i style="width:${(G.pct * 100).toFixed(1)}%"></i></i>`}<a class="saldo" href="#/estudio" data-saldo aria-label="Suas moedas, abrir o Estúdio"></a></div>
+      <div class="nav">${nav(false).map(navLink).join('')}</div><div class="nav baixo">${nav(true).map(navLink).join('')}</div>
+      <div class="me-card"><a href="#/perfil/me">${avatar('me', { size: 60 })}<span><b>${esc(s.me.name)}</b><small>Nível ${G.level}, ${esc(Q.globalTitle(G.level))}</small></span></a><i class="mini-xp" aria-hidden="true"><i style="width:${(G.pct * 100).toFixed(1)}%"></i></i>${guest ? '<button class="btn sm ghost block" data-guest-exit>Criar conta</button>' : ''}<a class="saldo" href="#/estudio" data-saldo aria-label="Suas moedas, abrir o Estúdio"></a></div>
       ${SIDE_TOOLS}`;
     markNav(); app.refreshBadges(); app.saldo();
   };
@@ -67,7 +67,7 @@
   function markNav() {
     const h = (location.hash || '#/inicio').split('?')[0];
     $$('[data-nav]').forEach((a) => {
-      const on = h === a.dataset.nav || (['#/mensagens', '#/feed'].includes(a.dataset.nav) && h.startsWith(a.dataset.nav)) || (a.dataset.nav === '#/topicos' && h.startsWith('#/t/'));
+      const on = h === a.dataset.nav || (['#/mensagens', '#/feed', '#/amigos'].includes(a.dataset.nav) && h.startsWith(a.dataset.nav)) || (a.dataset.nav === '#/topicos' && h.startsWith('#/t/'));
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
@@ -96,7 +96,7 @@
   }
 
   // ---------- Rotas ----------
-  const TITLES = { inicio: 'Início', topicos: 'Quests', feed: 'Feed', estudio: 'Estúdio', mensagens: 'Mensagens', notificacoes: 'Avisos', ajustes: 'Ajustes', sugerir: 'Sugerir pergunta' };
+  const TITLES = { liga: 'Liga da semana', amigos: 'Jogar com um amigo', j: 'Desafio', inicio: 'Início', topicos: 'Quests', feed: 'Feed', estudio: 'Estúdio', mensagens: 'Mensagens', notificacoes: 'Avisos', ajustes: 'Ajustes', sugerir: 'Sugerir pergunta' };
   app.route = function () {
     if (!Q.S.me || !main) return;
     feita = location.hash;
@@ -112,6 +112,9 @@
     else if (a === 'topicos') sc.topics(main, params);
     else if (a === 'feed') Q.feed.tela(main, params, b);
     else if (a === 'estudio') Q.estudio(main);
+    else if (a === 'liga') Q.liga.tela(main);
+    else if (a === 'amigos') Q.convite.tela(main, b);
+    else if (a === 'j') Q.convite.chegada(main, b);
     else if (a === 't') { sc.topic(main, params, b); title = (Q.topicById[b] || {}).full || (Q.topicById[b] || {}).name || title; }
     else if (a === 'perfil') { sc.profile(main, params, b); title = b === 'me' ? 'Seu perfil' : (Q.playerById[b] || {}).name || title; }
     else if (a === 'mensagens' && b) { sc.chat(main, params, b); title = 'Conversa'; }
@@ -140,7 +143,7 @@
 
   let lastPath = '', feita = null;
   window.addEventListener('hashchange', () => {
-    if (!Q.S.me || !main || !Q.account.loggedIn()) return;
+    if (!Q.S.me || !main || !Q.account.loggedIn()) { if (location.hash.startsWith('#/j/')) app.boot(); return; }
     // Voltar do navegador com algo aberto por cima: fecha a janela e o menu; na partida, pergunta antes de sair.
     document.querySelectorAll('dialog[open]').forEach((d) => d.close());
     closeSide();
@@ -156,12 +159,14 @@
   app.boot = function (to) {
     root = document.getElementById('app'); main = null;
     Q.load();
+    // quem abre um convite sem conta entra direto, como visitante
+    const convite = location.hash.startsWith('#/j/'); if (convite && (!Q.S.me || !Q.account.loggedIn())) { Q.startGuest(); Q.load(); }
     if (!Q.S.me) { Q.screens.welcome(root); return; }
     Q.account.migrate();
     if (!Q.account.loggedIn()) { Q.screens.login(root); return; }
     Q.mesa(); shell();
-    if (to && location.hash !== to) { location.hash = to; return; }
-    lastPath = location.hash.split('?')[0];
+    if (to && !convite && location.hash !== to) { location.hash = to; return; }
+    Q.liga.atual(); lastPath = location.hash.split('?')[0];
     app.route(); marcaVisita(); entra();
   };
 

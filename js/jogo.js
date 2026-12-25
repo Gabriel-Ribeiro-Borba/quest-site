@@ -18,7 +18,7 @@
   const tem = (tipo, item) => !item.preco || S().itens.includes(tipo + ':' + item.id);
 
   // Mesas: a cor de fundo do jogo inteiro. [id, nome, preço, claro, escuro]
-  const MESAS = [['manteiga', 'Manteiga', 0, '#FFF0D2', '#2B1C2E'], ['menta', 'Menta', 0, '#DDF3E6', '#17292A'], ['ceu', 'Céu', 80, '#DDEEFB', '#18253A'], ['lavanda', 'Lavanda', 80, '#EBE4FA', '#251D3C'], ['pessego', 'Pêssego', 120, '#FFE3D5', '#331D24'], ['areia', 'Areia', 120, '#F0E8DA', '#27231F']]
+  const MESAS = [['manteiga', 'Manteiga', 0, '#F8F0E1', '#221726'], ['menta', 'Menta', 0, '#E4EFE7', '#14231F'], ['ceu', 'Céu', 80, '#E1ECF5', '#18253A'], ['lavanda', 'Lavanda', 80, '#ECE8F5', '#201A33'], ['pessego', 'Pêssego', 120, '#FAE8DE', '#2C1A20'], ['areia', 'Areia', 120, '#F0E8DA', '#27231F']]
     .map(([id, nome, preco, claro, escuro]) => ({ id, nome, preco, claro, escuro }));
   function mesa() { const s = S(), m = MESAS.find((x) => s && x.id === s.settings.mesa) || MESAS[0]; const h = document.documentElement.style; h.setProperty('--mesa-c', m.claro); h.setProperty('--mesa-e', m.escuro); }
 
@@ -30,9 +30,9 @@
   // evento: quem soma pontos; max = guarda o maior valor em vez de somar
   const MODELOS = [
     ['jogar', 'Jogue 3 partidas', 'partida', 3, 30], ['certas', 'Acerte 15 perguntas', 'certa', 15, 40], ['vence', 'Vença 2 duelos', 'vitoria', 2, 50],
-    ['roleta', 'Gire a roleta e jogue', 'roleta', 1, 25], ['relampago', 'Acerte 8 em um Relâmpago', 'relampago', 8, 40, true], ['diaria', 'Faça o Desafio do dia', 'diaria', 1, 30],
+    ['amigo', 'Jogue uma partida com um amigo', 'amigo', 1, 40], ['roleta', 'Gire a roleta e jogue', 'roleta', 1, 25], ['relampago', 'Acerte 8 em um Relâmpago', 'relampago', 8, 40, true], ['diaria', 'Faça o Desafio do dia', 'diaria', 1, 30],
     ['nova', 'Jogue uma quest que você nunca jogou', 'nova', 1, 40], ['rapidas', 'Acerte 5 em até 3 segundos', 'rapida', 5, 40], ['seguidas', 'Acerte 5 seguidas', 'seguidas', 5, 40, true],
-    ['feed', 'Responda a uma pergunta do feed', 'feed', 1, 20], ['publica', 'Publique algo no feed', 'publica', 1, 20], ['vidas', 'Chegue a 10 acertos no Três vidas', 'vidas', 10, 50, true]
+    ['vidas', 'Chegue a 10 acertos no Três vidas', 'vidas', 10, 50, true]
   ].map(([id, txt, ev, alvo, premio, max]) => ({ id, txt, ev, alvo, premio, max }));
   function missoes() {
     const s = S(), h = dia();
@@ -52,22 +52,29 @@
   function pega(id) { const s = S(), m = missoes().find((x) => x.id === id); if (!m || !m.feita || m.pego) return 0; s.missoes.pego.push(id); const n = m.premio + (s.missoes.pego.length === 3 ? 50 : 0); ganha(n); Q.save(); return n; }
 
   // ---------- Perguntas misturadas ----------
-  // n perguntas, cada uma de uma quest diferente. Com `r` semeado, o resultado é igual para todo mundo.
-  function mistura(n, { r = Math.random, cat = null, tids = null, fora = [] } = {}) {
-    let pool = (tids ? tids.map((id) => topicById[id]) : D.TOPICS).filter((t) => t && (D.Q[t.id] || []).length > 3 && (!cat || t.cat === cat));
-    const out = [], vistas = new Set(fora); let fila = [], guarda = 0;
-    while (out.length < n && guarda++ < n * 40) {
-      if (!fila.length) fila = shuffle(pool, r);
-      const t = fila.pop(), linhas = D.Q[t.id], row = linhas[Math.floor(r() * linhas.length)], a = row.slice(1, 5);
-      const longa = String(a[0]).length > Math.max(...a.slice(1).map((x) => String(x).length));
-      if (vistas.has(row[0]) || (longa && r() < .75)) continue;
-      vistas.add(row[0]);
-      const opts = shuffle(a.map((text, k) => ({ text, ok: k === 0 })), r), f = row[5];
-      out.push({ q: row[0], tid: t.id, opts, correct: opts.findIndex((o) => o.ok), ...(f ? { img: f.img, imgAlt: f.alt, credito: f.credito, foto: true } : {}) });
-    }
+  // n perguntas, cada uma de uma quest diferente, baixando só as quests sorteadas. Com `r` semeado, o resultado é igual
+  // para todo mundo, e por isso falha se faltar alguma; sem ele, usa o que conseguir baixar.
+  async function mistura(n, { r = null, cat = null, fora = [], metas = Q.alvos(n) } = {}) {
+    const q = r || Math.random, pool = D.TOPICS.filter((t) => t.n > 3 && (!cat || t.cat === cat)), vistas = new Set(fora), out = [];
+    let fila = shuffle(pool, q); while (fila.length < n) fila = fila.concat(shuffle(pool, q));
+    fila = fila.slice(0, n); const pedidos = [...new Set(fila)].map((t) => Q.traz(t.id));
+    if (r) await Promise.all(pedidos);
+    else if ((await Promise.allSettled(pedidos)).some((x) => x.status === 'rejected')) { const tem = pool.filter((t) => D.Q[t.id]); if (!tem.length) await Promise.all(pedidos); fila = fila.map((t) => (D.Q[t.id] ? t : pick(tem))); }
+    fila.forEach((t, i) => {
+      // entre as da dificuldade pedida, sorteia uma que não entregue a resposta pelo tamanho
+      const l = shuffle(D.Q[t.id], q).filter((row) => !vistas.has(row[0]) && !((row[5] || {}).som && (r || !S().settings.sound))), dif = (row) => Math.abs(((row[5] || {}).d || 2) - metas[i]) * 2 + (String(row[1]).length > Math.max(...row.slice(2, 5).map((x) => x.length)) ? 1 : 0);
+      const row = l.reduce((a, b) => (a && dif(a) <= dif(b) ? a : b), null) || D.Q[t.id][0]; vistas.add(row[0]); out.push(Q.monta(t.id, row, q));
+    });
     return out;
   }
-  const doDia = () => mistura(7, { r: rng('diaria:' + dia()) });
+  // Sempre crescente, qualquer que seja o ajuste de dificuldade da pessoa.
+  const doDia = (d = dia()) => mistura(7, { r: rng('diaria:' + d), metas: [1, 1, 2, 2, 2, 3, 3] });
+
+  // Pontos de uma resposta certa: de 1 a 20 conforme a pressa, contando de décimo em décimo de segundo.
+  const pontos = (ms, dur, mult = 1) => Math.max(1, Math.ceil((dur - Math.min(dur, Math.round(ms / 100) * 100)) / dur * 20)) * mult;
+
+  // ---------- XP: soma na quest e na liga da semana ----------
+  function somaXp(tid, n) { const s = S(); s.xp[tid] = (s.xp[tid] || 0) + n; if (Q.liga) Q.liga.soma(n); }
 
   // ---------- Música: um lo-fi calmo, tocado na hora ----------
   const ACORDES = [[220, 261.6, 329.6, 392], [174.6, 220, 261.6, 329.6], [130.8, 196, 246.9, 329.6], [196, 246.9, 293.7, 349.2]];
@@ -98,5 +105,5 @@
   document.addEventListener('pointerdown', () => { if (!mus && S() && S().settings.music) musica(); }, { passive: true });
   document.addEventListener('visibilitychange', musica);
 
-  Object.assign(Q, { dia, sequencia, semana, questDoDia, ganha, paga, tem, MESAS, mesa, AJUDAS, missoes, conta_missao: conta, pega, mistura, doDia, musica });
+  Object.assign(Q, { dia, sequencia, semana, questDoDia, ganha, paga, tem, MESAS, mesa, AJUDAS, missoes, conta_missao: conta, pega, mistura, doDia, pontos, somaXp, diasAtras, musica });
 })();
