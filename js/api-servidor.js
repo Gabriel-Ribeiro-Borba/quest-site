@@ -170,7 +170,13 @@
     }
   };
 
-  const diario = { ver: () => rpc('diario'), jogar: async () => (await rpc('diario_jogar')).partida };
+  // Com o código de um link, jogar() entra no grupo dele e ver() traz também o placar do grupo.
+  const diario = {
+    ver: (codigo = null) => rpc('diario', { codigo }),
+    jogar: async (codigo = null) => (await rpc('diario_jogar', { codigo })).partida,
+    async link() { const { codigo } = await rpc('diario_link'); return { codigo, link: volta() + '#/dia/' + codigo }; },
+    verLink: (codigo) => rpc('ver_link_diario', { codigo }) // funciona sem sessão; null = link vencido
+  };
   const liga = { ver: () => rpc('liga') };
   const erros = {
     // midia (imagem ou som, como está em dados/) e certa apontam a pergunta exata quando o enunciado se repete
