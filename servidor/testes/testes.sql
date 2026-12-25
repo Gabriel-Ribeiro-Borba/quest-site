@@ -151,3 +151,19 @@ select pg_temp.ok((select count(*) filter (where app.libera_convidado('1.1.1.1')
 -- 08: aviso de erro na pergunta exata
 insert into app.perguntas (topic, q, img, opcoes, chave) values ('africa', 'Que contorno?', 'a.svg', '{A,B,C,D}', 'x1'), ('africa', 'Que contorno?', 'b.svg', '{B,A,C,D}', 'x2');
 select pg_temp.gente(3); set role authenticated; select public.avisar_erro('africa', 'Que contorno?', 'imagem', '', 'b.svg'); reset role; select pg_temp.ok((select p.img = 'b.svg' from app.erros_pergunta e join app.perguntas p on p.id = e.pergunta where p.q = 'Que contorno?'), 'aviso vai para a pergunta exata');
+-- 09: link do Desafio do dia, com pessoas que nunca jogaram juntas
+insert into auth.users (id) select ('20000000-0000-0000-0000-00000000000' || g)::uuid from generate_series(1, 4) g;
+insert into app.perfis (id, code, nome, convidado) select ('20000000-0000-0000-0000-00000000000' || g)::uuid, 'G' || g, 'G' || g, true from generate_series(1, 4) g;
+create or replace function pg_temp.g(n int) returns void language sql as $$ select set_config('request.jwt.claim.sub', '20000000-0000-0000-0000-00000000000' || n, false) $$;
+create or replace function pg_temp.dia(n int, c text, acerta boolean) returns void language plpgsql as $$ declare k int; x int; begin perform pg_temp.g(n); perform set_config('t.m', public.diario_jogar(c)->>'partida', false);
+  for k in 0..6 loop perform public.pergunta(current_setting('t.m')::uuid); x := app.certa((select p from app.partidas p where id = current_setting('t.m')::uuid), k); perform public.responder(current_setting('t.m')::uuid, k, case when acerta then x else (x + 1) % 4 end); end loop; end $$;
+select pg_temp.g(1); select set_config('t.link', public.diario_link()->>'codigo', false); select pg_temp.ok(public.diario_link()->>'codigo' = current_setting('t.link'), 'um link por dia');
+set role anon; select pg_temp.ok(v->'de'->>'nome' = 'G1' and not (v->>'jogou')::boolean and v->'de'->>'id' is null, 'link do diário sem sessão') from public.ver_link_diario(lower(current_setting('t.link'))) v; reset role;
+select pg_temp.dia(1, null, true), pg_temp.dia(2, current_setting('t.link'), false), pg_temp.dia(3, current_setting('t.link'), true);
+select pg_temp.ok((v->>'pontos')::int = 160 and v->>'pessoas' = '3', 'link mostra os pontos de quem mandou') from public.ver_link_diario(current_setting('t.link')) v;
+select pg_temp.g(1); select pg_temp.ok(jsonb_array_length(public.diario()->'amigos') = 3, 'quem mandou vê os dois');
+select pg_temp.g(2); select pg_temp.ok(jsonb_array_length(d->'amigos') = 2 and jsonb_array_length(d->'grupo') = 3, 'convidado vê quem mandou como amigo e o grupo inteiro') from public.diario(current_setting('t.link')) d;
+select pg_temp.g(4); select pg_temp.ok(jsonb_array_length(public.diario(current_setting('t.link'))->'grupo') = 0, 'quem não jogou pelo link não vê o grupo');
+select pg_temp.ok(public.diario_jogar('NADA')->>'partida' is not null, 'link inválido não impede de jogar');
+select pg_temp.g(2); select set_config('t.passe', public.passe_convidado()::text, false); insert into auth.users (id) values ('30000000-0000-0000-0000-000000000001'); select set_config('request.jwt.claim.sub', '30000000-0000-0000-0000-000000000001', false); select public.criar_perfil('Gabi', '1990-01-01'), public.juntar_convidado(current_setting('t.passe')::uuid);
+select pg_temp.ok(jsonb_array_length(public.diario(current_setting('t.link'))->'grupo') = 3, 'grupo vai junto para a conta');
