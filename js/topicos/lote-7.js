@@ -117,20 +117,20 @@ QTOPICOS([
     ['Qual apresentador comandou o "Viva a Noite" e o "Domingo Legal" no SBT?', 'Gugu Liberato', 'Fausto Silva', 'Raul Gil', 'Jô Soares']
   ] },
   { id: 'cidadesbr', name: 'Cidades Brasileiras', cat: 'br', color: '#0F7C9C', icon: 'city', titles: ['Visitante', 'Morador', 'Guia Turístico', 'Vereador', 'Prefeito', 'Embaixador das Cidades'], q: [
-    ['Qual é a cidade mais populosa do Brasil?', 'São Paulo', 'Rio de Janeiro', 'Brasília', 'Salvador'],
-    ['Qual cidade foi a capital do Brasil antes de Brasília?', 'Rio de Janeiro', 'Salvador', 'São Paulo', 'Belo Horizonte'],
-    ['Qual cidade histórica mineira, com obras de Aleijadinho, foi capital de Minas?', 'Ouro Preto', 'Mariana', 'Tiradentes', 'Diamantina'],
-    ['Em qual cidade paranaense ficam as cataratas mais famosas do Brasil?', 'Foz do Iguaçu', 'Cascavel', 'Curitiba', 'Medianeira'],
-    ['Qual capital é chamada de "Veneza brasileira" por seus rios e pontes?', 'Recife', 'Belém', 'Manaus', 'São Luís'],
-    ['Em qual cidade fica o Elevador Lacerda?', 'Salvador', 'Recife', 'Rio de Janeiro', 'Santos'],
-    ['O Teatro Amazonas fica em qual cidade?', 'Manaus', 'Belém', 'Porto Velho', 'Santarém'],
-    ['Qual capital ficou famosa pelo planejamento urbano e pelos ônibus biarticulados?', 'Curitiba', 'Porto Alegre', 'Goiânia', 'Belo Horizonte'],
-    ['O Plano Piloto de Brasília lembra o formato de quê?', 'Um avião', 'Uma estrela', 'Um peixe', 'Um coração'],
-    ['A cidade histórica de Paraty fica em qual estado?', 'Rio de Janeiro', 'São Paulo', 'Minas Gerais', 'Bahia'],
-    ['Qual capital fica às margens do Lago Guaíba?', 'Porto Alegre', 'Florianópolis', 'Curitiba', 'Campo Grande'],
-    ['Qual cidade baiana é chamada de "Princesa do Sertão"?', 'Feira de Santana', 'Vitória da Conquista', 'Juazeiro', 'Ilhéus'],
-    ['Qual cidade fluminense é chamada de "Cidade Imperial"?', 'Petrópolis', 'Niterói', 'Teresópolis', 'Vassouras'],
-    ['Fortaleza é a capital de qual estado?', 'Ceará', 'Rio Grande do Norte', 'Piauí', 'Paraíba'],
-    ['Em qual estado fica a cidade de Aparecida, com o maior santuário do país?', 'São Paulo', 'Minas Gerais', 'Rio de Janeiro', 'Paraná']
+    ['Qual é a cidade mais populosa do Brasil?', 'São Paulo', 'Rio de Janeiro', 'Brasília', 'Salvador', { d: 1 }],
+    ['Qual cidade foi a capital do Brasil antes de Brasília?', 'Rio de Janeiro', 'Salvador', 'São Paulo', 'Belo Horizonte', { d: 1 }],
+    ['Qual cidade histórica mineira, com obras de Aleijadinho, foi capital de Minas?', 'Ouro Preto', 'Mariana', 'Tiradentes', 'Diamantina', { d: 2 }],
+    ['Em qual cidade paranaense ficam as cataratas mais famosas do Brasil?', 'Foz do Iguaçu', 'Cascavel', 'Curitiba', 'Medianeira', { d: 1 }],
+    ['Qual capital é chamada de "Veneza brasileira" por seus rios e pontes?', 'Recife', 'Belém', 'Manaus', 'São Luís', { d: 1 }],
+    ['Em qual cidade fica o Elevador Lacerda?', 'Salvador', 'Recife', 'Rio de Janeiro', 'Santos', { d: 1 }],
+    ['O Teatro Amazonas fica em qual cidade?', 'Manaus', 'Belém', 'Porto Velho', 'Santarém', { d: 1 }],
+    ['Qual capital ficou famosa pelo planejamento urbano e pelos ônibus biarticulados?', 'Curitiba', 'Porto Alegre', 'Goiânia', 'Belo Horizonte', { d: 1 }],
+    ['O Plano Piloto de Brasília lembra o formato de quê?', 'Um avião', 'Uma estrela', 'Um peixe', 'Um coração', { d: 1 }],
+    ['A cidade histórica de Paraty fica em qual estado?', 'Rio de Janeiro', 'São Paulo', 'Minas Gerais', 'Bahia', { d: 1 }],
+    ['Qual capital fica às margens do Lago Guaíba?', 'Porto Alegre', 'Florianópolis', 'Curitiba', 'Campo Grande', { d: 1 }],
+    ['Qual cidade baiana é chamada de "Princesa do Sertão"?', 'Feira de Santana', 'Vitória da Conquista', 'Juazeiro', 'Ilhéus', { d: 3 }],
+    ['Qual cidade fluminense é chamada de "Cidade Imperial"?', 'Petrópolis', 'Niterói', 'Teresópolis', 'Vassouras', { d: 1 }],
+    ['Fortaleza é a capital de qual estado?', 'Ceará', 'Rio Grande do Norte', 'Piauí', 'Paraíba', { d: 1 }],
+    ['Em qual estado fica a cidade de Aparecida, com o maior santuário do país?', 'São Paulo', 'Minas Gerais', 'Rio de Janeiro', 'Paraná', { d: 1 }]
   ] }
 ]);

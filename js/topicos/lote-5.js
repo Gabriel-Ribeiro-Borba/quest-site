@@ -1,21 +1,21 @@
 /* Quest — tópicos extras, lote 5: Arte e Cultura, Idiomas, Estilo de vida. */
 QTOPICOS([
   { id: 'quadrinhos', name: 'Quadrinhos', cat: 'arte', color: '#E0A21B', icon: 'book-bookmark', titles: ['Leitor de Gibi', 'Colecionador', 'Roteirista', 'Desenhista', 'Editor', 'Lenda dos Quadrinhos'], q: [
-    ['Quem criou a Turma da Mônica?', 'Mauricio de Sousa', 'Ziraldo Alves Pinto', 'Henfil', 'Laerte'],
-    ['Como se chama o cachorro do Cebolinha?', 'Floquinho', 'Bidu', 'Chovinista', 'Mingau'],
-    ['Como se chama o coelhinho de pelúcia da Mônica?', 'Sansão', 'Floquinho', 'Bidu', 'Pernalonga'],
-    ['Quem criou o repórter Tintim?', 'Hergé', 'Goscinny', 'Uderzo', 'Moebius'],
-    ['Asterix é um herói de qual povo?', 'Gauleses', 'Romanos', 'Vikings', 'Bretões'],
-    ['Quem criou a Mafalda?', 'Quino', 'Hergé', 'Charles Schulz', 'Ziraldo'],
-    ['Qual é a comida preferida do Garfield?', 'Lasanha', 'Pizza', 'Peixe', 'Hambúrguer'],
-    ['Snoopy é personagem de qual tira?', 'Peanuts', 'Garfield', 'Calvin e Haroldo', 'Mafalda'],
-    ['Em "Calvin e Haroldo", o que é o Haroldo?', 'Um tigre de pelúcia', 'Um cachorro', 'Um irmão mais velho', 'Um robô'],
-    ['Qual quadrinho de Art Spiegelman ganhou o Prêmio Pulitzer em 1992?', 'Maus', 'Watchmen', 'Persépolis', 'Sandman'],
-    ['Qual personagem de Ziraldo usa uma panela na cabeça?', 'Menino Maluquinho', 'O Pererê', 'Menino Marrom', 'Chico Bento'],
-    ['Qual quadrinista criou "Chiclete com Banana" e o personagem Bob Cuspe?', 'Angeli', 'Laerte', 'Glauco', 'Henfil'],
-    ['Quem escreveu "Watchmen"?', 'Alan Moore', 'Frank Miller', 'Neil Gaiman', 'Stan Lee'],
-    ['Quem é a autora de "Persépolis", sobre sua infância no Irã?', 'Marjane Satrapi', 'Alison Bechdel', 'Riad Sattouf', 'Rutu Modan'],
-    ['Em qual revista o Superman estreou, em 1938?', 'Action Comics', 'Detective Comics', 'Amazing Fantasy', 'Marvel Comics']
+    ['Quem criou a Turma da Mônica?', 'Mauricio de Sousa', 'Ziraldo Alves Pinto', 'Henfil', 'Laerte', { d: 1 }],
+    ['Como se chama o cachorro do Cebolinha?', 'Floquinho', 'Bidu', 'Chovinista', 'Mingau', { d: 1 }],
+    ['Como se chama o coelhinho de pelúcia da Mônica?', 'Sansão', 'Floquinho', 'Bidu', 'Pernalonga', { d: 1 }],
+    ['Quem criou o repórter Tintim?', 'Hergé', 'Goscinny', 'Uderzo', 'Moebius', { d: 3 }],
+    ['Asterix é um herói de qual povo?', 'Gauleses', 'Romanos', 'Vikings', 'Bretões', { d: 2 }],
+    ['Quem criou a Mafalda?', 'Quino', 'Hergé', 'Charles Schulz', 'Ziraldo', { d: 1, c: 'Mafalda foi criada para a propaganda de uma marca de eletrodomésticos, que não saiu.' }],
+    ['Qual é a comida preferida do Garfield?', 'Lasanha', 'Pizza', 'Peixe', 'Hambúrguer', { d: 1 }],
+    ['Snoopy é personagem de qual tira?', 'Peanuts', 'Garfield', 'Calvin e Haroldo', 'Mafalda', { d: 1, c: 'A tira foi publicada por quase 50 anos, de 1950 a 2000.' }],
+    ['Em "Calvin e Haroldo", o que é o Haroldo?', 'Um tigre de pelúcia', 'Um cachorro', 'Um irmão mais velho', 'Um robô', { d: 1 }],
+    ['Qual quadrinho de Art Spiegelman ganhou o Prêmio Pulitzer em 1992?', 'Maus', 'Watchmen', 'Persépolis', 'Sandman', { d: 3 }],
+    ['Qual personagem de Ziraldo usa uma panela na cabeça?', 'Menino Maluquinho', 'O Pererê', 'Menino Marrom', 'Chico Bento', { d: 1 }],
+    ['Qual quadrinista criou "Chiclete com Banana" e o personagem Bob Cuspe?', 'Angeli', 'Laerte', 'Glauco', 'Henfil', { d: 3 }],
+    ['Quem escreveu "Watchmen"?', 'Alan Moore', 'Frank Miller', 'Neil Gaiman', 'Stan Lee', { d: 2 }],
+    ['Quem é a autora de "Persépolis", sobre sua infância no Irã?', 'Marjane Satrapi', 'Alison Bechdel', 'Riad Sattouf', 'Rutu Modan', { d: 3 }],
+    ['Em qual revista o Superman estreou, em 1938?', 'Action Comics', 'Detective Comics', 'Amazing Fantasy', 'Marvel Comics', { d: 3 }]
   ] },
   { id: 'espanhol', name: 'Espanhol', cat: 'idiomas', color: '#C8102E', icon: 'chat-centered-text', titles: ['Principiante', 'Estudiante', 'Hablante', 'Fluente', 'Traductor', 'Maestro del Español'], q: [
     ['Como se diz "obrigado" em espanhol?', 'Gracias', 'Por favor', 'De nada', 'Perdón'],
