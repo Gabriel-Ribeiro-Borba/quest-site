@@ -4,12 +4,12 @@
 QMAIS('signos', [
   ['Qual animal abre o ciclo do zodíaco chinês?', 'Rato', 'Boi', 'Dragão', 'Macaco', { d: 1 }],
   ['Horóscopo chinês: segundo a lenda, como o rato ficou em primeiro lugar na corrida?', 'Subiu nas costas do boi', 'Correu mais rápido', 'Foi o mais forte', 'Chegou de barco', { d: 2 }],
-  ['Qual animal fecha o ciclo do zodíaco chinês?', 'Porco', 'Cachorro', 'Galo', 'Rato', { d: 2 }],
+  ['Qual animal fecha o ciclo do zodíaco chinês?', 'Porco', 'Cachorro', 'Galo', 'Rato', { d: 2, c: 'O ciclo chinês tem 12 animais, um por ano, e recomeça com o rato.' }],
   ['Qual animal mítico faz parte do zodíaco chinês?', 'Dragão', 'Fênix', 'Unicórnio', 'Grifo', { d: 1 }],
-  ['Qual animal famoso NÃO está no zodíaco chinês, segundo a lenda porque o rato o enganou?', 'Gato', 'Cachorro', 'Cavalo', 'Cabra', { d: 2 }],
+  ['Qual animal famoso NÃO está no zodíaco chinês, segundo a lenda porque o rato o enganou?', 'Gato', 'Cachorro', 'Cavalo', 'Cabra', { d: 2, c: 'No Vietnã, o gato aparece no zodíaco no lugar do coelho.' }],
   ['Quantos elementos se combinam com os animais no horóscopo chinês?', '5', '4', '12', '3', { d: 3 }],
   ['Qual destes NÃO é um elemento chinês?', 'Ar', 'Madeira', 'Metal', 'Fogo', { d: 3 }],
-  ['Quando começa o ano-novo chinês?', 'Entre janeiro e fevereiro', 'Sempre em 1º de janeiro', 'Em março', 'No solstício de verão', { d: 2 }],
+  ['Quando começa o ano-novo chinês?', 'Entre janeiro e fevereiro', 'Sempre em 1º de janeiro', 'Em março', 'No solstício de verão', { d: 2, c: 'A data muda porque segue o calendário lunissolar, que acompanha as fases da Lua.' }],
   ['Qual é o animal do ano de 2026?', 'Cavalo', 'Dragão', 'Serpente', 'Cabra', { d: 2 }],
   ['A cada quantos anos o ciclo completo de animais e elementos se repete?', '60', '12', '100', '24', { d: 3 }]
 ]);
@@ -21,10 +21,10 @@ QMAIS('signos', [
   ['Quais são os signos de terra?', 'Touro, Virgem e Capricórnio', 'Câncer, Escorpião e Peixes', 'Áries, Leão e Sagitário', 'Gêmeos, Libra e Aquário', { d: 2 }],
   ['Quais são os signos de ar?', 'Gêmeos, Libra e Aquário', 'Touro, Virgem e Capricórnio', 'Câncer, Escorpião e Peixes', 'Áries, Leão e Sagitário', { d: 2 }],
   ['Qual é o primeiro signo do zodíaco?', 'Áries', 'Capricórnio', 'Aquário', 'Leão', { d: 1 }],
-  ['Qual é o último signo do zodíaco?', 'Peixes', 'Sagitário', 'Capricórnio', 'Aquário', { d: 2 }],
+  ['Qual é o último signo do zodíaco?', 'Peixes', 'Sagitário', 'Capricórnio', 'Aquário', { d: 2, c: 'A constelação de Peixes representa dois peixes ligados por uma corda.' }],
   ['Qual animal representa Áries?', 'Carneiro', 'Touro', 'Bode', 'Leão', { d: 1 }],
   ['Qual figura representa Virgem?', 'Uma jovem', 'Uma rainha', 'Uma sereia', 'Uma deusa guerreira', { d: 2 }],
-  ['Qual figura representa Aquário?', 'O aguadeiro', 'O peixe', 'A concha', 'A fonte', { d: 2 }],
+  ['Qual figura representa Aquário?', 'O aguadeiro', 'O peixe', 'A concha', 'A fonte', { d: 2, c: 'Na mitologia grega, a figura costuma ser ligada a Ganimedes, o jovem que servia os deuses.' }],
   ['De qual signo é quem nasce em 25 de dezembro?', 'Capricórnio', 'Sagitário', 'Aquário', 'Escorpião', { d: 1 }],
   ['De qual signo é quem nasce em 1º de maio?', 'Touro', 'Áries', 'Gêmeos', 'Câncer', { d: 1 }],
   ['De qual signo é quem nasce em 7 de setembro?', 'Virgem', 'Leão', 'Libra', 'Escorpião', { d: 2 }],
@@ -36,7 +36,7 @@ QMAIS('signos', [
   ['De qual signo é quem nasce em 8 de março?', 'Peixes', 'Áries', 'Aquário', 'Touro', { d: 2 }],
   ['De qual signo é quem nasce em 5 de julho?', 'Câncer', 'Leão', 'Gêmeos', 'Virgem', { d: 2 }],
   ['De qual signo é quem nasce em 5 de dezembro?', 'Sagitário', 'Capricórnio', 'Escorpião', 'Libra', { d: 2 }],
-  ['Qual astro rege o signo de Leão?', 'Sol', 'Lua', 'Marte', 'Vênus', { d: 2 }],
+  ['Qual astro rege o signo de Leão?', 'Sol', 'Lua', 'Marte', 'Vênus', { d: 2, c: 'Leão é a constelação do Leão de Nemeia, vencido por Hércules, segundo os gregos.' }],
   ['Qual astro rege o signo de Câncer?', 'Lua', 'Sol', 'Saturno', 'Mercúrio', { d: 2 }],
   ['Qual planeta rege Touro e Libra?', 'Vênus', 'Marte', 'Júpiter', 'Mercúrio', { d: 3 }],
   ['Qual planeta rege Gêmeos e Virgem?', 'Mercúrio', 'Vênus', 'Marte', 'Saturno', { d: 3 }],
@@ -44,13 +44,13 @@ QMAIS('signos', [
   ['Qual planeta rege Sagitário?', 'Júpiter', 'Saturno', 'Marte', 'Urano', { d: 3 }],
   ['Qual planeta rege Capricórnio?', 'Saturno', 'Júpiter', 'Vênus', 'Lua', { d: 3 }],
   ['O que é o ascendente no mapa astral?', 'O signo que nascia no horizonte', 'O signo da mãe no nascimento', 'O planeta mais distante', 'O dia da semana', { d: 2 }],
-  ['O que é um mapa astral?', 'O desenho do céu no nascimento', 'Um mapa de estrelas do mar', 'Uma previsão do tempo', 'Um calendário lunar', { d: 2 }],
+  ['O que é um mapa astral?', 'O desenho do céu no nascimento', 'Um mapa de estrelas do mar', 'Uma previsão do tempo', 'Um calendário lunar', { d: 2, c: 'O desenho mostra a posição dos astros vista do lugar do nascimento.' }],
   ['O que é o "inferno astral"?', 'O mês antes do aniversário', 'O dia do eclipse', 'A segunda-feira', 'A última semana do ano', { d: 2 }],
   ['O que se culpa quando Mercúrio está "retrógrado"?', 'Problemas de comunicação', 'Ganhos na loteria', 'Chuva forte', 'Falta de sono e de apetite', { d: 2 }],
-  ['O que os astrônomos dizem sobre a astrologia?', 'Que ela não é ciência', 'Que ela é uma lei física', 'Que ela mede planetas', 'Que ela prevê eclipses', { d: 2 }],
+  ['O que os astrônomos dizem sobre a astrologia?', 'Que ela não é ciência', 'Que ela é uma lei física', 'Que ela mede planetas', 'Que ela prevê eclipses', { d: 2, c: 'O Sol passa também por uma 13ª constelação, o Serpentário, que a astrologia não usa.' }],
   ['Qual constelação fica fora da lista e é chamada de "13º signo"?', 'Ofiúco', 'Órion', 'Pégaso', 'Cruzeiro do Sul', { d: 2, c: 'O Sol passa na frente dela todo ano, entre o fim de novembro e o meio de dezembro.' }],
   ['Qual animal o ano de 2024 homenageou no horóscopo chinês?', 'Dragão', 'Coelho', 'Cobra', 'Cavalo', { d: 2 }],
-  ['Qual animal o ano de 2025 homenageou no horóscopo chinês?', 'Serpente', 'Dragão', 'Tigre', 'Macaco', { d: 2 }],
+  ['Qual animal o ano de 2025 homenageou no horóscopo chinês?', 'Serpente', 'Dragão', 'Tigre', 'Macaco', { d: 2, c: 'O ano da Serpente veio logo depois do ano do Dragão.' }],
   ['Qual animal o ano de 2027 homenageia no horóscopo chinês?', 'Cabra', 'Cavalo', 'Macaco', 'Galo', { d: 3 }]
 ]);
 
@@ -80,6 +80,6 @@ QMAIS('signos', [
   ['Qual planeta moderno é ligado a Aquário?', 'Urano', 'Mercúrio', 'Vênus', 'Marte', { d: 3 }],
   ['Qual planeta moderno é ligado a Peixes?', 'Netuno', 'Urano', 'Marte', 'Vênus', { d: 3 }],
   ['Qual astro anão é ligado a Escorpião?', 'Plutão', 'Ceres', 'Éris', 'Haumea', { d: 3 }],
-  ['De onde vem a palavra "zodíaco"?', 'Do grego, "círculo de animais"', 'Do latim, "estrela da sorte"', 'Do árabe, "sorte"', 'Do chinês, "ano"', { d: 2 }],
+  ['De onde vem a palavra "zodíaco"?', 'Do grego, "círculo de animais"', 'Do latim, "estrela da sorte"', 'Do árabe, "sorte"', 'Do chinês, "ano"', { d: 2, c: 'A palavra tem a mesma origem de "zoologia", o estudo dos animais.' }],
   ['Qual herói matou o leão que virou a constelação de Leão?', 'Hércules', 'Perseu', 'Teseu', 'Aquiles', { d: 2 }]
 ]);

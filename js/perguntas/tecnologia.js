@@ -36,7 +36,7 @@ QMAIS('tecnologia', [
   ['Qual é o mascote pinguim do Linux?', 'Tux', 'Pingu', 'Linus', 'Gnu', { d: 2 }],
   ['Qual site de vídeos foi fundado em 2005 e comprado pelo Google em 2006?', 'YouTube', 'Vimeo', 'Dailymotion', 'Twitch', { d: 1 }],
   ['Qual foi o primeiro vídeo do YouTube, de 2005?', 'Me at the zoo', 'Charlie Bit My Finger', 'Gangnam Style', 'Evolution of Dance', { d: 3, c: 'O vídeo tem 19 segundos e mostra um dos fundadores do site diante dos elefantes do zoológico de San Diego.' }],
-  ['Qual vídeo foi o primeiro a passar 1 bilhão de visualizações no YouTube?', 'Gangnam Style', 'Despacito', 'Baby Shark', 'See You Again', { d: 2 }],
+  ['Qual vídeo foi o primeiro a passar 1 bilhão de visualizações no YouTube?', 'Gangnam Style', 'Despacito', 'Baby Shark', 'See You Again', { d: 2, c: 'O contador do YouTube precisou ser ampliado quando o clipe passou de 2,1 bilhões.' }],
   ['Qual é o vídeo mais visto da história do YouTube?', 'Baby Shark', 'Despacito', 'Gangnam Style', 'Shape of You', { d: 3 }],
   ['Qual rede social é focada em fotos e foi comprada pelo Facebook em 2012?', 'Instagram', 'Pinterest', 'Snapchat', 'Flickr', { d: 1 }],
   ['Qual rede social profissional é usada para currículos e vagas?', 'LinkedIn', 'Facebook', 'Twitter', 'Reddit', { d: 1 }],
@@ -50,7 +50,7 @@ QMAIS('tecnologia', [
   ['O que significa "Wi-Fi" na prática?', 'Rede sem fio', 'Rede de fibra', 'Internet via satélite', 'Cabo de rede', { d: 1 }],
   ['Qual tecnologia sem fio de curto alcance tem nome de um rei viking?', 'Bluetooth', 'Wi-Fi', 'NFC', 'Infravermelho', { d: 2 }],
   ['Qual código quadrado criado no Japão é lido pela câmera do celular?', 'QR Code', 'Código de barras', 'NFC', 'RFID', { d: 2, c: 'O QR Code nasceu em 1994 para controlar peças de carros em fábricas.' }],
-  ['Qual sistema de satélites dos EUA mostra a localização no celular?', 'GPS', 'Galileo', 'GLONASS', 'BeiDou', { d: 1 }],
+  ['Qual sistema de satélites dos EUA mostra a localização no celular?', 'GPS', 'Galileo', 'GLONASS', 'BeiDou', { d: 1, c: 'O GPS foi criado para uso militar e liberado aos poucos para o público.' }],
   ['Qual geração de rede móvel começou a ser instalada no Brasil em 2022?', '5G', '4G', '3G', '6G', { d: 2 }],
   ['O que significa "HD" em telas?', 'Alta definição', 'Disco rígido', 'Hiper digital', 'Hora de download', { d: 2 }],
   ['O que significa "4K" em telas?', '4 mil pixels de largura', '4 mil cores na tela', '4 mil hertz de imagem', '4 polegadas de borda', { d: 3 }],
@@ -98,7 +98,7 @@ QMAIS('tecnologia', [
   ['Quem criou o sistema operacional Unix, nos Laboratórios Bell, em 1969?', 'Ken Thompson e Dennis Ritchie', 'Steve Jobs e Steve Wozniak', 'Bill Gates e Paul Allen', 'Tim Berners-Lee', { d: 3 }],
   ['Qual unidade de armazenamento vem logo depois do gigabyte?', 'Terabyte', 'Megabyte', 'Petabyte', 'Kilobyte', { d: 2 }],
   ['Em que ano foi lançado o primeiro Macintosh?', '1984', '1977', '1990', '1995', { d: 3 }],
-  ['Qual peça é considerada o "cérebro" do computador?', 'Processador (CPU)', 'Memória RAM', 'Disco rígido', 'Placa de vídeo', { d: 1 }],
+  ['Qual peça é considerada o "cérebro" do computador?', 'Processador (CPU)', 'Memória RAM', 'Disco rígido', 'Placa de vídeo', { d: 1, c: 'Um processador moderno tem bilhões de transistores.' }],
   ['O Vale do Silício fica em qual estado americano?', 'Califórnia', 'Texas', 'Washington', 'Nova York', { d: 1 }],
   ['Qual memória perde os dados quando o computador é desligado?', 'RAM', 'SSD', 'HD', 'Pendrive', { d: 2 }],
   ['O que significa a sigla ROM?', 'Memória somente de leitura', 'Memória de acesso aleatório', 'Rede Online Móvel', 'Registro Operacional Mínimo', { d: 3 }],
@@ -115,7 +115,7 @@ QMAIS('tecnologia', [
   ['Qual era o nome da "tela azul" de erro do Windows?', 'Tela azul da morte', 'Tela do fim', 'Erro fatal azul', 'Tela de Bill', { d: 3 }],
   ['Qual atalho de teclado copia algo no Windows?', 'Ctrl + C', 'Ctrl + V', 'Ctrl + X', 'Ctrl + Z', { d: 1 }],
   ['Qual atalho de teclado cola algo no Windows?', 'Ctrl + V', 'Ctrl + C', 'Ctrl + P', 'Ctrl + A', { d: 1 }],
-  ['Qual atalho desfaz a última ação na maioria dos programas?', 'Ctrl + Z', 'Ctrl + Y', 'Ctrl + D', 'Ctrl + U', { d: 1 }],
+  ['Qual atalho desfaz a última ação na maioria dos programas?', 'Ctrl + Z', 'Ctrl + Y', 'Ctrl + D', 'Ctrl + U', { d: 1, c: 'O Z fica ao lado do X, do C e do V, os atalhos de recortar, copiar e colar.' }],
   ['Qual atalho seleciona tudo na maioria dos programas?', 'Ctrl + A', 'Ctrl + T', 'Ctrl + S', 'Ctrl + E', { d: 1 }],
   ['Qual atalho salva o arquivo na maioria dos programas?', 'Ctrl + S', 'Ctrl + A', 'Ctrl + B', 'Ctrl + N', { d: 1 }],
   ['Qual combinação de teclas abria o gerenciador de tarefas no Windows antigo?', 'Ctrl + Alt + Del', 'Alt + F4', 'Ctrl + Esc', 'Ctrl + Shift + N', { d: 3 }],
@@ -138,7 +138,7 @@ QMAIS('tecnologia', [
   ['Quantos megabytes cabiam num disquete de 3,5 polegadas comum?', '1,44 MB', '700 MB', '4,7 GB', '100 MB', { d: 3 }],
   ['Quantos megabytes cabem, aproximadamente, num CD?', '700 MB', '1,44 MB', '4,7 GB', '25 GB', { d: 3 }],
   ['Qual é a capacidade de um DVD comum de camada simples?', '4,7 GB', '700 MB', '25 GB', '1,44 MB', { d: 3 }],
-  ['Qual ícone ainda representa "salvar" em muitos programas?', 'Disquete', 'CD', 'Pendrive', 'Nuvem', { d: 1 }],
+  ['Qual ícone ainda representa "salvar" em muitos programas?', 'Disquete', 'CD', 'Pendrive', 'Nuvem', { d: 1, c: 'O disquete mais comum guardava 1,44 megabyte, menos que uma foto de celular.' }],
   ['Qual porta de conexão universal é usada em mouses, pendrives e celulares?', 'USB', 'VGA', 'PS/2', 'Serial', { d: 1 }],
   ['Qual cabo transmite vídeo e áudio em alta definição para TVs?', 'HDMI', 'VGA', 'USB 2.0', 'RJ45', { d: 2 }],
   ['De onde vem o nome "Bluetooth"?', 'De um rei viking', 'De um dentista', 'De uma cor de chip', 'De um peixe', { d: 2, c: 'O rei era Harald Dente-Azul. O símbolo do Bluetooth junta as iniciais dele em letras vikings.' }],
@@ -158,7 +158,7 @@ QMAIS('tecnologia', [
   ['Qual tipo de malware se disfarça de programa legítimo?', 'Cavalo de Troia', 'Worm', 'Ransomware', 'Verme de rede', { d: 2 }],
   ['Qual vírus de 2000 se espalhou por e-mail com uma falsa carta de amor?', 'ILOVEYOU', 'Melissa', 'WannaCry', 'Stuxnet', { d: 3 }],
   ['Qual ransomware de 2017 atingiu hospitais e empresas no mundo todo?', 'WannaCry', 'ILOVEYOU', 'Stuxnet', 'Conficker', { d: 3 }],
-  ['O que faz um firewall?', 'Bloqueia acessos indevidos à rede', 'Apaga os vírus do HD', 'Resfria o processador', 'Acelera os downloads', { d: 2 }],
+  ['O que faz um firewall?', 'Bloqueia acessos indevidos à rede', 'Apaga os vírus do HD', 'Resfria o processador', 'Acelera os downloads', { d: 2, c: 'O nome vem das paredes que impedem um incêndio de se espalhar.' }],
   ['O que é criptografia?', 'Codificar dados com uma chave', 'Apagar dados sem deixar rastro', 'Comprimir arquivos grandes', 'Imprimir códigos de barras', { d: 2 }],
   ['O que significa a resolução "Full HD"?', '1920 × 1080 pixels', '1280 × 720 pixels', '3840 × 2160 pixels', '640 × 480 pixels', { d: 3 }],
   ['Quais são as três cores básicas das telas (sistema RGB)?', 'Vermelho, verde e azul', 'Vermelho, amarelo e azul', 'Ciano, magenta e amarelo', 'Preto, branco e cinza', { d: 2 }],
@@ -189,7 +189,7 @@ QMAIS('tecnologia', [
 // Veio da quest "Google e Microsoft", juntada em 22/12/2026.
 QMAIS('tecnologia', [
   ['Qual sistema operacional para computadores é da Microsoft?', 'Windows', 'macOS', 'Linux', 'ChromeOS', { d: 1 }],
-  ['Qual empresa é dona do YouTube desde 2006?', 'Google', 'Microsoft', 'Meta', 'Amazon', { d: 1 }],
+  ['Qual empresa é dona do YouTube desde 2006?', 'Google', 'Microsoft', 'Meta', 'Amazon', { d: 1, c: 'O Google pagou 1,65 bilhão de dólares pelo site, que tinha cerca de um ano e meio.' }],
   ['Qual pacote de escritório da Microsoft tem Word, Excel e PowerPoint?', 'Office', 'Workspace', 'iWork', 'LibreOffice', { d: 1 }],
   ['Qual empresa comprou a Mojang, criadora do Minecraft, em 2014?', 'Microsoft', 'Sony', 'Nintendo', 'EA', { d: 2 }],
   ['Qual rede profissional pertence à Microsoft?', 'LinkedIn', 'Indeed', 'Glassdoor', 'Gupy', { d: 2 }]
@@ -215,7 +215,7 @@ QMAIS('tecnologia', [
   ['O que significa 5G?', 'Quinta geração de redes móveis', '5 gigabytes por segundo', '5 gigahertz de frequência', '5 antenas por celular', { d: 2 }],
   ['Qual empresa coreana fabrica os celulares Galaxy?', 'Samsung', 'LG', 'Hyundai', 'SK', { d: 1 }],
   ['Em que ano foi feita a primeira ligação de celular, por Martin Cooper?', '1973', '1983', '1965', '1990', { d: 3, c: 'Martin Cooper ligou para um concorrente, para contar que tinha conseguido.' }],
-  ['O que é um chip SIM?', 'Cartão que identifica a linha', 'Bateria reserva do aparelho', 'Memória para guardar fotos', 'Processador do celular', { d: 2 }]
+  ['O que é um chip SIM?', 'Cartão que identifica a linha', 'Bateria reserva do aparelho', 'Memória para guardar fotos', 'Processador do celular', { d: 2, c: 'O primeiro chip SIM, de 1991, tinha o tamanho de um cartão de crédito.' }]
 ]);
 
 // Veio da quest "Gigantes da Tecnologia", juntada em 22/12/2026.

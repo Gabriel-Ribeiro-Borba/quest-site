@@ -9,7 +9,7 @@ QMAIS('jogosdeluta', [
   ['Qual lutador russo de Street Fighter briga com ursos?', 'Zangief', 'Sagat', 'Vega', 'E. Honda', { d: 2 }],
   ['Qual é o golpe giratório famoso de Zangief?', 'Pilão giratório', 'Chute bicicleta', 'Soco dragão', 'Bola elétrica', { d: 2 }],
   ['Qual lutador de Muay Thai usa tapa-olho e tem cicatriz no peito?', 'Sagat', 'Adon', 'Fei Long', 'Vega', { d: 2 }],
-  ['Quem é o chefão de Street Fighter II, de farda vermelha?', 'M. Bison', 'Sagat', 'Balrog', 'Akuma', { d: 2 }],
+  ['Quem é o chefão de Street Fighter II, de farda vermelha?', 'M. Bison', 'Sagat', 'Balrog', 'Akuma', { d: 2, c: 'Os nomes dos chefões foram trocados fora do Japão. Lá, M. Bison é o boxeador, parecido com Mike Tyson.' }],
   ['Qual lutador espanhol usa máscara e garras?', 'Vega', 'Balrog', 'Ken', 'Dan', { d: 2 }],
   ['Em qual boxeador real Balrog foi inspirado?', 'Mike Tyson', 'Muhammad Ali', 'Rocky Marciano', 'George Foreman', { d: 2, c: 'No Japão, o boxeador se chama M. Bison. Os nomes foram trocados no resto do mundo.' }],
   ['Qual é o poder especial de Blanka?', 'Eletricidade', 'Telecinese', 'Gelo', 'Veneno', { d: 1 }],
@@ -22,11 +22,11 @@ QMAIS('jogosdeluta', [
   ['O que os jogadores destroem na fase bônus de Street Fighter II?', 'Um carro', 'Um avião', 'Um castelo', 'Um robô', { d: 1 }],
   ['Em que ano saiu Street Fighter II nos fliperamas?', '1991', '1985', '1997', '2001', { d: 2 }],
   // Mortal Kombat
-  ['Em que ano saiu o primeiro Mortal Kombat?', '1992', '1987', '1996', '2000', { d: 2 }],
+  ['Em que ano saiu o primeiro Mortal Kombat?', '1992', '1987', '1996', '2000', { d: 2, c: 'Os personagens eram atores de verdade filmados, novidade que dava um ar realista ao jogo.' }],
   ['Quem criou Mortal Kombat com John Tobias?', 'Ed Boon', 'Sid Meier', 'Cliff Bleszinski', 'John Romero', { d: 3 }],
-  ['Qual lutador de Mortal Kombat é astro de cinema com óculos escuros?', 'Johnny Cage', 'Kano', 'Kung Lao', 'Stryker', { d: 2 }],
+  ['Qual lutador de Mortal Kombat é astro de cinema com óculos escuros?', 'Johnny Cage', 'Kano', 'Kung Lao', 'Stryker', { d: 2, c: 'Ele foi inspirado em Jean-Claude Van Damme, com quem os criadores queriam fazer o jogo.' }],
   ['Qual monge de Mortal Kombat vira dragão?', 'Liu Kang', 'Kung Lao', 'Shang Tsung', 'Baraka', { d: 2 }],
-  ['Qual arma Kung Lao usa?', 'Um chapéu com lâmina', 'Um arco', 'Um chicote', 'Duas espadas curvas', { d: 2 }],
+  ['Qual arma Kung Lao usa?', 'Um chapéu com lâmina', 'Um arco', 'Um chicote', 'Duas espadas curvas', { d: 2, c: 'O ator filmado para o personagem usava um chapéu preso à cabeça, e a lâmina foi desenhada depois.' }],
   ['Qual feiticeiro rouba almas em Mortal Kombat?', 'Shang Tsung', 'Quan Chi', 'Raiden', 'Shao Kahn', { d: 2 }],
   ['Qual imperador da Exoterra é um dos grandes vilões?', 'Shao Kahn', 'Goro', 'Kintaro', 'Sindel', { d: 2 }],
   ['Quantos braços tem Goro?', '4', '2', '6', '8', { d: 2 }],
@@ -36,11 +36,11 @@ QMAIS('jogosdeluta', [
   ['O que Scorpion lança para puxar os rivais?', 'Um arpão com corda', 'Uma rede', 'Uma estrela', 'Um laço de fogo', { d: 2 }],
   ['Qual militar tem braços de metal em Mortal Kombat?', 'Jax', 'Stryker', 'Kano', 'Kabal', { d: 2 }],
   ['Qual frase é dita antes do golpe final em Mortal Kombat?', 'Finish Him!', 'Fight Now!', 'You Win!', 'Game Over!', { d: 1 }],
-  ['O que o Fatality causou nos anos 1990?', 'Debate sobre violência nos jogos', 'Fim dos fliperamas', 'Proibição no mundo todo', 'Aumento no preço dos cartuchos', { d: 2 }],
+  ['O que o Fatality causou nos anos 1990?', 'Debate sobre violência nos jogos', 'Fim dos fliperamas', 'Proibição no mundo todo', 'Aumento no preço dos cartuchos', { d: 2, c: 'O debate ajudou a criar a classificação por idade dos jogos nos Estados Unidos, em 1994.' }],
   // Outros jogos de luta
   ['Quem jogou o filho Kazuya de um penhasco em Tekken?', 'Heihachi', 'Jinpachi', 'Paul', 'King', { d: 2 }],
-  ['Qual lutador de Tekken usa máscara de onça?', 'King', 'Yoshimitsu', 'Kuma', 'Armor King II', { d: 2 }],
-  ['Qual urso é lutador em Tekken?', 'Kuma', 'Baloo', 'Panda King', 'Teddy', { d: 2 }],
+  ['Qual lutador de Tekken usa máscara de onça?', 'King', 'Yoshimitsu', 'Kuma', 'Armor King II', { d: 2, c: 'King homenageia os lutadores mascarados da luta livre mexicana.' }],
+  ['Qual urso é lutador em Tekken?', 'Kuma', 'Baloo', 'Panda King', 'Teddy', { d: 2, c: '"Kuma" quer dizer urso em japonês.' }],
   ['Qual brasileiro capoeirista é de Tekken?', 'Eddy Gordo', 'Blanka', 'Bob', 'Craig Marduk', { d: 2 }],
   ['Qual jogo de luta usa espadas e tem Mitsurugi e Ivy?', 'Soulcalibur', 'Tekken', 'Virtua Fighter', 'Dead or Alive', { d: 2 }],
   ['Qual empresa criou The King of Fighters?', 'SNK', 'Capcom', 'Sega', 'Konami', { d: 3 }],
@@ -52,9 +52,9 @@ QMAIS('jogosdeluta', [
   ['Qual jogo de luta de 2018 usa os guerreiros de Akira Toriyama?', 'Dragon Ball FighterZ', 'Guilty Gear', 'Naruto: Ultimate Ninja Storm', 'BlazBlue', { d: 1 }],
   ['Como se vence uma luta em Super Smash Bros.?', 'Jogando o rival para fora', 'Zerando a barra de vida', 'Somando dez moedas', 'Quebrando o escudo', { d: 2 }],
   ['Quem são os lutadores de Primal Rage?', 'Dinossauros e feras gigantes', 'Robôs e ninjas voadores', 'Monges e samurais do Japão', 'Piratas e guerreiros vikings', { d: 2 }],
-  ['O que é um "combo"?', 'Uma sequência de golpes seguidos', 'Um golpe defensivo', 'Uma troca de lutador na luta', 'Um empate', { d: 1 }],
+  ['O que é um "combo"?', 'Uma sequência de golpes seguidos', 'Um golpe defensivo', 'Uma troca de lutador na luta', 'Um empate', { d: 1, c: 'Os combos surgiram por acaso: eram uma falha de Street Fighter II que os criadores decidiram manter.' }],
   ['O que é um "perfect" em um jogo de luta?', 'Vencer sem levar dano', 'Vencer em segundos', 'Empatar a luta', 'Usar só chutes', { d: 2 }],
-  ['Qual é o maior campeonato mundial de jogos de luta?', 'EVO', 'The International', 'LCS', 'Major CS', { d: 2 }]
+  ['Qual é o maior campeonato mundial de jogos de luta?', 'EVO', 'The International', 'LCS', 'Major CS', { d: 2, c: 'O torneio começou em 1996, na Califórnia, e hoje acontece em Las Vegas.' }]
 ]);
 
 // Escritas em 22/12/2026.
@@ -92,7 +92,7 @@ QMAIS('jogosdeluta', [
   ['Qual é o nome verdadeiro de Scorpion?', 'Hanzo Hasashi', 'Kuai Liang', 'Bi-Han', 'Liu Kang', { d: 3 }],
   ['Qual golpe humilhante transforma o rival em bebê?', 'Babality', 'Friendship', 'Animality', 'Brutality', { d: 2 }],
   ['Qual personagem escondido gritava "Toasty!"?', 'Um dos criadores do jogo', 'O deus do trovão, Raiden', 'O imperador Shao Kahn', 'O príncipe Goro', { d: 3, c: 'É Dan Forden, responsável pelo som do jogo.' }],
-  ['Qual convidado do cinema apareceu em Mortal Kombat 11?', 'Exterminador', 'Rocky Balboa', 'Indiana Jones', 'John Wick', { d: 2 }],
+  ['Qual convidado do cinema apareceu em Mortal Kombat 11?', 'Exterminador', 'Rocky Balboa', 'Indiana Jones', 'John Wick', { d: 2, c: 'Arnold Schwarzenegger emprestou o rosto ao personagem, mas a voz é de outro ator.' }],
   ['Qual personagem da Nintendo entrou em Soulcalibur II?', 'Link', 'Mario', 'Samus', 'Kirby', { d: 2 }]
 ]);
 

@@ -55,7 +55,7 @@ QMAIS('portugues', [
   ['Qual figura de linguagem há em "Ele partiu desta para melhor"?', 'Eufemismo', 'Hipérbole', 'Ironia', 'Metáfora', { d: 2 }],
   ['Qual figura de linguagem há em "Subir para cima"?', 'Pleonasmo', 'Antítese', 'Eufemismo', 'Metonímia', { d: 2 }],
   ['Qual figura de linguagem há em "O vento sussurrava"?', 'Personificação', 'Antonomásia', 'Comparação', 'Pleonasmo', { d: 3 }],
-  ['Qual figura de linguagem há em "Amor é fogo que arde sem se ver"?', 'Metáfora', 'Pleonasmo', 'Onomatopeia', 'Eufemismo', { d: 2 }],
+  ['Qual figura de linguagem há em "Amor é fogo que arde sem se ver"?', 'Metáfora', 'Pleonasmo', 'Onomatopeia', 'Eufemismo', { d: 2, c: 'O verso é de Luís de Camões, do século 16.' }],
   ['Qual figura de linguagem junta ideias opostas, como "alegria e tristeza"?', 'Antítese', 'Metonímia', 'Hipérbole', 'Pleonasmo', { d: 3 }],
   ['Qual é o sinônimo de "loquaz"?', 'Falador', 'Calado', 'Lento', 'Tímido', { d: 3 }],
   ['Qual é o sinônimo de "perspicaz"?', 'Esperto', 'Lento', 'Distraído', 'Ingênuo', { d: 2 }],
@@ -71,7 +71,7 @@ QMAIS('portugues', [
   ['Qual destas é uma palavra de origem tupi?', 'Pipoca', 'Sofá', 'Algodão', 'Garagem', { d: 2, c: 'Em tupi, o nome quer dizer algo como pele estourada.' }],
   ['Qual destas palavras veio do árabe?', 'Almofada', 'Caju', 'Samba', 'Futebol', { d: 3, c: 'Muitas palavras que começam com al vieram do árabe. Nessa língua, al é o artigo o ou a.' }],
   ['Qual destas palavras veio de línguas africanas?', 'Cafuné', 'Abacaxi', 'Açúcar', 'Garçom', { d: 3 }],
-  ['Qual destas palavras veio do inglês?', 'Futebol', 'Almofada', 'Caju', 'Moleque', { d: 2 }],
+  ['Qual destas palavras veio do inglês?', 'Futebol', 'Almofada', 'Caju', 'Moleque', { d: 2, c: 'Futebol vem de "football", junção de pé e bola em inglês.' }],
   ['De qual língua o português se originou principalmente?', 'Latim', 'Grego', 'Árabe', 'Espanhol', { d: 1, c: 'O espanhol, o francês, o italiano e o romeno também nasceram do latim.' }],
   ['Quantos países fazem parte da Comunidade dos Países de Língua Portuguesa (CPLP)?', '9', '5', '12', '3', { d: 3 }],
   ['Qual escritor português é chamado de "o pai da língua portuguesa" pelos Lusíadas?', 'Camões', 'Pessoa', 'Saramago', 'Eça', { d: 1 }],
@@ -103,7 +103,7 @@ QMAIS('portugues', [
   ['Qual é o plural de "pão"?', 'Pães', 'Pãos', 'Pões', 'Pãoses', { d: 1 }],
   ['Qual sinal indica crase?', 'Acento grave', 'Acento agudo', 'Til', 'Trema', { d: 2 }],
   ['Qual sinal o Acordo Ortográfico, em vigor desde 2009, aboliu do português?', 'Trema', 'Til', 'Cedilha', 'Crase', { d: 1, c: 'O trema continua em nomes estrangeiros, como Müller.' }],
-  ['O que é um substantivo?', 'Palavra que nomeia seres e coisas', 'Palavra que indica uma ação', 'Palavra que liga duas frases', 'Palavra que exprime emoção', { d: 1 }],
+  ['O que é um substantivo?', 'Palavra que nomeia seres e coisas', 'Palavra que indica uma ação', 'Palavra que liga duas frases', 'Palavra que exprime emoção', { d: 1, c: 'A palavra "saudade" é um substantivo abstrato.' }],
   ['O que é um verbo?', 'Palavra que indica ação ou estado', 'Nome de coisa', 'Palavra que indica qualidade', 'Palavra que indica quantidade', { d: 1 }]
 ]);
 
@@ -116,7 +116,7 @@ QMAIS('portugues', [
   ['Qual é a diferença entre "cumprimento" e "comprimento"?', 'Saudação e medida', 'São iguais', 'Medida e saudação', 'Ambos são medidas', { d: 2 }],
   ['Qual palavra significa "chamar a atenção, sobressair"?', 'Destacar', 'Descartar', 'Despertar', 'Desatar', { d: 2 }],
   ['O que são palavras homônimas?', 'Iguais na forma, não no sentido', 'Iguais no sentido, não na forma', 'Opostas no sentido', 'Vindas de outra língua', { d: 3 }],
-  ['Qual é a diferença entre "sessão" e "seção"?', 'Sessão é reunião', 'São palavras iguais', 'Seção é reunião', 'Sessão é divisão', { d: 2 }],
+  ['Qual é a diferença entre "sessão" e "seção"?', 'Sessão é reunião', 'São palavras iguais', 'Seção é reunião', 'Sessão é divisão', { d: 2, c: 'Existe ainda "cessão", o ato de ceder.' }],
   ['Qual é um sinônimo de "célere"?', 'Rápido', 'Lento', 'Famoso', 'Celeste', { d: 3 }],
   ['Qual é o antônimo de "ascender"?', 'Descer', 'Subir', 'Acender', 'Apagar', { d: 3 }],
   ['Qual é a diferença entre "acender" e "ascender"?', 'Acender é pôr fogo', 'São palavras iguais', 'Ascender é pôr fogo', 'Ambos significam subir', { d: 2 }]
@@ -130,7 +130,7 @@ QMAIS('portugues', [
   ['Qual é o coletivo de cães?', 'Matilha', 'Alcateia', 'Plantel', 'Récua', { d: 1 }],
   ['Qual é o coletivo de estrelas?', 'Constelação', 'Galáxia', 'Arquipélago', 'Penca', { d: 1 }],
   ['Qual é o coletivo de ilhas?', 'Arquipélago', 'Constelação', 'Cordilheira', 'Penca', { d: 1 }],
-  ['Qual é o coletivo de montanhas em linha?', 'Cordilheira', 'Serrania', 'Arquipélago', 'Cume', { d: 2 }],
+  ['Qual é o coletivo de montanhas em linha?', 'Cordilheira', 'Serrania', 'Arquipélago', 'Cume', { d: 2, c: 'A maior cordilheira do mundo em terra firme é a dos Andes.' }],
   ['Qual é o coletivo de bananas?', 'Penca', 'Molho', 'Feixe', 'Ramalhete', { d: 1 }],
   ['Qual é o coletivo de músicos?', 'Banda', 'Elenco', 'Tripulação', 'Plateia', { d: 1 }],
   ['Qual é o coletivo de navios?', 'Frota (ou esquadra)', 'Cardume', 'Comboio de trem', 'Flotilha de aviões', { d: 3 }],

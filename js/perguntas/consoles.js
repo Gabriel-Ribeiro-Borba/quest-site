@@ -1,7 +1,7 @@
 /* Quest — perguntas extras: Consoles. */
 QMAIS('consoles', [
   ['Em que ano foi lançado o primeiro PlayStation no Japão?', '1994', '1990', '1996', '1998', { d: 2 }],
-  ['Qual é o console mais vendido de todos os tempos?', 'PlayStation 2', 'Nintendo DS', 'Game Boy', 'PlayStation 4', { d: 1 }],
+  ['Qual é o console mais vendido de todos os tempos?', 'PlayStation 2', 'Nintendo DS', 'Game Boy', 'PlayStation 4', { d: 1, c: 'Foram mais de 155 milhões de unidades vendidas.' }],
   ['Quantas unidades, aproximadamente, o PlayStation 2 vendeu?', 'Mais de 155 milhões', 'Cerca de 50 milhões', 'Cerca de 80 milhões', 'Mais de 300 milhões', { d: 2 }],
   ['Em que ano foi lançado o PlayStation 3?', '2006', '2004', '2008', '2010', { d: 2 }],
   ['Em que ano foi lançado o PlayStation 4?', '2013', '2011', '2015', '2009', { d: 2 }],
@@ -18,9 +18,9 @@ QMAIS('consoles', [
   ['Qual serviço de assinatura da Sony dá acesso a jogos online e mensais?', 'PlayStation Plus', 'Xbox Game Pass', 'Nintendo Online', 'Steam Pass', { d: 1 }],
   ['Onde se compram jogos digitais para o PS5?', 'PlayStation Store', 'Microsoft Store', 'eShop', 'Steam', { d: 1 }],
   ['Onde se compram jogos digitais para o Switch?', 'Nintendo eShop', 'PlayStation Store', 'Steam', 'Xbox Store', { d: 1 }],
-  ['Qual foi o primeiro console da Microsoft, lançado em 2001?', 'Xbox', 'Xbox 360', 'Xbox One', 'Xbox Series X', { d: 1 }],
+  ['Qual foi o primeiro console da Microsoft, lançado em 2001?', 'Xbox', 'Xbox 360', 'Xbox One', 'Xbox Series X', { d: 1, c: 'O nome veio de DirectX Box, a caixa do DirectX, tecnologia da Microsoft para jogos.' }],
   ['Qual jogo de tiro com Master Chief foi o carro-chefe do primeiro Xbox?', 'Halo: Combat Evolved', 'Gears of War', 'Call of Duty', 'Project Gotham Racing', { d: 2 }],
-  ['Qual console da Microsoft ficou famoso pelo defeito "Anel Vermelho da Morte"?', 'Xbox 360', 'Xbox One', 'Xbox original', 'Xbox Series S', { d: 2 }],
+  ['Qual console da Microsoft ficou famoso pelo defeito "Anel Vermelho da Morte"?', 'Xbox 360', 'Xbox One', 'Xbox original', 'Xbox Series S', { d: 2, c: 'A Microsoft gastou mais de 1 bilhão de dólares para consertar os aparelhos.' }],
   ['Em que ano foi lançado o Xbox 360?', '2005', '2003', '2007', '2009', { d: 2 }],
   ['Em que ano foi lançado o Xbox One?', '2013', '2011', '2015', '2017', { d: 2 }],
   ['Qual versão mais potente do Xbox One foi lançada em 2017?', 'Xbox One X', 'Xbox One S', 'Xbox One Pro', 'Xbox Ultra', { d: 3 }],
@@ -28,11 +28,11 @@ QMAIS('consoles', [
   ['Qual modelo de Xbox de 2020 não tem leitor de disco e é mais barato?', 'Xbox Series S', 'Xbox Series X', 'Xbox One X', 'Xbox 360 E', { d: 2 }],
   ['Qual serviço de assinatura da Microsoft dá acesso a um catálogo de jogos?', 'Xbox Game Pass', 'PlayStation Plus', 'Apple Arcade', 'Apple TV+', { d: 1 }],
   ['Qual é o antigo nome da rede online do console da Microsoft?', 'Xbox Live', 'Xbox Network Pro', 'Xbox Connect', 'Xbox Cloud', { d: 2 }],
-  ['Qual grande editora de jogos a Microsoft comprou em 2023, dona de Call of Duty?', 'Activision Blizzard', 'Electronic Arts', 'Bandai Namco', 'Take-Two', { d: 2 }],
+  ['Qual grande editora de jogos a Microsoft comprou em 2023, dona de Call of Duty?', 'Activision Blizzard', 'Electronic Arts', 'Bandai Namco', 'Take-Two', { d: 2, c: 'A compra custou cerca de 69 bilhões de dólares, a maior da história dos games.' }],
   ['Qual estúdio de Minecraft a Microsoft comprou em 2014?', 'Mojang', 'Bethesda', 'Rare', 'Bungie', { d: 2 }],
   ['Qual estúdio, dono de The Elder Scrolls e Fallout, a Microsoft comprou?', 'Bethesda', 'Mojang', 'Rockstar', 'Bungie', { d: 3 }],
   ['Qual estúdio criador de Halo depois foi comprado pela Sony?', 'Bungie', '343 Industries', 'Rare', 'Mojang', { d: 3 }],
-  ['Qual estúdio da Sony criou The Last of Us e Uncharted?', 'Naughty Dog', 'Santa Monica Studio', 'Insomniac', 'Guerrilla', { d: 2 }],
+  ['Qual estúdio da Sony criou The Last of Us e Uncharted?', 'Naughty Dog', 'Santa Monica Studio', 'Insomniac', 'Guerrilla', { d: 2, c: 'O mesmo estúdio criou Crash Bandicoot, nos anos 1990.' }],
   ['Qual estúdio da Sony desenvolveu God of War?', 'Santa Monica Studio', 'Naughty Dog', 'Insomniac Games', 'Sucker Punch', { d: 2 }],
   ['Qual estúdio da Sony criou os jogos do Homem-Aranha de 2018?', 'Insomniac Games', 'Naughty Dog', 'Sucker Punch', 'Guerrilla', { d: 3 }],
   ['Qual estúdio da Sony criou a série Horizon, com Aloy?', 'Guerrilla Games', 'Naughty Dog', 'Insomniac Games', 'Bend', { d: 3 }],
@@ -42,14 +42,14 @@ QMAIS('consoles', [
   ['Qual dupla de um alienígena e um robô estrela jogos de plataforma da Sony?', 'Ratchet & Clank', 'Jak and Daxter', 'Sly e Bentley', 'Banjo e Kazooie', { d: 2 }],
   ['Qual dupla de um garoto e uma doninha falante estrelou jogos no PS2?', 'Jak and Daxter', 'Ratchet & Clank', 'Banjo-Kazooie', 'Sly Cooper', { d: 3 }],
   ['Qual guaxinim ladrão estrelou jogos de furtividade no PS2?', 'Sly Cooper', 'Crash', 'Spyro', 'Ratchet', { d: 3 }],
-  ['Qual guerreiro espartano protagoniza God of War?', 'Kratos', 'Atreus', 'Ares', 'Leônidas', { d: 1 }],
+  ['Qual guerreiro espartano protagoniza God of War?', 'Kratos', 'Atreus', 'Ares', 'Leônidas', { d: 1, c: 'Na mitologia grega, Kratos é a personificação da força.' }],
   ['Qual é o nome do filho de Kratos nos jogos nórdicos de God of War?', 'Atreus', 'Baldur', 'Thor', 'Mimir', { d: 2 }],
   ['Qual versão do portátil da Valve, de 2023, trouxe tela OLED?', 'Steam Deck OLED', 'Steam Machine', 'Steam Box', 'Valve Index', { d: 3 }],
   ['Qual console portátil para PC foi lançado pela Asus?', 'ROG Ally', 'Legion Go', 'Steam Deck', 'Ayaneo', { d: 3 }],
   ['Qual console portátil para PC foi lançado pela Lenovo?', 'Legion Go', 'ROG Ally', 'Steam Deck', 'MSI Claw', { d: 3 }],
   ['Qual console da Nintendo, de 2017, vendeu mais de 140 milhões de unidades?', 'Nintendo Switch', 'Nintendo Wii', 'Nintendo Wii U', 'Nintendo 3DS XL', { d: 2 }],
   ['Qual console da Sony vendeu mais de 117 milhões de unidades e foi lançado em 2013?', 'PlayStation 4', 'PlayStation 3', 'PlayStation 5', 'PS Vita', { d: 2 }],
-  ['Qual console da Nintendo vendeu pouco, cerca de 13 milhões, e foi sucedido pelo Switch?', 'Wii U', 'GameCube', 'Virtual Boy', '3DS', { d: 2 }],
+  ['Qual console da Nintendo vendeu pouco, cerca de 13 milhões, e foi sucedido pelo Switch?', 'Wii U', 'GameCube', 'Virtual Boy', '3DS', { d: 2, c: 'O console seguinte, o Switch, aproveitou a ideia de jogar em uma tela nas mãos.' }],
   ['Qual console de CDs a Sega lançou em 1994 para concorrer com o PlayStation?', 'Sega Saturn', 'Dreamcast', 'Mega CD', '32X', { d: 2 }],
   ['Qual acessório do Mega Drive adicionava um leitor de CDs?', 'Sega CD', '32X', 'Power Base', 'Menacer', { d: 3 }],
   ['Qual acessório do Mega Drive em formato de cogumelo aumentava a potência para 32 bits?', '32X', 'Sega CD', 'Nomad', 'Saturn', { d: 3 }],
@@ -81,7 +81,7 @@ QMAIS('consoles', [
   ['Qual resolução de vídeo é chamada de "4K"?', '3840 x 2160', '1920 x 1080', '1280 x 720', '7680 x 4320', { d: 2 }],
   ['O que significa FPS em jogos, além de gênero de tiro?', 'Quadros por segundo', 'Fases por sessão', 'Força por segundo', 'Frequência por som', { d: 2 }],
   ['O que é "cloud gaming"?', 'Jogar por streaming', 'Jogar em avião', 'Jogar em realidade virtual', 'Baixar jogos em pen drive', { d: 2 }],
-  ['Qual serviço de jogos na nuvem do Google foi encerrado em 2023?', 'Stadia', 'GeForce Now', 'Luna', 'xCloud', { d: 2 }],
+  ['Qual serviço de jogos na nuvem do Google foi encerrado em 2023?', 'Stadia', 'GeForce Now', 'Luna', 'xCloud', { d: 2, c: 'Os jogadores receberam de volta o dinheiro gasto em jogos e controles.' }],
   ['Qual serviço de jogos na nuvem é da Nvidia?', 'GeForce Now', 'Stadia', 'PlayStation Now', 'Amazon Luna', { d: 3 }],
   ['Qual serviço de jogos na nuvem é da Amazon?', 'Luna', 'Stadia', 'GeForce Now', 'Boosteroid', { d: 3 }],
   ['Qual destes óculos de realidade virtual é da empresa dona do Facebook?', 'Meta Quest', 'PS VR2', 'Valve Index', 'Vision Pro', { d: 2 }],
@@ -100,9 +100,9 @@ QMAIS('consoles', [
 
 // Veio da quest "PlayStation e Xbox", juntada em 22/12/2026.
 QMAIS('consoles', [
-  ['Qual série de aventura tem o caçador de tesouros Nathan Drake?', 'Uncharted', 'Tomb Raider', 'Assassin\'s Creed', 'Far Cry', { d: 2 }],
+  ['Qual série de aventura tem o caçador de tesouros Nathan Drake?', 'Uncharted', 'Tomb Raider', 'Assassin\'s Creed', 'Far Cry', { d: 2, c: 'Ele diz ser descendente do corsário Francis Drake, que existiu de verdade.' }],
   ['Qual mascote do PlayStation 1 era um marsupial laranja?', 'Crash Bandicoot', 'Spyro, o Dragão', 'Sonic', 'Rayman', { d: 1 }],
-  ['Qual era o dragãozinho roxo do PlayStation 1?', 'Spyro', 'Crash', 'Croc', 'Gex', { d: 2 }],
+  ['Qual era o dragãozinho roxo do PlayStation 1?', 'Spyro', 'Crash', 'Croc', 'Gex', { d: 2, c: 'Spyro é um dos personagens que fizeram a fama do PlayStation, ao lado do Crash.' }],
   ['Qual jogo de corrida é exclusivo da Sony, o "simulador de direção real"?', 'Gran Turismo', 'Forza', 'Need for Speed', 'Burnout', { d: 2 }]
 ]);
 
@@ -110,7 +110,7 @@ QMAIS('consoles', [
 QMAIS('consoles', [
   ['Qual Xbox de 2020 é o mais potente da família, preto e em forma de torre?', 'Xbox Series X', 'Xbox One S', 'Xbox 360', 'Xbox Series S', { d: 2 }],
   ['Em que ano saiu o primeiro Xbox?', '2001', '1995', '2005', '1999', { d: 2 }],
-  ['Qual é o nome do super-soldado protagonista de Halo?', 'Master Chief', 'Marcus Fenix', 'Kratos', 'Doomguy', { d: 2 }],
+  ['Qual é o nome do super-soldado protagonista de Halo?', 'Master Chief', 'Marcus Fenix', 'Kratos', 'Doomguy', { d: 2, c: 'O nome dele é John, e o código é 117.' }],
   ['Qual série do Xbox tem soldados contra os Locust, com serra no fuzil?', 'Gears of War', 'Halo', 'Titanfall', 'Crackdown', { d: 3 }],
   ['Qual é o nome da pontuação de conquistas do Xbox?', 'Gamerscore', 'Troféus', 'XP', 'Moedas', { d: 2 }],
   ['Qual série de corrida em mundo aberto é da Microsoft?', 'Forza Horizon', 'Gran Turismo', 'Mario Kart', 'Need for Speed', { d: 3 }]

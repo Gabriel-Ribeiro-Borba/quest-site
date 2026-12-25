@@ -2,11 +2,11 @@
 
 // Veio da quest "DreamWorks e Illumination", juntada em 22/12/2026.
 QMAIS('shrek', [
-  ['Qual franquia tem pequenos seres amarelos que adoram bananas?', 'Meu Malvado Favorito', 'Hotel Transilvânia', 'Madagascar', 'Kung Fu Panda', { d: 1 }],
+  ['Qual franquia tem pequenos seres amarelos que adoram bananas?', 'Meu Malvado Favorito', 'Hotel Transilvânia', 'Madagascar', 'Kung Fu Panda', { d: 1, c: 'O primeiro filme é de 2010, e os Minions roubaram a cena a ponto de ganhar filmes próprios.' }],
   ['Como se chama o vilão careca que adota três meninas?', 'Gru', 'Vector', 'Dr. Nefario', 'Megamente', { d: 1 }],
   ['Qual animação tem um leão, uma zebra, uma girafa e um hipopótamo fugindo do zoológico?', 'Madagascar', 'O Rei Leão', 'Zootopia', 'Rio', { d: 1 }],
-  ['Como se chama o dragão de "Como Treinar o Seu Dragão"?', 'Banguela', 'Smaug', 'Mushu', 'Falkor', { d: 1 }],
-  ['Como se chamam os pinguins espiões de Madagascar?', 'Capitão, Kowalski, Rico e Recruta', 'Tico e Teco', 'Rei Julien, Maurice, Mort e Clover', 'Timão e Pumba', { d: 1 }],
+  ['Como se chama o dragão de "Como Treinar o Seu Dragão"?', 'Banguela', 'Smaug', 'Mushu', 'Falkor', { d: 1, c: 'O nome original dele é Toothless, sem dentes, porque os dentes se recolhem.' }],
+  ['Como se chamam os pinguins espiões de Madagascar?', 'Capitão, Kowalski, Rico e Recruta', 'Tico e Teco', 'Rei Julien, Maurice, Mort e Clover', 'Timão e Pumba', { d: 1, c: 'Os quatro ganharam série e filme próprios depois de "Madagascar".' }],
   ['Qual animação da Illumination tem animais cantando num concurso?', 'Sing', 'Trolls', 'Pets', 'Zootopia', { d: 3 }],
   ['Qual animação mostra o cachorro Max em Nova York enquanto a dona trabalha?', 'Pets: A Vida Secreta dos Bichos', 'Bolt', 'Toy Story', 'Madagascar 3: Os Procurados', { d: 1 }],
   ['Qual filme de 2023 da Illumination veio de um jogo da Nintendo?', 'Super Mario Bros. O Filme', 'Sonic', 'Pokémon: Detetive Pikachu', 'Wish', { d: 1 }],
@@ -17,8 +17,8 @@ QMAIS('shrek', [
 
 // Escritas em 22/12/2026.
 QMAIS('shrek', [
-  ['De que cor é o Shrek?', 'Verde', 'Azul', 'Cinza', 'Marrom', { d: 1 }],
-  ['Com qual alimento Shrek se compara, por ter camadas?', 'Cebola', 'Bolo', 'Alface', 'Repolho', { d: 1 }],
+  ['De que cor é o Shrek?', 'Verde', 'Azul', 'Cinza', 'Marrom', { d: 1, c: 'O filme foi o primeiro vencedor do Oscar de melhor animação, em 2002.' }],
+  ['Com qual alimento Shrek se compara, por ter camadas?', 'Cebola', 'Bolo', 'Alface', 'Repolho', { d: 1, c: 'A comparação aparece no filme para dizer que ogros são mais complicados do que parecem.' }],
   ['Quem Shrek resgata da torre no primeiro filme?', 'Fiona', 'Cinderela', 'Rapunzel', 'Branca de Neve', { d: 1 }],
   ['O que guarda a torre da princesa Fiona?', 'Uma dragoa', 'Um gigante', 'Um lobo', 'Um exército', { d: 1 }],
   ['Por quem a dragoa se apaixona?', 'Pelo Burro', 'Pelo Shrek', 'Pelo Gato', 'Pelo Farquaad', { d: 1 }],
@@ -28,7 +28,7 @@ QMAIS('shrek', [
   ['Em que Burro se transforma ao beber a poção em "Shrek 2"?', 'Em um cavalo branco', 'Em um dragão vermelho', 'Em um homem', 'Em um unicórnio', { d: 1 }],
   ['Quem quer enganar Shrek com um contrato em "Shrek para Sempre"?', 'Rumpelstiltskin', 'Farquaad', 'Capitão Gancho', 'Lobo Mau', { d: 3 }],
   ['Quantos filhos Shrek e Fiona têm?', '3', '1', '2', '5', { d: 1 }],
-  ['Qual frase o Burro repete durante a viagem?', 'Já estamos chegando?', 'Eu quero minha mãe', 'Que calor é esse?', 'Vamos dormir?', { d: 1 }],
+  ['Qual frase o Burro repete durante a viagem?', 'Já estamos chegando?', 'Eu quero minha mãe', 'Que calor é esse?', 'Vamos dormir?', { d: 1, c: 'A voz original de Shrek, Mike Myers, refez as falas com sotaque escocês quando já estava quase tudo gravado.' }],
   ['Qual humorista dublou o Shrek no Brasil no primeiro filme?', 'Bussunda', 'Marcelo Adnet', 'Leandro Hassum', 'Tom Cavalcante', { d: 3, c: 'Bussunda dublou os dois primeiros filmes.' }],
   ['Qual ator dubla o Burro em inglês?', 'Eddie Murphy', 'Mike Myers', 'Chris Rock', 'Will Smith', { d: 3 }],
   ['Qual ator dubla o Shrek em inglês?', 'Mike Myers', 'Eddie Murphy', 'Ben Stiller', 'Jack Black', { d: 3, c: 'Mike Myers já tinha gravado as falas quando pediu para refazer tudo com sotaque escocês.' }],
@@ -37,7 +37,7 @@ QMAIS('shrek', [
   ['Quantas vidas restam ao Gato em "Gato de Botas 2"?', '1', '3', '7', '9', { d: 2 }],
   ['Quem persegue o Gato em "Gato de Botas 2"?', 'A Morte', 'O Corvo', 'O Caçador', 'O Gigante', { d: 3 }],
   ['Qual gata é parceira do Gato de Botas?', 'Kitty Pata Mansa', 'Duquesa', 'Marie, a Aristogata', 'Garfieldina', { d: 3 }],
-  ['Como se chama o panda de "Kung Fu Panda"?', 'Po', 'Tai Lung', 'Shifu', 'Ping', { d: 1 }],
+  ['Como se chama o panda de "Kung Fu Panda"?', 'Po', 'Tai Lung', 'Shifu', 'Ping', { d: 1, c: '"Po" foi dublado em inglês por Jack Black.' }],
   ['Que animal é o pai adotivo de Po?', 'Ganso', 'Porco', 'Coelho', 'Macaco', { d: 1 }],
   ['O que o pai de Po vende?', 'Macarrão (lámen)', 'Bolinhos de peixe', 'Sapatos', 'Chá', { d: 3 }],
   ['Quem é o mestre de Po em "Kung Fu Panda"?', 'Shifu', 'Oogway', 'Tai Lung', 'Garça', { d: 1 }],
@@ -49,7 +49,7 @@ QMAIS('shrek', [
   ['Que animal é o Melman, de "Madagascar"?', 'Girafa', 'Zebra', 'Leão', 'Avestruz', { d: 1 }],
   ['Que animal é o Marty, de "Madagascar"?', 'Zebra', 'Cavalo', 'Girafa', 'Leão', { d: 1 }],
   ['Quem é o rei dos lêmures em "Madagascar"?', 'Rei Julien', 'Maurice', 'Mort', 'Capitão', { d: 2 }],
-  ['Qual música os lêmures dançam em "Madagascar"?', 'I Like to Move It', 'All Star', 'Move Your Feet', 'Stayin\' Alive', { d: 2 }],
+  ['Qual música os lêmures dançam em "Madagascar"?', 'I Like to Move It', 'All Star', 'Move Your Feet', 'Stayin\' Alive', { d: 2, c: 'A música é dos anos 1990 e virou sucesso de novo com o filme.' }],
   ['Qual frase os pinguins de Madagascar dizem para disfarçar?', 'Sorriam e acenem', 'Fujam todos', 'Ninguém viu nada', 'Peixe para todos', { d: 1 }],
   ['Como se chama o menino viking de "Como Treinar o Seu Dragão"?', 'Soluço', 'Bocão', 'Stoico', 'Melequento', { d: 1 }],
   ['De qual raça é o dragão Banguela?', 'Fúria da Noite', 'Pesadelo Monstruoso', 'Gronckle', 'Nadder Mortal', { d: 3 }],
@@ -87,7 +87,7 @@ QMAIS('shrek', [
   ['Quantos ratos cegos aparecem em Shrek?', '3', '2', '7', '5', { d: 1 }],
   ['Quem é o rei Harold para Shrek?', 'Sogro', 'Tio', 'Irmão', 'Avô', { d: 2 }],
   ['Qual lugar imita Hollywood em "Shrek 2"?', 'Tão Tão Distante', 'Duloc', 'O pântano', 'Worcestershire', { d: 3 }],
-  ['Que forma têm as orelhas de Shrek?', 'De trombeta', 'Pontudas de elfo', 'De coelho', 'De gato', { d: 1 }],
+  ['Que forma têm as orelhas de Shrek?', 'De trombeta', 'Pontudas de elfo', 'De coelho', 'De gato', { d: 1, c: 'A palavra "shrek" lembra "medo" ou "susto" em iídiche e alemão.' }],
   ['Quem é o fã baixinho do Rei Julien?', 'Mort', 'Maurice', 'Recruta', 'Marlene', { d: 3 }],
   ['Quem é a líder dos Cinco Furiosos?', 'Tigresa', 'Víbora', 'Garça', 'Mei Mei', { d: 3 }],
   ['Qual vilão touro é de "Kung Fu Panda 3"?', 'Kai', 'Shen', 'Tai Lung', 'Camaleoa', { d: 3 }],

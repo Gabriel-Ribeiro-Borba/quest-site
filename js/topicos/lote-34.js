@@ -15,11 +15,11 @@ QTOPICOS([
     ['Qual filme foi a maior bilheteria da história?', 'Avatar', 'Vingadores: Ultimato', 'Titanic', 'Star Wars: O Despertar da Força', { d: 1 }]
   ] },
   { id: 'memes', name: 'Memes e Internet', cat: 'gerais', color: '#3A8CE0', icon: 'smiley', titles: ['Lurker', 'Compartilhador', 'Meme Lord', 'Viral', 'Influencer', 'Lenda da Internet'], q: [
-    ['Qual cachorro shiba inu virou meme e até criptomoeda?', 'Doge', 'Cheems', 'Hachiko', 'Bidu', { d: 2 }],
+    ['Qual cachorro shiba inu virou meme e até criptomoeda?', 'Doge', 'Cheems', 'Hachiko', 'Bidu', { d: 2, c: 'A cadela da foto se chamava Kabosu, foi adotada em um abrigo do Japão e morreu em 2024.' }],
     ['Qual vídeo coreano foi o primeiro a passar de 1 bilhão de visualizações no YouTube?', 'Gangnam Style', 'Despacito', 'Baby Shark', 'Bad Romance', { d: 1 }],
-    ['Qual vídeo infantil é o mais visto da história do YouTube?', 'Baby Shark Dance', 'Despacito', 'Johny Johny', 'See You Again', { d: 2 }],
+    ['Qual vídeo infantil é o mais visto da história do YouTube?', 'Baby Shark Dance', 'Despacito', 'Johny Johny', 'See You Again', { d: 2, c: 'A música é da empresa sul-coreana Pinkfong e nasceu de uma cantiga de acampamento.' }],
     ['Qual sapo verde virou meme na internet?', 'Pepe', 'Caco', 'Kermit Jr.', 'Freddy', { d: 1 }],
-    ['Qual gato mal-humorado virou meme famoso?', 'Grumpy Cat', 'Nyan Cat', 'Garfield', 'Keyboard Cat', { d: 1 }],
+    ['Qual gato mal-humorado virou meme famoso?', 'Grumpy Cat', 'Nyan Cat', 'Garfield', 'Keyboard Cat', { d: 1, c: 'O nome da gata era Tardar Sauce. A cara de brava vinha do nanismo e do formato da boca.' }],
     ['Qual gato de biscoito voa deixando um arco-íris?', 'Nyan Cat', 'Grumpy Cat', 'Pusheen', 'Hello Kitty', { d: 2 }],
     ['O que é "rickroll"?', 'Enganar alguém com um clipe', 'Um passo de dança', 'Um vírus', 'Um jogo', { d: 2 }],
     ['Qual desafio de 2014 jogava balde de gelo para uma causa?', 'Ice Bucket Challenge', 'Mannequin Challenge', 'Harlem Shake', 'Planking', { d: 2 }],
@@ -71,11 +71,11 @@ QTOPICOS([
   ] },
   { id: 'youtubers', name: 'YouTube e Criadores', cat: 'tec', color: '#E0302E', icon: 'youtube-logo', titles: ['Espectador', 'Inscrito', 'Comentarista', 'Criador', 'Parceiro', 'Botão de Diamante'], q: [
     ['Qual foi o primeiro vídeo do YouTube, gravado num zoológico?', 'Me at the zoo', 'Charlie bit my finger', 'Evolution of Dance', 'Gangnam Style', { d: 2, c: 'O vídeo tem só 19 segundos.' }],
-    ['Em que ano o YouTube foi fundado?', '2005', '2000', '2010', '2008', { d: 1 }],
+    ['Em que ano o YouTube foi fundado?', '2005', '2000', '2010', '2008', { d: 1, c: 'O domínio youtube.com foi registrado em 14 de fevereiro de 2005, dia dos namorados nos Estados Unidos.' }],
     ['Qual é o limite de duração dos Shorts do YouTube desde 2024?', '3 minutos', '15 segundos', '1 hora', '10 segundos', { d: 2 }],
     ['Qual youtuber americano é famoso por desafios milionários?', 'MrBeast', 'PewDiePie', 'Logan Paul', 'Markiplier', { d: 1 }],
     ['Qual youtuber sueco de games foi o mais inscrito por anos?', 'PewDiePie', 'MrBeast', 'Ninja', 'Jacksepticeye', { d: 1 }],
-    ['Qual canal indiano de música disputou com PewDiePie o topo de inscritos?', 'T-Series', 'Zee Music', 'SET India', 'Bollywood TV', { d: 1 }],
+    ['Qual canal indiano de música disputou com PewDiePie o topo de inscritos?', 'T-Series', 'Zee Music', 'SET India', 'Bollywood TV', { d: 1, c: 'A T-Series começou nos anos 1980 vendendo fitas cassete na Índia.' }],
     ['Qual youtuber brasileiro tem o irmão Luccas, também youtuber?', 'Felipe Neto', 'Whindersson Nunes', 'Rezende', 'Kéfera', { d: 1 }],
     ['Qual humorista piauiense foi um dos maiores youtubers do Brasil?', 'Whindersson Nunes', 'Felipe Neto', 'Cauê Moura', 'Christian Figueiredo', { d: 1 }],
     ['Qual prêmio o YouTube dá a canais com 1 milhão de inscritos?', 'Botão de Ouro', 'Botão de Prata', 'Botão de Diamante', 'Botão de Rubi', { d: 1 }],

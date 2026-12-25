@@ -11,7 +11,7 @@ QMAIS('cidadesbr', [
   ['Qual cidade paulista abriga a Festa do Peão mais famosa?', 'Barretos', 'Jaguariúna', 'Americana', 'Ribeirão Preto', { d: 1 }],
   ['Qual cidade paulista é a "capital das flores", de colonização holandesa?', 'Holambra', 'Atibaia', 'Joanópolis', 'Pomerode', { d: 1, c: 'O nome junta pedaços de Holanda, América e Brasil.' }],
   ['Qual cidade do ABC paulista é berço da indústria automobilística e de movimentos sindicais?', 'São Bernardo do Campo', 'São Caetano do Sul', 'Diadema', 'Mauá', { d: 3 }],
-  ['Qual cidade fluminense fica do outro lado da Baía de Guanabara, ligada ao Rio por uma ponte?', 'Niterói', 'São Gonçalo', 'Duque de Caxias', 'Petrópolis', { d: 1 }],
+  ['Qual cidade fluminense fica do outro lado da Baía de Guanabara, ligada ao Rio por uma ponte?', 'Niterói', 'São Gonçalo', 'Duque de Caxias', 'Petrópolis', { d: 1, c: 'O Museu de Arte Contemporânea da cidade, em forma de disco, é de Oscar Niemeyer.' }],
   ['Qual museu de Niemeyer em forma de disco voador fica em Niterói?', 'MAC Niterói', 'MAM Rio', 'Museu do Amanhã', 'MASP', { d: 3 }],
   ['Qual cidade fluminense tem praias famosas como Geribá e a Rua das Pedras?', 'Búzios', 'Cabo Frio', 'Arraial do Cabo', 'Angra dos Reis', { d: 2 }],
   ['Qual atriz francesa tornou Búzios famosa nos anos 1960?', 'Brigitte Bardot', 'Catherine Deneuve', 'Audrey Hepburn', 'Sophia Loren', { d: 3 }],
@@ -57,14 +57,14 @@ QMAIS('cidadesbr', [
   ['Qual cidade gaúcha tem a Boate Kiss, local da tragédia de 2013?', 'Santa Maria', 'Porto Alegre', 'Pelotas', 'Passo Fundo', { d: 2 }],
   ['Qual cidade gaúcha tem o porto marítimo mais ao sul do Brasil?', 'Rio Grande', 'Pelotas', 'Tramandaí', 'Torres', { d: 3 }],
   ['Qual cidade gaúcha fica na fronteira com o Uruguai, dividindo a rua com Rivera?', 'Santana do Livramento', 'Uruguaiana', 'Santa Vitória do Palmar', 'Jaguarão', { d: 3 }],
-  ['Qual cidade é o ponto mais ao sul do Brasil?', 'Chuí', 'Santa Vitória do Palmar', 'Jaguarão', 'Rio Grande', { d: 1 }],
+  ['Qual cidade é o ponto mais ao sul do Brasil?', 'Chuí', 'Santa Vitória do Palmar', 'Jaguarão', 'Rio Grande', { d: 1, c: 'O ponto mais ao sul do país fica no arroio Chuí, na divisa com o Uruguai.' }],
   ['Qual cidade baiana fica no extremo sul e foi onde Cabral desembarcou?', 'Porto Seguro', 'Ilhéus', 'Itacaré', 'Trancoso', { d: 2 }],
   ['Qual cidade baiana é terra de Jorge Amado e do cacau?', 'Ilhéus', 'Itabuna', 'Porto Seguro', 'Feira de Santana', { d: 3 }],
   ['Qual cidade baiana é a segunda mais populosa do estado?', 'Feira de Santana', 'Vitória da Conquista', 'Camaçari', 'Itabuna', { d: 3 }],
   ['Qual cidade baiana às margens do São Francisco forma par com Petrolina?', 'Juazeiro', 'Paulo Afonso', 'Barreiras', 'Bom Jesus da Lapa', { d: 2 }],
   ['Qual cidade pernambucana é polo de fruticultura irrigada e vinhos no sertão?', 'Petrolina', 'Caruaru', 'Garanhuns', 'Serra Talhada', { d: 3 }],
   ['Qual cidade pernambucana é chamada de "capital do forró"?', 'Caruaru', 'Garanhuns', 'Petrolina', 'Arcoverde', { d: 2 }],
-  ['Qual cidade pernambucana vizinha de Recife tem ladeiras históricas e bonecos gigantes?', 'Olinda', 'Jaboatão', 'Paulista', 'Igarassu', { d: 1 }],
+  ['Qual cidade pernambucana vizinha de Recife tem ladeiras históricas e bonecos gigantes?', 'Olinda', 'Jaboatão', 'Paulista', 'Igarassu', { d: 1, c: 'A lenda diz que o nome veio de um elogio: "Ó, linda situação para se construir uma vila!"' }],
   ['Qual cidade pernambucana é chamada de "Suíça pernambucana" pelo clima ameno?', 'Garanhuns', 'Triunfo', 'Gravatá', 'Caruaru', { d: 3 }],
   ['Qual cidade cearense é terra do Padre Cícero e destino de romarias?', 'Juazeiro do Norte', 'Limoeiro do Norte', 'Sobral', 'Canindé', { d: 2 }],
   ['Qual vila cearense de dunas e pôr do sol é destino internacional?', 'Jericoacoara', 'Canoa Quebrada', 'Cumbuco', 'Morro Branco', { d: 1 }],
@@ -82,7 +82,7 @@ QMAIS('cidadesbr', [
   ['Qual cidade paraense às margens do Tapajós tem a praia de Alter do Chão?', 'Santarém', 'Marabá', 'Altamira', 'Belém', { d: 3 }],
   ['Qual cidade paraense tem a usina de Belo Monte por perto?', 'Altamira', 'Santarém', 'Marabá', 'Tucuruí', { d: 3 }],
   ['Qual cidade paraense fica perto de Carajás, a maior mina de ferro a céu aberto?', 'Parauapebas', 'Santarém', 'Altamira', 'Breves', { d: 3 }],
-  ['Qual cidade amazonense sedia o Festival dos bois Garantido e Caprichoso?', 'Parintins', 'Itacoatiara', 'Manacapuru', 'Tefé', { d: 2 }],
+  ['Qual cidade amazonense sedia o Festival dos bois Garantido e Caprichoso?', 'Parintins', 'Itacoatiara', 'Manacapuru', 'Tefé', { d: 2, c: 'O festival acontece no fim de junho, em uma arena chamada Bumbódromo.' }],
   ['Qual cidade amazonense fica na tríplice fronteira com Colômbia e Peru?', 'Tabatinga', 'Tefé', 'Coari', 'São Gabriel da Cachoeira', { d: 3 }],
   ['Qual cidade amazonense tem a maior proporção de indígenas do Brasil?', 'São Gabriel da Cachoeira', 'Tabatinga', 'Parintins', 'Presidente Figueiredo', { d: 3 }],
   ['Qual cidade do Amapá é citada com o Chuí para falar dos extremos do país?', 'Oiapoque', 'Macapá', 'Laranjal do Jari', 'Calçoene', { d: 3, c: 'O ponto mais ao norte do país fica, na verdade, no Monte Caburaí, em Roraima.' }],
@@ -94,7 +94,7 @@ QMAIS('cidadesbr', [
   ['Em qual município goiano nasceu Cora Coralina?', 'Cidade de Goiás', 'Pirenópolis', 'Anápolis', 'Caldas Novas', { d: 3 }],
   ['Qual cidade goiana é famosa pelas águas quentes e resorts termais?', 'Caldas Novas', 'Pirenópolis', 'Anápolis', 'Rio Verde', { d: 2 }],
   ['Qual cidade goiana é a principal base para visitar a Chapada dos Veadeiros?', 'Alto Paraíso de Goiás', 'Pirenópolis', 'Aparecida de Goiânia', 'Luziânia', { d: 3 }],
-  ['Qual ilha tocantinense é a maior ilha fluvial do mundo?', 'Ilha do Bananal', 'Marajó', 'Ilha Grande', 'Ilha Comprida', { d: 2 }]
+  ['Qual ilha tocantinense é a maior ilha fluvial do mundo?', 'Ilha do Bananal', 'Marajó', 'Ilha Grande', 'Ilha Comprida', { d: 2, c: 'A ilha tem cerca de 20 mil quilômetros quadrados, quase o tamanho de Sergipe.' }]
 ]);
 
 // Veio da quest "Bahia", juntada em 22/12/2026.
@@ -140,7 +140,7 @@ QMAIS('cidadesbr', [
 
 // Veio da quest "Pernambuco", juntada em 22/12/2026.
 QMAIS('cidadesbr', [
-  ['Qual ritmo pernambucano é dançado com sombrinha colorida?', 'Frevo', 'Maracatu', 'Xaxado', 'Coco', { d: 1 }],
+  ['Qual ritmo pernambucano é dançado com sombrinha colorida?', 'Frevo', 'Maracatu', 'Xaxado', 'Coco', { d: 1, c: 'O frevo é Patrimônio Imaterial da Humanidade pela Unesco desde 2012.' }],
   ['Qual é o maior bloco de carnaval do mundo, em Recife?', 'Galo da Madrugada', 'Cordão da Bola Preta', 'Bloco das Virgens', 'Ilê Aiyê', { d: 2 }],
   ['Qual arquipélago pernambucano é um paraíso ecológico?', 'Fernando de Noronha', 'Abrolhos', 'Atol das Rocas', 'São Pedro e São Paulo', { d: 1 }],
   ['Qual movimento musical dos anos 1990 teve Chico Science?', 'Manguebeat', 'Tropicália', 'Axé', 'Clube da Esquina', { d: 1 }],
@@ -155,7 +155,7 @@ QMAIS('cidadesbr', [
 QMAIS('cidadesbr', [
   ['Quais cataratas ficam na fronteira com a Argentina?', 'Cataratas do Iguaçu', 'Niágara', 'Salto Angel', 'Cachoeira do Caracol', { d: 1 }],
   ['Qual usina hidrelétrica binacional fica entre Brasil e Paraguai?', 'Itaipu', 'Belo Monte', 'Tucuruí', 'Xingó', { d: 1 }],
-  ['Qual árvore com pinhão é símbolo do Paraná?', 'Araucária', 'Ipê', 'Jacarandá', 'Pau-brasil', { d: 1 }],
+  ['Qual árvore com pinhão é símbolo do Paraná?', 'Araucária', 'Ipê', 'Jacarandá', 'Pau-brasil', { d: 1, c: 'O pinhão é a semente da araucária, e a gralha-azul ajuda a espalhá-la.' }],
   ['Qual prato paranaense de carne é cozido em panela de barro lacrada?', 'Barreado', 'Arroz de carreteiro', 'Moqueca', 'Picadinho', { d: 3 }],
   ['Qual teatro de Curitiba é feito de tubos de aço e vidro?', 'Ópera de Arame', 'Teatro Guaíra', 'Teatro Paiol', 'Teatro Positivo', { d: 3 }],
   ['Qual sistema de ônibus de Curitiba ficou famoso no mundo?', 'Estações-tubo', 'Bondes elétricos', 'Metrô subterrâneo', 'Teleférico', { d: 1 }],
@@ -168,7 +168,7 @@ QMAIS('cidadesbr', [
 QMAIS('cidadesbr', [
   ['Qual capital catarinense fica quase toda numa ilha?', 'Florianópolis', 'Joinville', 'Blumenau', 'Chapecó', { d: 1 }],
   ['Qual apelido tem Florianópolis?', 'Ilha da Magia', 'Cidade Maravilhosa', 'Terra da Garoa', 'Cidade Sorriso', { d: 1 }],
-  ['Qual ponte pênsil é cartão-postal de Florianópolis?', 'Ponte Hercílio Luz', 'Ponte Colombo Salles', 'Ponte JK', 'Ponte da Amizade', { d: 1 }],
+  ['Qual ponte pênsil é cartão-postal de Florianópolis?', 'Ponte Hercílio Luz', 'Ponte Colombo Salles', 'Ponte JK', 'Ponte da Amizade', { d: 1, c: 'A ponte foi inaugurada em 1926 e reaberta em 2019, depois de quase 30 anos fechada.' }],
   ['Qual cidade catarinense tem grande Oktoberfest?', 'Blumenau', 'Joinville', 'Lages', 'Itajaí', { d: 1 }],
   ['Qual cidade serrana catarinense é das mais frias do Brasil?', 'Urubici', 'Florianópolis', 'Balneário Camboriú', 'Itajaí', { d: 3 }],
   ['Como se chama o morador nativo de Florianópolis?', 'Manezinho', 'Barriga-verde', 'Ilhéu', 'Catarina', { d: 3 }],
@@ -178,7 +178,7 @@ QMAIS('cidadesbr', [
 
 // Veio da quest "Ceará", juntada em 22/12/2026.
 QMAIS('cidadesbr', [
-  ['Qual é a capital do Ceará?', 'Fortaleza', 'Juazeiro do Norte', 'Sobral', 'Crato', { d: 1 }],
+  ['Qual é a capital do Ceará?', 'Fortaleza', 'Juazeiro do Norte', 'Sobral', 'Crato', { d: 1, c: 'O nome vem do forte em volta do qual a cidade cresceu.' }],
   ['Qual padre é venerado em Juazeiro do Norte?', 'Padre Cícero', 'Frei Damião', 'Padre Ibiapina', 'Padre Anchieta', { d: 1 }],
   ['Qual prato cearense mistura arroz, feijão e queijo coalho?', 'Baião de dois', 'Arroz carreteiro', 'Mungunzá', 'Paçoca', { d: 1 }],
   ['O Ceará foi pioneiro em abolir a escravidão em que ano?', '1884', '1888', '1871', '1850', { d: 3 }],

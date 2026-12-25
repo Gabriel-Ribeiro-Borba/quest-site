@@ -51,7 +51,7 @@ QTOPICOS([
   ] },
   { id: 'mat', name: 'Matemática', cat: 'ciencia', color: '#0F7F88', icon: 'math-operations', titles: ['Contador de Dedos', 'Tabuadeiro', 'Algebrista', 'Geômetra', 'Matemático', 'Mestre dos Números'], q: [
     ['Qual é o valor aproximado de π (pi)?', '3,14', '2,71', '1,61', '3,41', { d: 1, c: 'As casas decimais de π não acabam nunca e não se repetem em ciclo.' }],
-    ['Quanto dá a soma dos ângulos internos de um triângulo?', '180°', '360°', '90°', '270°', { d: 2 }],
+    ['Quanto dá a soma dos ângulos internos de um triângulo?', '180°', '360°', '90°', '270°', { d: 2, c: 'Isso vale nas superfícies planas. Em uma esfera, a soma passa de 180 graus.' }],
     ['Qual teorema diz que a² + b² = c² num triângulo retângulo?', 'Teorema de Pitágoras', 'Teorema de Tales', 'Teorema de Fermat', 'Teorema de Euclides', { d: 2 }],
     ['Qual é o único número primo par?', '2', '4', '0', '6', { d: 1 }],
     ['Quanto é 0! (zero fatorial)?', '1', '0', 'Infinito', 'Não existe', { d: 3, c: 'Só existe um jeito de arrumar zero objetos: não fazer nada.' }],
@@ -63,7 +63,7 @@ QTOPICOS([
     ['Qual é o próximo número da sequência de Fibonacci: 1, 1, 2, 3, 5, 8...?', '13', '11', '12', '16', { d: 2 }],
     ['Quanto vale a letra L em algarismos romanos?', '50', '100', '500', '5', { d: 1 }],
     ['Qual é a fórmula da área de um círculo?', 'π × r²', '2 × π × r', 'π × d', 'r × r × 2', { d: 3 }],
-    ['Quem escreveu "Os Elementos" e é chamado de pai da geometria?', 'Euclides', 'Pitágoras', 'Arquimedes', 'Tales', { d: 2 }],
+    ['Quem escreveu "Os Elementos" e é chamado de pai da geometria?', 'Euclides', 'Pitágoras', 'Arquimedes', 'Tales', { d: 2, c: '"Os Elementos" foi usado em escolas por mais de 2 mil anos.' }],
     ['Qual é o próximo número primo depois do 7?', '11', '9', '13', '10', { d: 2 }]
   ] }
 ]);

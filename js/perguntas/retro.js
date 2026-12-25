@@ -1,18 +1,18 @@
 /* Quest — perguntas extras: Games retrô. */
 QMAIS('retro', [
   ['Qual console da Atari, de 1977, popularizou os cartuchos em casa?', 'Atari 2600', 'Atari Jaguar', 'Atari Lynx', 'Atari 7800', { d: 2 }],
-  ['Qual jogo do Atari é considerado um dos piores e teve cartuchos enterrados no deserto?', 'E.T.', 'Pac-Man', 'Pitfall!', 'River Raid', { d: 2 }],
+  ['Qual jogo do Atari é considerado um dos piores e teve cartuchos enterrados no deserto?', 'E.T.', 'Pac-Man', 'Pitfall!', 'River Raid', { d: 2, c: 'O enterro parecia lenda até 2014, quando os cartuchos foram desenterrados no Novo México.' }],
   ['Em qual estado americano foram encontrados os cartuchos enterrados do E.T. em 2014?', 'Novo México', 'Nevada', 'Arizona', 'Califórnia', { d: 3 }],
   ['Qual crise abalou a indústria de videogames nos EUA em 1983?', 'Crash dos videogames', 'Guerra dos consoles', 'Crise do Atari Jaguar', 'Bolha da internet', { d: 2 }],
   ['Qual jogo do Atari tinha um explorador pulando em cipós e jacarés?', 'Pitfall!', 'River Raid', 'Enduro', 'Frogger', { d: 2 }],
-  ['Qual jogo do Atari tinha um avião sobrevoando um rio e reabastecendo?', 'River Raid', 'Enduro', 'Pitfall!', 'Asteroids', { d: 2 }],
+  ['Qual jogo do Atari tinha um avião sobrevoando um rio e reabastecendo?', 'River Raid', 'Enduro', 'Pitfall!', 'Asteroids', { d: 2, c: 'River Raid foi criado por Carol Shaw, uma das primeiras mulheres a programar jogos.' }],
   ['Qual jogo do Atari era uma corrida noite e dia com outros carros?', 'Enduro', 'Pole Position', 'River Raid', 'Out Run', { d: 2 }],
   ['Qual jogo de arcade de 1979 tinha uma nave destruindo rochas no espaço?', 'Asteroids', 'Galaga', 'Space Invaders', 'Defender', { d: 3 }],
   ['Qual jogo de arcade tinha um sapo atravessando uma estrada e um rio?', 'Frogger', 'Q*bert', 'Dig Dug', 'Centipede', { d: 2 }],
   ['Qual jogo de arcade tinha um personagem laranja pulando numa pirâmide de cubos?', 'Q*bert', 'Frogger', 'Dig Dug', 'Joust', { d: 3 }],
   ['Qual jogo de arcade tinha um personagem que cavava túneis e inflava inimigos?', 'Dig Dug', 'Mr. Do!', 'Q*bert', 'Burger Time', { d: 3 }],
   ['Qual jogo de nave de arcade de 1981 era a continuação de Galaxian?', 'Galaga', 'Defender', 'Asteroids', 'Xevious', { d: 3 }],
-  ['Qual personagem amarelo comedor de pastilhas foi criado por Toru Iwatani?', 'Pac-Man', 'Q*bert', 'Kirby', 'Dig Dug', { d: 1 }],
+  ['Qual personagem amarelo comedor de pastilhas foi criado por Toru Iwatani?', 'Pac-Man', 'Q*bert', 'Kirby', 'Dig Dug', { d: 1, c: 'O criador contou que a ideia do formato veio de uma pizza sem uma fatia.' }],
   ['Quais são os nomes dos fantasmas de Pac-Man?', 'Blinky, Pinky, Inky e Clyde', 'Huey, Dewey, Louie e Bob', 'Red, Blue, Green e Pink', 'Boo, Spooky, Casper e Ghost', { d: 2 }],
   ['Qual personagem feminino de Pac-Man ganhou seu próprio jogo em 1982?', 'Ms. Pac-Man', 'Pac-Girl', 'Pac-Lady', 'Pac-Woman', { d: 2 }],
   ['Qual empresa japonesa criou Pac-Man?', 'Namco', 'Taito', 'Konami', 'Capcom', { d: 3 }],
@@ -22,17 +22,17 @@ QMAIS('retro', [
   ['Qual vilão de bigode é o inimigo do Sonic?', 'Dr. Robotnik', 'Bowser', 'Dr. Wily', 'Ganon', { d: 1 }],
   ['Qual raposa de duas caudas é amiga do Sonic?', 'Tails', 'Knuckles', 'Shadow', 'Amy', { d: 1 }],
   ['Qual equidna vermelho guarda a Esmeralda Mestre em Sonic?', 'Knuckles', 'Tails', 'Shadow', 'Silver', { d: 2 }],
-  ['Qual robô azul da Capcom enfrenta o Dr. Wily?', 'Mega Man', 'Astro Boy', 'Bomberman', 'Zero', { d: 2 }],
+  ['Qual robô azul da Capcom enfrenta o Dr. Wily?', 'Mega Man', 'Astro Boy', 'Bomberman', 'Zero', { d: 2, c: 'No Japão, Mega Man se chama Rockman.' }],
   ['Qual jogo da Konami tinha caçadores de vampiros da família Belmont?', 'Castlevania', 'Contra', 'Metal Gear', 'Gradius', { d: 2 }],
-  ['Qual jogo de tiro da Konami ficou famoso pelo código de 30 vidas?', 'Contra', 'Gradius', 'Castlevania', 'Life Force', { d: 2 }],
+  ['Qual jogo de tiro da Konami ficou famoso pelo código de 30 vidas?', 'Contra', 'Gradius', 'Castlevania', 'Life Force', { d: 2, c: 'O mesmo comando aparece em dezenas de jogos e ficou conhecido como código Konami.' }],
   ['Qual sequência de botões é o famoso "Código Konami"?', 'Cima, cima, baixo, baixo, esquerda, direita, esquerda, direita, B, A', 'A, B, A, B, Start', 'Baixo, baixo, cima, cima, esquerda, direita, esquerda, direita, A, B, Start', 'Start, Select, A, B', { d: 3 }],
   ['Qual série de espionagem da Konami criada por Hideo Kojima começou em 1987?', 'Metal Gear', 'Silent Hill', 'Contra', 'Castlevania', { d: 3 }],
-  ['Qual jogo de RPG da Square de 1987 ganhou o nome por ser o "último" da empresa?', 'Final Fantasy', 'Dragon Quest', 'Chrono Trigger', 'Secret of Mana', { d: 2 }],
+  ['Qual jogo de RPG da Square de 1987 ganhou o nome por ser o "último" da empresa?', 'Final Fantasy', 'Dragon Quest', 'Chrono Trigger', 'Secret of Mana', { d: 2, c: 'O jogo salvou a empresa, e a série já passou de 15 capítulos principais.' }],
   ['Qual RPG de 1995 do Super Nintendo tem viagens no tempo?', 'Chrono Trigger', 'Final Fantasy VI', 'Secret of Mana', 'EarthBound', { d: 3 }],
   ['Qual série de RPG muito popular no Japão tem o mascote Slime azul?', 'Dragon Quest', 'Final Fantasy', 'Pokémon', 'Tales of', { d: 3 }],
   ['Qual jogo de luta de 1992 tinha Scorpion, Sub-Zero e Raiden?', 'Mortal Kombat', 'Street Fighter II', 'Killer Instinct', 'Tekken', { d: 2 }],
   ['Qual lutador de Mortal Kombat gritava "Get over here!" com seu arpão?', 'Scorpion', 'Sub-Zero', 'Liu Kang', 'Raiden', { d: 2 }],
-  ['Qual lutadora chinesa de Street Fighter tem as pernas mais rápidas?', 'Chun-Li', 'Cammy', 'Juri', 'Sakura', { d: 2 }],
+  ['Qual lutadora chinesa de Street Fighter tem as pernas mais rápidas?', 'Chun-Li', 'Cammy', 'Juri', 'Sakura', { d: 2, c: 'Chun-Li foi uma das primeiras mulheres jogáveis em um jogo de luta.' }],
   ['Qual lutador americano de Street Fighter é militar e solta o "Sonic Boom"?', 'Guile', 'Ken', 'Ryu', 'M. Bison', { d: 2 }],
   ['Qual é o grande vilão de Street Fighter II, líder da Shadaloo?', 'M. Bison', 'Akuma', 'Sagat', 'Vega', { d: 2 }],
   ['Qual série de luta da SNK tem Terry Bogard?', 'Fatal Fury', 'Street Fighter', 'Tekken', 'Mortal Kombat', { d: 3 }],
@@ -83,20 +83,20 @@ QMAIS('retro', [
   ['Qual série da Sega tinha um menino das cavernas loiro que andava de skate?', 'Wonder Boy', 'Alex Kidd', 'Shinobi', 'Psycho Fox', { d: 3 }],
   ['Qual ninja da Sega lutava em Shinobi?', 'Joe Musashi', 'Ryu Hayabusa', 'Hanzo', 'Kage', { d: 3 }],
   ['Qual ninja da Tecmo estrelou Ninja Gaiden?', 'Ryu Hayabusa', 'Joe Musashi', 'Kage', 'Scorpion', { d: 3 }],
-  ['Qual jogo de quebra-cabeça soviético foi criado por Alexey Pajitnov?', 'Tetris', 'Columns', 'Puyo Puyo', 'Dr. Mario', { d: 2 }],
+  ['Qual jogo de quebra-cabeça soviético foi criado por Alexey Pajitnov?', 'Tetris', 'Columns', 'Puyo Puyo', 'Dr. Mario', { d: 2, c: 'Pajitnov criou o jogo em 1984, em um centro de pesquisas de Moscou.' }],
   ['Qual jogo de quebra-cabeça da Sega usava joias em colunas?', 'Columns', 'Tetris', 'Puyo Puyo', 'Klax', { d: 3 }],
   ['Qual jogo do Nintendo 64 com 4 jogadores marcou as tardes com James Bond?', 'GoldenEye 007', 'Perfect Dark', 'Mario Kart 64', 'Turok', { d: 2 }],
   ['Qual jogo de skate de 1999 lançou uma série de sucesso no PlayStation?', 'Tony Hawk\'s Pro Skater', 'Skate', 'Thrasher: Skate and Destroy', 'Street Sk8er', { d: 2 }],
-  ['Qual jogo de terror da Capcom de 1996 tinha zumbis numa mansão?', 'Resident Evil', 'Silent Hill', 'Alone in the Dark', 'Dino Crisis', { d: 2 }],
+  ['Qual jogo de terror da Capcom de 1996 tinha zumbis numa mansão?', 'Resident Evil', 'Silent Hill', 'Alone in the Dark', 'Dino Crisis', { d: 2, c: 'No Japão, a série se chama Biohazard.' }],
   ['Qual jogo de corrida do PlayStation tinha simulação realista e muitos carros reais?', 'Gran Turismo', 'Need for Speed', 'Ridge Racer', 'Crash Team Racing', { d: 2 }],
-  ['Qual marsupial laranja foi mascote do PlayStation nos anos 1990?', 'Crash Bandicoot', 'Spyro, o Dragão', 'Sonic', 'Rayman', { d: 1 }],
+  ['Qual marsupial laranja foi mascote do PlayStation nos anos 1990?', 'Crash Bandicoot', 'Spyro, o Dragão', 'Sonic', 'Rayman', { d: 1, c: 'O bandicoot é um animal de verdade, um pequeno marsupial da Austrália.' }],
   ['Qual dragão roxo estrelou jogos de plataforma no PlayStation?', 'Spyro', 'Crash', 'Croc', 'Gex', { d: 2 }]
 ]);
 
 // Veio da quest "Fliperamas e Games Retrô", juntada em 22/12/2026.
 QMAIS('retro', [
   ['Qual jogo de 1978 tem naves alienígenas descendo em fileiras?', 'Space Invaders', 'Asteroids', 'Missile Command', 'Galaga', { d: 2 }],
-  ['Qual empresa lançou o jogo Pong, em 1972?', 'Atari', 'Sega', 'Nintendo', 'Namco', { d: 2 }],
+  ['Qual empresa lançou o jogo Pong, em 1972?', 'Atari', 'Sega', 'Nintendo', 'Namco', { d: 2, c: 'Pong fez tanto sucesso que a primeira máquina, em um bar, parou de funcionar por excesso de moedas.' }],
   ['Qual jogo de luta de fliperama tem Ryu e Chun-Li?', 'Street Fighter II', 'Mortal Kombat', 'Tekken', 'King of Fighters', { d: 1 }]
 
 ]);
