@@ -73,7 +73,7 @@ QP("animesmodernos",[
 ["Em qual anime Shigeo é um jovem com poderes psíquicos?","Mob Psycho 100","One-Punch Man","Death Parade","Noragami"],
 ["Qual anime de 2024 mistura fantasmas, alienígenas, Momo e Okarun?","Dandadan","Kaiju No. 8","Undead Unluck","Mashle"],
 ["Qual filme de Makoto Shinkai tem dois jovens que trocam de corpo?","Your Name","Suzume","O Tempo com Você","5 Centímetros por Segundo"],
-["Qual filme de Hayao Miyazaki tem a menina Chihiro em uma casa de banhos?","A Viagem de Chihiro","Meu Amigo Totoro","Ponyo","Princesa Mononoke"],
+["Qual filme de Hayao Miyazaki se passa em uma casa de banhos para espíritos?","A Viagem de Chihiro","Meu Amigo Totoro","Ponyo","Princesa Mononoke"],
 ["Qual gigante Eren consegue virar?","Titã de Ataque","Titã Bestial","Titã Colossal","Titã Fêmea"],
 ["Quem é o Titã Blindado?","Reiner","Bertholdt","Zeke","Porco"],
 ["Quem é a Titã Fêmea?","Annie","Ymir","Historia","Pieck"],

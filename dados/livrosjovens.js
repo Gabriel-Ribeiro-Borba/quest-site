@@ -87,7 +87,7 @@ QP("livrosjovens",[
 ["Qual livro traz cartas de Charlie a um amigo desconhecido?","As Vantagens de Ser Invisível","Eleanor & Park","Cartas de Amor aos Mortos","Por Lugares Incríveis"],
 ["Qual livro conta a história de Auggie, menino com o rosto diferente?","Extraordinário","Wonder Boy","Diário de um Banana","O Menino do Pijama Listrado"],
 ["Quem escreveu \"Extraordinário\"?","R.J. Palacio","John Boyne","John Green","Jay Asher"],
-["Qual livro tem um menino amigo de outro do lado da cerca nazista?","O Menino do Pijama Listrado","A Menina que Roubava Livros","O Diário de Anne Frank","Maus"],
+["Em qual livro Bruno faz amizade com Shmuel?","O Menino do Pijama Listrado","A Menina que Roubava Livros","O Diário de Anne Frank","Maus"],
 ["Quem narra \"A Menina que Roubava Livros\"?","A Morte","Liesel","Rudy","O pai"],
 ["Qual menina judia escreveu um diário escondida em Amsterdã?","Anne Frank","Liesel","Malala","Hannah Arendt"],
 ["Que nome Anne Frank deu ao diário?","Kitty","Lucy","Molly","Daisy"],
@@ -96,7 +96,6 @@ QP("livrosjovens",[
 ["Quem escreveu \"Meu Pé de Laranja Lima\"?","José Mauro de Vasconcelos","Pedro Bandeira","Maria José Dupré","Ziraldo Alves Pinto"],
 ["Como se chama o menino de \"Meu Pé de Laranja Lima\"?","Zezé","Pedrinho","Miguilim","Bentinho"],
 ["Qual autora brasileira escreveu \"A Bolsa Amarela\"?","Lygia Bojunga","Ruth Rocha","Ana Maria Machado","Clarice Lispector"],
-["Qual personagem de Ziraldo usa uma panela na cabeça?","O Menino Maluquinho","A Turma do Pererê","Zezé","Marcelo"],
 ["Quem escreveu \"O Menino Maluquinho\"?","Ziraldo","Monteiro Lobato","Mauricio de Sousa","Pedro Bandeira"],
 ["Quem escreveu \"Marcelo, Marmelo, Martelo\"?","Ruth Rocha","Ziraldo","Eva Furnari","Sylvia Orthof"]
 ]);

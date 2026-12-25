@@ -23,7 +23,7 @@
   const CHAMADAS = ['Pergunta relâmpago!', 'Essa derruba muita gente.', 'Valendo o respeito da mesa:', 'Sem pesquisar, hein?', 'Quem sabe, sabe:', 'Rapidinha antes do próximo duelo:'];
   async function doDia(d) {
     const k = Q.dia(d), r = rng('feed:' + k), base = new Date(d); base.setHours(0, 0, 0, 0);
-    const at = (h) => base.getTime() + h * HORA + Math.floor(r() * 50) * 6e4, qs = await Q.mistura(2, { r, metas: [2, 2] }), quest = pick(D.TOPICS, rng('dia:' + k)), out = [];
+    const at = (h) => base.getTime() + h * HORA + Math.floor(r() * 50) * 6e4, qs = (await Q.mistura(8, { r, metas: Array(8).fill(2) })).filter((q) => !q.som), quest = pick(D.TOPICS, rng('dia:' + k)), out = [];
     qs.slice(0, 1).forEach((q, i) => out.push({ id: `o-${k}-q${i}`, ts: at(9), de: 'orbi', texto: pick(CHAMADAS, r), anexo: { tipo: 'pergunta', quest: q.tid, q: q.q, img: q.img, opcoes: q.opts.map((o) => o.text), certa: q.correct } }));
     out.push({ id: `o-${k}-d`, ts: at(0), de: 'orbi', texto: `A quest de hoje é ${quest.full || quest.name}. É a mesma para todo mundo.`, anexo: { tipo: 'quest', quest: quest.id } });
     const c = qs[1]; out.push({ id: `o-${k}-c`, ts: at(12), de: 'orbi', texto: `${c.saiba ? `Você sabia?\n${c.saiba}` : `${c.q}\nResposta: ${c.opts[c.correct].text}.`}`, anexo: { tipo: 'quest', quest: c.tid } });

@@ -81,7 +81,7 @@ QP("japonesa",[
 ["Qual doce em forma de peixe é recheado com pasta de feijão?","Taiyaki","Dorayaki","Dango","Monaka"],
 ["Qual doce são bolinhas de arroz espetadas num palito?","Dango","Mochi","Taiyaki","Daifuku"],
 ["Qual doce é um mochi recheado, às vezes com morango?","Daifuku","Dango","Dorayaki","Taiyaki"],
-["Qual cerimônia tradicional de preparar o matcha tem regras rigorosas?","Cerimônia do chá","Hanami","Obon","Tanabata"],
+["Em qual cerimônia japonesa se prepara o matcha?","Cerimônia do chá","Hanami","Obon","Tanabata"],
 ["Qual chá japonês é feito com folhas de chá verde e arroz torrado?","Genmaicha","Matcha","Sencha","Hojicha"],
 ["Qual é o chá verde mais consumido no dia a dia no Japão?","Sencha","Matcha","Earl Grey","Chá-mate"],
 ["Qual destilado japonês pode ser feito de batata-doce, cevada ou arroz?","Shochu","Saquê","Umeshu","Mirin"],

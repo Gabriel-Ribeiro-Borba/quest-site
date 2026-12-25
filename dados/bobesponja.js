@@ -64,7 +64,7 @@ QP("bobesponja",[
 ["Quem é a lagosta musculosa da praia?","Larry","Barry","Harry","Terry"],
 ["Qual lugar praiano os moradores frequentam?","Lagoa Gosmenta","Baía Azul","Praia do Siri","Recife Rosa"],
 ["Quem é o rei dos mares com barba e coroa?","Netuno","Poseidon","Tritão","Aquaman"],
-["Qual inimigo do Homem-Sereia tem forma de arraia?","Homem-Raia","Bolha Suja","Doutor Caranguejo","Plâncton"],
+["Quem é o inimigo do Homem-Sereia que usa um capacete de peixe achatado?","Homem-Raia","Bolha Suja","Doutor Caranguejo","Plâncton"],
 ["Quem é o vilão feito de sujeira?","Bolha Suja","Homem-Raia","Plâncton","Fuzileiro"],
 ["Qual peixe vive gritando \"Minha perna!\"?","Fred","Larry","Tom","Dennis"],
 ["Qual fala do peixe louco por chocolate virou meme?","Chocolate!","Minha perna!","Pronto!","Futuro!"],

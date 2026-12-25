@@ -83,8 +83,6 @@ QP("libertadores",[
 ["Quais clubes brasileiros têm 4 Libertadores no fim de 2026?","Flamengo e Palmeiras","Santos e São Paulo","Grêmio e Inter","Cruzeiro e Vasco"],
 ["Qual clube argentino é o \"Rei de Copas\"?","Independiente","Racing","San Lorenzo","Lanús"],
 ["Qual é o apelido do Boca Juniors?","Xeneizes","Millonarios","Ciclón","Granate"],
-["Qual é o apelido do River Plate?","Millonarios","Xeneizes","Rojo","Pincha"],
-["Quais são as cores do Boca Juniors?","Azul e amarelo","Vermelho e branco","Verde e branco","Azul e grená"],
 ["De onde veio a cor do Boca, segundo a lenda?","Da bandeira de um navio sueco","Do céu de Buenos Aires","Da bandeira da Itália","De uma tinta barata encontrada"],
 ["Qual é o clássico entre Boca e River?","Superclásico","Clásico de Avellaneda","Derbi Eterno","Clásico del Sur"],
 ["Qual atacante do Boca errou três pênaltis em um jogo da Argentina?","Martín Palermo","Tevez","Riquelme","Barros Schelotto"],

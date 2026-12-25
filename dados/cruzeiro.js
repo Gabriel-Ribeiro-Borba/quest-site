@@ -1,7 +1,7 @@
 QP("cruzeiro",[
 ["Qual é o mascote do Cruzeiro?","Raposa","Galo","Coelho","Leão"],
 ["Qual era o nome original do Cruzeiro?","Palestra Itália","Sociedade Mineira","América Mineiro","Juventus Mineiro"],
-["Qual constelação aparece no escudo do Cruzeiro?","Cruzeiro do Sul","Centauro","Plêiades","Ursa Maior"],
+["O que aparece no escudo do Cruzeiro?","Cruzeiro do Sul","Centauro","Plêiades","Ursa Maior"],
 ["Em que anos o Cruzeiro ganhou a Libertadores?","1976 e 1997","1976 e 2003","1997 e 2014","1966 e 1976"],
 ["Em que ano o Cruzeiro fez a Tríplice Coroa (Mineiro, Copa do Brasil e Brasileirão)?","2003","1997","2013","2014"],
 ["Qual meia era o craque da Tríplice Coroa de 2003?","Alex","Tostão","Dirceu Lopes","Ronaldinho"],

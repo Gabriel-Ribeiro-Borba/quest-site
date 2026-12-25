@@ -82,7 +82,7 @@ QP("xadrez",[
 ["Qual sistema de pontuação mede a força dos jogadores de xadrez?","Rating Elo","Ranking ATP","Ranking FIFA","Índice Morphy"],
 ["Magnus Carlsen alcançou o maior rating da história, aproximadamente quanto?","2882","2700","3000","2950"],
 ["Qual competição de xadrez reúne seleções nacionais a cada dois anos?","Olimpíada de Xadrez","Copa do Mundo de Xadrez","Torneio dos Candidatos","Grand Chess Tour"],
-["Qual torneio define o desafiante do campeão mundial?","Torneio de Candidatos","Olimpíada de Xadrez","Grand Prix","Tata Steel"],
+["O que define o desafiante do campeão mundial?","Torneio de Candidatos","Olimpíada de Xadrez","Grand Prix","Tata Steel"],
 ["Qual tradicional torneio holandês é chamado de \"Wimbledon do xadrez\"?","Tata Steel","Linares","Dortmund","Sinquefield Cup"],
 ["Qual modalidade dá a cada jogador poucos minutos, geralmente de 3 a 5?","Blitz","Clássico","Correspondência","Rápido"],
 ["Qual modalidade dá menos de 3 minutos a cada jogador?","Bullet","Blitz","Rápido","Clássico"],

@@ -7,7 +7,7 @@ QP("piratashist",[
 ["Qual pirata chinesa comandou uma das maiores frotas piratas da história?","Ching Shih","Mulan","Cixi","Wu Zetian"],
 ["Em qual mar ficava a \"Era de Ouro\" da pirataria, no século XVIII?","Caribe","Mediterrâneo","Báltico","Mar do Norte"],
 ["Qual ilha jamaicana era refúgio de piratas, a \"cidade mais perversa da Terra\"?","Port Royal","Tortuga","Nassau","Havana"],
-["Qual livro de Stevenson criou o mapa do tesouro com um X?","A Ilha do Tesouro","Peter Pan","Robinson Crusoé","Moby Dick"],
+["Qual livro criou o pirata Long John Silver?","A Ilha do Tesouro","Peter Pan","Robinson Crusoé","Moby Dick"],
 ["Quem eram os piratas que atacavam do norte da África no Mediterrâneo?","Corsários berberes","Vikings","Fenícios","Mamelucos do Egito"],
 ["Qual castigo dos filmes de pirata fazia a vítima cair no mar?","Andar na prancha","Ser enforcado","Ser abandonado","Ser chicoteado"],
 ["Qual país moderno ainda sofre com pirataria no Chifre da África?","Somália","Egito","Marrocos","Senegal"],

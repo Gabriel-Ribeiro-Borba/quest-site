@@ -49,7 +49,7 @@ QP("china",[
 ["Em que ano Pequim sediou os Jogos de Verão?","2008","2000","2012","1996"],
 ["Qual é o apelido do estádio olímpico de Pequim?","Ninho de Pássaro","Cubo d'Água","Templo do Céu","Arena de Bambu"],
 ["Qual praça de Pequim teve protestos em 1989?","Praça da Paz Celestial","Praça Vermelha","Praça da Cidade Proibida","Praça Tahrir"],
-["Qual política limitou o número de filhos por décadas?","Política do filho único","Lei da família pequena","Plano da família","Regra dos netos"],
+["Qual política a China adotou de 1980 a 2015 para frear a população?","Política do filho único","Lei da família pequena","Plano da família","Regra dos netos"],
 ["Qual é o \"WhatsApp\" chinês, que faz de tudo?","WeChat","TikTok","Weibo","Baidu"],
 ["Qual empresa chinesa criou o TikTok?","ByteDance","Tencent","Alibaba","Huawei"],
 ["Quem fundou o Alibaba?","Jack Ma","Pony Ma","Robin Li","Lei Jun"],
@@ -98,5 +98,5 @@ QP("china",[
 ["Qual filósofo é o autor do \"Tao Te Ching\"?","Lao Tsé","Confúcio","Mêncio","Sun Tzu"],
 ["Qual foi a única mulher a ser imperadora da China?","Wu Zetian","Cixi","Mulan","Jiang Qing"],
 ["Quais Jogos Pequim sediou em 2022?","De Inverno","De Verão","Pan-Asiáticos","Da Juventude"],
-["Em qual esporte de mesa a China domina o mundo?","Tênis de mesa","Sinuca","Xadrez","Pebolim em dupla"]
+["Em qual esporte olímpico a China ganhou quase todos os ouros da história?","Tênis de mesa","Sinuca","Xadrez","Pebolim em dupla"]
 ]);

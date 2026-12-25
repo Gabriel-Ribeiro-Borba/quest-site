@@ -61,7 +61,6 @@ QP("nba",[
 ["Quantos títulos Kobe ganhou?","5","3","4","6"],
 ["Qual prêmio de cinema Kobe ganhou em 2018?","Oscar","Globo de Ouro","Emmy","Palma de Ouro"],
 ["O que é um \"triple-double\"?","Dois dígitos em três estatísticas","Três cestas de três","Três prorrogações no jogo","Trinta pontos"],
-["O que é uma \"enterrada\"?","Cravar a bola na cesta","Arremessar do meio da quadra","Passe sem olhar","Roubo de bola"],
 ["O que é o draft?","Escolha de novos jogadores","Final do campeonato universitário","Troca de técnicos","Jogo das estrelas"],
 ["Qual é o jogo festivo com os melhores da temporada?","All-Star Game","Super Bowl","Summer League","Play-in"],
 ["Quantas vitórias são necessárias para vencer uma série dos playoffs?","4","3","5","7"],

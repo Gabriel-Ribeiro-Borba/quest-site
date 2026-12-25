@@ -40,7 +40,7 @@ QP("roblox",[
 ["Qual experiência é uma torre de obstáculos sem pontos de salvamento?","Tower of Hell","Brookhaven","Bee Swarm Simulator","Doors"],
 ["Em qual experiência há um assassino, um xerife e inocentes?","Murder Mystery 2","Work at a Pizza Place","Royale High","Arsenal"],
 ["Em qual experiência você trabalha fazendo e entregando pizzas?","Work at a Pizza Place","Theme Park Tycoon 2","Jailbreak","Piggy"],
-["Em qual experiência se constrói casa e se trabalha na cidade de Bloxburg?","Welcome to Bloxburg","Tower of Hell","Murder Mystery 2","Blade Ball"],
+["Em qual experiência do Roblox se constrói casa, se trabalha e se paga conta?","Welcome to Bloxburg","Tower of Hell","Murder Mystery 2","Blade Ball"],
 ["Em qual experiência se criam colmeias e se coleta pólen?","Bee Swarm Simulator","Adopt Me!","Grow a Garden","Work at a Pizza Place"],
 ["Qual experiência é um colégio de princesas e fadas?","Royale High","Jailbreak","Phantom Forces","Blox Fruits"],
 ["Qual experiência de tiro troca sua arma a cada eliminação?","Arsenal","Brookhaven","Royale High","Adopt Me!"],

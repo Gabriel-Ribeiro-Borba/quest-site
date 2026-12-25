@@ -21,7 +21,7 @@ QP("sonic",[
 ["Qual ouriço prateado veio do futuro?","Silver","Shadow","Mephiles","Scourge"],
 ["Quem é o avô do Dr. Eggman?","Gerald Robotnik","Ivo Robotnik","Julian Snively","Professor Pickle"],
 ["Quem era a amiga de Shadow na colônia espacial ARK?","Maria","Molly","Sara","Elise"],
-["Qual robô azul é a cópia do Sonic feita por Eggman?","Metal Sonic","Mecha Knuckles","E-102 Gamma","Omega"],
+["Qual robô é a cópia do Sonic feita por Eggman?","Metal Sonic","Mecha Knuckles","E-102 Gamma","Omega"],
 ["Qual jogo apresentou o Metal Sonic e a Amy?","Sonic CD","Sonic 2","Sonic Adventure","Sonic 3"],
 ["Qual jogo apresentou o Tails?","Sonic the Hedgehog 2","Sonic the Fighters","Sonic & Knuckles","Sonic Spinball"],
 ["Qual jogo apresentou o Knuckles?","Sonic the Hedgehog 3","Sonic the Hedgehog 2","Sonic CD","Sonic Heroes"],

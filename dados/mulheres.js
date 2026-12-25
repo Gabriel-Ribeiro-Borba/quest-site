@@ -51,7 +51,7 @@ QP("mulheres",[
 ["Qual foi o primeiro país a garantir o voto às mulheres em eleições nacionais, em 1893?","Nova Zelândia","Reino Unido","EUA","Brasil"],
 ["Qual escritora inglesa escreveu \"Reivindicação dos Direitos da Mulher\", em 1792?","Mary Wollstonecraft","Charlotte Brontë","Virginia Woolf","Mary Shelley"],
 ["Qual filósofa francesa escreveu \"O Segundo Sexo\"?","Simone de Beauvoir","Simone Weil","Hannah Arendt","Olympe de Gouges"],
-["Qual frase famosa de Simone de Beauvoir trata da construção social da mulher?","\"Não se nasce mulher, torna-se mulher\"","\"O homem é a medida de todas as coisas\"","\"O inferno são os outros\"","\"Só sei que nada sei\""],
+["Qual frase famosa é de Simone de Beauvoir?","\"Não se nasce mulher, torna-se mulher\"","\"O homem é a medida de todas as coisas\"","\"O inferno são os outros\"","\"Só sei que nada sei\""],
 ["Qual francesa escreveu a \"Declaração dos Direitos da Mulher e da Cidadã\" e foi guilhotinada?","Olympe de Gouges","Maria Antonieta","Madame Roland","Charlotte Corday"],
 ["Qual filósofa alemã cunhou a expressão \"banalidade do mal\"?","Hannah Arendt","Rosa Luxemburgo","Simone de Beauvoir","Edith Stein"],
 ["Qual escritora inglesa defendeu que a mulher precisa de \"um teto todo seu\"?","Virginia Woolf","Jane Austen","Mary Shelley","Agatha Christie"],
@@ -113,6 +113,6 @@ QP("mulheres",[
 ["Qual rainha britânica reinou por 70 anos, até 2022?","Elizabeth II","Vitória","Elizabeth I","Ana"],
 ["Qual rainha angolana resistiu aos portugueses no século XVII?","Nzinga","Amina","Makeda","Yaa Asantewaa"],
 ["Qual rainha visitou o rei Salomão para testar sua sabedoria, segundo a Bíblia?","Rainha de Sabá","Rainha Cleópatra","Rainha Nefertiti","Zenóbia"],
-["Qual princesa brasileira assinou a Lei Áurea?","Princesa Isabel","Maria Leopoldina","Teresa Cristina","Carlota Joaquina"],
+["Quem assinou a Lei Áurea?","Princesa Isabel","Maria Leopoldina","Teresa Cristina","Carlota Joaquina"],
 ["Qual imperatriz do Brasil, austríaca, apoiou a independência?","Maria Leopoldina","Teresa Cristina","Amélia","Isabel"]
 ]);

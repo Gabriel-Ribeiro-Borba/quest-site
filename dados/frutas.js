@@ -1,5 +1,4 @@
 QP("frutas",[
-["Qual fruta tem as sementes do lado de fora?","Morango","Amora","Framboesa","Kiwi"],
 ["Botanicamente, o tomate é...","Um fruto","Um legume de raiz","Uma folha","Um caule"],
 ["Qual fruta asiática é chamada de \"rainha das frutas\"?","Mangostão","Lichia","Rambutã","Carambola"],
 ["Qual fruta tem cheiro tão forte que é proibida no metrô de Singapura?","Durião","Jaca","Manga","Mamão"],

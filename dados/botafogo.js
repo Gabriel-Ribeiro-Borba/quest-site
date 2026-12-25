@@ -46,7 +46,6 @@ QP("botafogo",[
 ["Quem fez o gol da vitória do Botafogo sobre o PSG em 2025?","Igor Jesus","Savarino","Artur","Marlon Freitas"],
 ["Quantas quedas para a Série B o Botafogo teve neste século?","3","1","5","2"],
 ["Em que cidade Garrincha nasceu?","Magé","Niterói","Petrópolis","Campos"],
-["Em qual bairro do Rio nasceu o Botafogo?","Botafogo","Flamengo","Urca","Leme"],
 ["Em que mês o futebol do Botafogo comemora aniversário?","Agosto","Março","Dezembro","Maio"],
 ["Qual sede histórica o Botafogo tem na Zona Sul?","General Severiano","Marechal Hermes","Laranjeiras","São Januário"],
 ["Que recorde o Botafogo tem nas Copas do Mundo?","Mais jogadores cedidos ao Brasil","Mais técnicos campeões na Seleção","Mais juízes convocados","Mais gols contra"],

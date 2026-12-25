@@ -7,7 +7,7 @@ QP("zelda",[
 ["Qual é o artefato de três triângulos dourados?","Triforce","Trimagia","Pedra Sheikah","Tríade"],
 ["Qual fada acompanha Link em Ocarina of Time dizendo \"Hey! Listen!\"?","Navi","Tatl","Fi","Ezlo"],
 ["Qual jogo de 2017 lançou Zelda em mundo aberto no Switch?","Breath of the Wild","Skyward Sword","Twilight Princess","A Link Between Worlds"],
-["Qual instrumento Link toca em Ocarina of Time?","Ocarina","Harpa","Flauta doce","Violino"],
+["Qual instrumento Link toca no jogo do Nintendo 64 de 1998?","Ocarina","Harpa","Flauta doce","Violino"],
 ["Quem criou a série Zelda?","Shigeru Miyamoto","Hideo Kojima","Satoru Iwata","Hironobu Sakaguchi"],
 ["Qual povo de pedra come rochas em Hyrule?","Gorons","Zoras","Ritos","Gerudos"],
 ["Qual povo aquático aparece em vários jogos?","Zoras","Gorons","Kokiris","Hylians"],

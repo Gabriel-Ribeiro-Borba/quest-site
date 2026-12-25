@@ -55,7 +55,7 @@ QP("palmeiras",[
 ["Em qual estádio o Palmeiras representou o Brasil em 1965?","Mineirão","Maracanã","Pacaembu","Morumbi"],
 ["Contra qual seleção o Palmeiras jogou vestindo a amarelinha em 1965?","Uruguai","Argentina","Itália","Portugal"],
 ["Qual foi o placar do Palmeiras, como Brasil, contra o Uruguai em 1965?","3 a 0","1 a 0","2 a 2","5 a 1"],
-["De quem Ademir da Guia é filho?","Domingos da Guia","Djalma Santos","Leônidas","Friedenreich"],
+["Qual zagueiro da Copa de 1938 era pai de Ademir da Guia?","Domingos da Guia","Djalma Santos","Leônidas","Friedenreich"],
 ["Qual é o apelido de Ademir da Guia?","Divino","Maestro","Matador","Animal"],
 ["Qual volante formava dupla famosa com Ademir da Guia?","Dudu","Zito","Clodoaldo","Piazza"],
 ["Qual goleiro do Palmeiras dos anos 1970 jogou várias Copas e virou técnico?","Emerson Leão","Valdir de Moraes","Velloso","Gilmar"],

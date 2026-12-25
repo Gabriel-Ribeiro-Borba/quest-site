@@ -38,7 +38,6 @@ QP("saopaulofc",[
 ["Qual meia-atacante voltou ao São Paulo em 2023 e venceu a Copa do Brasil?","Lucas Moura","Kaká","Oscar","Hernanes"],
 ["Qual argentino marcou o gol da vitória no Maracanã na final de 2023?","Calleri","Alisson","Galoppo","Chávez"],
 ["Qual meia colombiano de 2014 jogou no São Paulo em 2023?","James Rodríguez","Cuadrado","Quintero","Teo Gutiérrez"],
-["Qual era o nome antigo do estádio antes de virar \"Morumbis\"?","Morumbi","Pacaembu","Canindé","Parque Antarctica"],
 ["Qual torneio sul-americano o São Paulo ganhou em 2012?","Copa Sul-Americana","Copa Libertadores","Recopa","Copa Mercosul"],
 ["O que aconteceu na final da Sul-Americana de 2012 contra o Tigre?","O rival não voltou","O jogo teve 10 gols","Foi decidida nos pênaltis","Caiu neve no campo"],
 ["Qual lateral do São Paulo de 1992 foi capitão do penta?","Cafu","Cicinho","Belletti","Jorginho"],

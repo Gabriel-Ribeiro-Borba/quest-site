@@ -47,7 +47,7 @@ QP("clubesbr",[
 ["Qual é o estádio do Corinthians, inaugurado em 2014?","Neo Química Arena","Allianz Parque","Morumbi","Pacaembu"],
 ["Qual é o estádio do Palmeiras, inaugurado em 2014?","Allianz Parque","Neo Química Arena","Pacaembu","Canindé"],
 ["Qual é o nome do estádio do Santos?","Vila Belmiro","Ulrico Mursa","Pacaembu","Canindé"],
-["Qual é o nome do estádio do Grêmio?","Arena do Grêmio","Beira-Rio","Olímpico Monumental","Centenário"],
+["Onde o Grêmio joga desde 2012?","Arena do Grêmio","Beira-Rio","Olímpico Monumental","Centenário"],
 ["Qual é o nome do estádio do Internacional?","Beira-Rio","Arena do Grêmio","Olímpico","Alfredo Jaconi"],
 ["Qual é o estádio do Atlético Mineiro inaugurado em 2023?","Arena MRV","Mineirão","Independência","Arena BH"],
 ["Qual é o estádio do Botafogo?","Nilton Santos","São Januário","Maracanã","Caio Martins"],

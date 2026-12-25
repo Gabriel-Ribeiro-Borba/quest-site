@@ -1,7 +1,6 @@
 QP("marcas",[
 ["Qual marca de tênis tem o \"swoosh\" como logo?","Nike","Adidas","Puma","Reebok"],
 ["Qual marca tem três listras como símbolo?","Adidas","Nike","Mizuno","Fila"],
-["Qual rede de fast-food tem os arcos dourados?","McDonald's","Burger King","Subway","KFC"],
 ["Qual refrigerante foi criado em 1886 em Atlanta?","Coca-Cola","Pepsi","Guaraná Antarctica","Fanta"],
 ["Qual cafeteria tem uma sereia verde no logo?","Starbucks","Nespresso","Costa Coffee","Dunkin'"],
 ["Qual marca brasileira de chinelos ficou famosa no mundo?","Havaianas","Rider","Ipanema","Melissa"],
@@ -96,7 +95,6 @@ QP("marcas",[
 ["Qual montadora japonesa fabrica o Corolla?","Toyota","Honda","Nissan","Mazda"],
 ["Qual empresa é dona do Instagram e do WhatsApp?","Meta","Google","Amazon","Microsoft"],
 ["Qual empresa é dona do YouTube?","Google","Meta","Apple","Netflix"],
-["Qual empresa chinesa criou o TikTok?","ByteDance","Tencent","Alibaba","Huawei"],
 ["Que produto a Amazon vendia no começo?","Livros","Roupas","Celulares","Comida"],
 ["Quem fundou a Microsoft com Paul Allen?","Bill Gates","Steve Jobs","Larry Page","Mark Zuckerberg"],
 ["Qual loja brasileira tem a mascote digital Lu?","Magazine Luiza","Casas Bahia","Americanas","Renner"]

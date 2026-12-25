@@ -1,5 +1,4 @@
 QP("oceanos",[
-["Qual é o maior oceano do mundo?","Pacífico","Atlântico","Índico","Ártico"],
 ["Qual é o ponto mais profundo dos oceanos?","Fossa das Marianas","Fossa de Porto Rico","Fossa de Java","Fossa das Tonga"],
 ["Qual é o maior animal que já existiu?","Baleia-azul","Tubarão-baleia","Cachalote","Lula-gigante"],
 ["Qual destes animais solta tinta para fugir dos predadores?","Polvo","Tubarão","Golfinho","Estrela-do-mar"],
@@ -11,11 +10,10 @@ QP("oceanos",[
 ["Qual oceano banha o litoral brasileiro?","Atlântico","Pacífico","Índico","Antártico"],
 ["Que parte da superfície da Terra é coberta por oceanos?","Cerca de 71%","Cerca de 50%","Cerca de 85%","Cerca de 60%"],
 ["Onde o peixe-palhaço costuma viver?","Entre os tentáculos das anêmonas","Em cavernas profundas","Em rios de água doce e fria","Dentro de conchas"],
-["Qual é o maior peixe do mundo?","Tubarão-baleia","Tubarão-branco","Peixe-lua","Pirarucu"],
 ["Onde as tartarugas marinhas põem seus ovos?","Na areia da praia","No fundo do mar","Em recifes de coral","Em manguezais"],
 ["Qual projeto brasileiro protege as tartarugas marinhas desde 1980?","Projeto Tamar","Projeto Baleia Jubarte","SOS Mata Atlântica","Projeto Peixe-Boi"],
 ["Quantos oceanos são reconhecidos atualmente?","5","4","7","3"],
-["Qual é o oceano que fica ao redor da Antártida?","Antártico","Ártico","Índico","Pacífico"],
+["Qual oceano fica mais ao sul do planeta?","Antártico","Ártico","Índico","Pacífico"],
 ["Qual é o menor e mais raso dos oceanos?","Ártico","Índico","Antártico","Atlântico"],
 ["Qual é o terceiro maior oceano do mundo?","Índico","Atlântico","Ártico","Antártico"],
 ["Qual é o segundo maior oceano do mundo?","Atlântico","Índico","Pacífico","Ártico"],
@@ -59,7 +57,7 @@ QP("oceanos",[
 ["Qual arquipélago baiano é berçário de baleias-jubarte?","Abrolhos","Fernando de Noronha","Atol das Rocas","Ilhabela"],
 ["Qual baleia visita o litoral de Santa Catarina para ter filhotes?","Baleia-franca","Jubarte","Baleia-azul","Cachalote"],
 ["Qual arquipélago pernambucano tem uma baía cheia de golfinhos-rotadores?","Fernando de Noronha","Abrolhos","São Pedro e São Paulo","Trindade"],
-["Qual é o único atol do Atlântico Sul, no Brasil?","Atol das Rocas","Abrolhos","Fernando de Noronha","Trindade"],
+["Qual é o único atol do Atlântico Sul?","Atol das Rocas","Abrolhos","Fernando de Noronha","Trindade"],
 ["Qual animal é chamado de \"baleia assassina\", mas é um golfinho?","Orca","Cachalote","Beluga","Narval"],
 ["Qual baleia do Ártico tem um dente longo em forma de chifre?","Narval","Beluga","Orca","Jubarte"],
 ["Qual baleia branca do Ártico é chamada de \"canário do mar\"?","Beluga","Narval","Orca","Baleia-franca"],
@@ -127,7 +125,6 @@ QP("oceanos",[
 ["Quanto do fundo do mar já foi mapeado em alta resolução, aproximadamente?","Bem menos da metade","Tudo","Quase tudo","Exatamente a metade"],
 ["Qual mergulhador francês inventou o aqualung e fez documentários do mar?","Jacques Cousteau","Auguste Piccard","Sylvia Earle","Hans Hass"],
 ["Qual tubarão raro e filtrador só foi descoberto em 1976?","Tubarão-boca-grande","Tubarão-baleia","Tubarão-frade","Tubarão-duende"],
-["Quantos braços tem um polvo?","8","6","10","12"],
 ["Onde fica o cérebro do polvo, em boa parte?","Nos braços","Só na cabeça","Na barriga","Na bolsa de tinta"],
 ["Qual é a cor do sangue do polvo?","Azul","Vermelho","Verde","Transparente"],
 ["O que o polvo solta para fugir de predadores?","Tinta","Veneno","Bolhas","Luz"],
@@ -138,5 +135,5 @@ QP("oceanos",[
 ["Qual animal marinho australiano tem um dos venenos mais potentes do mundo?","Vespa-do-mar","Polvo-comum","Lula","Estrela-do-mar"],
 ["Qual animal com tentáculos azuis parece água-viva, mas é uma colônia?","Caravela-portuguesa","Lula","Medusa-lua","Anêmona-do-mar"],
 ["Qual parente do polvo tem uma concha em espiral e existe há milhões de anos?","Náutilo","Caramujo","Ostra","Mexilhão"],
-["Qual documentário de 2020 mostra a amizade de um mergulhador com um polvo?","Professor Polvo","Seaspiracy","Blackfish","Planeta Azul"]
+["Qual documentário de 2020 mostra a amizade de um mergulhador com um molusco, na África do Sul?","Professor Polvo","Seaspiracy","Blackfish","Planeta Azul"]
 ]);

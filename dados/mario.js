@@ -59,7 +59,7 @@ QP("mario",[
 ["Em qual jogo Mario é de papel?","Paper Mario","Mario Kart","Mario Tennis","Dr. Mario"],
 ["Qual jogo de quebra-cabeça tem Mario jogando pílulas em vírus?","Dr. Mario","Mario Paint","Yoshi's Cookie","Mario Clash"],
 ["Qual jogo de 2007 leva Mario ao espaço?","Super Mario Galaxy","Super Mario Sunshine","New Super Mario Bros.","Mario Land"],
-["Qual jogo de 2023 tem as Flores Fenomenais (Wonder)?","Super Mario Bros. Wonder","Super Mario Odyssey","Super Mario 3D Land","Super Mario Galaxy 2"],
+["Em qual jogo de 2023 Mario vira elefante?","Super Mario Bros. Wonder","Super Mario Odyssey","Super Mario 3D Land","Super Mario Galaxy 2"],
 ["Qual Mario Kart saiu junto com o Nintendo Switch 2, em 2025?","Mario Kart World","Mario Kart 9","Mario Kart Tour","Mario Kart Live"],
 ["Qual ator dubla Mario em inglês no filme de 2023?","Chris Pratt","Jack Black","Charlie Day","Seth Rogen"],
 ["Qual ator dubla Bowser em inglês e canta \"Peaches\"?","Jack Black","Chris Pratt","Keegan-Michael Key","Seth Rogen"],

@@ -388,3 +388,5 @@ dialog.grande .seg span { background: var(--surface); }
 @media (prefers-reduced-motion: reduce) { .pontinhos i { animation: none; } }
 button.partida { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 @media (min-width: 560px) { .chama-form { grid-template-columns: 1fr 1fr; } .chama-form .field { grid-column: 1 / -1; } }
+
+.convite-carta .btn.xl, .chama-form .btn.xl { font-size: 1.15rem; min-height: 54px; }
