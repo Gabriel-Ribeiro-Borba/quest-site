@@ -57,17 +57,17 @@ QTOPICOS([
     ['Qual jogo do gato falante repete o que você fala?', 'Talking Tom', 'Pou', 'My Talking Pet', 'Tamagotchi']
   ] },
   { id: 'roblox', name: 'Roblox', cat: 'games', color: '#3A3A3A', icon: 'cube', titles: ['Noob', 'Jogador', 'Criador', 'Dono de Experiência', 'Influencer', 'Lenda do Roblox'], q: [
-    ['Qual é a moeda virtual do Roblox?', 'Robux', 'V-Bucks', 'Gemas', 'Moedas de ouro'],
-    ['Como se chamam os jogos criados dentro do Roblox?', 'Experiências', 'Mundos', 'Servidores', 'Mods'],
-    ['Qual linguagem de programação é usada para criar no Roblox?', 'Luau', 'Python', 'Java', 'C++'],
-    ['Qual programa é usado para criar jogos no Roblox?', 'Roblox Studio', 'Unity', 'Unreal Engine', 'Blender'],
-    ['Como é chamado o jogador iniciante no Roblox?', 'Noob', 'Pro', 'Tryhard', 'Bot'],
-    ['Qual experiência de Roblox tem adoção de bichinhos e é das mais jogadas?', 'Adopt Me!', 'Brookhaven', 'Blox Fruits', 'Tower of Hell'],
-    ['Qual experiência é uma cidade de RP onde se tem casa e carro?', 'Brookhaven', 'Bloxburg', 'Jailbreak', 'Arsenal'],
-    ['Qual experiência é inspirada em One Piece, com frutas de poder?', 'Blox Fruits', 'Anime Fighters', 'Pet Simulator', 'Doors'],
-    ['Qual experiência de terror tem portas numeradas num hotel?', 'Doors', 'Piggy', 'The Mimic', 'Rainbow Friends'],
-    ['Qual experiência de terror tem uma porquinha e mapas fechados?', 'Piggy', 'Doors', 'Granny', 'Flee the Facility'],
-    ['Qual era o famoso som de morte do personagem no Roblox, trocado em 2022?', 'Oof', 'Bonk', 'Ouch', 'Boom'],
-    ['Qual experiência de 2025 bateu recordes de jogadores simultâneos com jardins?', 'Grow a Garden', 'Adopt Me!', 'Brookhaven', 'Steal a Brainrot']
+    ['Qual é a moeda virtual do Roblox?', 'Robux', 'V-Bucks', 'Gemas', 'Moedas de ouro', { d: 1 }],
+    ['Como se chamam os jogos criados dentro do Roblox?', 'Experiências', 'Mundos', 'Servidores', 'Mods', { d: 1 }],
+    ['Qual linguagem de programação é usada para criar no Roblox?', 'Luau', 'Python', 'Java', 'C++', { d: 2 }],
+    ['Qual programa é usado para criar jogos no Roblox?', 'Roblox Studio', 'Unity', 'Unreal Engine', 'Blender', { d: 1 }],
+    ['Como é chamado o jogador iniciante no Roblox?', 'Noob', 'Pro', 'Tryhard', 'Bot', { d: 1 }],
+    ['Qual experiência de Roblox tem adoção de bichinhos e é das mais jogadas?', 'Adopt Me!', 'Brookhaven', 'Blox Fruits', 'Tower of Hell', { d: 1 }],
+    ['Qual experiência é uma cidade de RP onde se tem casa e carro?', 'Brookhaven', 'Bloxburg', 'Jailbreak', 'Arsenal', { d: 1 }],
+    ['Qual experiência é inspirada em One Piece, com frutas de poder?', 'Blox Fruits', 'Anime Fighters', 'Pet Simulator', 'Doors', { d: 1 }],
+    ['Qual experiência de terror tem portas numeradas num hotel?', 'Doors', 'Piggy', 'The Mimic', 'Rainbow Friends', { d: 1 }],
+    ['Qual experiência de terror tem uma porquinha e mapas fechados?', 'Piggy', 'Doors', 'Granny', 'Flee the Facility', { d: 1 }],
+    ['Qual era o famoso som de morte do personagem no Roblox, trocado em 2022?', 'Oof', 'Bonk', 'Ouch', 'Boom', { d: 1, c: 'O som vinha de um jogo lançado em 2000, chamado Messiah.' }],
+    ['Qual experiência de 2025 bateu recordes de jogadores simultâneos com jardins?', 'Grow a Garden', 'Adopt Me!', 'Brookhaven', 'Steal a Brainrot', { d: 1 }]
   ] }
 ]);

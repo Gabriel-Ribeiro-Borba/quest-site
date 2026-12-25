@@ -85,18 +85,18 @@ QTOPICOS([
     ['Qual mestre do trovão é deus em Mortal Kombat?', 'Raiden', 'Shang Tsung', 'Shao Kahn', 'Liu Kang']
   ] },
   { id: 'gta', name: 'GTA e Mundo Aberto', cat: 'games', color: '#4A8B3E', icon: 'car-profile', titles: ['Pedestre', 'Motorista', 'Fugitivo', 'Mafioso', 'Chefão', 'Lenda do Mundo Aberto'], q: [
-    ['Qual empresa desenvolve GTA?', 'Rockstar Games', 'Ubisoft', 'Electronic Arts', 'Activision'],
-    ['Em qual cidade fictícia, inspirada em Los Angeles, se passa GTA V?', 'Los Santos', 'Vice City', 'Liberty City', 'San Fierro'],
-    ['Qual GTA se passa numa cidade inspirada em Miami nos anos 1980?', 'Vice City', 'San Andreas', 'GTA IV', 'Chinatown Wars'],
-    ['Quem é o protagonista de GTA San Andreas?', 'CJ (Carl Johnson)', 'Tommy Vercetti', 'Niko Bellic', 'Franklin'],
-    ['Quantos protagonistas jogáveis tem GTA V?', '3', '1', '2', '4'],
-    ['Qual jogo de faroeste da Rockstar tem Arthur Morgan?', 'Red Dead Redemption 2', 'Red Dead Revolver', 'Call of Juarez', 'Wild West Online'],
-    ['Qual jogo de mundo aberto da CD Projekt tem o bruxo Geralt?', 'The Witcher 3', 'Skyrim', 'Dragon Age', 'Elden Ring'],
-    ['Em qual jogo se explora a província de Skyrim?', 'The Elder Scrolls V', 'Fable', 'Dragon Age: Origins', 'Dark Souls'],
-    ['Qual jogo da FromSoftware de 2022 tem as Terras Intermédias?', 'Elden Ring', 'Bloodborne', 'Sekiro', 'Demon\'s Souls'],
-    ['O que significa "GTA"?', 'Grand Theft Auto', 'Great Total Action', 'Game of Thieves and Autos', 'Gang Territory Attack'],
-    ['Qual série da Ubisoft tem assassinos e a Animus?', 'Assassin\'s Creed', 'Far Cry', 'Watch Dogs', 'Splinter Cell'],
-    ['Qual cidade fictícia aparece em GTA IV, inspirada em Nova York?', 'Liberty City', 'Vice City', 'Los Santos', 'Gotham']
+    ['Qual empresa desenvolve GTA?', 'Rockstar Games', 'Ubisoft', 'Electronic Arts', 'Activision', { d: 1 }],
+    ['Em qual cidade fictícia, inspirada em Los Angeles, se passa GTA V?', 'Los Santos', 'Vice City', 'Liberty City', 'San Fierro', { d: 1 }],
+    ['Qual GTA se passa numa cidade inspirada em Miami nos anos 1980?', 'Vice City', 'San Andreas', 'GTA IV', 'Chinatown Wars', { d: 1 }],
+    ['Quem é o protagonista de GTA San Andreas?', 'CJ (Carl Johnson)', 'Tommy Vercetti', 'Niko Bellic', 'Franklin', { d: 1 }],
+    ['Quantos protagonistas jogáveis tem GTA V?', '3', '1', '2', '4', { d: 1 }],
+    ['Qual jogo de faroeste da Rockstar tem Arthur Morgan?', 'Red Dead Redemption 2', 'Red Dead Revolver', 'Call of Juarez', 'Wild West Online', { d: 2 }],
+    ['Qual jogo de mundo aberto da CD Projekt tem o bruxo Geralt?', 'The Witcher 3', 'Skyrim', 'Dragon Age', 'Elden Ring', { d: 2 }],
+    ['Em qual jogo se explora a província de Skyrim?', 'The Elder Scrolls V', 'Fable', 'Dragon Age: Origins', 'Dark Souls', { d: 2 }],
+    ['Qual jogo da FromSoftware de 2022 tem as Terras Intermédias?', 'Elden Ring', 'Bloodborne', 'Sekiro', 'Demon\'s Souls', { d: 2 }],
+    ['O que significa "GTA"?', 'Grand Theft Auto', 'Great Total Action', 'Game of Thieves and Autos', 'Gang Territory Attack', { d: 1 }],
+    ['Qual série da Ubisoft tem assassinos e a Animus?', 'Assassin\'s Creed', 'Far Cry', 'Watch Dogs', 'Splinter Cell', { d: 1 }],
+    ['Qual cidade fictícia aparece em GTA IV, inspirada em Nova York?', 'Liberty City', 'Vice City', 'Los Santos', 'Gotham', { d: 2 }]
   ] },
   { id: 'fps', name: 'Jogos de Tiro (FPS)', cat: 'games', color: '#6E6E3A', icon: 'target', titles: ['Recruta', 'Soldado', 'Sniper', 'Sargento', 'Capitão', 'Headshot'], q: [
     ['O que significa FPS em jogos de tiro?', 'First-Person Shooter', 'Fast Play Session', 'Free Player Shooting', 'Final Point Score'],

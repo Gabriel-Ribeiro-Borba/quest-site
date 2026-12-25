@@ -70,17 +70,17 @@ QTOPICOS([
     ['O que é, o que é: tem cidades mas não tem casas, tem rios mas não tem água?', 'O mapa', 'O globo de neve', 'O livro', 'A TV']
   ] },
   { id: 'youtubers', name: 'YouTube e Criadores', cat: 'tec', color: '#E0302E', icon: 'youtube-logo', titles: ['Espectador', 'Inscrito', 'Comentarista', 'Criador', 'Parceiro', 'Botão de Diamante'], q: [
-    ['Qual foi o primeiro vídeo do YouTube, gravado num zoológico?', 'Me at the zoo', 'Charlie bit my finger', 'Evolution of Dance', 'Gangnam Style'],
-    ['Em que ano o YouTube foi fundado?', '2005', '2000', '2010', '2008'],
-    ['Qual é o limite de duração dos Shorts do YouTube desde 2024?', '3 minutos', '15 segundos', '1 hora', '10 segundos'],
-    ['Qual youtuber americano é famoso por desafios milionários?', 'MrBeast', 'PewDiePie', 'Logan Paul', 'Markiplier'],
-    ['Qual youtuber sueco de games foi o mais inscrito por anos?', 'PewDiePie', 'MrBeast', 'Ninja', 'Jacksepticeye'],
-    ['Qual canal indiano de música disputou com PewDiePie o topo de inscritos?', 'T-Series', 'Zee Music', 'SET India', 'Bollywood TV'],
-    ['Qual youtuber brasileiro tem o irmão Luccas, também youtuber?', 'Felipe Neto', 'Whindersson Nunes', 'Rezende', 'Kéfera'],
-    ['Qual humorista piauiense foi um dos maiores youtubers do Brasil?', 'Whindersson Nunes', 'Felipe Neto', 'Cauê Moura', 'Christian Figueiredo'],
-    ['Qual prêmio o YouTube dá a canais com 1 milhão de inscritos?', 'Botão de Ouro', 'Botão de Prata', 'Botão de Diamante', 'Botão de Rubi'],
-    ['Qual prêmio vem com 100 mil inscritos?', 'Botão de Prata', 'Botão de Ouro', 'Botão de Bronze', 'Botão de Cristal'],
-    ['Qual prêmio vem com 10 milhões de inscritos?', 'Botão de Diamante', 'Botão de Ouro', 'Botão de Rubi', 'Botão Vermelho'],
-    ['Como se chamam os vídeos curtos verticais do YouTube?', 'Shorts', 'Reels', 'Stories', 'Clips']
+    ['Qual foi o primeiro vídeo do YouTube, gravado num zoológico?', 'Me at the zoo', 'Charlie bit my finger', 'Evolution of Dance', 'Gangnam Style', { d: 2, c: 'O vídeo tem só 19 segundos.' }],
+    ['Em que ano o YouTube foi fundado?', '2005', '2000', '2010', '2008', { d: 1 }],
+    ['Qual é o limite de duração dos Shorts do YouTube desde 2024?', '3 minutos', '15 segundos', '1 hora', '10 segundos', { d: 2 }],
+    ['Qual youtuber americano é famoso por desafios milionários?', 'MrBeast', 'PewDiePie', 'Logan Paul', 'Markiplier', { d: 1 }],
+    ['Qual youtuber sueco de games foi o mais inscrito por anos?', 'PewDiePie', 'MrBeast', 'Ninja', 'Jacksepticeye', { d: 1 }],
+    ['Qual canal indiano de música disputou com PewDiePie o topo de inscritos?', 'T-Series', 'Zee Music', 'SET India', 'Bollywood TV', { d: 1 }],
+    ['Qual youtuber brasileiro tem o irmão Luccas, também youtuber?', 'Felipe Neto', 'Whindersson Nunes', 'Rezende', 'Kéfera', { d: 1 }],
+    ['Qual humorista piauiense foi um dos maiores youtubers do Brasil?', 'Whindersson Nunes', 'Felipe Neto', 'Cauê Moura', 'Christian Figueiredo', { d: 1 }],
+    ['Qual prêmio o YouTube dá a canais com 1 milhão de inscritos?', 'Botão de Ouro', 'Botão de Prata', 'Botão de Diamante', 'Botão de Rubi', { d: 1 }],
+    ['Qual prêmio vem com 100 mil inscritos?', 'Botão de Prata', 'Botão de Ouro', 'Botão de Bronze', 'Botão de Cristal', { d: 1 }],
+    ['Qual prêmio vem com 10 milhões de inscritos?', 'Botão de Diamante', 'Botão de Ouro', 'Botão de Rubi', 'Botão Vermelho', { d: 1 }],
+    ['Como se chamam os vídeos curtos verticais do YouTube?', 'Shorts', 'Reels', 'Stories', 'Clips', { d: 1 }]
   ] }
 ]);
