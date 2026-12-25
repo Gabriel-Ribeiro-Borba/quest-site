@@ -27,6 +27,7 @@ function aba() {
     assert.strictEqual((await A.diario.ver()).status, 'fim'); assert((await A.liga.ver()).dentro);
     const p = await A.feed.publicar({ texto: 'Teste', anexo: { tipo: 'resultado', partida: sala.partida } }); await B.feed.curtir(p.id); assert.strictEqual((await A.avisos.listar()).length >= 1, true);
     assert.strictEqual((await B.pessoas.ranking({ so: 'amigos' })).length, 2);
+    if (process.env.PERGUNTA) await B.erros.avisar(JSON.parse(process.env.PERGUNTA)); // confere uma pergunta recém-carregada
     // link: a conta A convida, joga antes, e um convidado sem conta entra
     const C = aba(), l = await A.partidas.criarSala('animais'); await A.partidas.jogarJa(l.partida);
     assert.strictEqual((await C.partidas.verSala(l.codigo)).de.nome, 'Teste A'); convidados.push(C);

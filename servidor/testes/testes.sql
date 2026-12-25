@@ -148,3 +148,6 @@ select app.faxina();
 -- 07: convidado criado pela função
 select set_config('request.jwt.claims', '{"app_metadata":{"convidado":true}}', false), pg_temp.como(9); set role authenticated; select pg_temp.ok(public.criar_convidado('Nina')->>'convidado' = 'true', 'convidado pela função'); select pg_temp.falha('select app.libera_convidado(''1'')', 'permission denied'); reset role;
 select pg_temp.ok((select count(*) filter (where app.libera_convidado('1.1.1.1')) from generate_series(1, 40)) = 30, 'limite por rede'); select pg_temp.ok(app.libera_convidado('2.2.2.2'), 'outra rede continua');
+-- 08: aviso de erro na pergunta exata
+insert into app.perguntas (topic, q, img, opcoes, chave) values ('africa', 'Que contorno?', 'a.svg', '{A,B,C,D}', 'x1'), ('africa', 'Que contorno?', 'b.svg', '{B,A,C,D}', 'x2');
+select pg_temp.gente(3); set role authenticated; select public.avisar_erro('africa', 'Que contorno?', 'imagem', '', 'b.svg'); reset role; select pg_temp.ok((select p.img = 'b.svg' from app.erros_pergunta e join app.perguntas p on p.id = e.pergunta where p.q = 'Que contorno?'), 'aviso vai para a pergunta exata');

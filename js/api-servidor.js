@@ -173,7 +173,8 @@
   const diario = { ver: () => rpc('diario'), jogar: async () => (await rpc('diario_jogar')).partida };
   const liga = { ver: () => rpc('liga') };
   const erros = {
-    avisar: ({ topic = null, enunciado, motivo, detalhe = '' }) => rpc('avisar_erro', { topic, enunciado, motivo, detalhe }),
+    // midia (imagem ou som, como está em dados/) e certa apontam a pergunta exata quando o enunciado se repete
+    avisar: ({ topic = null, enunciado, motivo, detalhe = '', midia = null, certa = null }) => rpc('avisar_erro', { topic, enunciado, motivo, detalhe, midia, certa }),
     fila: () => rpc('erros_fila'), resolver: (pergunta, acao) => rpc('erros_resolver', { pergunta, acao })
   };
 
