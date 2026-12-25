@@ -2,7 +2,7 @@
 QMAIS('starwars', [
   ['Qual é a frase de abertura de todos os filmes de Star Wars?', 'Há muito tempo, numa galáxia distante', 'Era uma vez, no espaço sideral', 'No ano 3000, longe da Terra', 'Num futuro não muito distante', { d: 2 }],
   ['Qual é a saudação famosa de Star Wars?', 'Que a Força esteja com você', 'Vida longa e próspera', 'Ao infinito e além, amigos', 'Hasta la vista', { d: 1 }],
-  ['Qual é o nome do primeiro filme de 1977, mais tarde chamado Episódio IV?', 'Uma Nova Esperança', 'O Império Contra-Ataca', 'O Retorno de Jedi', 'A Ameaça Fantasma', { d: 2 }],
+  ['Qual é o nome do primeiro filme de 1977, mais tarde chamado Episódio IV?', 'Uma Nova Esperança', 'O Império Contra-Ataca', 'O Retorno de Jedi', 'A Ameaça Fantasma', { d: 2, c: 'O filme estreou em poucas dezenas de cinemas e virou o maior sucesso da época.' }],
   ['Qual filme de 1980 revela que Vader é pai de Luke?', 'O Império Contra-Ataca', 'Uma Nova Esperança', 'O Retorno de Jedi', 'A Vingança dos Sith', { d: 2, c: 'O segredo foi tão guardado que quase ninguém da equipe sabia. No roteiro das filmagens, a fala era outra.' }],
   ['Qual é a frase real de Vader na revelação, em geral mal citada como "Luke, eu sou seu pai"?', 'Não. Eu sou seu pai', 'Luke, eu sou seu pai', 'Eu sou seu pai, Luke', 'Filho, sou eu', { d: 3 }],
   ['Qual filme de 1983 encerra a trilogia original?', 'O Retorno de Jedi', 'O Império Contra-Ataca', 'A Vingança dos Sith', 'A Ascensão Skywalker', { d: 2 }],
@@ -12,7 +12,7 @@ QMAIS('starwars', [
   ['Qual filme de 2016 mostra o roubo dos planos da Estrela da Morte?', 'Rogue One', 'Solo', 'Andor', 'Uma Nova Esperança', { d: 2 }],
   ['Qual ator interpretou Luke Skywalker?', 'Mark Hamill', 'Harrison Ford', 'Hayden Christensen', 'Ewan McGregor', { d: 1 }],
   ['Qual ator interpretou Han Solo na trilogia original?', 'Harrison Ford', 'Mark Hamill', 'Alden Ehrenreich', 'Billy Dee Williams', { d: 1, c: 'Harrison Ford trabalhava como carpinteiro antes de ficar famoso.' }],
-  ['Qual atriz interpretou a princesa Leia?', 'Carrie Fisher', 'Natalie Portman', 'Daisy Ridley', 'Felicity Jones', { d: 1 }],
+  ['Qual atriz interpretou a princesa Leia?', 'Carrie Fisher', 'Natalie Portman', 'Daisy Ridley', 'Felicity Jones', { d: 1, c: 'Carrie Fisher ajudava a melhorar roteiros de outros filmes de Hollywood.' }],
   ['Qual ator deu a voz grave de Darth Vader?', 'James Earl Jones', 'David Prowse', 'Morgan Freeman', 'Samuel L. Jackson', { d: 2, c: 'Quem vestia a armadura era outro ator, David Prowse.' }],
   ['Qual ator interpretou Obi-Wan Kenobi jovem nas prequels?', 'Ewan McGregor', 'Alec Guinness', 'Liam Neeson', 'Hayden Christensen', { d: 2 }],
   ['Qual ator interpretou Obi-Wan Kenobi idoso em 1977?', 'Alec Guinness', 'Ewan McGregor', 'Peter Cushing', 'Christopher Lee', { d: 3 }],
@@ -32,7 +32,7 @@ QMAIS('starwars', [
   ['Qual gângster gigante em forma de lesma congela Han Solo como troféu?', 'Jabba, o Hutt', 'Boba Fett', 'Greedo', 'Bib Fortuna', { d: 1 }],
   ['Em que material Han Solo é congelado?', 'Carbonita', 'Gelo', 'Kyber', 'Beskar', { d: 2 }],
   ['Qual caçador de recompensas leva Han Solo congelado para Jabba?', 'Boba Fett', 'Greedo', 'Bossk', 'IG-88', { d: 3 }],
-  ['Qual é o droide azul e branco que leva a mensagem de Leia?', 'R2-D2', 'C-3PO', 'BB-8', 'K-2SO', { d: 1 }],
+  ['Qual é o droide azul e branco que leva a mensagem de Leia?', 'R2-D2', 'C-3PO', 'BB-8', 'K-2SO', { d: 1, c: 'O nome R2-D2 veio de uma etiqueta de rolo de filme: rolo 2, diálogo 2.' }],
   ['Qual droide laranja e redondo aparece em "O Despertar da Força"?', 'BB-8', 'R2-D2', 'D-O', 'Chopper', { d: 1 }],
   ['Qual é a mensagem de Leia no holograma de R2-D2?', 'Você é minha única esperança', 'Luke, eu sou seu pai', 'Que a Força esteja com você', 'É uma armadilha', { d: 2 }],
   ['Quem construiu o droide C-3PO quando criança?', 'Anakin Skywalker', 'Luke Skywalker', 'Obi-Wan', 'Owen Lars', { d: 3 }],
@@ -51,7 +51,7 @@ QMAIS('starwars', [
   ['Qual metal forma a armadura dos mandalorianos?', 'Beskar', 'Kyber', 'Durasteel', 'Mithril', { d: 3 }],
   ['Qual é o lema dos mandalorianos na série "The Mandalorian"?', 'Este é o caminho', 'Que a Força esteja com você', 'Sem medo', 'Honra acima de tudo', { d: 2 }],
   ['Qual é o nome verdadeiro do Mandaloriano?', 'Din Djarin', 'Boba Fett', 'Jango Fett', 'Cassian Andor', { d: 1 }],
-  ['Qual é o nome do bebê da espécie de Yoda?', 'Grogu', 'Yaddle', 'Baby Yoda Jr.', 'Ezra', { d: 1 }],
+  ['Qual é o nome do bebê da espécie de Yoda?', 'Grogu', 'Yaddle', 'Baby Yoda Jr.', 'Ezra', { d: 1, c: 'Durante um ano, o público só o conheceu como "a Criança" ou "Baby Yoda".' }],
   ['Qual caçador de recompensas foi o molde de todo o exército de clones?', 'Jango Fett', 'Boba Fett', 'Capitão Rex', 'Commander Cody', { d: 3 }],
   ['Qual ordem fez os clones atacarem os Jedi?', 'Ordem 66', 'Ordem 99', 'Ordem 1', 'Ordem Sith', { d: 2 }],
   ['Quem foi a aprendiz de Anakin em "The Clone Wars"?', 'Ahsoka Tano', 'Asajj Ventress', 'Barriss Offee', 'Sabine Wren', { d: 3 }],
@@ -100,6 +100,6 @@ QMAIS('starwars', [
 
 // Veio da quest "Star Wars: Personagens", juntada em 22/12/2026.
 QMAIS('starwars', [
-  ['Qual povo de pequenos ursinhos vive na lua de Endor?', 'Ewoks', 'Jawas', 'Gungans', 'Porgs', { d: 1 }],
+  ['Qual povo de pequenos ursinhos vive na lua de Endor?', 'Ewoks', 'Jawas', 'Gungans', 'Porgs', { d: 1, c: 'O nome "ewok" não é dito nenhuma vez pelos personagens de "O Retorno de Jedi".' }],
   ['Qual é o nome do pai de Kylo Ren?', 'Han Solo', 'Luke Skywalker', 'Lando', 'Poe Dameron', { d: 1 }]
 ]);
