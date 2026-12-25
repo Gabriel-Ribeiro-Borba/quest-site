@@ -145,3 +145,6 @@ select pg_temp.gente(3); select public.desafiar(pg_temp.id(4), 'africa'); reset 
 select app.carregar('[["africa","Pergunta nova?",["a","b","c","d"],null,null,null,3,"Você sabia?",null]]', 'l2'); select app.carregar('[["africa","Pergunta nova?",["a","x","c","d"],null,null,null,1,"Outra",null]]', 'l2'); select pg_temp.ok((select count(*) = 1 and max(dificuldade) = 1 from app.perguntas where q = 'Pergunta nova?'), 'recarga atualiza a mesma pergunta');
 select pg_temp.falha('select app.fechar_carga(''l2'')', 'lote');
 select app.faxina();
+-- 07: convidado criado pela função
+select set_config('request.jwt.claims', '{"app_metadata":{"convidado":true}}', false), pg_temp.como(9); set role authenticated; select pg_temp.ok(public.criar_convidado('Nina')->>'convidado' = 'true', 'convidado pela função'); select pg_temp.falha('select app.libera_convidado(''1'')', 'permission denied'); reset role;
+select pg_temp.ok((select count(*) filter (where app.libera_convidado('1.1.1.1')) from generate_series(1, 40)) = 30, 'limite por rede'); select pg_temp.ok(app.libera_convidado('2.2.2.2'), 'outra rede continua');

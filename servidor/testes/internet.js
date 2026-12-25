@@ -14,6 +14,7 @@ function aba() {
   assert.strictEqual(await A.partidas.verSala('ZZZZZZ'), null);
   await assert.rejects(A.conta.entrar(ea, 'errada'), (e) => e.message === 'E-mail ou senha incorretos.');
   assert.strictEqual((await A.conta.entrar(ea, process.env.SENHA)).perfil, null); await B.conta.entrar(eb, process.env.SENHA);
+  const convidados = [];
   try {
     await A.conta.criarPerfil({ nome: 'Teste A', nascimento: '1990-01-01' }); await B.conta.criarPerfil({ nome: 'Teste B', nascimento: '1990-01-01' });
     const sala = await A.partidas.criarSala('cinema'); assert.strictEqual((await aba().partidas.verSala(sala.codigo)).de.nome, 'Teste A');
@@ -26,6 +27,13 @@ function aba() {
     assert.strictEqual((await A.diario.ver()).status, 'fim'); assert((await A.liga.ver()).dentro);
     const p = await A.feed.publicar({ texto: 'Teste', anexo: { tipo: 'resultado', partida: sala.partida } }); await B.feed.curtir(p.id); assert.strictEqual((await A.avisos.listar()).length >= 1, true);
     assert.strictEqual((await B.pessoas.ranking({ so: 'amigos' })).length, 2);
-  } finally { for (const P of [A, B]) await P.conta.apagar(); }
+    // link: a conta A convida, joga antes, e um convidado sem conta entra
+    const C = aba(), l = await A.partidas.criarSala('animais'); await A.partidas.jogarJa(l.partida);
+    assert.strictEqual((await C.partidas.verSala(l.codigo)).de.nome, 'Teste A'); convidados.push(C);
+    assert.strictEqual((await C.conta.convidado({ nome: 'Visita' })).convidado, true);
+    assert.strictEqual((await C.partidas.entrarNaSala(l.codigo)).modo, 'desafio');
+    await Promise.all([A, C].map(async (P) => { for (let n = 0; n < 7; n++) { await P.partidas.pergunta(l.partida); await P.partidas.responder(l.partida, n, 1); } }));
+    const f = await C.partidas.estado(l.partida); assert.strictEqual(f.status, 'fim'); await assert.rejects(C.feed.listar(), (e) => e.code === 'conta'); console.log('convidado sem conta:', f.fim);
+  } finally { for (const P of [A, B, ...convidados]) await P.conta.apagar(); }
   await assert.rejects(A.conta.entrar(ea, process.env.SENHA)); console.log('internet: tudo certo, contas de teste apagadas');
 })().catch((e) => { console.error(e); process.exit(1); });

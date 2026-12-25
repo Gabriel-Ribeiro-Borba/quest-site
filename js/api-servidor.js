@@ -14,7 +14,7 @@
     user_already_exists: 'Já existe uma conta com esse e-mail.', email_exists: 'Já existe uma conta com esse e-mail.',
     weak_password: 'Essa senha é fraca. Use pelo menos 8 caracteres, com letras e números.', same_password: 'A senha nova precisa ser diferente da atual.',
     over_email_send_rate_limit: 'Muitos e-mails enviados. Espere um pouco e tente de novo.', over_request_rate_limit: 'Muitas tentativas. Espere um pouco e tente de novo.',
-    email_address_invalid: 'Confira o e-mail, parece ter algo errado.', email_address_not_authorized: 'O envio de e-mails do jogo ainda não foi configurado.', anonymous_provider_disabled: 'Jogar sem conta ainda não está ligado no servidor.', signup_disabled: 'A criação de contas está fechada no momento.', email_provider_disabled: 'A criação de contas por e-mail está fechada no momento.'
+    email_address_invalid: 'Confira o e-mail, parece ter algo errado.', email_address_not_authorized: 'O envio de e-mails do jogo ainda não foi configurado.', signup_disabled: 'A criação de contas está fechada no momento.', email_provider_disabled: 'A criação de contas por e-mail está fechada no momento.'
   };
   const semRede = () => erro('sem_rede', 'Sem conexão com o servidor. Confira sua internet e tente de novo.');
   function traduz(e) {
@@ -80,7 +80,13 @@
     // Joga sem conta: só um apelido. Reaproveita a sessão que já existir neste navegador.
     async convidado({ nome, cor, visual } = {}) {
       const d = await pede(() => sb.auth.getSession());
-      if (!d.session) await pede(() => sb.auth.signInAnonymously());
+      if (!d.session) {
+        let r; try { r = await fetch(cfg.url + '/functions/v1/convidado', { method: 'POST', headers: { apikey: cfg.chave } }); } catch { throw semRede(); }
+        if (r.status === 429) throw erro('calma', 'Muita gente entrou sem conta desta rede agora. Tente daqui a pouco ou crie uma conta.');
+        if (!r.ok) throw erro('erro', 'Não foi possível entrar sem conta. Tente de novo.');
+        const c = await r.json();
+        await pede(() => sb.auth.signInWithPassword({ email: c.email, password: c.senha }));
+      }
       const p = await rpc('criar_convidado', { nome, cor: cor || '#3E63DD', visual: visual || {} });
       try { const t = p.convidado && await rpc('passe_convidado'); if (t) localStorage.setItem(PASSE, t); } catch { /* sem armazenamento: o progresso não passa para a conta */ }
       return p;
