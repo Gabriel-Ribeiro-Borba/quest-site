@@ -1,11 +1,11 @@
-// Gera servidor/banco/*.json a partir das perguntas do jogo, para carregar no servidor (veja LEIA-ME.md).
+// Gera servidor/banco/*.json a partir de js/base.js e dados/ (rode antes node ferramentas/empacota.cjs), para carregar no servidor (veja LEIA-ME.md).
 // Uso: node servidor/gerar-banco.js
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const raiz = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
-const arquivos = [...html.matchAll(/<script src="([^"?]+)/g)].map((m) => m[1]).filter((f) => /data\.js|flags\.js|topicos\/|perguntas\//.test(f));
-const c = { console, document: {} }; c.window = c; vm.createContext(c);
-for (const f of arquivos) vm.runInContext(fs.readFileSync(path.join(raiz, f), 'utf8'), c, { filename: f });
+const c = { console }; c.window = c; vm.createContext(c);
+const roda = (f) => vm.runInContext(fs.readFileSync(path.join(raiz, f), 'utf8'), c, { filename: f });
+roda('js/base.js'); c.QP = (id, l) => { c.QDATA.Q[id] = l; };
+for (const f of fs.readdirSync(path.join(raiz, 'dados')).filter((x) => x.endsWith('.js')).sort()) roda('dados/' + f);
 const D = c.QDATA;
 
 let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
@@ -26,7 +26,7 @@ for (const [code, [nome, cap]] of comCapital) {
   linhas.push(['capitais', `${cap} é a capital de qual país?`, [nome, ...outros(code, comCapital).map(([, v]) => v[0])], null, null, null]);
 }
 const GEMEAS = [['td', 'ro'], ['id', 'mc'], ['nl', 'lu']]; // iguais à js/core.js
-const comBandeira = paises.filter(([k]) => c.QFLAGS[k]);
+const comBandeira = paises.filter(([k]) => fs.existsSync(path.join(raiz, 'assets/flags', k + '.svg')));
 for (const [code, [nome]] of comBandeira) {
   const g = GEMEAS.find((x) => x.includes(code)) || [];
   linhas.push(['bandeiras', 'De onde é esta bandeira?', [nome, ...outros(code, comBandeira.filter(([k]) => !g.includes(k))).map(([, v]) => v[0])], 'flag:' + code, 'Bandeira a identificar', null]);
