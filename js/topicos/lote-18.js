@@ -197,18 +197,18 @@ QTOPICOS([
     ['Qual clube alemão é o maior campeão do país na Champions?', 'Bayern de Munique', 'Borussia Dortmund', 'Hamburgo', 'Schalke', { d: 1 }]
   ] },
   { id: 'premierleague', name: 'Futebol Inglês', cat: 'esportes', color: '#3E1E6E', icon: 'soccer-ball', titles: ['Torcedor', 'Fã de Pub', 'Hooligan Pacífico', 'Season Ticket', 'Ídolo da Premier', 'Rei da Inglaterra'], q: [
-    ['Qual clube é chamado de "Red Devils"?', 'Manchester United', 'Liverpool', 'Nottingham Forest', 'Chelsea'],
-    ['Qual é o estádio do Liverpool?', 'Anfield', 'Old Trafford', 'Emirates', 'Stamford Bridge'],
-    ['Qual é o hino da torcida do Liverpool?', 'You\'ll Never Walk Alone', 'Glory Glory Man United', 'Blue Moon', 'Hey Jude'],
-    ['Qual time do Arsenal foi campeão invicto em 2003-04?', 'Os Invencíveis', 'Os Imortais', 'A Máquina', 'Os Galácticos'],
-    ['Qual técnico escocês dirigiu o Manchester United por 26 anos?', 'Alex Ferguson', 'Arsène Wenger', 'Kenny Dalglish', 'Matt Busby'],
-    ['Qual clube ganhou a Premier League como azarão em 2016?', 'Leicester City', 'Tottenham', 'Everton', 'West Ham United'],
-    ['Qual é o estádio do Manchester United?', 'Old Trafford', 'Etihad', 'Anfield', 'Villa Park'],
-    ['Qual clube londrino tem Stamford Bridge?', 'Chelsea', 'Arsenal', 'Tottenham', 'Fulham'],
-    ['Qual atacante norueguês bateu recordes de gols no Manchester City?', 'Erling Haaland', 'Ødegaard', 'Ole Gunnar Solskjær', 'Sørloth'],
-    ['Qual é o maior artilheiro da história da Premier League?', 'Alan Shearer', 'Wayne Rooney', 'Harry Kane', 'Thierry Henry'],
-    ['Qual é a copa mais antiga do mundo, disputada na Inglaterra?', 'FA Cup', 'Copa da Liga', 'Community Shield', 'Premier League'],
-    ['Qual dupla de clubes faz o clássico de Merseyside?', 'Liverpool e Everton', 'Arsenal e Tottenham', 'United e City', 'Chelsea e Fulham']
+    ['Qual clube é chamado de "Red Devils"?', 'Manchester United', 'Liverpool', 'Nottingham Forest', 'Chelsea', { d: 1 }],
+    ['Qual é o estádio do Liverpool?', 'Anfield', 'Old Trafford', 'Emirates', 'Stamford Bridge', { d: 1 }],
+    ['Qual é o hino da torcida do Liverpool?', 'You\'ll Never Walk Alone', 'Glory Glory Man United', 'Blue Moon', 'Hey Jude', { d: 1, c: 'A música nasceu em um musical da Broadway de 1945, "Carousel".' }],
+    ['Qual time do Arsenal foi campeão invicto em 2003-04?', 'Os Invencíveis', 'Os Imortais', 'A Máquina', 'Os Galácticos', { d: 2 }],
+    ['Qual técnico escocês dirigiu o Manchester United por 26 anos?', 'Alex Ferguson', 'Arsène Wenger', 'Kenny Dalglish', 'Matt Busby', { d: 1 }],
+    ['Qual clube ganhou a Premier League como azarão em 2016?', 'Leicester City', 'Tottenham', 'Everton', 'West Ham United', { d: 2, c: 'Antes da temporada, as casas de apostas pagavam 5 mil para 1 nesse título.' }],
+    ['Qual é o estádio do Manchester United?', 'Old Trafford', 'Etihad', 'Anfield', 'Villa Park', { d: 1 }],
+    ['Qual clube londrino tem Stamford Bridge?', 'Chelsea', 'Arsenal', 'Tottenham', 'Fulham', { d: 1 }],
+    ['Qual atacante norueguês bateu recordes de gols no Manchester City?', 'Erling Haaland', 'Ødegaard', 'Ole Gunnar Solskjær', 'Sørloth', { d: 1 }],
+    ['Qual é o maior artilheiro da história da Premier League?', 'Alan Shearer', 'Wayne Rooney', 'Harry Kane', 'Thierry Henry', { d: 2 }],
+    ['Qual é a copa mais antiga do mundo, disputada na Inglaterra?', 'FA Cup', 'Copa da Liga', 'Community Shield', 'Premier League', { d: 2 }],
+    ['Qual dupla de clubes faz o clássico de Merseyside?', 'Liverpool e Everton', 'Arsenal e Tottenham', 'United e City', 'Chelsea e Fulham', { d: 2 }]
   ] },
   { id: 'selecaobr', name: 'Seleção Brasileira', cat: 'esportes', color: '#E0C21E', icon: 'flag-banner', titles: ['Torcedor', 'Vestindo a Amarelinha', 'Convocado', 'Titular', 'Capitão', 'Pentacampeão'], q: [
     ['Quantas Copas do Mundo o Brasil ganhou?', '5', '4', '6', '3', { d: 1 }],

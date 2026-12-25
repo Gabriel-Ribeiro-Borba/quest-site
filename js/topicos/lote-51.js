@@ -15,17 +15,17 @@ QTOPICOS([
     ['Contra qual seleção Neymar fez gol na prorrogação nas quartas da Copa de 2022?', 'Croácia', 'Argentina', 'Sérvia', 'Coreia do Sul', { d: 2 }]
   ] },
   { id: 'ufc', name: 'UFC e MMA', cat: 'esportes', color: '#2B2B2B', icon: 'hand-fist', titles: ['Espectador', 'Lutador Amador', 'Faixa Preta', 'Contender', 'Campeão', 'GOAT do Octógono'], q: [
-    ['Qual é o formato do ringue do UFC?', 'Octógono', 'Quadrado', 'Círculo', 'Hexágono'],
-    ['Qual família brasileira criou o jiu-jítsu brasileiro?', 'Gracie', 'Machida', 'Nogueira', 'Silva'],
-    ['Qual lutador brasileiro foi chamado de "Spider" e foi campeão médio por anos?', 'Anderson Silva', 'José Aldo', 'Vitor Belfort', 'Wanderlei Silva'],
-    ['Qual lutador irlandês foi campeão de duas categorias ao mesmo tempo?', 'Conor McGregor', 'Khabib', 'Dustin Poirier', 'Nate Diaz'],
-    ['Qual lutador russo terminou a carreira invicto, 29-0?', 'Khabib Nurmagomedov', 'Fedor Emelianenko', 'Islam Makhachev', 'Petr Yan'],
-    ['Qual lutadora brasileira é chamada de "Leoa" e foi campeã em duas categorias?', 'Amanda Nunes', 'Cris Cyborg', 'Jéssica Bate-Estaca', 'Mackenzie Dern'],
-    ['Qual presidente do UFC ajudou a popularizar o evento?', 'Dana White', 'Vince McMahon', 'Don King', 'Joe Rogan'],
-    ['Qual lutador brasileiro é chamado de "Poatan" e foi campeão em duas categorias?', 'Alex Pereira', 'Charles do Bronx', 'Glover Teixeira', 'Deiveson Figueiredo'],
-    ['Qual lutador brasileiro de Guarujá ganhou o cinturão leve em 2021?', 'Charles do Bronx', 'José Aldo', 'Rafael dos Anjos', 'Renan Barão'],
-    ['O que significa MMA?', 'Artes marciais mistas', 'Muay Mais Agressivo', 'Mestres de Muitas Artes', 'Movimento Marcial Avançado'],
-    ['Qual evento de MMA japonês dos anos 2000 lançou estrelas como Wanderlei Silva?', 'Pride', 'Bellator', 'One', 'Strikeforce'],
-    ['O que significa vencer por "finalização"?', 'O adversário desiste', 'O adversário apaga com um soco', 'Os juízes decidem', 'O rival é desclassificado']
+    ['Qual é o formato do ringue do UFC?', 'Octógono', 'Quadrado', 'Círculo', 'Hexágono', { d: 1 }],
+    ['Qual família brasileira criou o jiu-jítsu brasileiro?', 'Gracie', 'Machida', 'Nogueira', 'Silva', { d: 1 }],
+    ['Qual lutador brasileiro foi chamado de "Spider" e foi campeão médio por anos?', 'Anderson Silva', 'José Aldo', 'Vitor Belfort', 'Wanderlei Silva', { d: 1 }],
+    ['Qual lutador irlandês foi campeão de duas categorias ao mesmo tempo?', 'Conor McGregor', 'Khabib', 'Dustin Poirier', 'Nate Diaz', { d: 1 }],
+    ['Qual lutador russo terminou a carreira invicto, 29-0?', 'Khabib Nurmagomedov', 'Fedor Emelianenko', 'Islam Makhachev', 'Petr Yan', { d: 1 }],
+    ['Qual lutadora brasileira é chamada de "Leoa" e foi campeã em duas categorias?', 'Amanda Nunes', 'Cris Cyborg', 'Jéssica Bate-Estaca', 'Mackenzie Dern', { d: 1 }],
+    ['Qual presidente do UFC ajudou a popularizar o evento?', 'Dana White', 'Vince McMahon', 'Don King', 'Joe Rogan', { d: 1 }],
+    ['Qual lutador brasileiro é chamado de "Poatan" e foi campeão em duas categorias?', 'Alex Pereira', 'Charles do Bronx', 'Glover Teixeira', 'Deiveson Figueiredo', { d: 1 }],
+    ['Qual lutador brasileiro de Guarujá ganhou o cinturão leve em 2021?', 'Charles do Bronx', 'José Aldo', 'Rafael dos Anjos', 'Renan Barão', { d: 1 }],
+    ['O que significa MMA?', 'Artes marciais mistas', 'Muay Mais Agressivo', 'Mestres de Muitas Artes', 'Movimento Marcial Avançado', { d: 1 }],
+    ['Qual evento de MMA japonês dos anos 2000 lançou estrelas como Wanderlei Silva?', 'Pride', 'Bellator', 'One', 'Strikeforce', { d: 2 }],
+    ['O que significa vencer por "finalização"?', 'O adversário desiste', 'O adversário apaga com um soco', 'Os juízes decidem', 'O rival é desclassificado', { d: 1 }]
   ] }
 ]);
