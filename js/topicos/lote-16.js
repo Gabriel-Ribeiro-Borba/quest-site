@@ -17,7 +17,6 @@ QTOPICOS([
   { id: 'ditadura', name: 'Ditadura Militar', full: 'Ditadura e Redemocratização', cat: 'hist', color: '#4A4A4A', icon: 'newspaper', titles: ['Estudante', 'Leitor de Jornal', 'Militante', 'Jornalista', 'Constituinte', 'Diretas Já'], q: [
     ['Em que ano começou o regime militar no Brasil?', '1964', '1955', '1968', '1970'],
     ['Qual ato institucional de 1968 endureceu a ditadura?', 'AI-5', 'AI-1', 'AI-2', 'AI-13'],
-    ['Qual movimento de 1984 pedia eleições presidenciais diretas?', 'Diretas Já', 'Fora Collor', 'Caras-pintadas', 'Tenentismo'],
     ['Quem foi eleito presidente indiretamente em 1985, mas morreu antes de tomar posse?', 'Tancredo Neves', 'José Sarney', 'Ulysses Guimarães', 'Paulo Maluf'],
     ['Quem assumiu a presidência em 1985 no lugar de Tancredo?', 'José Sarney', 'Fernando Collor', 'Itamar Franco', 'Figueiredo'],
     ['Em que ano foi promulgada a Constituição atual, chamada de "Cidadã"?', '1988', '1985', '1990', '1946'],
@@ -73,7 +72,6 @@ QTOPICOS([
   { id: 'marcas', name: 'Marcas Famosas', cat: 'gerais', color: '#E04F2E', icon: 'star', titles: ['Consumidor', 'Fã de Logo', 'Marqueteiro', 'Publicitário', 'Diretor de Marca', 'Lenda do Branding'], q: [
     ['Qual marca de tênis tem o "swoosh" como logo?', 'Nike', 'Adidas', 'Puma', 'Reebok'],
     ['Qual marca tem três listras como símbolo?', 'Adidas', 'Nike', 'Mizuno', 'Fila'],
-    ['Qual rede de fast-food tem os arcos dourados?', 'McDonald\'s', 'Burger King', 'Subway', 'KFC'],
     ['Qual refrigerante foi criado em 1886 em Atlanta?', 'Coca-Cola', 'Pepsi', 'Guaraná Antarctica', 'Fanta'],
     ['Qual cafeteria tem uma sereia verde no logo?', 'Starbucks', 'Nespresso', 'Costa Coffee', 'Dunkin\''],
     ['Qual marca brasileira de chinelos ficou famosa no mundo?', 'Havaianas', 'Rider', 'Ipanema', 'Melissa'],
@@ -85,17 +83,17 @@ QTOPICOS([
     ['Qual marca de boneca foi lançada pela Mattel em 1959?', 'Barbie', 'Susi', 'Polly', 'Bratz']
   ] },
   { id: 'curiosidades', name: 'Curiosidades do Mundo', cat: 'gerais', color: '#3EA8A8', icon: 'lightbulb', titles: ['Curioso', 'Perguntador', 'Sabichão', 'Enciclopédia', 'Gênio das Curiosidades', 'Você Sabia?'], q: [
-    ['Qual animal tem impressões digitais muito parecidas com as humanas?', 'Coala', 'Macaco-prego', 'Panda', 'Urso'],
-    ['Quantos olhos tem uma aranha comum, na maioria das espécies?', '8', '2', '4', '6'],
-    ['Qual é o único mamífero capaz de voar de verdade?', 'Morcego', 'Esquilo-voador', 'Colugo', 'Petauro'],
-    ['O mel pode estragar se bem guardado?', 'Praticamente não', 'Sim, em uma semana', 'Sim, em um mês', 'Só na geladeira'],
-    ['Qual país tem mais ilhas no mundo?', 'Suécia', 'Indonésia', 'Filipinas', 'Japão'],
-    ['Qual é o osso mais forte do corpo humano?', 'Fêmur', 'Crânio', 'Úmero', 'Tíbia'],
-    ['Qual animal dorme de pé e só deita por pouco tempo?', 'Cavalo', 'Gato', 'Cachorro', 'Coelho'],
-    ['Qual planeta tem chuva de diamantes, segundo cientistas?', 'Netuno', 'Marte', 'Mercúrio', 'Vênus'],
-    ['Qual montanha é a mais alta do mundo medida da base, no fundo do mar, ao topo?', 'Mauna Kea', 'Everest', 'K2', 'Aconcágua'],
-    ['Os flamingos são cor-de-rosa por causa de quê?', 'Da alimentação', 'Da genética', 'Do sol forte', 'Da água salgada'],
-    ['Qual é a cor do sangue dos polvos?', 'Azul', 'Verde', 'Vermelho', 'Transparente'],
-    ['Quantos dias, mais ou menos, uma pessoa consegue ficar sem dormir no recorde registrado?', 'Cerca de 11 dias', 'Cerca de 2 dias', 'Cerca de 30 dias', 'Cerca de 60 dias']
+    ['Qual animal tem impressões digitais muito parecidas com as humanas?', 'Coala', 'Macaco-prego', 'Panda', 'Urso', { d: 2, c: 'São tão parecidas que, no microscópio, até peritos podem se confundir.' }],
+    ['Quantos olhos tem uma aranha comum, na maioria das espécies?', '8', '2', '4', '6', { d: 2, c: 'Mesmo com tantos olhos, a maioria das aranhas enxerga mal e percebe o mundo pelas vibrações.' }],
+    ['Qual é o único mamífero capaz de voar de verdade?', 'Morcego', 'Esquilo-voador', 'Colugo', 'Petauro', { d: 1, c: 'O esquilo-voador só plana: ele estica a pele do corpo como um paraquedas.' }],
+    ['O mel pode estragar se bem guardado?', 'Praticamente não', 'Sim, em uma semana', 'Sim, em um mês', 'Só na geladeira', { d: 1, c: 'O mel tem pouca água e é ácido, um ambiente em que as bactérias não conseguem viver.' }],
+    ['Qual país tem mais ilhas no mundo?', 'Suécia', 'Indonésia', 'Filipinas', 'Japão', { d: 3, c: 'São mais de 260 mil ilhas, e só cerca de mil têm moradores.' }],
+    ['Qual é o osso mais forte do corpo humano?', 'Fêmur', 'Crânio', 'Úmero', 'Tíbia', { d: 1 }],
+    ['Qual animal dorme de pé e só deita por pouco tempo?', 'Cavalo', 'Gato', 'Cachorro', 'Coelho', { d: 1, c: 'As pernas dele têm um sistema que trava os joelhos. Mas, para sonhar, ele precisa se deitar.' }],
+    ['Qual planeta tem chuva de diamantes, segundo cientistas?', 'Netuno', 'Marte', 'Mercúrio', 'Vênus', { d: 3, c: 'A pressão lá dentro seria tão grande que o carbono viraria cristal e afundaria como granizo.' }],
+    ['Qual montanha é a mais alta do mundo medida da base, no fundo do mar, ao topo?', 'Mauna Kea', 'Everest', 'K2', 'Aconcágua', { d: 2, c: 'Do fundo do mar ao topo são mais de 10 mil metros. Só 4.207 ficam acima da água.' }],
+    ['Os flamingos são cor-de-rosa por causa de quê?', 'Da alimentação', 'Da genética', 'Do sol forte', 'Da água salgada', { d: 2, c: 'Eles nascem cinzentos. A cor vem de pigmentos das algas e dos camarõezinhos que comem.' }],
+    ['Qual é a cor do sangue dos polvos?', 'Azul', 'Verde', 'Vermelho', 'Transparente', { d: 2, c: 'O sangue deles usa cobre para levar oxigênio, enquanto o nosso usa ferro.' }],
+    ['Quantos dias, mais ou menos, uma pessoa consegue ficar sem dormir no recorde registrado?', 'Cerca de 11 dias', 'Cerca de 2 dias', 'Cerca de 30 dias', 'Cerca de 60 dias', { d: 2, c: 'O recorde é do estudante Randy Gardner, em 1964. O Guinness parou de aceitar tentativas por causa do risco à saúde.' }]
   ] }
 ]);

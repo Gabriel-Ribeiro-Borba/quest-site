@@ -83,7 +83,7 @@ QMAIS('arquitetura', [
   ['Qual é o concreto com barras de aço dentro?', 'Concreto armado', 'Concreto magro', 'Concreto celular', 'Concreto seco'],
   ['Qual selo verde certifica construções sustentáveis?', 'LEED', 'ISO 9000', 'Procel', 'Inmetro'],
   ['O que é um "telhado verde"?', 'Uma cobertura com plantas', 'Telhas pintadas de verde', 'Um telhado de vidro', 'Painéis solares'],
-  ['Qual fortaleza em forma de estrela fica em Macapá?', 'Fortaleza de São José', 'Forte de Copacabana', 'Forte dos Reis Magos', 'Forte de Santo Antônio'],
+  ['Qual construção em forma de estrela protegia a foz do Amazonas, em Macapá?', 'Fortaleza de São José', 'Forte de Copacabana', 'Forte dos Reis Magos', 'Forte de Santo Antônio'],
   ['Qual forte em formato de estrela fica em Natal?', 'Forte dos Reis Magos', 'Forte de São José', 'Forte Orange', 'Forte de Copacabana'],
   ['Qual ponte estaiada famosa fica em São Paulo, sobre o rio Pinheiros?', 'Ponte Octávio Frias de Oliveira', 'Ponte das Bandeiras', 'Ponte do Morumbi', 'Ponte Governador Orestes Quércia'],
   ['Qual ponte liga Rio de Janeiro e Niterói sobre a Baía de Guanabara?', 'Ponte Rio-Niterói', 'Ponte Hercílio Luz', 'Ponte JK', 'Ponte Estaiada'],

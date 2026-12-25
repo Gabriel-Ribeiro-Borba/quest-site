@@ -32,7 +32,6 @@ QMAIS('italia', [
   ['Quem esculpiu o "Davi" que está em Florença?', 'Michelangelo', 'Donatello', 'Bernini', 'Leonardo da Vinci'],
   ['Em qual cidade está "A Última Ceia", de Leonardo?', 'Milão', 'Roma', 'Florença', 'Veneza'],
   ['Quem escreveu "A Divina Comédia"?', 'Dante Alighieri', 'Francesco Petrarca', 'Giovanni Boccaccio', 'Maquiavel'],
-  ['Quem escreveu "O Príncipe"?', 'Maquiavel', 'Dante', 'Umberto Eco', 'Galileu'],
   ['Qual astrônomo italiano defendeu que a Terra gira em torno do Sol?', 'Galileu Galilei', 'Giordano Bruno', 'Marconi', 'Volta'],
   ['Quem foi o ditador fascista da Itália?', 'Benito Mussolini', 'Giuseppe Garibaldi', 'Vittorio Emanuele', 'Silvio Berlusconi'],
   ['Qual herói da unificação italiana também lutou no Brasil?', 'Giuseppe Garibaldi', 'Camillo Cavour', 'Giuseppe Mazzini', 'Benito Mussolini'],
@@ -54,8 +53,8 @@ QMAIS('italia', [
   ['O que significa "grazie"?', 'Obrigado', 'Por favor', 'Desculpe', 'Bom dia'],
   ['Quantas Copas do Mundo a Itália ganhou?', '4', '2', '3', '5'],
   ['Qual casa de ópera famosa fica em Milão?', 'La Scala', 'Royal Opera', 'Garnier', 'Bolshoi'],
-  ['Quem compôs "La Traviata" e "Aida"?', 'Giuseppe Verdi', 'Giacomo Puccini', 'Rossini', 'Antonio Vivaldi'],
-  ['Quem compôs "As Quatro Estações"?', 'Vivaldi', 'Verdi', 'Paganini', 'Bach']
+  ['Quem compôs "La Traviata" e "Aida"?', 'Giuseppe Verdi', 'Giacomo Puccini', 'Rossini', 'Antonio Vivaldi']
+
 ]);
 
 // Escritas em 22/12/2026.

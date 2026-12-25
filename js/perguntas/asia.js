@@ -29,7 +29,7 @@ QMAIS('asia', [
   ['Quais são as quatro principais ilhas do Japão?', 'Honshu, Hokkaido, Kyushu e Shikoku', 'Okinawa, Honshu, Taiwan e Hokkaido', 'Kyushu, Sacalina, Honshu e Luzon', 'Tóquio, Osaka, Kyoto e Nara'],
   ['Qual ilha do norte do Japão é famosa pela neve e pelo festival de Sapporo?', 'Hokkaido', 'Honshu', 'Okinawa', 'Shikoku'],
   ['Qual é a capital da Coreia do Norte?', 'Pyongyang', 'Seul', 'Kaesong', 'Wonsan'],
-  ['Qual é a zona de fronteira entre as duas Coreias?', 'Zona Desmilitarizada', 'Muralha Coreana', 'Linha Maginot', 'Cortina de Bambu'],
+  ['Como se chama a faixa de 4 km de largura entre as duas Coreias?', 'Zona Desmilitarizada', 'Muralha Coreana', 'Linha Maginot', 'Cortina de Bambu'],
   ['Qual família governa a Coreia do Norte desde a sua fundação?', 'Família Kim', 'Família Park', 'Família Lee', 'Família Moon'],
   ['Qual é a capital da Mongólia?', 'Ulan Bator', 'Astana', 'Bishkek', 'Hohhot'],
   ['Qual conquistador mongol criou o maior império contíguo da história?', 'Gengis Khan', 'Kublai Khan', 'Tamerlão', 'Átila'],
@@ -77,7 +77,7 @@ QMAIS('asia', [
   ['Qual festival tailandês de Ano-Novo é famoso pelas guerras de água?', 'Songkran', 'Loy Krathong', 'Diwali', 'Tet'],
   ['Qual é o Ano-Novo vietnamita?', 'Tet', 'Songkran', 'Diwali', 'Seollal'],
 ['Qual país asiático tem o maior número de vulcões ativos?', 'Indonésia', 'Japão', 'Filipinas', 'China'],
-  ['Qual animal gigante só vive em algumas ilhas da Indonésia, como Komodo?', 'Dragão-de-komodo', 'Orangotango', 'Tigre-de-sumatra', 'Rinoceronte-de-java'],
+  ['Qual destes animais só vive em ilhas do leste da Indonésia?', 'Dragão-de-komodo', 'Orangotango', 'Tigre-de-sumatra', 'Rinoceronte-de-java'],
   ['Em quais ilhas vivem os orangotangos selvagens?', 'Bornéu e Sumatra', 'Java e Bali', 'Luzon e Mindanao', 'Honshu e Hokkaido'],
   ['Qual cidade sul-coreana é a segunda maior do país e tem um grande porto?', 'Busan', 'Incheon', 'Daegu', 'Gwangju'],
   ['Qual estilo musical sul-coreano conquistou o mundo com grupos como BTS?', 'K-pop', 'J-pop', 'C-pop', 'Bollywood'],
@@ -130,5 +130,13 @@ QMAIS('asia', [
   ['Qual animal é símbolo nacional da Tailândia?', 'Elefante', 'Tigre', 'Panda', 'Dragão'],
   ['Qual país tem as Torres Petronas?', 'Malásia', 'Indonésia', 'Tailândia', 'Filipinas'],
   ['Qual país do Sudeste Asiático foi colônia da Espanha e dos EUA?', 'Filipinas', 'Vietnã', 'Tailândia', 'Camboja'],
-  ['A Tailândia foi colonizada por europeus?', 'Não, nunca foi colônia', 'Sim, pela França', 'Sim, pela Inglaterra', 'Sim, por Portugal']
+  ['A Tailândia foi colonizada por europeus?', 'Não, nunca foi colônia', 'Sim, pela França', 'Sim, pela Inglaterra', 'Sim, por Portugal'],
+  ['Qual país tem este contorno?', 'Índia', 'Paquistão', 'Irã', 'Tailândia', { d: 1, img: 'assets/perguntas/mapas/p17.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'China', 'Mongólia', 'Rússia', 'Índia', { d: 1, c: 'A China é enorme de leste a oeste, mas o país inteiro usa um único fuso horário.', img: 'assets/perguntas/mapas/p18.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Tailândia', 'Vietnã', 'Camboja', 'Malásia', { d: 3, img: 'assets/perguntas/mapas/p19.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Vietnã', 'Laos', 'Coreia do Norte', 'Filipinas', { d: 2, c: 'O Vietnã é tão estreito no meio que, em um ponto, tem só cerca de 50 km de largura.', img: 'assets/perguntas/mapas/p20.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Arábia Saudita', 'Irã', 'Iraque', 'Turquia', { d: 2, c: 'A Arábia Saudita é o maior país do mundo sem nenhum rio permanente.', img: 'assets/perguntas/mapas/p21.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Coreia do Sul', 'Coreia do Norte', 'Taiwan', 'Japão', { d: 3, c: 'A ilha ao sul é Jeju, formada por erupções vulcânicas.', img: 'assets/perguntas/mapas/p22.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Sri Lanka', 'Taiwan', 'Singapura', 'Maldivas', { d: 2, c: 'O Sri Lanka se chamava Ceilão até 1972.', img: 'assets/perguntas/mapas/p23.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Turquia', 'Irã', 'Mongólia', 'Cazaquistão', { d: 2, c: 'A Turquia fica em dois continentes: o pedaço menor, a noroeste, é a parte europeia.', img: 'assets/perguntas/mapas/p24.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }]
 ]);

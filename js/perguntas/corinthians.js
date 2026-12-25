@@ -54,7 +54,7 @@ QMAIS('corinthians', [
   ['Quantos anos durou o jejum de títulos paulistas que acabou em 1977?', '23', '10', '15', '30'],
   ['Qual craque bicampeão mundial chegou ao Corinthians em 1966?', 'Garrincha', 'Didi', 'Vavá', 'Zagallo'],
   ['Qual jornal ajudou a criar o apelido "Timão" em 1966?', 'A Gazeta Esportiva', 'Folha de S.Paulo', 'O Globo', 'Placar'],
-  ['Como ficou conhecida a viagem de milhares de corintianos ao Maracanã em 1976?', 'Invasão Corintiana', 'Marcha Fiel', 'Caravana do Povo', 'Noite Alvinegra'],
+  ['Como ficou conhecida a semifinal de 1976 em que a Fiel lotou metade do Maracanã?', 'Invasão Corintiana', 'Marcha Fiel', 'Caravana do Povo', 'Noite Alvinegra'],
   ['Contra qual time foi a semifinal da invasão de 1976?', 'Fluminense', 'Flamengo', 'Botafogo', 'Vasco'],
   ['Como o Corinthians venceu a semifinal de 1976?', 'Nos pênaltis', 'Na prorrogação', 'Por 3 a 0', 'Por W.O.'],
   ['Para qual time o Corinthians perdeu a final do Brasileirão de 1976?', 'Internacional', 'Cruzeiro', 'Atlético-MG', 'Grêmio'],

@@ -99,7 +99,6 @@ QMAIS('marcas', [
   ['Qual montadora japonesa fabrica o Corolla?', 'Toyota', 'Honda', 'Nissan', 'Mazda'],
   ['Qual empresa é dona do Instagram e do WhatsApp?', 'Meta', 'Google', 'Amazon', 'Microsoft'],
   ['Qual empresa é dona do YouTube?', 'Google', 'Meta', 'Apple', 'Netflix'],
-  ['Qual empresa chinesa criou o TikTok?', 'ByteDance', 'Tencent', 'Alibaba', 'Huawei'],
   ['Que produto a Amazon vendia no começo?', 'Livros', 'Roupas', 'Celulares', 'Comida'],
   ['Quem fundou a Microsoft com Paul Allen?', 'Bill Gates', 'Steve Jobs', 'Larry Page', 'Mark Zuckerberg'],
   ['Qual loja brasileira tem a mascote digital Lu?', 'Magazine Luiza', 'Casas Bahia', 'Americanas', 'Renner']

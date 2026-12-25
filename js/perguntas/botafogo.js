@@ -39,7 +39,6 @@ QMAIS('botafogo', [
 
 // Escritas em 22/12/2026.
 QMAIS('botafogo', [
-  ['Em qual bairro do Rio nasceu o Botafogo?', 'Botafogo', 'Flamengo', 'Urca', 'Leme'],
   ['Em que mês o futebol do Botafogo comemora aniversário?', 'Agosto', 'Março', 'Dezembro', 'Maio'],
   ['Qual sede histórica o Botafogo tem na Zona Sul?', 'General Severiano', 'Marechal Hermes', 'Laranjeiras', 'São Januário'],
   ['Que recorde o Botafogo tem nas Copas do Mundo?', 'Mais jogadores cedidos ao Brasil', 'Mais técnicos campeões na Seleção', 'Mais juízes convocados', 'Mais gols contra'],

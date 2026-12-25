@@ -11,7 +11,7 @@ QMAIS('peconhentos', [
   ['Qual efeito principal o veneno da cascavel causa?', 'Efeitos neurológicos', 'Muito inchaço no local', 'Só coceira na pele', 'Nenhum efeito'],
   ['Qual sintoma típico da picada de cascavel afeta os olhos?', 'Pálpebras caídas', 'Olhos azuis', 'Cegueira permanente', 'Lágrimas de sangue'],
   ['Qual efeito o veneno da coral-verdadeira causa?', 'Paralisia', 'Grande inchaço', 'Coceira', 'Manchas na pele'],
-  ['Qual cobra não peçonhenta imita as cores da coral-verdadeira?', 'Falsa-coral', 'Jararaca', 'Cascavel', 'Sucuri'],
+  ['Qual destas cobras imita as cores de uma das mais venenosas do Brasil?', 'Falsa-coral', 'Jararaca', 'Cascavel', 'Sucuri'],
   ['Qual é o nome do acidente causado por cobras?', 'Acidente ofídico', 'Acidente escorpiônico', 'Acidente aracnídeo', 'Acidente lonômico'],
   ['Como se chama o acidente causado por escorpiões?', 'Escorpionismo', 'Ofidismo', 'Araneísmo', 'Erucismo'],
   ['Como se chama o acidente causado por aranhas?', 'Araneísmo', 'Ofidismo', 'Escorpionismo', 'Erucismo'],
@@ -54,7 +54,7 @@ QMAIS('peconhentos', [
   ['O baiacu é peçonhento ou venenoso?', 'Venenoso', 'Peçonhento', 'Nenhum dos dois', 'Os dois'],
   ['Qual água-viva australiana é chamada de "vespa-do-mar" e é das mais letais?', 'Cubomedusa', 'Caravela-portuguesa', 'Água-viva-da-lua', 'Medusa-juba-de-leão'],
   ['O que fazer em caso de queimadura por água-viva?', 'Lavar com água do mar', 'Lavar com água doce e esfregar', 'Esfregar com areia', 'Urinar no local'],
-  ['Qual cone marinho tem um arpão venenoso capaz de matar pessoas?', 'Caramujo-cone (Conus)', 'Ostra', 'Mexilhão', 'Caramujo-de-jardim'],
+  ['Qual molusco tem um arpão com veneno capaz de matar uma pessoa?', 'Caramujo-cone (Conus)', 'Ostra', 'Mexilhão', 'Caramujo-de-jardim'],
   ['Qual remédio para dor crônica foi criado a partir do veneno do caramujo-cone?', 'Ziconotida', 'Morfina', 'Paracetamol', 'Insulina'],
   ['Qual lagarto norte-americano peçonhento tem pele laranja e preta?', 'Monstro-de-gila', 'Iguana', 'Dragão-de-komodo', 'Camaleão'],
   ['Qual remédio para diabetes foi desenvolvido a partir da saliva do monstro-de-gila?', 'Exenatida', 'Insulina', 'Metformina', 'Aspirina'],
@@ -65,7 +65,7 @@ QMAIS('peconhentos', [
   ['Qual pequeno mamífero tem saliva venenosa, entre os poucos mamíferos peçonhentos?', 'Musaranho', 'Hamster', 'Coelho', 'Esquilo'],
   ['Qual primata asiático é o único primata peçonhento?', 'Lóris-lento', 'Chimpanzé', 'Gibão', 'Mico'],
   ['Qual cobra africana é muito rápida e tem boca preta por dentro?', 'Mamba-negra', 'Víbora-do-gabão', 'Píton', 'Jiboia'],
-  ['Qual cobra asiática é a mais longa entre as peçonhentas?', 'Cobra-real', 'Mamba-negra', 'Píton', 'Cascavel'],
+  ['Qual é a serpente peçonhenta mais longa do mundo?', 'Cobra-real', 'Mamba-negra', 'Píton', 'Cascavel'],
   ['O que faz a naja quando ameaçada?', 'Abre o "capuz" do pescoço', 'Chacoalha a cauda', 'Muda de cor', 'Se finge de morta sempre'],
   ['Qual serpente se defende lançando veneno nos olhos de quem a ameaça?', 'Naja-cuspideira', 'Cobra-real', 'Mamba-negra', 'Taipan-do-interior'],
   ['Qual serpente muito venenosa vive nadando nos oceanos Índico e Pacífico?', 'Cobra-do-mar', 'Sucuri-verde', 'Moreia-verde', 'Enguia'],
@@ -106,7 +106,7 @@ QMAIS('peconhentos', [
   ['Qual é a maior cobra venenosa das Américas, a "pico-de-jaca"?', 'Surucucu', 'Cascavel', 'Jararaca', 'Coral'],
   ['Como as cobras sentem cheiros?', 'Com a língua', 'Pelo nariz', 'Pelos olhos', 'Pela pele'],
   ['Como as jiboias e sucuris matam suas presas?', 'Apertando até sufocar', 'Com veneno', 'Com mordida elétrica', 'Afogando'],
-  ['O que as cobras fazem com a pele de tempos em tempos?', 'Trocam de pele', 'Pintam', 'Engrossam', 'Comem'],
+  ['O que as cobras fazem e que deixa uma "casca" vazia no mato?', 'Trocam de pele', 'Pintam', 'Engrossam', 'Comem'],
   ['Qual ilha brasileira é cheia de jararacas-ilhoas?', 'Ilha da Queimada Grande', 'Ilha Grande', 'Fernando de Noronha', 'Ilha do Arvoredo']
 ]);
 
@@ -122,6 +122,6 @@ QMAIS('peconhentos', [
   ['Como os aracnídeos crescem?', 'Trocando o exoesqueleto', 'Esticando a pele aos poucos', 'Por metamorfose completa', 'Não crescem'],
   ['Qual aracnídeo transmite a febre maculosa?', 'Carrapato-estrela', 'Ácaro-da-poeira', 'Aranha-de-jardim', 'Opilião'],
   ['A seda de aranha, proporcionalmente, é mais forte que o quê?', 'Aço', 'Diamante', 'Titânio de avião', 'Grafeno'],
-  ['Qual aranha pula para caçar e tem olhos grandes na frente?', 'Aranha-saltadora', 'Viúva-negra', 'Caranguejeira', 'Armadeira'],
+  ['Qual aranha caça sem teia e tem dois olhos enormes na frente?', 'Aranha-saltadora', 'Viúva-negra', 'Caranguejeira', 'Armadeira'],
   ['Qual é o grupo que inclui aranhas, escorpiões, carrapatos e ácaros?', 'Aracnídeos', 'Crustáceos', 'Insetos', 'Miriápodes']
 ]);

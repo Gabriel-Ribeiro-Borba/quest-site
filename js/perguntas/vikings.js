@@ -78,7 +78,6 @@ QMAIS('vikings', [
   ['Quem é o deus amado que morreu por um truque de Loki?', 'Balder', 'Bragi', 'Vidar', 'Frey'],
   ['Qual deusa guarda as maçãs da juventude?', 'Idun', 'Sif', 'Freya', 'Gerda'],
   ['De que cor é o cabelo de Sif, esposa de Thor?', 'Dourado', 'Preto', 'Ruivo', 'Branco'],
-  ['Quais animais puxam a carruagem de Thor?', 'Bodes', 'Cavalos', 'Lobos', 'Gatos'],
   ['Quais animais puxam a carruagem de Freya?', 'Gatos', 'Bodes', 'Cisnes', 'Ursos'],
   ['Quem fabricou o martelo de Thor?', 'Anões', 'Gigantes', 'Elfos', 'Odin'],
   ['Qual defeito tem o martelo de Thor na lenda?', 'O cabo curto', 'É de vidro', 'Não volta', 'É leve demais'],

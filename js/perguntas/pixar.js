@@ -91,7 +91,7 @@ QMAIS('pixar', [
   ['Qual vilão de "Os Incríveis" era fã do Sr. Incrível?', 'Síndrome', 'Escavador', 'Bomba', 'Hipnotizador'],
   ['Quem é o bebê com vários poderes em "Os Incríveis"?', 'Zezé', 'Flecha', 'Violeta', 'Tony'],
   ['Qual é o poder da Mulher-Elástica?', 'Esticar o corpo', 'Ficar invisível', 'Correr muito', 'Voar'],
-  ['Em qual filme um dinossauro cria um menino como bicho de estimação?', 'O Bom Dinossauro', 'Dois Irmãos', 'Lightyear', 'Em Busca do Vale Encantado'],
+  ['Em qual filme da Pixar aparecem Arlo e Spot?', 'O Bom Dinossauro', 'Dois Irmãos', 'Lightyear', 'Em Busca do Vale Encantado'],
   ['Em qual filme de 2025 um menino vai parar entre alienígenas?', 'Elio', 'Luca', 'Soul', 'Elementos'],
   ['Qual é o nome do vilão gafanhoto de "Vida de Inseto"?', 'Hopper', 'Flik', 'Heimlich', 'Manny'],
   ['Qual formiga inventora é o herói de "Vida de Inseto"?', 'Flik', 'Hopper', 'Dot', 'Atta'],

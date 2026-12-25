@@ -28,7 +28,6 @@ QMAIS('espanhol', [
   ['O que significa "mañana" como advérbio?', 'Amanhã', 'Manhã', 'Hoje', 'Ontem'],
   ['O que significa "ahora"?', 'Agora', 'Hora', 'Ontem', 'Depois'],
   ['O que significa "siempre"?', 'Sempre', 'Nunca', 'Às vezes', 'Simples'],
-  ['O que significa "nunca"?', 'Nunca', 'Sempre', 'Às vezes', 'Agora'],
   ['O que significa "tal vez"?', 'Talvez', 'Uma vez', 'Tal qual', 'Às vezes'],
   ['O que significa "ojalá"?', 'Tomara', 'Olhe lá', 'Talvez não', 'Que pena'],
   ['O que significa "vaso" em espanhol?', 'Copo', 'Vaso de flores', 'Prato', 'Garrafa'],

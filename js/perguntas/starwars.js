@@ -8,7 +8,7 @@ QMAIS('starwars', [
   ['Qual filme de 1983 encerra a trilogia original?', 'O Retorno de Jedi', 'O Império Contra-Ataca', 'A Vingança dos Sith', 'A Ascensão Skywalker'],
   ['Qual filme de 1999 abriu a trilogia prequel?', 'A Ameaça Fantasma', 'Ataque dos Clones', 'A Vingança dos Sith', 'Rogue One'],
   ['Qual filme de 2005 mostra Anakin virando Darth Vader?', 'A Vingança dos Sith', 'Ataque dos Clones', 'A Ameaça Fantasma', 'O Retorno de Jedi'],
-  ['Qual filme de 2019 encerrou a saga Skywalker?', 'A Ascensão Skywalker', 'Os Últimos Jedi', 'O Despertar da Força', 'Solo'],
+  ['Qual filme, de 2019, é o Episódio IX da saga?', 'A Ascensão Skywalker', 'Os Últimos Jedi', 'O Despertar da Força', 'Solo'],
   ['Qual filme de 2016 mostra o roubo dos planos da Estrela da Morte?', 'Rogue One', 'Solo', 'Andor', 'Uma Nova Esperança'],
   ['Qual ator interpretou Luke Skywalker?', 'Mark Hamill', 'Harrison Ford', 'Hayden Christensen', 'Ewan McGregor'],
   ['Qual ator interpretou Han Solo na trilogia original?', 'Harrison Ford', 'Mark Hamill', 'Alden Ehrenreich', 'Billy Dee Williams'],
@@ -54,7 +54,7 @@ QMAIS('starwars', [
   ['Qual é o nome do bebê da espécie de Yoda?', 'Grogu', 'Yaddle', 'Baby Yoda Jr.', 'Ezra'],
   ['Qual caçador de recompensas foi o molde de todo o exército de clones?', 'Jango Fett', 'Boba Fett', 'Capitão Rex', 'Commander Cody'],
   ['Qual ordem fez os clones atacarem os Jedi?', 'Ordem 66', 'Ordem 99', 'Ordem 1', 'Ordem Sith'],
-  ['Qual aprendiz de Anakin estrela "The Clone Wars" e "Ahsoka"?', 'Ahsoka Tano', 'Asajj Ventress', 'Barriss Offee', 'Sabine Wren'],
+  ['Quem foi a aprendiz de Anakin em "The Clone Wars"?', 'Ahsoka Tano', 'Asajj Ventress', 'Barriss Offee', 'Sabine Wren'],
   ['Qual personagem de "O Despertar da Força" é um stormtrooper que desertou?', 'Finn', 'Poe Dameron', 'Kylo Ren', 'Hux'],
   ['Qual piloto da Resistência é interpretado por Oscar Isaac?', 'Poe Dameron', 'Finn', 'Wedge Antilles', 'Lando'],
   ['Qual é o nome verdadeiro de Kylo Ren?', 'Ben Solo', 'Luke Solo', 'Han Jr.', 'Anakin Solo'],
@@ -92,7 +92,7 @@ QMAIS('starwars', [
   ['Qual série da Disney+ se passa na era da Alta República, com um mistério de assassinatos de Jedi?', 'The Acolyte', 'Andor', 'Ahsoka', 'Skeleton Crew'],
   ['Qual série animada acompanha a tripulação da nave Ghost?', 'Rebels', 'The Clone Wars', 'Resistance', 'The Bad Batch'],
   ['Qual série animada acompanha um esquadrão de clones defeituosos?', 'The Bad Batch', 'The Clone Wars', 'Rebels', 'Tales of the Jedi'],
-  ['Qual filme de 2018 conta a juventude de Han Solo?', 'Han Solo: Uma História Star Wars', 'Rogue One: Uma História Star Wars', 'Star Wars: Os Últimos Jedi', 'Andor'],
+  ['Qual filme de 2018 mostra como Chewbacca conheceu o melhor amigo?', 'Han Solo: Uma História Star Wars', 'Rogue One: Uma História Star Wars', 'Star Wars: Os Últimos Jedi', 'Andor'],
   ['Qual tema musical toca quando Vader aparece?', 'Marcha Imperial', 'Tema da Força', 'Duelo dos Destinos', 'Tema de Leia'],
   ['Qual foi o primeiro nome pensado para Luke, alterado durante a produção?', 'Luke Starkiller', 'Luke Skyrunner', 'Luke Sunwalker', 'Luke Moonwalker'],
   ['De qual espécie é Watto, o comerciante voador de Tatooine?', 'Toydariano', 'Jawa', 'Rodiano', 'Hutt']
@@ -101,7 +101,7 @@ QMAIS('starwars', [
 // Veio da quest "Star Wars: Personagens", juntada em 22/12/2026.
 QMAIS('starwars', [
   ['Qual é a cor do sabre de luz de Mace Windu?', 'Roxo', 'Azul', 'Verde', 'Vermelho'],
-  ['Qual série tem o "Mandaloriano" e o bebê Grogu?', 'The Mandalorian', 'Andor', 'Ahsoka', 'O Livro de Boba Fett'],
+  ['Em qual série o bebê Grogu apareceu pela primeira vez?', 'The Mandalorian', 'Andor', 'Ahsoka', 'O Livro de Boba Fett'],
   ['Quem é a aprendiz de Anakin, com série própria?', 'Ahsoka Tano', 'Rey', 'Leia', 'Padmé Amidala'],
   ['Qual é o nome do imperador que é Darth Sidious?', 'Palpatine', 'Dooku', 'Snoke', 'Tarkin'],
   ['Qual povo de pequenos ursinhos vive na lua de Endor?', 'Ewoks', 'Jawas', 'Gungans', 'Porgs'],

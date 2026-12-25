@@ -50,7 +50,7 @@ QMAIS('portugal', [
   ['Qual cidade portuguesa é conhecida como "cidade dos estudantes"?', 'Coimbra', 'Faro', 'Setúbal', 'Viseu'],
   ['Qual cidade do Minho é tida como "berço de Portugal"?', 'Guimarães', 'Braga', 'Viana do Castelo', 'Barcelos'],
   ['Qual cidade alentejana tem a Capela dos Ossos?', 'Évora', 'Beja', 'Elvas', 'Portalegre'],
-  ['Do que são feitas as paredes da Capela dos Ossos?', 'Ossos e crânios humanos', 'Mármore branco e preto', 'Conchas', 'Azulejos pretos'],
+  ['Do que são feitas as paredes de uma famosa capela de Évora?', 'Ossos e crânios humanos', 'Mármore branco e preto', 'Conchas', 'Azulejos pretos'],
   ['Qual vila murada é famosa pela ginjinha em copo de chocolate?', 'Óbidos', 'Sintra', 'Monsaraz', 'Marvão'],
   ['O que é ginjinha?', 'Licor de cereja ácida', 'Vinho branco', 'Doce de ovos', 'Queijo de ovelha curado'],
   ['Qual cidade tem canais e barcos moliceiros?', 'Aveiro', 'Porto', 'Lagos', 'Tomar'],

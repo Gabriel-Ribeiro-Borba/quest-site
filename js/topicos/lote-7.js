@@ -22,8 +22,6 @@ QTOPICOS([
     ['Qual é o pai dos deuses na mitologia nórdica?', 'Odin', 'Thor', 'Balder', 'Heimdall'],
     ['Qual deus nórdico é conhecido como trapaceiro?', 'Loki', 'Thor', 'Freyr', 'Balder'],
     ['Para onde iam os guerreiros mortos em batalha escolhidos por Odin?', 'Valhalla', 'Midgard', 'Helheim', 'Jotunheim'],
-    ['Como se chama a árvore que liga os nove mundos?', 'Yggdrasil', 'Bifrost', 'Mjolnir', 'Gungnir'],
-    ['Como se chama o fim do mundo na mitologia nórdica?', 'Ragnarök', 'Apocalipse', 'Armagedom', 'Valhalla'],
     ['Odin sacrificou o quê em troca de sabedoria?', 'Um dos olhos', 'Uma das mãos', 'Seu cavalo', 'Seu martelo'],
     ['Como se chama o cavalo de oito patas de Odin?', 'Sleipnir', 'Fenrir', 'Pegasus', 'Jormungand'],
     ['Quem eram as valquírias?', 'Guerreiras que escolhiam os mortos', 'Gigantes que viviam no gelo', 'Deusas que cuidavam da colheita', 'Anãs que forjavam armas'],
@@ -31,8 +29,8 @@ QTOPICOS([
     ['Como se chama o lobo gigante, filho de Loki?', 'Fenrir', 'Sleipnir', 'Jormungand', 'Garm'],
     ['Qual é a deusa nórdica do amor e da beleza?', 'Freya', 'Frigga', 'Hel', 'Sif'],
     ['Como se chamam os dois corvos de Odin?', 'Hugin e Munin', 'Geri e Freki', 'Skoll e Hati', 'Tanngrisnir e Tanngnjóstr'],
-    ['Como se chama o reino dos deuses?', 'Asgard', 'Midgard', 'Niflheim', 'Muspelheim'],
-    ['Qual dia da semana em inglês homenageia Thor?', 'Thursday', 'Tuesday', 'Friday', 'Wednesday']
+    ['Como se chama o reino dos deuses?', 'Asgard', 'Midgard', 'Niflheim', 'Muspelheim']
+
   ] },
   { id: 'biblia', name: 'Histórias da Bíblia', cat: 'gerais', color: '#7A5C3A', icon: 'book-open', titles: ['Ouvinte', 'Leitor', 'Catequista', 'Estudioso', 'Profeta', 'Patriarca'], q: [
     ['Quem construiu a arca para salvar os animais do dilúvio?', 'Noé', 'Moisés', 'Abraão', 'Jonas'],
@@ -73,7 +71,6 @@ QTOPICOS([
     ['Qual protetor das matas tem os pés virados para trás?', 'Curupira', 'Saci-Pererê', 'Boto', 'Lobisomem'],
     ['Qual animal se transforma num rapaz sedutor nas festas, segundo a lenda amazônica?', 'Boto-cor-de-rosa', 'Jacaré-açu', 'Onça-pintada', 'Peixe-boi'],
     ['Qual sereia das águas doces atrai pescadores com seu canto?', 'Iara', 'Iemanjá', 'Cuca', 'Matinta Pereira'],
-    ['Qual assombração é uma mula que solta fogo pelo pescoço?', 'Mula sem cabeça', 'Boitatá', 'Negrinho do pastoreio', 'Corpo-seco'],
     ['Segundo a lenda brasileira, quem costuma virar lobisomem?', 'O sétimo filho homem seguido', 'O primeiro filho homem da casa', 'Quem dorme na lua cheia', 'Quem come carne crua'],
     ['Em que dia se comemora o Dia do Folclore?', '22 de agosto', '31 de outubro', '19 de abril', '24 de junho'],
     ['O Festival de Parintins acontece em qual estado?', 'Amazonas', 'Pará', 'Maranhão', 'Bahia'],
@@ -107,9 +104,9 @@ QTOPICOS([
     ['Quem fundou a TV Tupi?', 'Assis Chateaubriand', 'Roberto Marinho', 'João Carlos Saad', 'Adolpho Bloch'],
     ['Qual emissora Silvio Santos fundou?', 'SBT', 'Record', 'Band', 'RedeTV!'],
     ['Em que ano estreou o "Jornal Nacional"?', '1969', '1965', '1975', '1980'],
-    ['Qual era o programa infantil de Xuxa na Globo, a partir de 1986?', 'Xou da Xuxa', 'Balão Mágico', 'TV Colosso', 'Bom Dia & Cia'],
+    ['Qual programa infantil da Globo estreou em 1986 e tinha as Paquitas?', 'Xou da Xuxa', 'Balão Mágico', 'TV Colosso', 'Bom Dia & Cia'],
     ['Qual emissora exibe "Chaves" no Brasil há décadas?', 'SBT', 'Globo', 'Band', 'Record'],
-    ['Qual programa infantil da TV Cultura se passava num castelo?', 'Castelo Rá-Tim-Bum', 'Cocoricó', 'O Mundo de Beakman', 'Glub-Glub'],
+    ['Qual programa infantil da TV Cultura tinha o aprendiz Nino e a cobra Celeste?', 'Castelo Rá-Tim-Bum', 'Cocoricó', 'O Mundo de Beakman', 'Glub-Glub'],
     ['Quem apresentou o "Domingão" por quase 30 anos?', 'Fausto Silva', 'Luciano Huck', 'Gugu Liberato', 'Silvio Santos'],
     ['Qual apresentador tinha o bordão "Quem não se comunica se trumbica"?', 'Chacrinha', 'Silvio Santos', 'Faustão', 'Raul Gil'],
     ['Em que ano estreou o "Big Brother Brasil"?', '2002', '1999', '2005', '2000'],
@@ -123,7 +120,7 @@ QTOPICOS([
     ['Qual é a cidade mais populosa do Brasil?', 'São Paulo', 'Rio de Janeiro', 'Brasília', 'Salvador'],
     ['Qual cidade foi a capital do Brasil antes de Brasília?', 'Rio de Janeiro', 'Salvador', 'São Paulo', 'Belo Horizonte'],
     ['Qual cidade histórica mineira, com obras de Aleijadinho, foi capital de Minas?', 'Ouro Preto', 'Mariana', 'Tiradentes', 'Diamantina'],
-    ['Em qual cidade ficam as Cataratas do Iguaçu, do lado brasileiro?', 'Foz do Iguaçu', 'Cascavel', 'Curitiba', 'Medianeira'],
+    ['Em qual cidade paranaense ficam as cataratas mais famosas do Brasil?', 'Foz do Iguaçu', 'Cascavel', 'Curitiba', 'Medianeira'],
     ['Qual capital é chamada de "Veneza brasileira" por seus rios e pontes?', 'Recife', 'Belém', 'Manaus', 'São Luís'],
     ['Em qual cidade fica o Elevador Lacerda?', 'Salvador', 'Recife', 'Rio de Janeiro', 'Santos'],
     ['O Teatro Amazonas fica em qual cidade?', 'Manaus', 'Belém', 'Porto Velho', 'Santarém'],

@@ -35,7 +35,7 @@ QMAIS('eua', [
   ['Qual centro espacial da NASA lança foguetes na Flórida?', 'Kennedy', 'Houston', 'Huntsville', 'Pasadena'],
   ['Em qual cidade do Texas fica o controle de missões da NASA?', 'Houston', 'Dallas', 'Austin', 'San Antonio'],
   ['Qual região pantanosa da Flórida é parque nacional com jacarés?', 'Everglades', 'Yellowstone', 'Okefenokee', 'Bayou'],
-  ['Qual arquipélago no extremo sul da Flórida termina em Key West?', 'Florida Keys', 'Bahamas', 'Bermudas', 'Outer Banks'],
+  ['Qual arquipélago termina em Key West?', 'Florida Keys', 'Bahamas', 'Bermudas', 'Outer Banks'],
   ['Qual é o primeiro parque nacional do mundo, criado em 1872?', 'Yellowstone', 'Yosemite', 'Grand Canyon', 'Zion'],
   ['Qual parque californiano tem as árvores mais altas do mundo?', 'Redwood', 'Yosemite', 'Sequoia', 'Joshua Tree'],
   ['Qual vale é o lugar mais quente e baixo da América do Norte?', 'Vale da Morte', 'Vale do Silício', 'Vale Central', 'Monument Valley'],
@@ -70,7 +70,6 @@ QMAIS('eua', [
   ['Qual troféu é dado ao campeão da liga de hóquei NHL?', 'Stanley Cup', 'Troféu Lombardi', 'Troféu Larry O\'Brien', 'World Series'],
   ['Qual lendário time de beisebol de Nova York tem o maior número de títulos?', 'New York Yankees', 'New York Mets', 'Boston Red Sox', 'Los Angeles Dodgers'],
   ['Qual famoso letreiro fica nas colinas de Los Angeles?', 'Hollywood', 'Beverly Hills', 'Los Angeles', 'Malibu'],
-  ['Qual calçada de Hollywood tem estrelas com nomes de celebridades?', 'Calçada da Fama', 'Sunset Boulevard', 'Rodeo Drive', 'Broadway'],
   ['Qual avenida de Nova York é famosa pelos teatros de musicais?', 'Broadway', 'Quinta Avenida', 'Wall Street', 'Park Avenue'],
   ['Qual rua de Nova York é o símbolo do mercado financeiro?', 'Wall Street', 'Broadway', 'Quinta Avenida', 'Madison Avenue'],
   ['Qual cruzamento de Nova York é famoso pelos telões e pelo Réveillon?', 'Times Square', 'Union Square', 'Washington Square', 'Herald Square'],
@@ -79,7 +78,7 @@ QMAIS('eua', [
   ['Qual arranha-céu de Nova York aparece no filme King Kong de 1933?', 'Empire State Building', 'Chrysler Building', 'One World Trade', 'Rockefeller Center'],
   ['Qual famosa árvore de Natal é montada todo ano em Nova York?', 'Árvore do Rockefeller Center', 'Árvore da Times Square', 'Árvore do Central Park', 'Árvore da Quinta Avenida'],
   ['Qual famosa marca de refrigerante nasceu em Atlanta, em 1886?', 'Coca-Cola', 'Pepsi', 'Dr Pepper', 'Sprite'],
-  ['Qual rede de fast food foi fundada pelos irmãos McDonald e expandida por Ray Kroc?', 'McDonald\'s', 'Burger King', 'Wendy\'s', 'KFC'],
+  ['Qual rede nasceu em San Bernardino, na Califórnia, e foi expandida por Ray Kroc?', 'McDonald\'s', 'Burger King', 'Wendy\'s', 'KFC'],
   ['Qual estado americano é famoso pelo frango frito de uma grande rede?', 'Kentucky', 'Texas', 'Tennessee', 'Geórgia'],
   ['Qual estado é o maior produtor de batatas dos EUA?', 'Idaho', 'Iowa', 'Maine', 'Kansas'],
   ['Qual estado é chamado de "Estado do Sol" e tem muitos aposentados?', 'Flórida', 'Califórnia', 'Arizona', 'Havaí'],
@@ -110,7 +109,7 @@ QMAIS('eua', [
 // Veio da quest "Nova York", juntada em 22/12/2026.
 QMAIS('eua', [
   ['Qual é o apelido de Nova York?', 'Big Apple', 'Windy City', 'City of Angels', 'Sin City'],
-  ['Qual estátua foi presente da França aos EUA em 1886?', 'Estátua da Liberdade', 'Cristo Redentor', 'Memorial de Lincoln', 'Davi de Michelangelo'],
+  ['Qual monumento a França deu de presente aos EUA em 1886?', 'Estátua da Liberdade', 'Cristo Redentor', 'Memorial de Lincoln', 'Davi de Michelangelo'],
   ['Qual grande parque fica no meio de Manhattan?', 'Central Park', 'Hyde Park', 'Golden Gate Park', 'Ibirapuera'],
   ['Qual praça de Nova York tem telões e a festa de Ano Novo?', 'Times Square', 'Union Square', 'Washington Square', 'Madison Square'],
   ['Qual ponte histórica liga Manhattan ao Brooklyn?', 'Ponte do Brooklyn', 'Golden Gate', 'Ponte de Londres', 'Ponte Rio-Niterói'],
@@ -123,10 +122,10 @@ QMAIS('eua', [
 
 // Veio da quest "Los Angeles e Hollywood", juntada em 22/12/2026.
 QMAIS('eua', [
-  ['Los Angeles: qual calçada tem estrelas com nomes de artistas?', 'Calçada da Fama', 'Rodeo Drive', 'Sunset Boulevard', 'Venice Beach'],
+  ['Onde ficam as estrelas com nomes de artistas, em Los Angeles?', 'Calçada da Fama', 'Rodeo Drive', 'Sunset Boulevard', 'Venice Beach'],
   ['Qual bairro rico de Los Angeles tem a rua de lojas Rodeo Drive?', 'Beverly Hills', 'Santa Mônica', 'Malibu', 'Pasadena'],
   ['Qual praia de Los Angeles tem um píer com roda-gigante?', 'Santa Mônica', 'Malibu', 'Venice', 'Long Beach'],
-  ['Qual praia de LA tem calçadão com skatistas e a "Muscle Beach"?', 'Venice Beach', 'Malibu', 'Santa Mônica', 'Huntington'],
+  ['Qual praia de Los Angeles é famosa pelos skatistas e pela academia ao ar livre?', 'Venice Beach', 'Malibu', 'Santa Mônica', 'Huntington'],
   ['Qual parque da Disney original fica perto de Los Angeles?', 'Disneylândia', 'Magic Kingdom', 'Epcot', 'Disney Paris'],
   ['Qual time de basquete de Los Angeles teve Kobe Bryant?', 'Lakers', 'Clippers', 'Warriors', 'Bulls'],
   ['Qual teatro de LA tem pegadas e mãos de estrelas no cimento?', 'TCL Chinese Theatre', 'Dolby Theatre', 'Hollywood Bowl', 'El Capitan Theatre'],

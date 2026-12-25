@@ -95,7 +95,7 @@ QMAIS('americalatina', [
   ['Qual é a capital da Argentina?', 'Buenos Aires', 'Bariloche', 'Rosário', 'Mendoza'],
   ['Qual geleira argentina é famosa por desabar em pedaços?', 'Perito Moreno', 'Lago Argentino', 'Viedma', 'Marconi'],
   ['Qual montanha argentina é a mais alta das Américas?', 'Aconcágua', 'Fitz Roy', 'Ojos del Salado', 'Tupungato'],
-  ['Qual doce cremoso recheia os alfajores argentinos?', 'Doce de leite', 'Brigadeiro', 'Goiabada', 'Cocada'],
+  ['Qual é o recheio clássico dos alfajores argentinos?', 'Doce de leite', 'Brigadeiro', 'Goiabada', 'Cocada'],
   ['Qual bairro de Buenos Aires tem casas coloridas e o Caminito?', 'La Boca', 'Palermo', 'Recoleta', 'San Telmo'],
   ['Qual primeira-dama argentina é tema do musical "Evita"?', 'Eva Perón', 'Cristina Kirchner', 'Isabel Perón', 'Juliana Awada'],
   ['Qual região de esqui argentina tem chocolates e lagos?', 'Bariloche', 'Mendoza', 'Salta', 'Jujuy'],
@@ -106,8 +106,8 @@ QMAIS('americalatina', [
 // Veio da quest "Chile", juntada em 22/12/2026.
 QMAIS('americalatina', [
   ['Qual é a capital do Chile?', 'Santiago', 'Valparaíso', 'Viña del Mar', 'Concepción'],
-  ['Qual ilha chilena tem as estátuas moais?', 'Ilha de Páscoa', 'Chiloé', 'Juan Fernández', 'Robinson Crusoé'],
-  ['Qual parque chileno da Patagônia tem torres de granito?', 'Torres del Paine', 'Fitz Roy', 'Los Glaciares', 'Lauca'],
+  ['Em qual lugar do Pacífico, que pertence ao Chile, estão os moais?', 'Ilha de Páscoa', 'Chiloé', 'Juan Fernández', 'Robinson Crusoé'],
+  ['Qual parque da Patagônia é famoso por três picos de granito?', 'Torres del Paine', 'Fitz Roy', 'Los Glaciares', 'Lauca'],
   ['Qual é o formato característico do território chileno?', 'Longo e estreito', 'Largo e quadrado', 'Redondo', 'Em forma de bota'],
   ['Qual é o principal minério de exportação do Chile?', 'Cobre', 'Ouro', 'Ferro', 'Prata'],
   ['Qual general governou o Chile em ditadura de 1973 a 1990?', 'Augusto Pinochet', 'Salvador Allende', 'Jorge Videla', 'Alfredo Stroessner'],
@@ -139,5 +139,16 @@ QMAIS('americalatina', [
   ['Qual é a moeda do Peru?', 'Sol', 'Peso', 'Boliviano', 'Inti'],
   ['Qual língua indígena é cooficial no Peru?', 'Quíchua', 'Guarani', 'Náuatle', 'Mapudungun'],
   ['Qual conquistador espanhol derrotou os incas?', 'Francisco Pizarro', 'Hernán Cortés', 'Cristóvão Colombo', 'Pedro de Valdivia'],
-  ['Qual tubérculo é nativo dos Andes peruanos, com milhares de variedades?', 'Batata', 'Mandioca', 'Inhame', 'Cará']
+  ['Qual tubérculo é nativo dos Andes peruanos, com milhares de variedades?', 'Batata', 'Mandioca', 'Inhame', 'Cará'],
+  ['Qual país tem este contorno?', 'Chile', 'Argentina', 'Peru', 'Panamá', { d: 1, c: 'O Chile tem mais de 4 mil km de comprimento, mas em média menos de 200 km de largura.', img: 'assets/perguntas/mapas/p25.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Argentina', 'Chile', 'Uruguai', 'Bolívia', { d: 1, img: 'assets/perguntas/mapas/p26.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'México', 'Guatemala', 'Honduras', 'Cuba', { d: 1, c: 'A tira de terra a oeste é a península da Baixa Califórnia, com mais de 1.200 km.', img: 'assets/perguntas/mapas/p27.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Cuba', 'Jamaica', 'Porto Rico', 'República Dominicana', { d: 1, c: 'Cuba é a maior ilha do Caribe.', img: 'assets/perguntas/mapas/p28.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Bolívia', 'Paraguai', 'Equador', 'Colômbia', { d: 3, c: 'A Bolívia perdeu a saída para o mar para o Chile na Guerra do Pacífico, no século 19.', img: 'assets/perguntas/mapas/p29.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Paraguai', 'Uruguai', 'Bolívia', 'Equador', { d: 3, c: 'A bandeira do Paraguai tem um desenho diferente em cada lado.', img: 'assets/perguntas/mapas/p30.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Peru', 'Equador', 'Colômbia', 'Chile', { d: 2, img: 'assets/perguntas/mapas/p31.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Uruguai', 'Paraguai', 'Equador', 'El Salvador', { d: 2, c: 'O Uruguai é o segundo menor país da América do Sul. Só o Suriname é menor.', img: 'assets/perguntas/mapas/p32.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Venezuela', 'Colômbia', 'Guiana', 'Equador', { d: 3, img: 'assets/perguntas/mapas/p33.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Colômbia', 'Venezuela', 'Peru', 'Panamá', { d: 3, c: 'A Colômbia é o único país da América do Sul com litoral no Pacífico e no Mar do Caribe.', img: 'assets/perguntas/mapas/p34.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }],
+  ['Qual país tem este contorno?', 'Equador', 'Uruguai', 'Bolívia', 'Paraguai', { d: 3, img: 'assets/perguntas/mapas/p35.svg', alt: 'Contorno de um país para identificar', credito: 'Mapa: Natural Earth, domínio público' }]
 ]);

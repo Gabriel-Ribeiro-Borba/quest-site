@@ -18,7 +18,6 @@ QTOPICOS([
     ['Os tubarões existem há mais tempo que...', 'As árvores', 'As bactérias', 'As águas-vivas', 'As esponjas']
   ] },
   { id: 'felinos', name: 'Grandes Felinos', cat: 'natureza', color: '#C98A1B', icon: 'paw-print', titles: ['Gatinho', 'Jaguatirica', 'Lince', 'Leopardo', 'Tigre', 'Rei da Savana'], q: [
-    ['Qual é o maior felino do mundo?', 'Tigre', 'Leão', 'Onça-pintada', 'Leopardo'],
     ['Qual felino pode passar de 100 km/h em arrancadas curtas?', 'Guepardo', 'Leão', 'Tigre', 'Onça-pintada'],
     ['Qual é o único grande felino que vive em grupos?', 'Leão', 'Tigre', 'Leopardo', 'Onça-pintada'],
     ['Onde vive o leopardo-das-neves?', 'Nas montanhas da Ásia Central', 'No Ártico', 'Nas geleiras do Ártico', 'Na Sibéria litorânea'],
@@ -45,7 +44,7 @@ QTOPICOS([
     ['Qual é o maior mamífero terrestre da América do Sul?', 'Anta', 'Onça-pintada', 'Capivara', 'Lobo-guará'],
     ['Qual ave brasileira inspirou o filme "Rio" (2011)?', 'Ararinha-azul', 'Tucano', 'Papagaio-verdadeiro', 'Arara-vermelha'],
     ['Qual primata brasileiro tem um grito altíssimo, ouvido a quilômetros?', 'Bugio', 'Sagui', 'Mico-leão', 'Macaco-prego'],
-    ['Qual é o maior cervo da América do Sul, que vive no Pantanal?', 'Cervo-do-pantanal', 'Veado-catingueiro', 'Veado-campeiro', 'Alce'],
+    ['Qual é o maior veado da América do Sul?', 'Cervo-do-pantanal', 'Veado-catingueiro', 'Veado-campeiro', 'Alce'],
     ['Qual peixe amazônico tem fama pelos dentes afiados?', 'Piranha', 'Pirarucu', 'Tambaqui', 'Bagre'],
     ['Qual mamífero parecido com o porco anda em grandes bandos barulhentos na mata?', 'Queixada', 'Anta', 'Capivara', 'Paca'],
     ['Qual é o maior primata das Américas, da Mata Atlântica?', 'Muriqui', 'Bugio', 'Macaco-aranha', 'Mico-leão-dourado'],
@@ -92,7 +91,7 @@ QTOPICOS([
     ['Qual arroz é o mais usado no risoto?', 'Arbóreo', 'Agulhinha', 'Basmati', 'Jasmim'],
     ['O molho pesto é originário de qual cidade?', 'Gênova', 'Nápoles', 'Veneza', 'Turim'],
     ['O queijo Parmigiano-Reggiano vem de qual região italiana?', 'Emília-Romanha', 'Toscana', 'Sicília', 'Lombardia'],
-    ['O molho à bolonhesa recebeu o nome de qual cidade?', 'Bolonha', 'Bérgamo', 'Brescia', 'Bari'],
+    ['Qual cidade deu nome ao ragù servido com tagliatelle?', 'Bolonha', 'Bérgamo', 'Brescia', 'Bari'],
     ['O que significa cozinhar a massa "al dente"?', 'Deixá-la firme ao morder', 'Cozinhá-la até desmanchar', 'Assá-la no forno', 'Servi-la crua'],
     ['O nhoque tradicional é feito principalmente com quê?', 'Batata', 'Arroz', 'Mandioca', 'Milho'],
     ['O panettone é originalmente de qual cidade?', 'Milão', 'Roma', 'Nápoles', 'Palermo'],
@@ -120,7 +119,6 @@ QTOPICOS([
     ['O que é o matcha?', 'Chá verde em pó', 'Pasta de soja', 'Vinagre de arroz', 'Alga em flocos']
   ] },
   { id: 'frutas', name: 'Frutas', cat: 'comida', color: '#E0532F', icon: 'orange-slice', titles: ['Semente', 'Feirante', 'Fruticultor', 'Pomicultor', 'Rei do Pomar', 'Mestre das Frutas'], q: [
-    ['Qual fruta tem as sementes do lado de fora?', 'Morango', 'Amora', 'Framboesa', 'Kiwi'],
     ['Botanicamente, o tomate é...', 'Um fruto', 'Um legume de raiz', 'Uma folha', 'Um caule'],
     ['Qual fruta asiática é chamada de "rainha das frutas"?', 'Mangostão', 'Lichia', 'Rambutã', 'Carambola'],
     ['Qual fruta tem cheiro tão forte que é proibida no metrô de Singapura?', 'Durião', 'Jaca', 'Manga', 'Mamão'],
@@ -157,7 +155,7 @@ QTOPICOS([
     ['Em qual parte do boi fica a picanha?', 'Na traseira, junto à alcatra', 'No pescoço, perto do acém', 'No peito', 'Na costela dianteira'],
     ['O churrasco é uma tradição forte de qual estado?', 'Rio Grande do Sul', 'Amazonas', 'Bahia', 'Espírito Santo'],
     ['Qual sal é o tradicional no churrasco gaúcho?', 'Sal grosso', 'Sal refinado', 'Sal rosa', 'Sal light'],
-    ['Como se chama o rodízio com carnes servidas no espeto direto à mesa?', 'Espeto corrido', 'À la carte', 'Self-service', 'Prato feito'],
+    ['Como se chama o rodízio em que o garçom passa de mesa em mesa com as carnes?', 'Espeto corrido', 'À la carte', 'Self-service', 'Prato feito'],
     ['A farofa é feita principalmente com qual farinha?', 'De mandioca', 'De trigo', 'De arroz', 'De aveia'],
     ['O vinagrete leva principalmente quais ingredientes?', 'Tomate, cebola e vinagre', 'Maionese e batata', 'Queijo e presunto', 'Pepino, alho e manteiga'],
     ['Como os argentinos chamam o churrasco?', 'Asado', 'Parrilla de mar', 'Barbacoa', 'Choripán'],

@@ -85,13 +85,13 @@ QMAIS('mitologia', [
   ['Qual cobra de fogo protege as matas no folclore brasileiro?', 'Boitatá', 'Boiuna', 'Curupira', 'Mapinguari'],
   ['Qual personagem do folclore amazônico vira homem para conquistar moças nas festas?', 'Boto-cor-de-rosa', 'Iara', 'Mula sem cabeça', 'Saci'],
   ['Qual sereia dos rios brasileiros encanta pescadores com seu canto?', 'Iara', 'Iemanjá', 'Cuca', 'Boiuna'],
-  ['Qual criatura do folclore é uma mulher que vira um animal sem cabeça soltando fogo?', 'Mula sem cabeça', 'Cuca', 'Iara', 'Comadre Fulozinha'],
+  ['Qual criatura do folclore é uma mulher amaldiçoada que galopa soltando fogo?', 'Mula sem cabeça', 'Cuca', 'Iara', 'Comadre Fulozinha'],
   ['Qual lenda indígena explica a origem da mandioca, com uma menina enterrada?', 'Lenda da Mani', 'Lenda do Guaraná', 'Lenda da Vitória-régia', 'Lenda do Boto'],
   ['Qual planta amazônica nasceu, segundo a lenda, de uma índia que quis tocar a Lua?', 'Vitória-régia', 'Guaraná', 'Mandioca', 'Pau-brasil'],
   ['Qual criatura do folclore japonês é uma raposa com várias caudas?', 'Kitsune', 'Kappa', 'Tengu', 'Oni'],
   ['Qual rei lendário da Inglaterra tirou a espada da pedra?', 'Rei Artur', 'Ricardo Coração de Leão', 'Merlin', 'Lancelote'],
-  ['Qual era o nome da espada do Rei Artur?', 'Excalibur', 'Durindana', 'Mjölnir', 'Gram'],
-  ['Qual mago aconselhava o Rei Artur?', 'Merlin', 'Gandalf', 'Morgana', 'Dumbledore']
+  ['Qual era o nome da espada do Rei Artur?', 'Excalibur', 'Durindana', 'Mjölnir', 'Gram']
+
 ]);
 
 // Veio da quest "Heróis da Mitologia Grega", juntada em 22/12/2026.

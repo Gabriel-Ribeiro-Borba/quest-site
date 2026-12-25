@@ -26,7 +26,7 @@ QTOPICOS([
     ['Qual MC paulista gravou "Bum Bum Tam Tam", com flauta de Bach?', 'MC Fioti', 'MC Kevinho', 'MC Livinho', 'MC Guimê'],
     ['O funk brasileiro foi inspirado em qual gênero americano dos anos 1980?', 'Miami bass', 'Country', 'Grunge', 'Blues'],
     ['Qual MC lançou "País do Futebol" com participação de Emicida?', 'MC Guimê', 'MC Daleste', 'MC Hariel', 'MC Kevin'],
-    ['Como se chama o grande evento de funk em comunidades do Rio?', 'Baile funk', 'Roda de samba', 'Pagodão', 'Micareta']
+    ['Como se chama a festa com paredões de som nas comunidades do Rio?', 'Baile funk', 'Roda de samba', 'Pagodão', 'Micareta']
   ] },
   { id: 'forro', name: 'Forró e Baião', cat: 'musica', color: '#C9732A', icon: 'music-notes-simple', titles: ['Arrasta-pé', 'Dançador', 'Zabumbeiro', 'Sanfoneiro', 'Rei do Xote', 'Rei do Baião'], q: [
     ['Quem é conhecido como o "Rei do Baião"?', 'Luiz Gonzaga', 'Dominguinhos', 'Jackson do Pandeiro', 'Sivuca'],
@@ -36,7 +36,7 @@ QTOPICOS([
     ['Quem é o filho de Luiz Gonzaga, autor de "O Que É, O Que É?"?', 'Gonzaguinha', 'Gonzagão Jr.', 'Zé Gonzaga', 'Luizinho'],
     ['Qual banda de forró eletrônico é de Aracaju?', 'Calcinha Preta', 'Aviões do Forró', 'Mastruz com Leite', 'Limão com Mel'],
     ['Qual cantor de forró universitário gravou "Xote dos Milagres" com o Falamansa?', 'Tato', 'Wesley Safadão', 'Xand Avião', 'Flávio José'],
-    ['Wesley Safadão ficou famoso com qual banda?', 'Garota Safada', 'Aviões do Forró', 'Calcinha Preta', 'Saia Rodada'],
+    ['Qual era a banda de Wesley antes da carreira solo?', 'Garota Safada', 'Aviões do Forró', 'Calcinha Preta', 'Saia Rodada'],
     ['Qual festa nordestina é a época de ouro do forró?', 'São João', 'Carnaval', 'Natal', 'Réveillon'],
     ['Qual cantor paraibano era chamado de "Rei do Ritmo"?', 'Jackson do Pandeiro', 'Luiz Gonzaga', 'Genival Lacerda', 'Trio Nordestino'],
     ['Qual é o ritmo de forró mais lento, dançado bem juntinho?', 'Xote', 'Baião', 'Xaxado', 'Frevo'],

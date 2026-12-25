@@ -94,11 +94,11 @@ QMAIS('quadrinhos', [
   ['Qual profissional coloca os textos nos balões?', 'Letrista', 'Colorista', 'Arte-finalista', 'Editor'],
   ['Qual personagem da Marvel é o "Mercenário Tagarela" que quebra a quarta parede?', 'Deadpool', 'Wolverine', 'Justiceiro', 'Gambit'],
   ['Qual equipe de jovens mutantes é liderada pelo Professor Xavier?', 'X-Men', 'Vingadores', 'Liga da Justiça', 'Novos Titãs'],
-  ['Qual é a escola de Xavier para jovens mutantes?', 'Instituto Xavier', 'Academia Vingadores', 'Asilo Arkham', 'Hogwarts'],
+  ['Onde os jovens mutantes estudam, na Marvel?', 'Instituto Xavier', 'Academia Vingadores', 'Asilo Arkham', 'Hogwarts'],
   ['Qual equipe de heróis da DC reúne Superman, Batman e Mulher-Maravilha?', 'Liga da Justiça', 'Vingadores', 'X-Men', 'Patrulha do Destino'],
   ['Qual saga de 1985 da DC reorganizou todo o seu universo?', 'Crise nas Infinitas Terras', 'Guerras Secretas', 'A Noite Mais Densa', 'A Morte do Superman'],
   ['Qual saga da Marvel de 2006 dividiu os heróis sobre o registro de super-humanos?', 'Guerra Civil', 'Guerras Secretas', 'Dinastia M', 'Invasão Secreta'],
-  ['Qual saga da Marvel de 1991 tem Thanos com a Manopla do Infinito?', 'Desafio Infinito', 'Guerra Civil', 'Guerras Secretas', 'Era de Ultron']
+  ['Em qual saga de 1991 Thanos estala os dedos e elimina metade do universo?', 'Desafio Infinito', 'Guerra Civil', 'Guerras Secretas', 'Era de Ultron']
 ]);
 
 // Veio da quest "HQs Europeias e Tirinhas", juntada em 22/12/2026.

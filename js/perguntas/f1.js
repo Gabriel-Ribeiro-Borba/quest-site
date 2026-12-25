@@ -74,7 +74,7 @@ QMAIS('f1', [
   ['Quantos tipos de composto de pneu seco a Pirelli leva por fim de semana?', '3', '2', '5', '1'],
   ['De que cor é a faixa do pneu macio?', 'Vermelha', 'Amarela', 'Branca', 'Verde'],
   ['De que cor é a faixa do pneu duro?', 'Branca', 'Vermelha', 'Amarela', 'Azul'],
-  ['Qual pneu é usado em chuva forte?', 'De chuva, faixa azul', 'Intermediário, faixa verde', 'Macio', 'Duro'],
+  ['Qual pneu os carros usam em pista encharcada?', 'De chuva, faixa azul', 'Intermediário, faixa verde', 'Macio', 'Duro'],
   ['Qual fabricante fornece pneus para a F1 desde 2011?', 'Pirelli', 'Bridgestone', 'Michelin', 'Goodyear'],
   ['Qual é o tipo de motor usado na F1 desde 2014?', 'V6 turbo híbrido', 'V10 aspirado', 'V8 aspirado', 'V12 aspirado'],
   ['Qual circuito italiano é chamado de "Templo da Velocidade"?', 'Monza', 'Ímola', 'Mugello', 'Misano'],
@@ -116,7 +116,7 @@ QMAIS('f1', [
   ['Em qual circuito Senna morreu em 1994?', 'Ímola', 'Monza', 'Mônaco', 'Interlagos'],
   ['Qual era o apelido de Senna por pilotar bem no molhado?', 'Rei da Chuva', 'Barão Vermelho', 'Professor', 'Leão'],
   ['Quantas vezes Senna venceu em Mônaco, recorde?', '6', '3', '4', '8'],
-  ['Qual música tocava na TV Globo nas vitórias de Senna?', 'Tema da Vitória', 'Aquarela do Brasil', 'Eu Sei que Vou te Amar', 'Hino Nacional'],
+  ['Qual música tocava na TV Globo quando Senna ganhava?', 'Tema da Vitória', 'Aquarela do Brasil', 'Eu Sei que Vou te Amar', 'Hino Nacional'],
   ['Qual piloto alemão ganhou 7 títulos, cinco seguidos pela Ferrari?', 'Michael Schumacher', 'Sebastian Vettel', 'Nico Rosberg', 'Niki Lauda'],
   ['Qual piloto holandês dominou a F1 a partir de 2021?', 'Max Verstappen', 'Charles Leclerc', 'Lando Norris', 'Carlos Sainz']
 ]);

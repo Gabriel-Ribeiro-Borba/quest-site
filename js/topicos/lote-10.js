@@ -4,7 +4,7 @@ QTOPICOS([
     ['Qual foi o primeiro longa totalmente feito por computador, em 1995?', 'Toy Story', 'Shrek', 'Vida de Inseto', 'Formiguinhaz'],
     ['Como se chama o cowboy de Toy Story?', 'Woody', 'Buzz', 'Jessie', 'Bala no Alvo'],
     ['Em "Procurando Nemo", qual peixe tem perda de memória recente?', 'Dory', 'Marlin', 'Gill', 'Bruce'],
-    ['Qual filme da Pixar se passa dentro da mente de uma garota chamada Riley?', 'Divertida Mente', 'Soul', 'Procurando Dory', 'Luca'],
+    ['Qual filme da Pixar tem Alegria, Tristeza, Raiva, Medo e Nojinho?', 'Divertida Mente', 'Soul', 'Procurando Dory', 'Luca'],
     ['Em "Ratatouille", em qual cidade o ratinho Remy cozinha?', 'Paris', 'Roma', 'Lyon', 'Nova York'],
     ['Qual robô limpa a Terra abandonada em um filme da Pixar?', 'WALL-E', 'EVA', 'Baymax', 'R2-D2'],
     ['Em "Up", o que levanta a casa de Carl?', 'Balões', 'Um foguete', 'Um tornado', 'Pássaros'],
@@ -80,7 +80,7 @@ QTOPICOS([
     ['Qual filme de 1962 é o único brasileiro a ganhar a Palma de Ouro em Cannes?', 'O Pagador de Promessas', 'Vidas Secas', 'Macunaíma', 'Deus e o Diabo na Terra do Sol'],
     ['Qual ator criou e estrelou "Minha Mãe é uma Peça"?', 'Paulo Gustavo', 'Leandro Hassum', 'Marcelo Adnet', 'Fábio Porchat'],
     ['Qual filme de Kleber Mendonça Filho e Juliano Dornelles se passa num povoado do sertão?', 'Bacurau', 'Aquarius', 'O Som ao Redor', 'Retratos Fantasmas'],
-    ['Qual grupo humorístico fez filmes de sucesso como "Os Saltimbancos Trapalhões"?', 'Os Trapalhões', 'Casseta & Planeta', 'Porta dos Fundos', 'Hermes e Renato'],
+    ['Qual grupo humorístico tinha Didi, Dedé, Mussum e Zacarias?', 'Os Trapalhões', 'Casseta & Planeta', 'Porta dos Fundos', 'Hermes e Renato'],
     ['Em que ano "Ainda Estou Aqui" ganhou o Oscar de melhor filme internacional?', '2025', '2023', '2024', '2022'],
     ['Qual filme de 2015 de Anna Muylaert retrata uma empregada doméstica?', 'Que Horas Ela Volta?', 'Aquarius', 'Casa Grande & Senzala', 'Doméstica']
   ] },
@@ -175,9 +175,9 @@ QTOPICOS([
     ['Qual personagem pede clemência com olhos grandes e chapéu?', 'Gato de Botas', 'Pinóquio', 'Homem-Biscoito', 'Lobo Mau'],
     ['Qual estúdio criou Shrek?', 'DreamWorks', 'Pixar', 'Blue Sky', 'Illumination'],
     ['Qual vilão baixinho governa Duloc?', 'Lorde Farquaad', 'Príncipe Encantado', 'Rumpelstiltskin', 'Fada Madrinha'],
-    ['Qual animação da DreamWorks tem um panda mestre do kung fu?', 'Kung Fu Panda', 'Madagascar', 'Bee Movie', 'Os Croods'],
+    ['Qual animação da DreamWorks tem Po como herói?', 'Kung Fu Panda', 'Madagascar', 'Bee Movie', 'Os Croods'],
     ['Em "Madagascar", qual animal é Alex?', 'Leão', 'Zebra', 'Girafa', 'Hipopótamo'],
-    ['Qual filme da DreamWorks tem um viking que treina o dragão Banguela?', 'Como Treinar o Seu Dragão', 'Shrek', 'Spirit', 'A Origem dos Guardiões'],
+    ['Qual filme da DreamWorks se passa na ilha viking de Berk?', 'Como Treinar o Seu Dragão', 'Shrek', 'Spirit', 'A Origem dos Guardiões'],
     ['Qual música dos Smash Mouth abre o primeiro Shrek?', 'All Star', 'I\'m a Believer', 'Walkin\' on the Sun', 'Hallelujah'],
     ['Em que Fiona se transforma à noite?', 'Numa ogra', 'Num dragão', 'Numa bruxa', 'Numa sereia'],
     ['Como se chama o homem-biscoito de gengibre amigo de Shrek?', 'Biscoito', 'Pinóquio', 'Muffin', 'Bolacha']
@@ -191,7 +191,7 @@ QTOPICOS([
     ['Qual reality da Globo coloca participantes em provas de sobrevivência?', 'No Limite', 'Ilhados com a Sogra', 'Survivor', 'Largados e Pelados'],
     ['Qual reality musical tem jurados que viram a cadeira?', 'The Voice', 'Ídolos', 'Popstars', 'X Factor'],
     ['O formato Big Brother nasceu em qual país?', 'Holanda', 'Estados Unidos', 'Inglaterra', 'Suécia'],
-    ['Qual reality do SBT, de 2001, reuniu famosos numa casa?', 'Casa dos Artistas', 'A Fazenda', 'BBB', 'Power Couple Brasil'],
+    ['Qual reality do SBT, de 2001, reuniu famosos sob o mesmo teto?', 'Casa dos Artistas', 'A Fazenda', 'BBB', 'Power Couple Brasil'],
     ['No BBB, como se chama o participante com imunidade e poder de indicar?', 'Líder', 'Anjo', 'Monstro', 'Coringa'],
     ['Quem apresenta o reality de drag queens mais famoso do mundo?', 'RuPaul', 'Ellen DeGeneres', 'Oprah Winfrey', 'Tyra Banks'],
     ['Qual programa de talentos britânico revelou Susan Boyle?', 'Britain\'s Got Talent', 'The X Factor', 'American Idol', 'The Voice UK']
@@ -215,13 +215,13 @@ QTOPICOS([
     ['Qual filme coreano ganhou o Oscar de melhor filme em 2020?', 'Parasita', 'Oldboy', 'Invasão Zumbi', 'A Criada'],
     ['Qual dorama mostra uma herdeira sul-coreana que cai de parapente na Coreia do Norte?', 'Pousando no Amor', 'Goblin', 'Descendentes do Sol', 'Vincenzo'],
     ['Como se chama a onda de popularidade da cultura coreana no mundo?', 'Hallyu', 'Kawaii', 'Wuxia', 'Bollywood'],
-    ['Qual dorama tem uma advogada autista genial?', 'Uma Advogada Extraordinária', 'Hospital Playlist', 'Pretendente Surpresa', 'Romance is a Bonus Book'],
+    ['Qual dorama tem Woo Young-woo, uma jovem autista genial?', 'Uma Advogada Extraordinária', 'Hospital Playlist', 'Pretendente Surpresa', 'Romance is a Bonus Book'],
     ['Qual filme coreano de zumbis se passa num trem?', 'Invasão Zumbi', '#Alive', 'Kingdom', 'Península'],
     ['O que costuma significar "oppa" nos doramas?', 'Irmão mais velho', 'Professor da escola', 'Melhor amigo', 'Chefe do setor'],
     ['Qual dorama mostra um mafioso ítalo-coreano advogado?', 'Vincenzo', 'Itaewon Class', 'Mr. Sunshine', 'Signal'],
     ['Qual dorama de 2016 tem um ser imortal que procura a noiva?', 'Goblin', 'Vagabond', 'Hotel del Luna', 'My Love from the Star'],
-    ['Qual dorama acompanha um jovem que abre um bar em Itaewon?', 'Itaewon Class', 'Reply 1988', 'Fight for My Way', 'Record of Youth'],
+    ['Qual dorama acompanha Park Sae-ro-yi e seu bar?', 'Itaewon Class', 'Reply 1988', 'Fight for My Way', 'Record of Youth'],
     ['Qual é a palavra coreana para "obrigado" muito ouvida nos doramas?', 'Gamsahamnida', 'Annyeong', 'Saranghae', 'Aigoo'],
-    ['Qual dorama retrata amigos de bairro em Seul, em 1988?', 'Reply 1988', 'Twenty-Five Twenty-One', 'Hometown Cha-Cha-Cha', 'Our Beloved Summer']
+    ['Qual dorama retrata amigos do bairro de Ssangmun-dong?', 'Reply 1988', 'Twenty-Five Twenty-One', 'Hometown Cha-Cha-Cha', 'Our Beloved Summer']
   ] }
 ]);

@@ -51,11 +51,10 @@ QMAIS('rap', [
   ['Como se chama o estilo clássico de batida dos anos 1990, com bumbo e caixa marcados?', 'Boom bap', 'Trap', 'Drill', 'Phonk'],
   ['Qual rapper de São Paulo lançou "Nada Como um Dia Após o Outro Dia" com os Racionais?', 'Mano Brown', 'Emicida', 'Criolo', 'Rappin\' Hood'],
   ['Qual música dos Racionais traz as lembranças de um criminoso ferido, em uns 11 minutos?', 'Tô Ouvindo Alguém Me Chamar', 'Vida Loka', 'Negro Drama', 'Fim de Semana no Parque'],
-  ['Qual música dos Racionais foi escrita a partir do diário de um preso do Carandiru?', 'Diário de um Detento', 'Fórmula Mágica da Paz', 'Homem na Estrada', 'Jesus Chorou'],
   ['Quais são os integrantes dos Racionais MC\'s além de Mano Brown?', 'Ice Blue, Edi Rock e KL Jay', 'Emicida, Criolo e Rashid', 'Thaíde, DJ Hum e Sabotage', 'Dexter, Afro-X e Mv Bill'],
   ['Qual livro dos Racionais virou leitura obrigatória da Unicamp?', 'Sobrevivendo no Inferno', 'Nada Como um Dia', 'Holocausto Urbano', 'Raio X do Brasil'],
   ['Qual rapper paulistano gravou "Um Bom Lugar" e morreu em 2003?', 'Sabotage', 'Mano Brown', 'Thaíde', 'Dexter'],
-  ['Qual dupla pioneira do rap brasileiro é formada por Thaíde e DJ Hum?', 'Thaíde & DJ Hum', 'Racionais', 'Facção Central', 'RZO'],
+  ['Qual destes grupos é pioneiro do rap brasileiro e gravou "Corpo Fechado"?', 'Thaíde & DJ Hum', 'Racionais', 'Facção Central', 'RZO'],
   ['Qual rapper carioca fez sucesso com "Cachimbo da Paz" e "Até Quando?"', 'Gabriel o Pensador', 'Marcelo D2', 'MV Bill', 'Black Alien'],
   ['Qual banda de Marcelo D2 misturava rap e rock nos anos 1990?', 'Planet Hemp', 'O Rappa', 'Charlie Brown Jr.', 'Raimundos'],
   ['Qual disco de Marcelo D2 mistura rap com samba?', 'À Procura da Batida Perfeita', 'Eu Tiro É Onda', 'Meu Samba É Assim', 'Nada Pode Me Parar'],
@@ -94,7 +93,7 @@ QMAIS('rap', [
   ['Qual trio de Atlanta gravou "Bad and Boujee"?', 'Migos', 'OutKast', 'Goodie Mob', 'Run the Jewels'],
   ['Qual rapper fez o hit "Gangsta\'s Paradise" em 1995?', 'Coolio', 'Tupac', 'Warren G', 'Snoop Dogg'],
   ['Qual canção de Tupac fala com carinho de sua mãe?', 'Dear Mama', 'Changes', 'California Love', 'Hit \'Em Up'],
-  ['Qual canção de Tupac e Dr. Dre exalta a Califórnia?', 'California Love', 'Still D.R.E.', 'Gin and Juice', 'Regulate']
+  ['Qual canção Tupac gravou com Dr. Dre em 1995?', 'California Love', 'Still D.R.E.', 'Gin and Juice', 'Regulate']
 ]);
 
 // Veio da quest "Hip-Hop Americano", juntada em 22/12/2026.

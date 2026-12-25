@@ -19,10 +19,8 @@ QTOPICOS([
   ] },
   { id: 'redessociais', name: 'Redes Sociais e Apps', cat: 'tec', color: '#D1347A', icon: 'hash', titles: ['Lurker', 'Curtidor', 'Comentarista', 'Criador de Conteúdo', 'Influenciador', 'Viral'], q: [
     ['Quem fundou o Facebook?', 'Mark Zuckerberg', 'Jack Dorsey', 'Elon Musk', 'Kevin Systrom'],
-    ['Qual empresa é dona do Instagram e do WhatsApp?', 'Meta', 'Google', 'Microsoft', 'Apple'],
     ['Qual nome o Twitter passou a usar em 2023?', 'X', 'Threads', 'Bluesky', 'T'],
     ['O TikTok pertence a qual empresa chinesa?', 'ByteDance', 'Tencent', 'Alibaba', 'Huawei'],
-    ['Qual empresa comprou o YouTube em 2006?', 'Google', 'Yahoo', 'Microsoft', 'Facebook'],
     ['Qual rede social do Google foi febre no Brasil nos anos 2000?', 'Orkut', 'MySpace', 'Fotolog', 'Google+'],
     ['Qual era o limite original de caracteres de um tuíte?', '140', '280', '160', '500'],
     ['O LinkedIn é voltado principalmente para...', 'Contatos profissionais', 'Namoro', 'Jogos em grupo', 'Fotos de viagem'],
@@ -69,7 +67,6 @@ QTOPICOS([
     ['Qual é a altitude típica de cruzeiro de um avião comercial?', 'Cerca de 10 a 12 km', 'Cerca de 1 a 2 km', 'Cerca de 20 a 25 km', 'Cerca de 40 a 50 km']
   ] },
   { id: 'europa', name: 'Países da Europa', cat: 'geo', color: '#3550B0', icon: 'globe-stand', titles: ['Turista', 'Interrailer', 'Mochileiro', 'Cidadão Europeu', 'Diplomata', 'Embaixador da União'], q: [
-    ['Qual é o menor país do mundo?', 'Vaticano', 'Mônaco', 'San Marino', 'Liechtenstein'],
     ['Qual país tem o formato de uma bota?', 'Itália', 'Grécia', 'Portugal', 'Croácia'],
     ['Qual cidade é sede das principais instituições da União Europeia?', 'Bruxelas', 'Paris', 'Berlim', 'Genebra'],
     ['Qual país é famoso pelos fiordes?', 'Noruega', 'Holanda', 'Polônia', 'Hungria'],
@@ -88,7 +85,6 @@ QTOPICOS([
   { id: 'africa', name: 'África', cat: 'geo', color: '#C27A16', icon: 'compass', titles: ['Viajante', 'Safarista', 'Explorador', 'Guia da Savana', 'Griô', 'Sábio do Continente'], q: [
     ['Qual é o maior país da África em área?', 'Argélia', 'República Democrática do Congo', 'Sudão', 'Líbia'],
     ['Qual é o país mais populoso da África?', 'Nigéria', 'Egito', 'Etiópia', 'África do Sul'],
-    ['Qual é o maior deserto quente do mundo?', 'Saara', 'Kalahari', 'Namíbia', 'Atacama'],
     ['Qual é a língua oficial de Angola?', 'Português', 'Francês', 'Inglês', 'Suaíli'],
     ['Nelson Mandela foi presidente de qual país?', 'África do Sul', 'Zimbábue', 'Namíbia', 'Moçambique'],
     ['O Canal de Suez fica em qual país?', 'Egito', 'Sudão', 'Líbia', 'Marrocos'],
@@ -268,7 +264,6 @@ QTOPICOS([
     ['O que era o PSP?', 'Um videogame portátil da Sony', 'Um controle do PlayStation', 'Um óculos de realidade virtual', 'Uma câmera'],
     ['Qual foi o primeiro console da Sony a usar discos Blu-ray?', 'PlayStation 3', 'PlayStation 2', 'PlayStation 4', 'PSP'],
     ['O Steam Deck é fabricado por qual empresa?', 'Valve', 'Sony', 'Nintendo', 'Microsoft'],
-    ['Qual console portátil da Nintendo tinha duas telas?', 'Nintendo DS', 'Game Boy Advance', 'Virtual Boy', 'Switch Lite'],
     ['Qual console da Sega concorreu com o Super Nintendo?', 'Mega Drive', 'Master System', 'Saturn', 'Dreamcast'],
     ['Qual console da Sony foi lançado em 2000 e lia DVDs?', 'PlayStation 2', 'PlayStation', 'PlayStation 3', 'PSP']
   ] }

@@ -45,14 +45,13 @@ QTOPICOS([
   { id: 'lendasurbanas', name: 'Lendas Urbanas', cat: 'gerais', color: '#3A2E3A', icon: 'ghost', titles: ['Medroso', 'Ouvinte de Histórias', 'Investigador', 'Caçador de Mitos', 'Cético', 'Mestre do Mistério'], q: [
     ['Qual lenda diz que aparece uma mulher no espelho se você chamar o nome dela?', 'Bloody Mary', 'Banshee', 'La Llorona', 'Dama de Branco'],
     ['Qual lenda latino-americana tem uma mulher que chora procurando os filhos?', 'La Llorona', 'Bloody Mary', 'Mula sem Cabeça', 'Iara'],
-    ['Qual criatura peluda e grande viveria nas florestas da América do Norte?', 'Pé-Grande', 'Yeti', 'Chupa-cabra', 'Mapinguari'],
+    ['Qual criatura peluda viveria nas florestas da América do Norte?', 'Pé-Grande', 'Yeti', 'Chupa-cabra', 'Mapinguari'],
     ['Qual criatura das neves viveria no Himalaia?', 'Yeti', 'Pé-Grande', 'Wendigo', 'Mothman'],
     ['Qual monstro viveria num lago da Escócia?', 'Nessie', 'Kraken', 'Champ', 'Ogopogo'],
     ['Qual criatura sugaria o sangue de cabras na América Latina?', 'Chupa-cabra', 'Lobisomem', 'Vampiro', 'Saci'],
     ['Qual região do Atlântico é famosa por sumiço de navios e aviões?', 'Triângulo das Bermudas', 'Mar dos Sargaços', 'Cabo da Boa Esperança', 'Triângulo do Dragão'],
-    ['Qual área militar dos EUA é alvo de teorias sobre alienígenas?', 'Área 51', 'Pentágono', 'Fort Knox', 'Base 12'],
+    ['Qual base militar de Nevada é alvo de teorias sobre alienígenas?', 'Área 51', 'Pentágono', 'Fort Knox', 'Base 12'],
     ['Qual cidade do Novo México teria tido a queda de um disco voador em 1947?', 'Roswell', 'Las Vegas', 'Santa Fe', 'Albuquerque'],
-    ['Qual lenda brasileira fala de uma loira que assusta em banheiros de escola?', 'Loira do Banheiro', 'Dama de Branco', 'Mulher de Branco', 'Bruxa de Blair'],
     ['Qual cidade mineira é famosa por relatos de ETs em 1996?', 'Varginha', 'Ouro Preto', 'Uberlândia', 'Poços de Caldas'],
     ['Qual criatura alada com olhos vermelhos teria aparecido na Virgínia Ocidental?', 'Mothman', 'Jersey Devil', 'Thunderbird', 'Gárgula']
   ] },

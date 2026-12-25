@@ -25,7 +25,7 @@ QMAIS('aviacao', [
   ['Qual foi o primeiro avião produzido em série pela Embraer?', 'Bandeirante', 'Tucano', 'Brasília', 'Xingu'],
   ['Qual cargueiro militar a Embraer criou para a FAB, voando desde 2015?', 'KC-390 Millennium', 'C-130 Hércules', 'Super Tucano', 'Bandeirante'],
   ['Qual caça sueco foi escolhido pela Força Aérea Brasileira?', 'Gripen', 'Rafale', 'F-16', 'Su-35'],
-  ['Qual esquadrilha da FAB faz acrobacias com fumaça colorida?', 'Esquadrilha da Fumaça', 'Patrouille de France', 'Blue Angels', 'Red Arrows'],
+  ['Qual grupo da FAB se apresenta com aviões Super Tucano em acrobacias?', 'Esquadrilha da Fumaça', 'Patrouille de France', 'Blue Angels', 'Red Arrows'],
   ['Qual esquadrilha de acrobacia é da Marinha americana?', 'Blue Angels', 'Thunderbirds', 'Red Arrows', 'Frecce Tricolori'],
   ['Qual caça japonês ficou famoso na Segunda Guerra Mundial?', 'Mitsubishi Zero', 'Spitfire', 'Messerschmitt', 'Mustang'],
   ['Qual caça britânico foi símbolo da Batalha da Inglaterra?', 'Spitfire', 'Zero', 'Stuka', 'Corsair'],

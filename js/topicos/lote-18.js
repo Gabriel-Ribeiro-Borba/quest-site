@@ -24,7 +24,7 @@ QTOPICOS([
     ['Qual é o clássico entre Corinthians e Palmeiras?', 'Derby Paulista', 'Majestoso', 'Clássico Alvinegro', 'San-São'],
     ['Qual goleiro é ídolo histórico, campeão do mundo em 2012?', 'Cássio', 'Ronaldo Giovanelli', 'Dida', 'Gilmar'],
     ['Em que ano o Corinthians foi fundado?', '1910', '1914', '1902', '1930'],
-    ['Qual clube inglês inspirou o nome Corinthians?', 'Corinthian FC', 'Aston Villa', 'Arsenal', 'Liverpool'],
+    ['Qual clube inglês excursionou pelo Brasil em 1910 e inspirou o nome do Timão?', 'Corinthian FC', 'Aston Villa', 'Arsenal', 'Liverpool'],
     ['O Corinthians foi fundado por quem?', 'Operários', 'Estudantes', 'Fazendeiros', 'Militares'],
     ['Qual é o apelido carinhoso do clube?', 'Timão', 'Verdão', 'Tricolor', 'Peixe']
   ] },
@@ -115,7 +115,7 @@ QTOPICOS([
   { id: 'cruzeiro', name: 'Cruzeiro', cat: 'esportes', color: '#2E5FC9', icon: 'soccer-ball', titles: ['Torcedor', 'Sócio', 'Celeste', 'Cabuloso', 'Ídolo do Mineirão', 'Raposa'], q: [
     ['Qual é o mascote do Cruzeiro?', 'Raposa', 'Galo', 'Coelho', 'Leão'],
     ['Qual era o nome original do Cruzeiro?', 'Palestra Itália', 'Sociedade Mineira', 'América Mineiro', 'Juventus Mineiro'],
-    ['Qual constelação aparece no escudo do Cruzeiro?', 'Cruzeiro do Sul', 'Centauro', 'Plêiades', 'Ursa Maior'],
+    ['O que aparece no escudo do Cruzeiro?', 'Cruzeiro do Sul', 'Centauro', 'Plêiades', 'Ursa Maior'],
     ['Em que anos o Cruzeiro ganhou a Libertadores?', '1976 e 1997', '1976 e 2003', '1997 e 2014', '1966 e 1976'],
     ['Em que ano o Cruzeiro fez a Tríplice Coroa (Mineiro, Copa do Brasil e Brasileirão)?', '2003', '1997', '2013', '2014'],
     ['Qual meia era o craque da Tríplice Coroa de 2003?', 'Alex', 'Tostão', 'Dirceu Lopes', 'Ronaldinho'],
