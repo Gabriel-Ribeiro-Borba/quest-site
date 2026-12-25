@@ -1,18 +1,18 @@
 /* Quest — tópicos extras, lote 11: esportes e games específicos. */
 QTOPICOS([
   { id: 'lendasfutebol', name: 'Lendas do Futebol', cat: 'esportes', color: '#2E8B3E', icon: 'soccer-ball', titles: ['Gandula', 'Reserva', 'Titular', 'Craque', 'Bola de Ouro', 'Rei do Futebol'], q: [
-    ['Qual jogador é chamado de "Rei do Futebol"?', 'Pelé', 'Maradona', 'Garrincha', 'Zico'],
-    ['Qual argentino marcou "La Mano de Dios" em 1986?', 'Diego Maradona', 'Lionel Messi', 'Mario Kempes', 'Gabriel Batistuta'],
-    ['Qual ponta brasileiro, das pernas tortas, era chamado de "Alegria do Povo"?', 'Garrincha', 'Jairzinho', 'Rivellino', 'Didi'],
-    ['Qual craque do Flamengo era o "Galinho de Quintino"?', 'Zico', 'Júnior', 'Adílio', 'Romário'],
-    ['Quantas Bolas de Ouro Lionel Messi ganhou?', '8', '5', '6', '10'],
-    ['Qual holandês é símbolo do "futebol total" dos anos 1970?', 'Johan Cruyff', 'Marco van Basten', 'Ruud Gullit', 'Dennis Bergkamp'],
-    ['Qual português é o maior artilheiro de seleções da história?', 'Cristiano Ronaldo', 'Eusébio da Silva Ferreira', 'Luís Figo', 'Nani'],
-    ['Qual brasileiro foi eleito melhor do mundo pela FIFA em 1996, 1997 e 2002?', 'Ronaldo Fenômeno', 'Romário', 'Rivaldo', 'Ronaldinho Gaúcho'],
-    ['Qual zagueiro alemão era o "Kaiser"?', 'Franz Beckenbauer', 'Lothar Matthäus', 'Gerd Müller', 'Philipp Lahm'],
-    ['Qual francês deu uma cabeçada em Materazzi na final de 2006?', 'Zinédine Zidane', 'Thierry Henry', 'Michel Platini', 'Patrick Vieira'],
-    ['Qual brasileiro foi o melhor do mundo em 2007, último antes da era Messi-Cristiano?', 'Kaká', 'Ronaldinho', 'Adriano', 'Robinho'],
-    ['Qual baixinho foi o craque do tetra em 1994?', 'Romário', 'Bebeto', 'Dunga', 'Raí']
+    ['Qual jogador é chamado de "Rei do Futebol"?', 'Pelé', 'Maradona', 'Garrincha', 'Zico', { d: 1 }],
+    ['Qual argentino marcou "La Mano de Dios" em 1986?', 'Diego Maradona', 'Lionel Messi', 'Mario Kempes', 'Gabriel Batistuta', { d: 1 }],
+    ['Qual ponta brasileiro, das pernas tortas, era chamado de "Alegria do Povo"?', 'Garrincha', 'Jairzinho', 'Rivellino', 'Didi', { d: 1 }],
+    ['Qual craque do Flamengo era o "Galinho de Quintino"?', 'Zico', 'Júnior', 'Adílio', 'Romário', { d: 1 }],
+    ['Quantas Bolas de Ouro Lionel Messi ganhou?', '8', '5', '6', '10', { d: 1 }],
+    ['Qual holandês é símbolo do "futebol total" dos anos 1970?', 'Johan Cruyff', 'Marco van Basten', 'Ruud Gullit', 'Dennis Bergkamp', { d: 2 }],
+    ['Qual português é o maior artilheiro de seleções da história?', 'Cristiano Ronaldo', 'Eusébio da Silva Ferreira', 'Luís Figo', 'Nani', { d: 1 }],
+    ['Qual brasileiro foi eleito melhor do mundo pela FIFA em 1996, 1997 e 2002?', 'Ronaldo Fenômeno', 'Romário', 'Rivaldo', 'Ronaldinho Gaúcho', { d: 1 }],
+    ['Qual zagueiro alemão era o "Kaiser"?', 'Franz Beckenbauer', 'Lothar Matthäus', 'Gerd Müller', 'Philipp Lahm', { d: 2 }],
+    ['Qual francês deu uma cabeçada em Materazzi na final de 2006?', 'Zinédine Zidane', 'Thierry Henry', 'Michel Platini', 'Patrick Vieira', { d: 1 }],
+    ['Qual brasileiro foi o melhor do mundo em 2007, último antes da era Messi-Cristiano?', 'Kaká', 'Ronaldinho', 'Adriano', 'Robinho', { d: 1 }],
+    ['Qual baixinho foi o craque do tetra em 1994?', 'Romário', 'Bebeto', 'Dunga', 'Raí', { d: 1 }]
   ] },
   { id: 'nba', name: 'NBA', cat: 'esportes', color: '#C9082A', icon: 'basketball', titles: ['Gandula', 'Reserva', 'Sexto Homem', 'All-Star', 'MVP', 'GOAT'], q: [
     ['Qual jogador vestia a camisa 23 no Chicago Bulls?', 'Michael Jordan', 'Scottie Pippen', 'Dennis Rodman', 'LeBron James'],
