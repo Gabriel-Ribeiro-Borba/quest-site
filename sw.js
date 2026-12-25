@@ -1,8 +1,8 @@
 /* Quest — funciona sem internet: a casca do jogo e as quests já jogadas ficam guardadas.
    CASCA e VERSAO são preenchidas por ferramentas/empacota.cjs. Todo arquivo com ?v= nunca muda, então vem direto do aparelho. */
 'use strict';
-const VERSAO = '81c23522';
-const CASCA = ["./","manifest.webmanifest","assets/fonts/bricolage.woff2","assets/fonts/figtree.woff2","assets/app/icone-192.png","css/styles.css?v=fd94a94c","css/idioma.css?v=921f7408","css/acessibilidade.css?v=44c91a3d","js/acessibilidade.js?v=7e5eb448","js/base.js?v=96257ad3","js/catalogo.js?v=3fe7b886","js/icones.js?v=1abd91cb","js/boneco.js?v=0d735fbf","js/core.js?v=18f87a20","js/auth-config.js?v=24b901fc","js/auth.js?v=4e95a0de","js/account.js?v=1c2b07f6","js/social.js?v=1c5a175b","js/jogo.js?v=e60ab020","js/liga.js?v=5c4c3bec","js/online.js?v=ad26b50d","js/convite.js?v=df540dc1","js/api.js?v=57600133","js/casa.js?v=34a7cf6e","js/feed.js?v=da3151cd","js/screens.js?v=dd9e2af3","js/match.js?v=741a2925","js/instala.js?v=28c4188f","js/app.js?v=799aef62","js/idioma.js?v=6a67be4d"];
+const VERSAO = '0e4ef35c';
+const CASCA = ["./","manifest.webmanifest","assets/fonts/bricolage.woff2","assets/fonts/figtree.woff2","assets/app/icone-192.png","css/styles.css?v=9badd9c4","css/idioma.css?v=921f7408","css/acessibilidade.css?v=44c91a3d","js/acessibilidade.js?v=7e5eb448","js/base.js?v=96257ad3","js/catalogo.js?v=3fe7b886","js/icones.js?v=1abd91cb","js/boneco.js?v=0d735fbf","js/core.js?v=18f87a20","js/auth-config.js?v=24b901fc","js/auth.js?v=4e95a0de","js/account.js?v=1c2b07f6","js/social.js?v=1c5a175b","js/jogo.js?v=e60ab020","js/liga.js?v=5c4c3bec","js/online.js?v=963f1785","js/convite.js?v=622f47c9","js/api.js?v=57600133","js/casa.js?v=c03cb285","js/feed.js?v=da3151cd","js/screens.js?v=dd9e2af3","js/match.js?v=43373fcb","js/instala.js?v=28c4188f","js/app.js?v=3218d7e9","js/idioma.js?v=6a67be4d"];
 const C = 'quest-' + VERSAO, DADOS = 'quest-dados';
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(C).then((c) => c.addAll(CASCA)).then(() => self.skipWaiting())));

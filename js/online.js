@@ -150,20 +150,51 @@
   const limite = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('demorou')), ms))]);
   const marcaDia = (v) => { if (v.status === 'fim' && S().diaria.dia !== Q.dia()) { S().diaria = { online: true, dia: Q.dia(), luzes: v.acertos || [], pontos: v.pontos }; Q.save(); } };
   // Sem servidor, joga o desafio guardado no aparelho, que se compara pelo link.
-  async function jogaDia() {
+  async function jogaDia(codigo) {
     if (Q.match.active) return; const d = Q.caixa('Desafio do dia', '<p role="status">Buscando as perguntas de hoje</p>'); let vai = true; d.addEventListener('close', () => { vai = false; });
     let r = null, v = null;
-    try { [v, r] = await limite((async () => { const s = await entra(), x = await s.diario.ver(); return [x, x.status === 'fim' ? null : await s.diario.jogar()]; })(), 7000); } catch { /* segue com o do aparelho */ }
+    try { [v, r] = await limite((async () => { const s = await entra(), x = await s.diario.ver(); return [x, x.status === 'fim' && !codigo ? null : await s.diario.jogar(codigo)]; })(), 7000); } catch { /* segue com o do aparelho */ }
     if (!vai) return; vai = false; d.close();
-    if (v && !r) { marcaDia(v); location.hash = '#/diario'; return; }
-    Q.match.start(null, r ? { modo: 'diaria', online: { partida: r, dia: true } } : { modo: 'diaria' });
+    if (v && (!r || v.status === 'fim')) { marcaDia(v); const alvo = '#/dia' + (codigo ? '/' + codigo : ''); if (location.hash === alvo) Q.app.route(); else location.hash = alvo; return; }
+    Q.match.start(null, r ? { modo: 'diaria', online: { partida: r, dia: true, grupo: codigo } } : { modo: 'diaria' });
   }
-  function htmlDia(v) {
-    const l = (v.amigos || []).slice().sort((a, b) => (a.pos || 99) - (b.pos || 99)), outros = l.filter((p) => !p.eu), jogou = v.status === 'fim';
-    const linha = (p) => { const id = p.eu ? 'me' : amigo(p); return `<li class="${p.eu ? 'me' : ''}"><div class="linha-r"><span class="pos">${p.pos || ''}</span>${avatar(id, { size: 44 })}<span class="who"><b>${p.eu ? 'Você' : nome(id)}</b>${p.eu && v.acertos ? `<small>${v.acertos.filter(Boolean).length} de 7 certas</small>` : ''}</span><span class="pts">${p.pontos === null || p.pontos === undefined ? 'Já jogou' : p.pontos}</span></div></li>`; };
-    return `<h2 class="h-section">Seus amigos hoje</h2>${outros.length ? `<ol class="rank-list">${l.map(linha).join('')}</ol>${jogou ? '' : '<p class="muted nota">Os pontos deles aparecem depois que você jogar.</p>'}` : '<p class="muted">Nenhum amigo jogou hoje ainda. Mande o desafio para eles.</p>'}${jogou && v.jogaram >= 10 && v.melhorQue !== null ? `<p class="nota">Você foi melhor que ${v.melhorQue}% de quem jogou hoje.</p>` : ''}`;
+  function htmlDia(v, grupo) {
+    const l = (grupo ? v.grupo : v.amigos || []).slice().sort((a, b) => (b.pontos ?? -1) - (a.pontos ?? -1)), temPontos = (p) => p.pontos !== null && p.pontos !== undefined, outros = l.filter((p) => !p.eu), jogou = v.status === 'fim';
+    const linha = (p) => { const id = p.eu ? 'me' : amigo(p); return `<li class="${p.eu ? 'me' : ''}"><div class="linha-r"><span class="pos">${temPontos(p) ? l.findIndex((x) => x.pontos === p.pontos) + 1 : ''}</span>${avatar(id, { size: 44 })}<span class="who"><b>${p.eu ? 'Você' : nome(id)}</b>${p.eu && v.acertos ? `<small>${v.acertos.filter(Boolean).length} de 7 certas</small>` : ''}</span><span class="pts">${!temPontos(p) ? p.jogou === false ? 'Falta jogar' : 'Já jogou' : p.pontos}</span></div></li>`; };
+    return `<h2 class="h-section">${grupo ? 'Quem está neste desafio' : 'Seus amigos hoje'}</h2>${outros.length ? `<ol class="rank-list">${l.map(linha).join('')}</ol>${jogou ? '' : '<p class="muted nota">Os pontos deles aparecem depois que você jogar.</p>'}` : '<p class="muted">Nenhum amigo jogou hoje ainda. Mande o desafio para eles.</p>'}${jogou && v.jogaram >= 10 && v.melhorQue !== null ? `<p class="nota">Você foi melhor que ${v.melhorQue}% de quem jogou hoje.</p>` : ''}`;
   }
-  async function placarDia() { const s = await conecta(); return htmlDia(await s.diario.ver()); }
+  async function placarDia(codigo) { const s = await conecta(), v = await s.diario.ver(codigo); return htmlDia(v, codigo && v.grupo && v.grupo.length); }
+  async function mandaDia() {
+    if (!(await Q.convite.pedeNome())) return;
+    try {
+      const s = await entra(), { link } = await s.diario.link(), d = S().diaria, feito = d.dia === Q.dia();
+      const c = { link, texto: `${feito ? `Fiz ${d.pontos} pontos no Desafio do dia do Quest, com ${d.luzes.filter(Boolean).length} de 7 certas. Consegue passar?` : 'Vamos ver quem vai melhor no Desafio do dia do Quest?'} São as mesmas 7 perguntas, sem criar conta:` };
+      const cx = Q.caixa('Desafiar amigos', `<p>O mesmo link serve para uma pessoa ou para o grupo inteiro. O placar junta todo mundo que jogar por ele.</p><a class="btn zap block" href="${esc(zap(c))}" target="_blank" rel="noopener">${icon('share-network-fill')}Mandar no WhatsApp</a><div class="acts"><button type="button" class="btn ghost" data-copia>Copiar link</button>${navigator.share ? '<button type="button" class="btn ghost" data-outros>Outro app</button>' : ''}</div>`);
+      $('[data-copia]', cx).onclick = () => { cx.close(); copia(c); }; const o = $('[data-outros]', cx); if (o) o.onclick = () => navigator.share({ text: c.texto, url: c.link }).catch(() => { /* a pessoa desistiu */ });
+    } catch (e) { Q.toast(e.message); }
+  }
+  // #/dia: o placar de hoje entre amigos. #/dia/CODIGO: o desafio que alguém mandou, para uma pessoa ou para o grupo todo.
+  async function telaDia(root, codigo) {
+    abrindo(root); const aqui = location.hash, vale = () => root.isConnected && location.hash === aqui;
+    try {
+      const s = await conecta(), c = codigo ? await s.diario.verLink(codigo) : null; if (!vale()) return;
+      const sessao = tem() ? await s.conta.sessao() : null, v = sessao && sessao.perfil ? await s.diario.ver(c ? codigo : undefined) : null; if (!vale()) return;
+      if (v) marcaDia(v); const feito = v && v.status === 'fim', nogrupo = v && v.grupo && v.grupo.some((p) => p.eu);
+      if (c && !(feito && nogrupo)) {
+        const de = amigo(c.de), semNome = Q.isGuest() && S().me.name === 'Visitante';
+        root.innerHTML = moldura('#8A4B12', `${avatar(de, { size: 104, cara: 'feliz' })}<h1 class="titulo">${nome(de)} te desafiou</h1><p><b>Desafio do dia</b><br>${c.jogou && c.pontos !== null ? `${nome(de)} fez ${c.pontos} pontos. ` : ''}${feito ? 'Você já jogou o de hoje. Entre para comparar os pontos.' : 'São 7 perguntas, as mesmas para todo mundo, com 10 segundos cada.'}</p>
+          <form>${semNome ? '<label class="sr-only" for="sl-n">Seu nome</label><input id="sl-n" maxlength="20" autocomplete="nickname" placeholder="Seu nome (se quiser)">' : ''}<button class="btn zap xl block" type="submit">${feito ? 'Comparar' : `${icon('play-fill')}Jogar agora`}</button></form>${semNome ? '<small>Não precisa de conta.</small>' : ''}`);
+        $('form', root).onsubmit = (ev) => { ev.preventDefault(); const n = $('#sl-n', root), nm = n && n.value.trim().replace(/[<>]/g, ''); if (nm && nm.length > 1) { S().me.name = nm; Q.save(); Q.app.renderSide(); } jogaDia(codigo); };
+        return;
+      }
+      root.innerHTML = `<header class="cabeca"><h1 class="titulo">Desafio do dia</h1></header>${codigo && !c ? '<p class="nota">Aquele link venceu, mas o desafio de hoje está aqui.</p>' : ''}<section class="cartao estreito">
+        ${feito ? `<div class="dia-meu"><b class="num">${v.pontos}</b><span>pontos hoje, com ${(v.acertos || []).filter(Boolean).length} de 7 certas${v.sequencia > 1 ? `<small>${v.sequencia} dias seguidos</small>` : ''}</span></div>` : '<p>As mesmas 7 perguntas para todo mundo, uma vez por dia.</p>'}
+        ${v ? htmlDia(v, !!c) : ''}<div class="acts">${feito ? '' : `<button type="button" class="btn zap" data-joga>${icon('play-fill')}Jogar</button>`}<button type="button" class="btn ${feito ? 'zap' : 'ghost'}" data-manda>${icon('share-network-fill')}Desafiar amigos</button></div></section>`;
+      const j = $('[data-joga]', root); if (j) j.onclick = () => jogaDia(c ? codigo : undefined); $('[data-manda]', root).onclick = mandaDia;
+    } catch (e) {
+      if (!vale()) return; root.innerHTML = moldura('#3B2A63', `${avatar('orbi', { size: 104, cara: 'triste' })}<h1 class="titulo">O placar não abriu</h1><p>${esc(e.message)}</p><button type="button" class="btn zap block" data-de-novo>Tentar de novo</button>`); $('[data-de-novo]', root).onclick = () => telaDia(root, codigo);
+    }
+  }
 
   // ---------- Avisos no celular ----------
   const avisos = {

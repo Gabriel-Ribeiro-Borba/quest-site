@@ -395,3 +395,5 @@ button.partida { width: 100%; border: 0; background: none; font: inherit; color:
 @media (max-height: 700px) and (max-width: 639px) { .q-img { margin-top: 6px; } .q-img img { max-height: 84px; } .question { padding-top: 16px; } }
 @media (min-width: 640px) and (max-height: 820px) { .q-img img { max-height: 19vh; } .question { min-height: 0; padding-block: 16px 20px; } }
 .inbox .who b, .inbox .who small { display: block; }
+/* Desafio do dia: os pontos de hoje */
+.dia-meu { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-5); } .dia-meu .num { font: 800 3.2rem/1 "Bricolage Grotesque", sans-serif; } .dia-meu small { display: block; opacity: .8; }
