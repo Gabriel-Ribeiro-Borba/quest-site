@@ -80,7 +80,7 @@
   function guestState() {
     const g = blank();
     g.me = { name: 'Visitante', code: '', country: 'br', color: '#6F6D78', bio: '', guest: true, createdAt: Date.now() };
-    g.visual = { ...VISUAL, cor: pick(Q.PECAS.cor.itens.filter((x) => !x.preco)).id, rosto: pick(Q.PECAS.rosto.itens.filter((x) => !x.preco)).id };
+    g.visual = { ...VISUAL, cor: pick(Q.PECAS.cor.itens.filter((x) => !x.preco)).id, rosto: pick(Q.PECAS.rosto.itens.filter((x) => !x.preco && x.id !== 'nenhum')).id };
     g.followsTopics = ['cinema', 'capitais', 'futebol', 'musicabr', 'ciencia', 'animais']; g.interests = g.followsTopics.slice();
     return Object.assign(g, lido(KEY_V));
   }
