@@ -50,9 +50,10 @@
   };
   Q.ligaModos = (root, de = () => ({}), antes = () => {}) => root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-modo]'); if (!b) return; const m = b.dataset.modo, { tid, cat } = de();
-    if (m === 'diaria' && S().diaria.dia === Q.dia()) { antes(); location.hash = '#/amigos/d' + Q.dia().replace(/-/g, ''); return; }
+    if (m === 'diaria' && S().diaria.dia === Q.dia()) { antes(); location.hash = S().diaria.online ? '#/diario' : '#/amigos/d' + Q.dia().replace(/-/g, ''); return; }
+    if (m === 'diaria') { antes(); Q.online.jogaDia(); return; }
     if (m === 'amigo') { antes(); if (tid) Q.online.convida(tid); else location.hash = '#/amigos'; return; }
-    antes(); Q.match.start(['roleta', 'diaria'].includes(m) ? null : tid || null, { modo: m, cat });
+    antes(); Q.match.start(m === 'roleta' ? null : tid || null, { modo: m, cat });
   });
 
   // ---------- Baralho: a quest da vez em cima da pilha. Jogar começa na hora; Outra dá a próxima carta. ----------

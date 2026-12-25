@@ -95,7 +95,7 @@
         ${semNome ? '<small>Não precisa de conta.</small>' : ''}</div></section>`;
     $('form', root).onsubmit = (e) => {
       e.preventDefault(); const n = $('#cv-n', root); if (n && n.value.trim().length > 1) { S().me.name = n.value.trim().replace(/[<>]/g, ''); Q.save(); Q.app.renderSide(); }
-      if (c.dia && hoje) Q.match.start(null, { modo: 'diaria' }); else Q.match.start(c.tid, { modo: 'amigo', convite: { id: c.id, tid: c.tid, dia: c.dia, hs: c.hs }, opponent: amigo, resp: c.resp });
+      if (c.dia && hoje && S().diaria.dia !== c.dia) Q.match.start(null, { modo: 'diaria' }); else Q.match.start(c.tid, { modo: 'amigo', convite: { id: c.id, tid: c.tid, dia: c.dia, hs: c.hs }, opponent: amigo, resp: c.resp });
     };
   }
   function detalhe(root, id) {

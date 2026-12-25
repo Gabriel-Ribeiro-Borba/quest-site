@@ -146,6 +146,25 @@
     };
   }
 
+  // ---------- Desafio do dia: as mesmas 7 perguntas para todos, com o placar dos amigos ----------
+  const limite = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('demorou')), ms))]);
+  const marcaDia = (v) => { if (v.status === 'fim' && S().diaria.dia !== Q.dia()) { S().diaria = { online: true, dia: Q.dia(), luzes: v.acertos || [], pontos: v.pontos }; Q.save(); } };
+  // Sem servidor, joga o desafio guardado no aparelho, que se compara pelo link.
+  async function jogaDia() {
+    if (Q.match.active) return; const d = Q.caixa('Desafio do dia', '<p role="status">Buscando as perguntas de hoje</p>'); let vai = true; d.addEventListener('close', () => { vai = false; });
+    let r = null, v = null;
+    try { [v, r] = await limite((async () => { const s = await entra(), x = await s.diario.ver(); return [x, x.status === 'fim' ? null : await s.diario.jogar()]; })(), 7000); } catch { /* segue com o do aparelho */ }
+    if (!vai) return; vai = false; d.close();
+    if (v && !r) { marcaDia(v); location.hash = '#/diario'; return; }
+    Q.match.start(null, r ? { modo: 'diaria', online: { partida: r, dia: true } } : { modo: 'diaria' });
+  }
+  function htmlDia(v) {
+    const l = (v.amigos || []).slice().sort((a, b) => (a.pos || 99) - (b.pos || 99)), outros = l.filter((p) => !p.eu), jogou = v.status === 'fim';
+    const linha = (p) => { const id = p.eu ? 'me' : amigo(p); return `<li class="${p.eu ? 'me' : ''}"><div class="linha-r"><span class="pos">${p.pos || ''}</span>${avatar(id, { size: 44 })}<span class="who"><b>${p.eu ? 'Você' : nome(id)}</b>${p.eu && v.acertos ? `<small>${v.acertos.filter(Boolean).length} de 7 certas</small>` : ''}</span><span class="pts">${p.pontos === null || p.pontos === undefined ? 'Já jogou' : p.pontos}</span></div></li>`; };
+    return `<h2 class="h-section">Seus amigos hoje</h2>${outros.length ? `<ol class="rank-list">${l.map(linha).join('')}</ol>${jogou ? '' : '<p class="muted nota">Os pontos deles aparecem depois que você jogar.</p>'}` : '<p class="muted">Nenhum amigo jogou hoje ainda. Mande o desafio para eles.</p>'}${jogou && v.jogaram >= 10 && v.melhorQue !== null ? `<p class="nota">Você foi melhor que ${v.melhorQue}% de quem jogou hoje.</p>` : ''}`;
+  }
+  async function placarDia() { const s = await conecta(); return htmlDia(await s.diario.ver()); }
+
   // ---------- Avisos no celular ----------
   const avisos = {
     da: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && Notification.permission !== 'denied',
@@ -155,5 +174,5 @@
   };
   async function avisaErro(a) { const s = await entra(); await s.erros.avisar({ topic: a.quest, enunciado: a.q, motivo: a.motivo, midia: a.midia, certa: a.certa }); }
 
-  Q.online = { tem, conecta, fonte, sala, convida, revanche, ouveRevanche, lista, avisos, avisaErro };
+  Q.online = { jogaDia, placarDia, mandaDia, telaDia, tem, conecta, fonte, sala, convida, revanche, ouveRevanche, lista, avisos, avisaErro };
 })();
