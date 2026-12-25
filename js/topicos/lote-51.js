@@ -1,18 +1,18 @@
 /* Quest — tópicos extras, lote 51: craques e esportes pelo mundo. */
 QTOPICOS([
   { id: 'neymar', name: 'Neymar', cat: 'esportes', color: '#E0C21E', icon: 'soccer-ball', titles: ['Torcedor', 'Menino da Vila', 'Driblador', 'Craque', 'Camisa 10', 'Ney'], q: [
-    ['Em qual clube Neymar foi revelado?', 'Santos', 'São Paulo', 'Flamengo', 'Corinthians'],
-    ['Por qual valor recorde o PSG contratou Neymar em 2017?', '222 milhões de euros', '100 milhões de euros', '50 milhões de euros', '500 milhões de euros'],
-    ['Com quais dois atacantes Neymar formou o trio "MSN" no Barcelona?', 'Messi e Suárez', 'Messi e Ronaldinho', 'Suárez e Mbappé', 'Messi e Eto\'o'],
-    ['Qual título olímpico Neymar ganhou com o Brasil, no Maracanã?', 'Ouro no Rio 2016', 'Prata em Londres', 'Ouro em Tóquio', 'Bronze em Pequim'],
-    ['Neymar se tornou o maior artilheiro da seleção brasileira, superando quem?', 'Pelé', 'Ronaldo', 'Romário', 'Zico'],
-    ['Qual título continental Neymar ganhou com o Santos em 2011?', 'Libertadores', 'Copa Sul-Americana', 'Recopa', 'Mundial'],
-    ['Em qual clube saudita Neymar jogou a partir de 2023?', 'Al-Hilal', 'Al-Nassr', 'Al-Ittihad', 'Al-Ahli'],
-    ['Qual lesão tirou Neymar da Copa de 2014?', 'Numa vértebra', 'No joelho', 'No tornozelo', 'No ombro'],
-    ['Qual clube brasileiro Neymar voltou a defender em 2025?', 'Santos', 'Flamengo', 'Palmeiras', 'Corinthians'],
-    ['Qual é o número que Neymar usa na seleção?', '10', '11', '9', '7'],
-    ['Qual prêmio de gol mais bonito da FIFA Neymar ganhou em 2011?', 'Prêmio Puskás', 'Bola de Ouro', 'Chuteira de Ouro', 'The Best'],
-    ['Contra qual seleção Neymar fez gol na prorrogação nas quartas da Copa de 2022?', 'Croácia', 'Argentina', 'Sérvia', 'Coreia do Sul']
+    ['Em qual clube Neymar foi revelado?', 'Santos', 'São Paulo', 'Flamengo', 'Corinthians', { d: 1 }],
+    ['Por qual valor recorde o PSG contratou Neymar em 2017?', '222 milhões de euros', '100 milhões de euros', '50 milhões de euros', '500 milhões de euros', { d: 3, c: 'O recorde anterior era o de Pogba, vendido por 105 milhões de euros em 2016.' }],
+    ['Com quais dois atacantes Neymar formou o trio "MSN" no Barcelona?', 'Messi e Suárez', 'Messi e Ronaldinho', 'Suárez e Mbappé', 'Messi e Eto\'o', { d: 1 }],
+    ['Qual título olímpico Neymar ganhou com o Brasil, no Maracanã?', 'Ouro no Rio 2016', 'Prata em Londres', 'Ouro em Tóquio', 'Bronze em Pequim', { d: 1 }],
+    ['Neymar se tornou o maior artilheiro da seleção brasileira, superando quem?', 'Pelé', 'Ronaldo', 'Romário', 'Zico', { d: 1 }],
+    ['Qual título continental Neymar ganhou com o Santos em 2011?', 'Libertadores', 'Copa Sul-Americana', 'Recopa', 'Mundial', { d: 1 }],
+    ['Em qual clube saudita Neymar jogou a partir de 2023?', 'Al-Hilal', 'Al-Nassr', 'Al-Ittihad', 'Al-Ahli', { d: 1 }],
+    ['Qual lesão tirou Neymar da Copa de 2014?', 'Numa vértebra', 'No joelho', 'No tornozelo', 'No ombro', { d: 1 }],
+    ['Qual clube brasileiro Neymar voltou a defender em 2025?', 'Santos', 'Flamengo', 'Palmeiras', 'Corinthians', { d: 1 }],
+    ['Qual é o número que Neymar usa na seleção?', '10', '11', '9', '7', { d: 1 }],
+    ['Qual prêmio de gol mais bonito da FIFA Neymar ganhou em 2011?', 'Prêmio Puskás', 'Bola de Ouro', 'Chuteira de Ouro', 'The Best', { d: 2 }],
+    ['Contra qual seleção Neymar fez gol na prorrogação nas quartas da Copa de 2022?', 'Croácia', 'Argentina', 'Sérvia', 'Coreia do Sul', { d: 2 }]
   ] },
   { id: 'ufc', name: 'UFC e MMA', cat: 'esportes', color: '#2B2B2B', icon: 'hand-fist', titles: ['Espectador', 'Lutador Amador', 'Faixa Preta', 'Contender', 'Campeão', 'GOAT do Octógono'], q: [
     ['Qual é o formato do ringue do UFC?', 'Octógono', 'Quadrado', 'Círculo', 'Hexágono'],

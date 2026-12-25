@@ -50,20 +50,20 @@ QTOPICOS([
     ['Qual projeto brasileiro protege as tartarugas marinhas desde 1980?', 'Projeto Tamar', 'Projeto Baleia Jubarte', 'SOS Mata Atlântica', 'Projeto Peixe-Boi', { d: 1, c: 'Tamar é a junção de tartaruga e marinha.' }]
   ] },
   { id: 'mat', name: 'Matemática', cat: 'ciencia', color: '#0F7F88', icon: 'math-operations', titles: ['Contador de Dedos', 'Tabuadeiro', 'Algebrista', 'Geômetra', 'Matemático', 'Mestre dos Números'], q: [
-    ['Qual é o valor aproximado de π (pi)?', '3,14', '2,71', '1,61', '3,41'],
-    ['Quanto dá a soma dos ângulos internos de um triângulo?', '180°', '360°', '90°', '270°'],
-    ['Qual teorema diz que a² + b² = c² num triângulo retângulo?', 'Teorema de Pitágoras', 'Teorema de Tales', 'Teorema de Fermat', 'Teorema de Euclides'],
-    ['Qual é o único número primo par?', '2', '4', '0', '6'],
-    ['Quanto é 0! (zero fatorial)?', '1', '0', 'Infinito', 'Não existe'],
-    ['Qual é a raiz quadrada de 144?', '12', '14', '11', '16'],
-    ['Como se chama um polígono de oito lados?', 'Octógono', 'Hexágono', 'Heptágono', 'Decágono'],
-    ['Quantos graus tem uma volta completa?', '360°', '180°', '100°', '400°'],
-    ['Quantas faces tem um cubo?', '6', '8', '4', '12'],
-    ['Como se chama o número 1 seguido de 100 zeros?', 'Googol', 'Infinito', 'Centilhão', 'Gigazilhão'],
-    ['Qual é o próximo número da sequência de Fibonacci: 1, 1, 2, 3, 5, 8...?', '13', '11', '12', '16'],
-    ['Quanto vale a letra L em algarismos romanos?', '50', '100', '500', '5'],
-    ['Qual é a fórmula da área de um círculo?', 'π × r²', '2 × π × r', 'π × d', 'r × r × 2'],
-    ['Quem escreveu "Os Elementos" e é chamado de pai da geometria?', 'Euclides', 'Pitágoras', 'Arquimedes', 'Tales'],
-    ['Qual é o próximo número primo depois do 7?', '11', '9', '13', '10']
+    ['Qual é o valor aproximado de π (pi)?', '3,14', '2,71', '1,61', '3,41', { d: 1, c: 'As casas decimais de π não acabam nunca e não se repetem em ciclo.' }],
+    ['Quanto dá a soma dos ângulos internos de um triângulo?', '180°', '360°', '90°', '270°', { d: 2 }],
+    ['Qual teorema diz que a² + b² = c² num triângulo retângulo?', 'Teorema de Pitágoras', 'Teorema de Tales', 'Teorema de Fermat', 'Teorema de Euclides', { d: 2 }],
+    ['Qual é o único número primo par?', '2', '4', '0', '6', { d: 1 }],
+    ['Quanto é 0! (zero fatorial)?', '1', '0', 'Infinito', 'Não existe', { d: 3, c: 'Só existe um jeito de arrumar zero objetos: não fazer nada.' }],
+    ['Qual é a raiz quadrada de 144?', '12', '14', '11', '16', { d: 1 }],
+    ['Como se chama um polígono de oito lados?', 'Octógono', 'Hexágono', 'Heptágono', 'Decágono', { d: 1 }],
+    ['Quantos graus tem uma volta completa?', '360°', '180°', '100°', '400°', { d: 1 }],
+    ['Quantas faces tem um cubo?', '6', '8', '4', '12', { d: 1 }],
+    ['Como se chama o número 1 seguido de 100 zeros?', 'Googol', 'Infinito', 'Centilhão', 'Gigazilhão', { d: 3, c: 'O nome foi inventado por um menino de 9 anos, sobrinho do matemático Edward Kasner. O nome do Google veio dele.' }],
+    ['Qual é o próximo número da sequência de Fibonacci: 1, 1, 2, 3, 5, 8...?', '13', '11', '12', '16', { d: 2 }],
+    ['Quanto vale a letra L em algarismos romanos?', '50', '100', '500', '5', { d: 1 }],
+    ['Qual é a fórmula da área de um círculo?', 'π × r²', '2 × π × r', 'π × d', 'r × r × 2', { d: 3 }],
+    ['Quem escreveu "Os Elementos" e é chamado de pai da geometria?', 'Euclides', 'Pitágoras', 'Arquimedes', 'Tales', { d: 2 }],
+    ['Qual é o próximo número primo depois do 7?', '11', '9', '13', '10', { d: 2 }]
   ] }
 ]);
