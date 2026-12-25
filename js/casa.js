@@ -27,12 +27,12 @@
   Q.ligaLado = (root) => { const l = $('.lado', root); if (l) Q.ligaMissoes(l); };
 
   // ---------- Avisar erro em uma pergunta ----------
-  const ERROS = [['resposta', 'A resposta marcada como certa está errada'], ['duas', 'Mais de uma alternativa está certa'], ['velha', 'A informação ficou desatualizada'], ['texto', 'Erro de escrita ou pergunta confusa'], ['outro', 'Outro problema']];
+  const ERROS = [['resposta_errada', 'A resposta marcada como certa está errada'], ['duas_certas', 'Mais de uma alternativa está certa'], ['desatualizada', 'A informação ficou desatualizada'], ['escrita', 'Erro de escrita ou pergunta confusa'], ['outro', 'Outro problema']];
   Q.avisaErro = function (q) {
     const d = Q.caixa('O que há de errado?', `<p class="muted">${esc(q.q)}</p><div class="menu-lista">${ERROS.map(([k, l]) => `<button type="button" data-erro="${k}">${l}</button>`).join('')}</div>`);
     d.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-erro]'); if (!b) return; const certa = q.opts[q.correct].text; d.close();
-      try { await Q.api.perguntas.avisar({ quest: q.tid, chave: Q.chaveDe(q.q, certa), q: q.q, certa, motivo: b.dataset.erro }); Q.toast(Q.api.local ? 'Anotado neste aparelho. Os avisos chegam à equipe quando o jogo estiver online.' : 'Aviso enviado. Obrigado por ajudar.'); } catch (er) { Q.toast(er.message); }
+      try { await Q.api.perguntas.avisar({ quest: q.tid, chave: Q.chaveDe(q.q, certa), q: q.q, certa, motivo: b.dataset.erro }); Q.toast('Aviso enviado. Obrigado por ajudar.'); } catch (er) { Q.toast(er.message); }
     });
   };
 
@@ -51,7 +51,7 @@
   Q.ligaModos = (root, de = () => ({}), antes = () => {}) => root.addEventListener('click', (e) => {
     const b = e.target.closest('[data-modo]'); if (!b) return; const m = b.dataset.modo, { tid, cat } = de();
     if (m === 'diaria' && S().diaria.dia === Q.dia()) { antes(); location.hash = '#/amigos/d' + Q.dia().replace(/-/g, ''); return; }
-    if (m === 'amigo') { antes(); if (tid) Q.convite.comeca(tid); else location.hash = '#/amigos'; return; }
+    if (m === 'amigo') { antes(); if (tid) Q.online.convida(tid); else location.hash = '#/amigos'; return; }
     antes(); Q.match.start(['roleta', 'diaria'].includes(m) ? null : tid || null, { modo: m, cat });
   });
 

@@ -662,7 +662,7 @@
         ${liga('saiba', 'Curiosidades', 'Depois da resposta, uma frase sobre ela, quando a pergunta tiver')}${liga('segue', 'Avançar sozinho', 'Desligue para ler com calma e seguir no seu toque')}${liga('confirma', 'Confirmar a resposta', 'O primeiro toque marca e o segundo responde')}${liga('falas', 'Reações', 'Balões de fala seus e do rival durante o duelo')}
         <fieldset class="field"><legend>Tempo por pergunta no Treino</legend><div class="seg">${[[0, 'Sem relógio'], [30, '30 s'], [20, '20 s'], [10, '10 s']].map(([v, l]) => `<label><input type="radio" name="tt" value="${v}"${v === s.settings.tempoTreino ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div><small class="muted">No Duelo são sempre 10 segundos, iguais para todos.</small></fieldset></section>
       <section class="cartao"><h2 class="h-section">Aparência e acessibilidade</h2><p>Modo escuro, tamanho do texto, alto contraste, fonte para dislexia, cores para daltonismo, leitura em voz alta e atalhos.</p><div class="acts"><button type="button" class="btn" data-a11y-open>Abrir acessibilidade</button><a class="btn ghost" href="#/estudio">Cor da mesa e avatar</a></div></section>
-      <section class="cartao" data-app hidden></section>
+      <section class="cartao" data-app hidden></section><section class="cartao" data-avisos hidden></section>
       ${guest ? `<section class="cartao"><h2 class="h-section">Conta</h2><p>Você joga como visitante, com o progresso guardado neste navegador. Ao criar uma conta, ele vai junto.</p><button class="btn zap" data-guest-exit>Criar conta</button></section>` : `<section class="cartao"><h2 class="h-section">Avisos</h2>${liga('nChallenges', 'Desafios', 'Quando um rival desafiar você')}${liga('nMessages', 'Mensagens', 'Quando um rival responder')}${liga('nFeed', 'Feed', 'Quando responderem a um post seu')}</section>
       <section class="cartao"><h2 class="h-section">Perfil</h2><form class="form" id="pf" novalidate>
           <div class="field"><label for="st-name">Nome</label><input id="st-name" maxlength="32" value="${esc(s.me.name)}" required><span class="err" hidden id="st-err">O nome não pode ficar vazio.</span></div>
@@ -683,7 +683,7 @@
     $$('[data-v]', root).forEach((i) => { i.addEventListener('input', () => { s.settings[i.dataset.v] = +i.value; if (i.dataset.v === 'volMus') Q.musica(); }); i.addEventListener('change', () => { Q.save(); if (i.dataset.v === 'vol') Q.play('right'); }); });
     $$('[name=tt]', root).forEach((i) => i.addEventListener('change', () => { s.settings.tempoTreino = +i.value; Q.save(); }));
     $$('[name=df]', root).forEach((i) => i.addEventListener('change', () => { s.settings.dif = +i.value; Q.save(); }));
-    Q.instala.cartao($('[data-app]', root));
+    Q.instala.cartao($('[data-app]', root)); Q.instala.avisos($('[data-avisos]', root));
     if (guest) return;
     const bq = $('[data-bloq]', root), pinta = async () => { const l = await Q.api.pessoas.bloqueados(); bq.innerHTML = l.length ? `<div class="list">${l.map((a) => `<div class="row-item">${Q.boneco(a.visual, { size: 48 })}<span class="who"><b>${esc(a.nome)}</b></span><button type="button" class="btn ghost sm" data-d="${a.id}">Desbloquear</button></div>`).join('')}</div>` : '<p class="muted">Ninguém bloqueado.</p>'; };
     bq.addEventListener('click', async (e) => { const b = e.target.closest('[data-d]'); if (b) { await Q.api.pessoas.desbloquear(b.dataset.d); pinta(); } }); pinta();

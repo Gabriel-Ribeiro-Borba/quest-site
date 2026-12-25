@@ -102,7 +102,7 @@
     async desbloquear(id) { S().bloqueados = S().bloqueados.filter((x) => x !== id); Q.save(); },
     async bloqueados() { return S().bloqueados.map(autor); }
   };
-  // Avisos de erro em perguntas: guardados aqui até existir para onde mandar.
-  const perguntas = { async avisar(a) { S().avisos.push({ ...a, ts: Date.now() }); S().avisos = S().avisos.slice(-100); Q.save(); } };
+  // Avisos de erro em perguntas: vão para o servidor e ficam guardados aqui também, para não se perderem sem internet.
+  const perguntas = { async avisar(a) { await Q.online.avisaErro(a).catch(() => { /* fica na lista deste navegador */ }); S().avisos.push({ ...a, ts: Date.now() }); S().avisos = S().avisos.slice(-100); Q.save(); } };
   Q.api = { local: true, feed, pessoas, perguntas, rivalPosta, rivalResponde };
 })();

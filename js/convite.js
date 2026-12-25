@@ -101,11 +101,12 @@
     if (id) return detalhe(root, id);
     const l = lista(), meus = S().followsTopics.map((x) => topicById[x]).filter(Boolean);
     root.innerHTML = `<div class="com-lado"><div><header class="cabeca"><h1 class="titulo">Jogar com um amigo</h1></header>
-      <section class="cartao chama"><ol class="passos"><li><b>Escolha a quest e jogue</b><span>São 7 perguntas, com 10 segundos cada.</span></li><li><b>Mande o link</b><span>Pelo WhatsApp ou por onde quiser, para uma pessoa ou para o grupo.</span></li><li><b>Compare as respostas</b><span>Quem abre joga as mesmas perguntas, sem criar conta, e devolve o resultado.</span></li></ol>
-        <form class="chama-form"><div class="field"><label for="am-t">Quest</label><select id="am-t"><optgroup label="Suas quests">${meus.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</optgroup>${D.CATEGORIES.map((c) => `<optgroup label="${esc(c.name)}">${D.TOPICS.filter((t) => t.cat === c.id).map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</optgroup>`).join('')}</select></div><button class="btn zap xl" type="submit">${icon('play-fill')}Começar</button></form>
-        <p class="muted nota">O link leva seu nome no jogo, seu avatar e suas respostas, e nada mais.</p></section>
-      ${l.length ? `<section class="section"><h2 class="h-section">Suas partidas com amigos</h2><div class="cartao"><ul class="partidas">${l.map(item).join('')}</ul></div></section>` : ''}</div>${Q.lado()}</div>`;
-    $('form', root).onsubmit = (e) => { e.preventDefault(); comeca($('#am-t', root).value); }; Q.ligaLado(root);
+      <section class="cartao chama"><ol class="passos"><li><b>Escolha a quest</b><span>São 7 perguntas, com 10 segundos cada.</span></li><li><b>Mande o link pelo WhatsApp</b><span>Seu amigo abre e já joga, sem criar conta.</span></li><li><b>Joguem ao vivo ou cada um na sua hora</b><span>No grupo, você joga primeiro e todos respondem às mesmas perguntas.</span></li></ol>
+        <form class="chama-form"><div class="field"><label for="am-t">Quest</label><select id="am-t"><optgroup label="Suas quests">${meus.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</optgroup>${D.CATEGORIES.map((c) => `<optgroup label="${esc(c.name)}">${D.TOPICS.filter((t) => t.cat === c.id).map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</optgroup>`).join('')}</select></div><button class="btn zap xl" type="submit">${icon('lightning-fill')}Convidar um amigo</button><button class="btn ghost" type="button" data-grupo>${icon('users-three-fill')}Desafiar um grupo</button></form>
+        <p class="muted nota">Quem abre o link vê seu nome no jogo, seu avatar e seus pontos, e nada mais.</p></section>
+      <section class="section" data-online hidden></section>${l.length ? `<section class="section"><h2 class="h-section">Desafios em grupo</h2><div class="cartao"><ul class="partidas">${l.map(item).join('')}</ul></div></section>` : ''}</div>${Q.lado()}</div>`;
+    $('form', root).onsubmit = (e) => { e.preventDefault(); Q.online.convida($('#am-t', root).value, $('[type=submit]', root)); }; $('[data-grupo]', root).onclick = () => comeca($('#am-t', root).value); Q.ligaLado(root);
+    Q.online.lista($('[data-online]', root)).catch(() => { /* sem servidor, ficam só os desafios guardados aqui */ });
   }
   Q.convite = { le, link, perguntas, joguei, chegada, tela, placar, manda, comeca, soma, certas, lista, item, guarda, novoId };
 })();

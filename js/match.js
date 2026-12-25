@@ -85,9 +85,9 @@
     M.keyHandler = (e) => onKey(e); document.addEventListener('keydown', M.keyHandler);
     if (modo === 'roleta') return roleta();
     if (modo === 'turma') return turma();
-    M.fonte = fonteLocal(M);
+    M.online = opts.online || null; M.fonte = M.online ? Q.online.fonte(M) : fonteLocal(M);
     if (modo === 'duelo') { M.opp = opts.opponent ? playerById[opts.opponent] : null; return seek(); }
-    if (modo === 'amigo') { M.convite = opts.convite; M.nome = t ? t.name : 'Desafio do dia'; if (opts.opponent) { M.opp = playerById[opts.opponent]; M.resp = opts.resp; return seek(); } }
+    if (modo === 'amigo') { M.convite = opts.convite; M.nome = t ? t.name : 'Desafio do dia'; if (opts.opponent) { M.opp = playerById[opts.opponent]; M.resp = opts.resp; M.comAmigo = true; return seek(); } }
     largada();
   }
   const corDaCategoria = (cat) => M.root.style.setProperty('--cat', Q.catCor(cat));
@@ -120,11 +120,11 @@
     const me = M, pronto = me.fonte.prepara(); pronto.catch(() => {});
     me.inner.innerHTML = `${topBar()}<div class="seek" aria-live="polite">
         <div class="seek-dupla">${avatar('me', { size: 150, cara: 'pensa', cls: 'gira' })}</div>
-        <div><h2>${me.resp ? `Preparando as perguntas de ${nome1(me.opp)}` : me.opp ? `Chamando ${nome1(me.opp)}` : 'Procurando um rival'}</h2>
-        <p>${me.resp ? 'Vocês respondem às mesmas sete.' : 'Por enquanto, os rivais são simulados pelo jogo.'}</p></div>
+        <div><h2>${me.online ? `${nome1(me.opp)} está na mesa` : me.resp ? `Preparando as perguntas de ${nome1(me.opp)}` : me.opp ? `Chamando ${nome1(me.opp)}` : 'Procurando um rival'}</h2>
+        <p>${me.comAmigo ? 'Vocês respondem às mesmas sete.' : 'Por enquanto, os rivais são simulados pelo jogo.'}</p></div>
         <button class="btn claro" data-cancel>Cancelar</button></div>`;
     bindQuit(); $('[data-cancel]', me.inner).onclick = () => close(); $('[data-cancel]', me.inner).focus();
-    await wait(me.resp ? 700 : 1300); if (!me.alive) return;
+    await wait(me.comAmigo ? 700 : 1300); if (!me.alive) return;
     if (!(await deuCerto(me, pronto))) return;
     if (!me.opp) me.opp = chooseOpponent();
     Q.play('found'); versus();
@@ -132,7 +132,7 @@
   function fighter(id, side) {
     const p = person(id), L = M.tid && !p.amigo ? Q.levelInfo(Q.personXp(id, M.tid)).level : 0;
     return `<div class="fighter ${side}">${avatar(id, { size: 170, cara: side === 'l' ? 'feliz' : 'normal' })}<div><h3>${esc(p.name)} ${flag(p.country)}</h3>
-      <p class="meta">${p.amigo ? 'Já respondeu' : L ? `${nivel(L, { cls: 'p' })}${esc(Q.titleFor(M.tid, L))}` : ''}</p></div></div>`;
+      <p class="meta">${p.amigo ? (M.online && M.online.vivo ? 'Ao vivo' : 'Já respondeu') : L ? `${nivel(L, { cls: 'p' })}${esc(Q.titleFor(M.tid, L))}` : ''}</p></div></div>`;
   }
   async function versus() {
     const me = M; me.phase = 'vs';
@@ -165,7 +165,7 @@
   function corpo() {
     const aj = MODOS[M.modo].ajudas;
     return `<div class="mesa"><div class="pergunta-wrap"><div class="question" aria-live="polite"></div></div><div class="answers"></div>
-      ${aj || (M.opp && Q.S.settings.falas && !M.resp) ? `<div class="mao">${aj ? Q.AJUDAS.map((a) => `<button type="button" class="ajuda" data-ajuda="${a.id}" title="${a.txt}" aria-label="${a.nome}: ${a.txt}">${icon(a.ic)}<span>${a.nome}</span><b data-n></b></button>`).join('') : ''}${M.opp && !M.resp && Q.S.settings.falas ? `<button type="button" class="ajuda falar" data-falar aria-haspopup="true" aria-expanded="false">${icon('smiley-fill')}<span>Reagir</span></button>` : ''}</div>` : ''}</div>`;
+      ${aj || (M.opp && Q.S.settings.falas && !M.comAmigo) ? `<div class="mao">${aj ? Q.AJUDAS.map((a) => `<button type="button" class="ajuda" data-ajuda="${a.id}" title="${a.txt}" aria-label="${a.nome}: ${a.txt}">${icon(a.ic)}<span>${a.nome}</span><b data-n></b></button>`).join('') : ''}${M.opp && !M.comAmigo && Q.S.settings.falas ? `<button type="button" class="ajuda falar" data-falar aria-haspopup="true" aria-expanded="false">${icon('smiley-fill')}<span>Reagir</span></button>` : ''}</div>` : ''}</div>`;
   }
   function quadroDuelo() {
     const me = M;
@@ -210,12 +210,13 @@
   // ---------- Uma rodada ----------
   async function rodada() {
     const me = M; if (!me.alive) return; const cfg = MODOS[me.modo], S = Q.S;
-    let vem; try { vem = await me.fonte.pergunta(me.i); } catch { if (me.alive) { Q.toast('A internet caiu, e a partida terminou aqui.'); finish(); } return; }
-    const { q, mult, rivalEm } = vem; if (!me.alive) return;
-    if (mult > 1) {
+    // o aviso da última vem antes de pedir a pergunta: online, o relógio começa no servidor quando ela chega
+    if (cfg.dobra && me.i === cfg.total - 1) {
       Q.play('final'); const b = document.createElement('div'); b.className = 'aviso-final'; b.innerHTML = '<div><b class="num" aria-hidden="true">×2</b><p>Última pergunta<small>Vale pontos em dobro</small></p></div>';
       me.root.append(b); await wait(1500); b.remove(); if (!me.alive) return;
     }
+    let vem; try { vem = await me.fonte.pergunta(me.i); } catch (e) { if (me.alive) caiu(me, e); return; }
+    const { q, rivalEm } = vem; if (!me.alive) return;
     const t = topicById[q.tid], dur = me.modo === 'treino' ? S.settings.tempoTreino * 1000 : cfg.dur;
     corDaCategoria(t ? t.cat : me.cat || 'gerais');
     me.phase = 'q'; me.temRelogio = !!dur || !!me.prazo;
@@ -230,18 +231,18 @@
     if (relogio) relogio.classList.remove('low');
     if (me.modo === 'treino') $('[data-my]', me.inner).textContent = me.i + 1;
 
-    const t0 = performance.now(), st = { mine: null, at: 0, rival: rivalEm === null, fim: false }; let extra = 0, ultimo = 4, tr = 0, marcada = null;
+    const t0 = performance.now() - (vem.restante === undefined ? 0 : Math.max(0, dur - vem.restante)), st = { mine: null, at: 0, rival: rivalEm === null && !vem.rival, fim: false }; let extra = 0, ultimo = 4, tr = 0, marcada = null;
     pintaAjudas();
     const chegouRival = () => { if (st.rival || !me.alive) return; st.rival = true; $('.lado-j.ri', me.inner).classList.add('pronto'); cara('ri', 'normal'); Q.play('opp'); talvez(); };
     const agenda = (ms) => { clearTimeout(tr); tr = setTimeout(chegouRival, Math.max(0, ms)); me.timers.push(tr); };
-    if (rivalEm !== null && me.opp) agenda(rivalEm); else st.rival = true;
+    if (vem.rival) vem.rival(chegouRival); else if (rivalEm !== null && me.opp) agenda(rivalEm); else st.rival = true;
     const escolhe = (k) => {
       if (st.mine !== null || st.fim) return; const bt = $(`.ans[data-k="${k}"]`, me.inner); if (bt.disabled) return;
       if (S.settings.confirma && marcada !== k) { marcada = k; $$('.ans', me.inner).forEach((b) => b.classList.toggle('marcada', b === bt)); Q.play('tap'); return; }
       st.mine = k; st.at = performance.now() - t0;
       $$('.ans', me.inner).forEach((b) => { b.disabled = true; b.classList.remove('marcada'); if (b !== bt) b.classList.add('dim'); });
       bt.classList.add('presa'); if (me.opp) bt.insertAdjacentHTML('beforeend', avatar('me', { size: 44, cls: 'mine' })); else bt.insertAdjacentHTML('beforeend', '<i class="mine" hidden></i>');
-      Q.play('tap'); Q.vibra(12); if (!st.rival) agenda(Math.min(rivalEm, st.at + 700 + Math.random() * 500) - st.at); talvez();
+      Q.play('tap'); Q.vibra(12); if (me.fonte.escolheu) me.fonte.escolheu(k); if (!st.rival && rivalEm !== null) agenda(Math.min(rivalEm, st.at + 700 + Math.random() * 500) - st.at); talvez();
     };
     me.choose = escolhe; $('.answers', me.inner).onclick = (e) => { const b = e.target.closest('.ans'); if (b) escolhe(+b.dataset.k); };
     const eliminadas = [];
@@ -265,7 +266,8 @@
 
     async function revela(acabou) {
       me.phase = 'reveal'; me.choose = null; me.ajuda = null; calaSom(); pintaAjudas(); const pop = $('.falas', me.inner); if (pop) pop.remove();
-      const r = me.fonte.responde(st.mine, st.at), ok = st.mine === r.certa, btns = $$('.ans', me.inner), corrida = me.modo === 'relampago';
+      let r; try { r = await me.fonte.responde(st.mine, st.at); } catch (e) { if (me.alive) caiu(me, e); return; }
+      if (!me.alive) return; const ok = st.mine === r.certa, btns = $$('.ans', me.inner), corrida = me.modo === 'relampago';
       if (corrida && acabou && st.mine === null) return finish();
       btns.forEach((b) => { b.disabled = true; b.classList.remove('presa', 'marcada'); });
       const c = btns[r.certa]; c.classList.remove('dim', 'fora'); c.classList.add('right'); c.insertAdjacentHTML('beforeend', `<span class="mark">${icon('check')}</span>`);
@@ -281,7 +283,7 @@
         const rv = r.rival; if (rv && rv.escolha !== null) { btns[rv.escolha].classList.remove('dim'); btns[rv.escolha].insertAdjacentHTML('beforeend', avatar(me.opp.id, { size: 44, cls: 'opp' })); }
         if (rv && rv.pontos) { me.their += rv.pontos; pontua('[data-their]', me.their - rv.pontos, me.their); }
         cara('ri', rv && rv.pontos ? 'feliz' : 'triste'); corda(); $('[data-fala]', me.inner).textContent = `Você ${me.my}, rival ${me.their}`;
-        if (S.settings.falas && !me.resp && Math.random() < .22) balao('ri', Q.pick(REPLICA[rv && rv.pontos ? 'boa' : 'ruim']));
+        if (S.settings.falas && !me.comAmigo && Math.random() < .22) balao('ri', Q.pick(REPLICA[rv && rv.pontos ? 'boa' : 'ruim']));
       } else if (me.turma) { me.vez.pontos += r.pontos; me.vez.certas += ok; me.vez.n++; if (r.pontos) pontua('[data-my]', me.vez.pontos - r.pontos, me.vez.pontos); } else {
         me.my += r.pontos; if (me.modo !== 'treino') pontua('[data-my]', certas - (ok ? 1 : 0), certas);
         const l = $('[data-lado]', me.inner); if (l) l.textContent = corrida ? me.seguidas : me.modo === 'treino' ? certas : me.my;
@@ -292,8 +294,13 @@
       $('.mesa', me.inner).classList.remove('chega'); $('.mesa', me.inner).classList.add('troca'); await wait(corrida ? 90 : 180); if (!me.alive) return;
       me.i++;
       if (me.turma) return proximoDaTurma();
-      if (cfg.total ? me.i < cfg.total : cfg.vidas ? me.vidas > 0 : performance.now() < me.prazo) rodada(); else finish();
+      if (cfg.total ? me.i < cfg.total : cfg.vidas ? me.vidas > 0 : performance.now() < me.prazo) rodada(); else { if (me.fonte.encerra) { await me.fonte.encerra(); if (!me.alive) return; } finish(); }
     }
+  }
+  // A partida parou no meio: sem internet, ou o outro lado saiu.
+  async function caiu(me, e) {
+    const saiu = me.online && e.code === 'fechada'; if (saiu && me.fonte.encerra) { await me.fonte.encerra(); if (!me.alive) return; }
+    Q.toast(saiu ? me.opp ? `${me.opp.name} saiu da partida.` : 'Esta partida já terminou.' : 'A internet caiu, e a partida terminou aqui.'); finish();
   }
 
   // Depois da resposta: a curiosidade, quando a pergunta tem uma, o botão de avisar erro e o de seguir.
@@ -374,8 +381,8 @@
   // ---------- Resultado ----------
   function finish() {
     const me = M, s = Q.S, { tid, modo } = me; me.phase = 'result'; if (!me.log.length) return close();
-    const certas = me.log.filter((x) => x.right).length, total = me.log.length, guest = Q.isGuest(), duelo = !!me.opp, link = !!me.resp, cfg = MODOS[modo];
-    const res = duelo ? (me.my > me.their ? 'win' : me.my < me.their ? 'lose' : 'draw') : null, perfeito = cfg.total && certas === cfg.total;
+    const certas = me.log.filter((x) => x.right).length, total = me.log.length, guest = Q.isGuest(), duelo = !!me.opp, link = !!me.comAmigo, on = me.online, cfg = MODOS[modo];
+    const res = duelo ? me.resFinal || (me.my > me.their ? 'win' : me.my < me.their ? 'lose' : 'draw') : null, perfeito = cfg.total && certas === cfg.total;
     const before = tid && Q.levelInfo(Q.myXp(tid)), gBefore = Q.myGlobal().level;
     // XP: o duelo soma pontos e bônus na quest; nos outros modos cada acerto soma na quest da pergunta.
     const linhas = []; let xp = 0;
@@ -392,7 +399,7 @@
       if (tid) hist = { id: Q.uid(), topic: tid, opp: me.opp.id, my: me.my, their: me.their, res, ts: Date.now() }; if (hist) { s.history.unshift(hist); s.history = s.history.slice(0, 50); }
       if (tid) { if (!me.opp.bot) Q.contaRival(me.opp.id, res); s.lastTopic = tid; }
     } else if (modo in s.recordes) { recorde = certas > s.recordes[modo]; if (recorde) s.recordes[modo] = certas; }
-    const jogo = modo === 'amigo' ? Q.convite.joguei(me.convite, me.log) : modo === 'diaria' ? Q.convite.joguei({ id: 'd' + Q.dia().replace(/-/g, ''), tid: null, dia: Q.dia() }, me.log) : null;
+    const jogo = modo === 'amigo' && !on ? Q.convite.joguei(me.convite, me.log) : modo === 'diaria' ? Q.convite.joguei({ id: 'd' + Q.dia().replace(/-/g, ''), tid: null, dia: Q.dia() }, me.log) : null;
     if (modo === 'diaria') s.diaria = { resp: jogo.meu.resp, dia: Q.dia(), luzes: me.log.map((x) => x.right), pontos: me.my };
     s.modos[modo] = (s.modos[modo] || 0) + 1; s.dias[Q.dia()] = (s.dias[Q.dia()] || 0) + 1; Q.ganha(moedas);
     const novas = [['partida', 1], ['certa', certas], ['rapida', me.log.filter((x) => x.right && x.ms <= 3000).length], ['seguidas', me.maiorSeq], ...(res === 'win' ? [['vitoria', 1]] : []), ...(me.primeira ? [['nova', 1]] : []), ...(['relampago', 'vidas'].includes(modo) ? [[modo, certas]] : []), ...(modo === 'diaria' ? [['diaria', 1]] : []), ...(modo === 'amigo' ? [['amigo', 1]] : [])].flatMap(([k, n]) => (n ? Q.conta_missao(k, n) : []));
@@ -404,15 +411,15 @@
     Q.save();
 
     const ligaDepois = Q.liga.posicao(), nome = duelo && nome1(me.opp), bom = duelo ? res === 'win' : certas / total >= .5 || recorde;
-    const H = duelo ? { win: 'Você venceu!', lose: me.their - me.my <= 20 ? 'Quase!' : 'Não foi hoje', draw: 'Empate' }[res] : recorde ? 'Novo recorde!' : perfeito ? 'Gabaritou!' : modo === 'diaria' ? 'Desafio feito' : modo === 'amigo' ? 'Agora é com eles' : bom ? 'Mandou bem!' : 'Boa tentativa';
-    const sub = duelo ? { win: link ? `Mande o resultado para ${nome} ver.` : `${nome} vai querer revanche.`, lose: `${nome} levou essa.`, draw: 'Ninguém cedeu um ponto.' }[res] + ` Você acertou ${certas} de ${total}.` : modo in s.recordes ? `${certas} ${certas === 1 ? 'acerto' : 'acertos'}. Seu recorde é ${s.recordes[modo]}.` : `Você acertou ${certas} de ${total}${modo === 'diaria' ? `, com ${me.my} pontos. Amanhã tem outro.` : modo === 'amigo' ? ` e fez ${me.my} pontos. Mande o link: quem abrir joga as mesmas perguntas.` : '.'}`;
+    const H = duelo && me.saiu && res === 'win' ? `${nome} saiu` : duelo ? { win: 'Você venceu!', lose: me.their - me.my <= 20 ? 'Quase!' : 'Não foi hoje', draw: 'Empate' }[res] : recorde ? 'Novo recorde!' : perfeito ? 'Gabaritou!' : modo === 'diaria' ? 'Desafio feito' : modo === 'amigo' ? (on && on.de ? `Agora é a vez de ${esc(Q.person(on.de).name)}` : 'Agora é a vez do seu amigo') : bom ? 'Mandou bem!' : 'Boa tentativa';
+    const sub = duelo && me.saiu && res === 'win' ? 'A vitória ficou com você.' : duelo ? { win: on ? `${nome} já viu o placar.` : link ? `Mande o resultado para ${nome} ver.` : `${nome} vai querer revanche.`, lose: `${nome} levou essa.`, draw: 'Ninguém cedeu um ponto.' }[res] + ` Você acertou ${certas} de ${total}.` : modo in s.recordes ? `${certas} ${certas === 1 ? 'acerto' : 'acertos'}. Seu recorde é ${s.recordes[modo]}.` : `Você acertou ${certas} de ${total}${modo === 'diaria' ? `, com ${me.my} pontos. Amanhã tem outro.` : modo === 'amigo' ? ` e fez ${me.my} pontos. ${on && on.de ? 'O resultado aparece em Com amigos.' : 'Mande o link: quem abrir joga as mesmas perguntas.'}` : '.'}`;
     const luzes = `<div class="varal pronto" aria-hidden="true">${me.log.slice(-10).map((x) => `<i class="${x.right ? 'ok' : 'nao'}"></i>`).join('')}</div>`, erros = me.log.filter((x) => !x.right).slice(0, 12);
     const revisao = erros.length ? `<section class="cartao revisao"><h2 class="h-section">${erros.length === 1 ? 'A que você errou' : 'As que você errou'}</h2><ol>${erros.map((x) => `<li>${x.q.img ? `<img${x.q.foto ? ' class="foto"' : ''} src="${esc(x.q.img)}" alt="">` : ''}<div><p>${esc(x.q.q)}</p><b>${icon('check')}${esc(x.q.opts[x.q.correct].text)}</b><small>${x.mine === null ? 'O tempo acabou' : `Você marcou ${esc(x.q.opts[x.mine].text)}`}</small>${x.q.saiba ? `<p class="saiba-r">${esc(x.q.saiba)}</p>` : ''}</div></li>`).join('')}</ol></section>` : '';
     me.root.classList.add('fim', res || (bom ? 'win' : 'lose'));
     me.inner.innerHTML = `${topBar()}<div class="fim-topo">${bom ? '<div class="confetti" aria-hidden="true"></div>' : ''}<h1>${H}</h1><p class="sub">${sub}</p>
         ${duelo ? `<div class="fim-duelo"><div class="${res === 'win' ? 'v' : ''}">${avatar('me', { size: 132, cara: res === 'lose' ? 'triste' : 'feliz' })}<small>Você</small><b class="num" data-final="${me.my}">${me.my}</b></div><div class="${res === 'lose' ? 'v' : ''}">${avatar(me.opp.id, { size: 132, cara: res === 'win' ? 'triste' : 'feliz' })}<small>${nome}</small><b class="num" data-final="${me.their}">${me.their}</b></div></div>` : `<div class="fim-solo">${avatar('me', { size: 150, cara: bom ? 'feliz' : 'normal' })}<b class="num" data-final="${certas}">${certas}</b></div>`}${luzes}</div>
-      <div class="fim-acoes">${jogo ? `<button class="btn zap xl" data-manda>${icon('share-network-fill')}${link ? 'Mandar minha resposta' : modo === 'amigo' ? 'Mandar o link' : 'Desafiar amigos'}</button>` : `<button class="btn zap xl" data-de-novo>${duelo ? 'Revanche' : 'Jogar de novo'}</button>`}
-        ${duelo && !link ? '<button class="btn claro" data-outro>Outro rival</button>' : ''}${jogo && tid ? '<button class="btn claro" data-nova>Nova partida com amigo</button>' : ''}<button class="btn claro" data-sai>${jogo ? 'Voltar ao início' : 'Outro modo'}</button><button class="btn vidro" data-posta>${icon('megaphone-fill')}Publicar no feed</button></div>
+      <div class="fim-acoes">${jogo ? `<button class="btn zap xl" data-manda>${icon('share-network-fill')}${link ? 'Mandar minha resposta' : modo === 'amigo' ? 'Mandar o link' : 'Desafiar amigos'}</button>` : on && !duelo ? (on.codigo ? `<button class="btn zap xl" data-link>${icon('share-network-fill')}Mandar o link</button>` : '<button class="btn zap xl" data-chama>Convidar outro amigo</button>') : `<button class="btn zap xl" data-de-novo>${duelo ? 'Revanche' : 'Jogar de novo'}</button>`}
+        ${duelo && !link ? '<button class="btn claro" data-outro>Outro rival</button>' : ''}${on && Q.online.avisos.da() ? `<button class="btn claro" data-push hidden>${icon('bell-fill')}Avisar quando for minha vez</button>` : ''}${jogo && tid ? '<button class="btn claro" data-nova>Nova partida com amigo</button>' : ''}<button class="btn claro" data-sai>${jogo || on ? 'Voltar ao início' : 'Outro modo'}</button><button class="btn vidro" data-posta>${icon('megaphone-fill')}Publicar no feed</button></div>
       ${jogo && Object.keys(jogo.outros).length ? `<section class="cartao comparacao"><h2 class="h-section">Quem já jogou estas perguntas</h2>${Q.convite.placar(jogo)}</section>` : ''}
       <div class="fim-grade"><section class="cartao premio"><h2 class="h-section">O que você ganhou</h2><div class="premios"><span class="p-xp"><b>+<span data-final="${xp}">${xp}</span></b> XP</span>${Q.moeda(moedas, 'g')}</div>
           ${tid ? `<div class="xp-linha"><span data-lv>${nivel(before.level)}</span><div><b data-tt>${esc(Q.titleFor(tid, before.level))}</b><div class="bar" role="progressbar" aria-label="Progresso do nível" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(depois.pct * 100)}"><i style="width:${(before.pct * 100).toFixed(1)}%"></i></div></div></div><div data-up></div>` : ''}
@@ -431,11 +438,16 @@
       }, 1100);
     }, 450);
     if (Q.myGlobal().level > gBefore) Q.toast(`Nível geral ${Q.myGlobal().level}: ${Q.globalTitle(Q.myGlobal().level)}`);
-    const opp = me.opp, cat = me.cat, on = (sel, fn) => { const b = $(sel, me.inner); if (b) b.onclick = fn; }, volta = (fn) => () => { close(location.hash); fn(); };
-    on('[data-de-novo]', volta(() => start(tid, { modo, cat: tid ? null : cat, opponent: duelo ? opp.id : undefined })));
-    on('[data-outro]', volta(() => start(tid))); on('[data-sai]', jogo ? () => close('#/inicio') : volta(() => Q.jogar(tid)));
-    on('[data-manda]', () => Q.convite.manda(jogo)); on('[data-nova]', volta(() => Q.convite.comeca(tid))); on('[data-liga]', (e) => { e.preventDefault(); close('#/liga'); }); on('[data-guest-exit]', () => Q.app.leaveGuest());
-    on('[data-posta]', () => Q.feed.janela(hist ? { tipo: 'resultado', partida: hist.id, quest: tid, meus: me.my, deles: me.their, rival: me.opp.name, rivalId: me.opp.id, res } : { tipo: 'recorde', ic: ICO[modo], titulo: modo === 'diaria' ? `${certas} de 7 no Desafio do dia` : modo === 'amigo' ? `${certas} de 7 em ${me.nome}` : `${certas} ${certas === 1 ? 'acerto' : 'acertos'} no ${cfg.nome}`, sub: me.nome, ...(cfg.total === 7 ? { luzes: me.log.map((y) => y.right) } : {}) }, ''));
+    const opp = me.opp, cat = me.cat, liga = (sel, fn) => { const b = $(sel, me.inner); if (b) b.onclick = fn; }, volta = (fn) => () => { close(location.hash); fn(); };
+    liga('[data-de-novo]', on ? volta(() => Q.online.revanche(on, tid)) : volta(() => start(tid, { modo, cat: tid ? null : cat, opponent: duelo ? opp.id : undefined })));
+    liga('[data-outro]', volta(() => start(tid))); liga('[data-sai]', jogo || on ? () => close('#/inicio') : volta(() => Q.jogar(tid)));
+    liga('[data-manda]', () => Q.convite.manda(jogo)); liga('[data-nova]', volta(() => Q.convite.comeca(tid))); liga('[data-liga]', (e) => { e.preventDefault(); close('#/liga'); }); liga('[data-guest-exit]', () => Q.app.leaveGuest());
+    liga('[data-posta]', () => Q.feed.janela(hist ? { tipo: 'resultado', partida: hist.id, quest: tid, meus: me.my, deles: me.their, rival: me.opp.name, rivalId: me.opp.id, res } : { tipo: 'recorde', ic: ICO[modo], titulo: modo === 'diaria' ? `${certas} de 7 no Desafio do dia` : modo === 'amigo' ? `${certas} de 7 em ${me.nome}` : `${certas} ${certas === 1 ? 'acerto' : 'acertos'} no ${cfg.nome}`, sub: me.nome, ...(cfg.total === 7 ? { luzes: me.log.map((y) => y.right) } : {}) }, ''));
+    if (on) {
+      liga('[data-link]', () => close('#/sala/' + on.codigo)); liga('[data-chama]', volta(() => Q.online.convida(tid)));
+      const p = $('[data-push]', me.inner); if (p) { Q.online.avisos.ligado().then((x) => { p.hidden = x; }).catch(() => { /* sem o botão */ }); p.onclick = async () => { p.disabled = true; try { await Q.online.avisos.liga(); p.hidden = true; Q.toast('Pronto. O Quest avisa quando for a sua vez.'); } catch (e) { p.disabled = false; Q.toast(e.message); } }; }
+      if (duelo) Q.online.ouveRevanche(on, () => me.alive, () => { const b = $('[data-de-novo]', me.inner); if (b) { b.textContent = 'Aceitar revanche'; Q.play('found'); Q.toast(`${me.opp.name} quer revanche`); } });
+    }
     me.root.scrollTop = 0; $('.btn.zap', me.inner).focus({ preventScroll: true });
   }
   const ICO = { duelo: 'lightning-fill', amigo: 'users-fill', relampago: 'timer-fill', vidas: 'heart-fill', treino: 'barbell-fill', diaria: 'calendar-check-fill', turma: 'users-three-fill', roleta: 'arrows-clockwise-fill' };
@@ -447,10 +459,10 @@
   // ---------- Sair no meio ----------
   function askQuit() {
     if (!M) return; if (!emJogo()) return close(); if ($('.quit-ask', M.inner)) return;
-    const perde = M.modo === 'duelo', d = document.createElement('div'); d.className = 'quit-ask';
+    const vivo = !!(M.online && M.online.vivo), perde = M.modo === 'duelo' || vivo, d = document.createElement('div'); d.className = 'quit-ask';
     d.innerHTML = `<div class="caixa" role="alertdialog" aria-labelledby="qa-t">${avatar('me', { size: 96, cara: 'triste' })}<h2 id="qa-t">Sair agora?</h2><p class="muted">${perde ? 'O tempo continua correndo, e sair conta como derrota.' : M.modo === 'diaria' || M.modo === 'amigo' ? 'Você pode recomeçar mais tarde, com as mesmas perguntas.' : 'Os acertos desta partida não contam.'}</p><div class="acts"><button class="btn zap" data-stay>Continuar</button><button class="btn ghost" data-leave>Sair</button></div></div>`;
     M.inner.append(d); $('[data-stay]', d).focus(); $('[data-stay]', d).onclick = () => d.remove();
-    $('[data-leave]', d).onclick = () => { if (perde) { const s = Q.S; s.stats.played++; s.stats.losses++; s.stats.streak = 0; Q.save(); } close(); };
+    $('[data-leave]', d).onclick = () => { if (perde) { const s = Q.S; s.stats.played++; s.stats.losses++; s.stats.streak = 0; Q.save(); } if (vivo) M.fonte.desiste(); close(); };
   }
   function onKey(e) {
     if (!M || document.querySelector('dialog[open]')) return;

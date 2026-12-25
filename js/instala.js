@@ -19,5 +19,11 @@
     };
     ouvintes.add(f); f();
   }
-  Q.instala = { cartao, instalado };
+  // Avisos de "sua vez de jogar". Só para quem já tem partidas online neste navegador.
+  async function avisos(el) {
+    if (!Q.online.avisos.da() || !Q.online.tem()) return; let on; try { on = await Q.online.avisos.ligado(); } catch { return; } if (!el.isConnected) return;
+    el.hidden = false; el.innerHTML = `<h2 class="h-section">Avisos no celular</h2><label class="switch-row"><span><b>Avisar quando for minha vez</b><small>Entre 8h e 22h, quando um amigo jogar ou pedir revanche</small></span><input type="checkbox" class="switch"${on ? ' checked' : ''}></label>`;
+    $('input', el).onchange = async (e) => { const c = e.target; c.disabled = true; try { await (c.checked ? Q.online.avisos.liga() : Q.online.avisos.desliga()); } catch (er) { c.checked = !c.checked; Q.toast(er.message); } c.disabled = false; };
+  }
+  Q.instala = { cartao, avisos, instalado };
 })();

@@ -16,7 +16,7 @@
   // Idioma e acessibilidade entram aqui (js/idioma.js e js/acessibilidade.js)
   const SIDE_TOOLS = '<div class="side-tools"><p class="side-foot" aria-hidden="true"></p></div>';
   // No modo visitante, o que depende de conta fica fechado.
-  const GUEST_OPEN = ['inicio', 'topicos', 't', 'feed', 'estudio', 'ajustes', 'liga', 'amigos', 'perfil', 'j'];
+  const GUEST_OPEN = ['inicio', 'topicos', 't', 'feed', 'estudio', 'ajustes', 'liga', 'amigos', 'perfil', 'j', 'sala'];
 
   function shell() {
     const guest = Q.isGuest();
@@ -27,7 +27,7 @@
         <header class="topbar">
           <button type="button" class="icon-btn" data-open aria-controls="side" aria-expanded="false" aria-label="Menu">${icon('list')}<span class="ponto" data-count="tudo" hidden></span></button>
           <a class="logo" href="#/inicio" aria-label="Quest, início"><span class="logo-mark" aria-hidden="true"></span>Quest</a>
-          <a class="saldo" href="#/estudio" aria-label="Suas moedas, abrir o Estúdio" data-saldo></a>${guest ? '<button class="btn sm ghost" data-guest-exit>Criar conta</button>' : `<a class="icon-btn sino" href="#/notificacoes" aria-label="Avisos">${icon('bell-fill')}<span class="count" data-count="notifs" hidden></span></a>`}
+          <a class="saldo" href="#/estudio" aria-label="Suas moedas, abrir o Estúdio" data-saldo></a>${guest ? '<button class="btn sm ghost" data-guest-exit>Entrar</button>' : `<a class="icon-btn sino" href="#/notificacoes" aria-label="Avisos">${icon('bell-fill')}<span class="count" data-count="notifs" hidden></span></a>`}
         </header>
         <div class="scrim" data-close></div>
         <nav class="sidebar" id="side" aria-label="Menu"></nav>
@@ -96,7 +96,7 @@
   }
 
   // ---------- Rotas ----------
-  const TITLES = { liga: 'Liga da semana', amigos: 'Jogar com um amigo', j: 'Desafio', inicio: 'Início', topicos: 'Quests', feed: 'Feed', estudio: 'Estúdio', mensagens: 'Mensagens', notificacoes: 'Avisos', ajustes: 'Ajustes', sugerir: 'Sugerir pergunta' };
+  const TITLES = { liga: 'Liga da semana', amigos: 'Jogar com um amigo', j: 'Desafio', sala: 'Partida com um amigo', inicio: 'Início', topicos: 'Quests', feed: 'Feed', estudio: 'Estúdio', mensagens: 'Mensagens', notificacoes: 'Avisos', ajustes: 'Ajustes', sugerir: 'Sugerir pergunta' };
   app.route = function () {
     if (!Q.S.me || !main) return;
     feita = location.hash;
@@ -115,6 +115,7 @@
     else if (a === 'liga') Q.liga.tela(main);
     else if (a === 'amigos') Q.convite.tela(main, b);
     else if (a === 'j') Q.convite.chegada(main, b);
+    else if (a === 'sala') Q.online.sala(main, b);
     else if (a === 't') { sc.topic(main, params, b); title = (Q.topicById[b] || {}).full || (Q.topicById[b] || {}).name || title; }
     else if (a === 'perfil') { sc.profile(main, params, b); title = b === 'me' ? 'Seu perfil' : (Q.playerById[b] || {}).name || title; }
     else if (a === 'mensagens' && b) { sc.chat(main, params, b); title = 'Conversa'; }
@@ -160,7 +161,7 @@
     root = document.getElementById('app'); main = null;
     Q.load();
     // quem abre um convite sem conta entra direto, como visitante
-    const convite = location.hash.startsWith('#/j/'); if (convite && (!Q.S.me || !Q.account.loggedIn())) { Q.startGuest(); Q.load(); }
+    const convite = /^#\/(j|sala)\//.test(location.hash); if (convite && (!Q.S.me || !Q.account.loggedIn())) { Q.startGuest(); Q.load(); }
     if (!Q.S.me) { Q.screens.welcome(root); return; }
     Q.account.migrate();
     if (!Q.account.loggedIn()) { Q.screens.login(root); return; }

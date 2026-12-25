@@ -380,3 +380,11 @@ dialog.grande .seg span { background: var(--surface); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 .abrindo { display: grid; place-content: center; justify-items: center; gap: 10px; min-height: 100dvh; } .abrindo .logo-mark { width: 84px; height: 84px; } .abrindo p { font: 800 2rem/1 var(--f-display); letter-spacing: -.03em; }
+/* Sala por link: esperando o amigo */
+.convite-carta .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-2); }
+.sala-espera { display: inline-flex; align-items: center; gap: 10px; min-height: 28px; font-weight: 600; }
+.pontinhos { display: inline-flex; gap: 5px; } .pontinhos i { width: 9px; height: 9px; border-radius: 50%; background: var(--zap, #FFC93C); box-shadow: 0 0 0 1px rgba(44, 26, 53, .35); animation: pisca-luz 1.2s infinite; } .pontinhos i:nth-child(2) { animation-delay: .2s; } .pontinhos i:nth-child(3) { animation-delay: .4s; }
+@keyframes pisca-luz { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .pontinhos i { animation: none; } }
+button.partida { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+@media (min-width: 560px) { .chama-form { grid-template-columns: 1fr 1fr; } .chama-form .field { grid-column: 1 / -1; } }
