@@ -14,7 +14,7 @@
     user_already_exists: 'Já existe uma conta com esse e-mail.', email_exists: 'Já existe uma conta com esse e-mail.',
     weak_password: 'Essa senha é fraca. Use pelo menos 8 caracteres, com letras e números.', same_password: 'A senha nova precisa ser diferente da atual.',
     over_email_send_rate_limit: 'Muitos e-mails enviados. Espere um pouco e tente de novo.', over_request_rate_limit: 'Muitas tentativas. Espere um pouco e tente de novo.',
-    email_address_invalid: 'Confira o e-mail, parece ter algo errado.', email_address_not_authorized: 'O envio de e-mails do jogo ainda não foi configurado.', signup_disabled: 'A criação de contas está fechada no momento.', email_provider_disabled: 'A criação de contas por e-mail está fechada no momento.'
+    email_address_invalid: 'Confira o e-mail, parece ter algo errado.', email_address_not_authorized: 'O envio de e-mails do jogo ainda não foi configurado.', anonymous_provider_disabled: 'Jogar sem conta ainda não está ligado no servidor.', signup_disabled: 'A criação de contas está fechada no momento.', email_provider_disabled: 'A criação de contas por e-mail está fechada no momento.'
   };
   const semRede = () => erro('sem_rede', 'Sem conexão com o servidor. Confira sua internet e tente de novo.');
   function traduz(e) {
@@ -34,6 +34,7 @@
   const volta = () => location.origin + location.pathname;
 
   // ---------- Conta ----------
+  const PASSE = 'quest:passe';
   let provs = null;
   const conta = {
     disponivel: () => ligado,
@@ -69,7 +70,21 @@
       const { data } = sb.auth.onAuthStateChange((ev) => { if (nomes[ev]) setTimeout(() => fn(nomes[ev]), 0); });
       return () => data.subscription.unsubscribe();
     },
-    criarPerfil: ({ nome, nascimento, pais, cor, interesses, visual }) => rpc('criar_perfil', { nome, nascimento, pais: pais || 'br', cor: cor || '#3E63DD', interesses: interesses || [], visual: visual || {} }),
+    // Quem jogou como convidado neste navegador leva as partidas e o XP para a conta nova.
+    async criarPerfil({ nome, nascimento, pais, cor, interesses, visual }) {
+      const p = await rpc('criar_perfil', { nome, nascimento, pais: pais || 'br', cor: cor || '#3E63DD', interesses: interesses || [], visual: visual || {} });
+      let passe = null; try { passe = localStorage.getItem(PASSE); } catch { /* sem armazenamento */ }
+      if (!passe) return p;
+      try { const junto = await rpc('juntar_convidado', { passe }); localStorage.removeItem(PASSE); return junto; } catch { return p; }
+    },
+    // Joga sem conta: só um apelido. Reaproveita a sessão que já existir neste navegador.
+    async convidado({ nome, cor, visual } = {}) {
+      const d = await pede(() => sb.auth.getSession());
+      if (!d.session) await pede(() => sb.auth.signInAnonymously());
+      const p = await rpc('criar_convidado', { nome, cor: cor || '#3E63DD', visual: visual || {} });
+      try { const t = p.convidado && await rpc('passe_convidado'); if (t) localStorage.setItem(PASSE, t); } catch { /* sem armazenamento: o progresso não passa para a conta */ }
+      return p;
+    },
     salvarPerfil: (dados) => rpc('salvar_perfil', { dados }),
     salvarEstado: (dados) => rpc('salvar_estado', { dados }),
     async apagar() { await rpc('apagar_conta'); try { await sb.auth.signOut({ scope: 'local' }); } catch { /* a conta já não existe */ } },
@@ -126,6 +141,10 @@
     },
     contraRobo: async (topic, robo, skill) => (await rpc('contra_robo', { topic, robo, skill })).partida,
     criarSala: (topic) => rpc('criar_sala', { topic }),
+    verSala: (codigo) => rpc('ver_sala', { codigo }), // funciona antes de entrar; null = convite vencido ou usado
+    link: (codigo) => volta() + '#/sala/' + codigo,
+    jogarJa: (partida) => rpc('jogar_ja', { partida }),
+    revanche: (partida) => rpc('revanche', { partida }),
     entrarNaSala: (codigo) => rpc('entrar_na_sala', { codigo }),
     desafiar: async (quem, topic) => (await rpc('desafiar', { quem, topic })).partida,
     recusar: (partida) => rpc('recusar', { partida }),
@@ -145,6 +164,30 @@
     }
   };
 
+  const diario = { ver: () => rpc('diario'), jogar: async () => (await rpc('diario_jogar')).partida };
+  const liga = { ver: () => rpc('liga') };
+  const erros = {
+    avisar: ({ topic = null, enunciado, motivo, detalhe = '' }) => rpc('avisar_erro', { topic, enunciado, motivo, detalhe }),
+    fila: () => rpc('erros_fila'), resolver: (pergunta, acao) => rpc('erros_resolver', { pergunta, acao })
+  };
+
+  // ---------- Avisos no celular (precisam do service worker do jogo) ----------
+  const bytes = (b64) => Uint8Array.from(atob((b64 + '==='.slice((b64.length + 3) % 4)).replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+  const push = {
+    suportado: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
+    async ligado() { if (!push.suportado()) return false; const reg = await navigator.serviceWorker.getRegistration(); return !!(reg && await reg.pushManager.getSubscription()); },
+    // Chame a partir de um toque: o navegador só mostra o pedido de permissão assim.
+    async ligar({ lembrete = false } = {}) {
+      if (!push.suportado()) throw erro('push', 'Este navegador não aceita avisos. No iPhone, instale o Quest na tela de início primeiro.');
+      if (await Notification.requestPermission() !== 'granted') throw erro('push', 'Os avisos estão bloqueados para o Quest neste navegador.');
+      const chave = await rpc('push_chave'); if (!chave) throw erro('push', 'Os avisos ainda não estão prontos. Tente mais tarde.');
+      const reg = await navigator.serviceWorker.ready;
+      const a = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(chave) });
+      await rpc('push_ligar', { assinatura: a.toJSON(), lembrete });
+    },
+    async desligar() { const reg = await navigator.serviceWorker.getRegistration(), a = reg && await reg.pushManager.getSubscription(); if (a) { await rpc('push_desligar', { endereco: a.endpoint }); await a.unsubscribe(); } }
+  };
+
   window.Q = window.Q || {};
-  window.Q.servidor = { conta, feed, pessoas, avisos, moderacao, partidas };
+  window.Q.servidor = { conta, feed, pessoas, avisos, moderacao, partidas, diario, liga, erros, push };
 })();

@@ -10,12 +10,12 @@ const D = c.QDATA;
 
 let s = 7; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
 const mistura = (a) => a.map((x) => [r(), x]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
-const linhas = []; // [topic, q, [certa, e1, e2, e3], img, alt, credito]
+const linhas = []; // [topic, q, [certa, e1, e2, e3], img, alt, credito, dificuldade, curiosidade, som]
 let puladas = 0;
 for (const [t, qs] of Object.entries(D.Q)) for (const q of qs) {
   const ops = q.slice(1, 5).map(String);
   if (ops.length < 4 || ops.some((o) => !o) || new Set(ops).size < 4) { puladas++; continue; }
-  const f = q[5] || {}; linhas.push([t, q[0], ops, f.img || null, f.alt || null, f.credito || null]);
+  const f = q[5] || {}; linhas.push([t, q[0], ops, f.img || null, f.alt || null, f.credito || null, f.d || null, f.c || null, f.som || null]);
 }
 // Quests que o jogo gera na hora: aqui viram perguntas prontas.
 const paises = Object.entries(D.COUNTRIES);
