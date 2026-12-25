@@ -29,18 +29,18 @@ QTOPICOS([
     ['Quantos títulos da NBA Michael Jordan ganhou?', '6', '4', '5', '8']
   ] },
   { id: 'minecraft', name: 'Minecraft', cat: 'games', color: '#5B8C32', icon: 'squares-four', titles: ['Novato', 'Lenhador', 'Minerador', 'Construtor', 'Caçador de Dragão', 'Lenda do Bloco'], q: [
-    ['Qual mob verde explode quando chega perto?', 'Creeper', 'Zumbi', 'Enderman', 'Esqueleto'],
-    ['Qual chefe final vive no The End?', 'Ender Dragon', 'Wither', 'Warden', 'Elder Guardian'],
-    ['O que é necessário para conseguir minerar diamante?', 'Picareta de ferro', 'Picareta de madeira', 'Pá de pedra', 'Machado de ouro'],
-    ['Como se chama a dimensão de fogo do Minecraft?', 'Nether', 'The End', 'Overworld', 'Aether'],
-    ['Que material constrói o portal para o Nether?', 'Obsidiana', 'Diamante', 'Pedra', 'Ouro'],
-    ['Quem criou o Minecraft?', 'Markus "Notch" Persson', 'Jens "Jeb" Bergensten', 'Shigeru Miyamoto', 'Hideo Kojima'],
-    ['Qual empresa comprou o Minecraft em 2014?', 'Microsoft', 'Sony', 'Nintendo', 'Google'],
-    ['Qual mob alto teleporta e fica bravo se você olhar nos olhos?', 'Enderman', 'Creeper', 'Bruxa', 'Aldeão'],
-    ['Qual item é feito com madeira e usado como mesa de criação?', 'Bancada de trabalho', 'Fornalha', 'Bigorna de pedra', 'Baú'],
-    ['Com qual item se troca mercadorias com aldeões?', 'Esmeralda', 'Diamante', 'Ouro', 'Ferro'],
-    ['Qual é o minério mais forte, encontrado no Nether, que melhora o diamante?', 'Netherita', 'Obsidiana', 'Quartzo', 'Pedra luminosa'],
-    ['Qual é o nome do personagem padrão masculino?', 'Steve', 'Alex', 'Herobrine', 'Notch']
+    ['Qual mob verde explode quando chega perto?', 'Creeper', 'Zumbi', 'Enderman', 'Esqueleto', { d: 1 }],
+    ['Qual chefe final vive no The End?', 'Ender Dragon', 'Wither', 'Warden', 'Elder Guardian', { d: 1 }],
+    ['O que é necessário para conseguir minerar diamante?', 'Picareta de ferro', 'Picareta de madeira', 'Pá de pedra', 'Machado de ouro', { d: 1 }],
+    ['Como se chama a dimensão de fogo do Minecraft?', 'Nether', 'The End', 'Overworld', 'Aether', { d: 1 }],
+    ['Que material constrói o portal para o Nether?', 'Obsidiana', 'Diamante', 'Pedra', 'Ouro', { d: 1 }],
+    ['Quem criou o Minecraft?', 'Markus "Notch" Persson', 'Jens "Jeb" Bergensten', 'Shigeru Miyamoto', 'Hideo Kojima', { d: 1 }],
+    ['Qual empresa comprou o Minecraft em 2014?', 'Microsoft', 'Sony', 'Nintendo', 'Google', { d: 1, c: 'A compra custou 2,5 bilhões de dólares.' }],
+    ['Qual mob alto teleporta e fica bravo se você olhar nos olhos?', 'Enderman', 'Creeper', 'Bruxa', 'Aldeão', { d: 1 }],
+    ['Qual item é feito com madeira e usado como mesa de criação?', 'Bancada de trabalho', 'Fornalha', 'Bigorna de pedra', 'Baú', { d: 1 }],
+    ['Com qual item se troca mercadorias com aldeões?', 'Esmeralda', 'Diamante', 'Ouro', 'Ferro', { d: 1 }],
+    ['Qual é o minério mais forte, encontrado no Nether, que melhora o diamante?', 'Netherita', 'Obsidiana', 'Quartzo', 'Pedra luminosa', { d: 2 }],
+    ['Qual é o nome do personagem padrão masculino?', 'Steve', 'Alex', 'Herobrine', 'Notch', { d: 1 }]
   ] },
   { id: 'zelda', name: 'The Legend of Zelda', cat: 'games', color: '#3E8E5E', icon: 'shield', titles: ['Kokiri', 'Aventureiro', 'Herói do Tempo', 'Portador da Triforce', 'Cavaleiro de Hyrule', 'Lenda de Hyrule'], q: [
     ['Qual é o nome do herói de The Legend of Zelda?', 'Link', 'Zelda', 'Ganon', 'Epona'],
@@ -57,18 +57,18 @@ QTOPICOS([
     ['Qual povo aquático aparece em vários jogos?', 'Zoras', 'Gorons', 'Kokiris', 'Hylians']
   ] },
   { id: 'sonic', name: 'Sonic e Sega', cat: 'games', color: '#2E5FC9', icon: 'lightning', titles: ['Ring Coletado', 'Tails', 'Knuckles', 'Super Velocista', 'Super Sonic', 'Ouriço Azul'], q: [
-    ['Que animal é o Sonic?', 'Ouriço', 'Porco-espinho gigante', 'Raposa', 'Equidna'],
-    ['Como se chama a raposa de duas caudas amiga de Sonic?', 'Tails', 'Knuckles', 'Shadow', 'Amy'],
-    ['Qual cientista é o vilão de Sonic?', 'Dr. Eggman', 'Dr. Wily', 'Dr. Neo Cortex', 'Dr. Light'],
-    ['O que Sonic coleta pelas fases?', 'Anéis', 'Moedas', 'Estrelas', 'Bananas'],
-    ['Qual console da Sega lançou Sonic em 1991?', 'Mega Drive', 'Master System', 'Dreamcast', 'Saturn'],
-    ['Quantas Esmeraldas do Caos transformam Sonic em Super Sonic?', '7', '5', '3', '9'],
-    ['Como se chama o equidna vermelho guardião da Esmeralda Mestre?', 'Knuckles', 'Tails', 'Silver', 'Vector'],
-    ['Qual é o ouriço preto rival de Sonic?', 'Shadow', 'Silver', 'Metal Sonic', 'Mephiles'],
-    ['Qual é o nome da primeira fase do Sonic de 1991?', 'Green Hill Zone', 'Chemical Plant', 'Emerald Hill', 'Marble Zone'],
-    ['Qual foi o último console caseiro da Sega?', 'Dreamcast', 'Saturn', 'Mega CD', 'Game Gear'],
-    ['Qual empresa distribuiu os consoles da Sega no Brasil?', 'Tectoy', 'Gradiente', 'CCE', 'Positivo'],
-    ['Qual é a cor do Sonic?', 'Azul', 'Vermelho', 'Verde', 'Amarelo']
+    ['Que animal é o Sonic?', 'Ouriço', 'Porco-espinho gigante', 'Raposa', 'Equidna', { d: 1 }],
+    ['Como se chama a raposa de duas caudas amiga de Sonic?', 'Tails', 'Knuckles', 'Shadow', 'Amy', { d: 1 }],
+    ['Qual cientista é o vilão de Sonic?', 'Dr. Eggman', 'Dr. Wily', 'Dr. Neo Cortex', 'Dr. Light', { d: 1 }],
+    ['O que Sonic coleta pelas fases?', 'Anéis', 'Moedas', 'Estrelas', 'Bananas', { d: 1 }],
+    ['Qual console da Sega lançou Sonic em 1991?', 'Mega Drive', 'Master System', 'Dreamcast', 'Saturn', { d: 1 }],
+    ['Quantas Esmeraldas do Caos transformam Sonic em Super Sonic?', '7', '5', '3', '9', { d: 1 }],
+    ['Como se chama o equidna vermelho guardião da Esmeralda Mestre?', 'Knuckles', 'Tails', 'Silver', 'Vector', { d: 1 }],
+    ['Qual é o ouriço preto rival de Sonic?', 'Shadow', 'Silver', 'Metal Sonic', 'Mephiles', { d: 1 }],
+    ['Qual é o nome da primeira fase do Sonic de 1991?', 'Green Hill Zone', 'Chemical Plant', 'Emerald Hill', 'Marble Zone', { d: 1 }],
+    ['Qual foi o último console caseiro da Sega?', 'Dreamcast', 'Saturn', 'Mega CD', 'Game Gear', { d: 2 }],
+    ['Qual empresa distribuiu os consoles da Sega no Brasil?', 'Tectoy', 'Gradiente', 'CCE', 'Positivo', { d: 2 }],
+    ['Qual é a cor do Sonic?', 'Azul', 'Vermelho', 'Verde', 'Amarelo', { d: 1 }]
   ] },
   { id: 'jogosdeluta', name: 'Jogos de Luta', cat: 'games', color: '#C9302C', icon: 'hand-fist', titles: ['Apertador de Botão', 'Combo Básico', 'Especialista', 'Fliperama', 'Campeão do Torneio', 'K.O. Perfeito'], q: [
     ['Qual lutador brasileiro e verde aparece em Street Fighter?', 'Blanka', 'Dhalsim', 'Guile', 'Zangief'],
@@ -127,17 +127,17 @@ QTOPICOS([
     ['Que tipo de jogo é o LoL?', 'MOBA', 'FPS', 'MMORPG', 'Corrida']
   ] },
   { id: 'mario', name: 'Super Mario', cat: 'games', color: '#E0301E', icon: 'crown', titles: ['Goomba', 'Cogumelo', 'Flor de Fogo', 'Estrela', 'Encanador Lendário', 'Mario'], q: [
-    ['Mario trabalha com o quê, segundo a Nintendo?', 'Encanador', 'Carpinteiro', 'Cozinheiro', 'Mecânico'],
-    ['Qual irmão mais alto acompanha Mario?', 'Luigi', 'Wario', 'Waluigi', 'Toad'],
-    ['Qual princesa do Reino Cogumelo Bowser costuma raptar?', 'Peach', 'Daisy', 'Zelda', 'Rosalina'],
-    ['Qual é o vilão tartaruga-dragão?', 'Bowser', 'Koopa Troopa', 'Kamek', 'Donkey Kong'],
-    ['Como se chama o dinossauro verde que Mario monta?', 'Yoshi', 'Birdo', 'Rex', 'Dino'],
-    ['Em qual jogo de 1981 Mario apareceu pela primeira vez, como "Jumpman"?', 'Donkey Kong', 'Super Mario Bros.', 'Mario Bros.', 'Pac-Man'],
-    ['O que o cogumelo vermelho faz com Mario?', 'Faz ele crescer', 'Faz ele voar', 'Dá vida extra', 'Deixa invencível'],
-    ['Qual jogo de corrida tem cascos e bananas?', 'Mario Kart', 'Mario Party', 'F-Zero', 'Crash Team Racing'],
-    ['Qual cor é o boné de Luigi?', 'Verde', 'Vermelho', 'Azul', 'Amarelo'],
-    ['Qual jogo de 1996 levou Mario ao 3D?', 'Super Mario 64', 'Super Mario Sunshine', 'Super Mario Galaxy', 'Super Mario World'],
-    ['Qual item dá invencibilidade temporária?', 'Estrela', 'Moeda', 'Flor de fogo', 'Pena'],
-    ['Qual rival de Mario usa roupa amarela e roxa e bigode em zigue-zague?', 'Wario', 'Waluigi', 'Bowser Jr.', 'Kamek']
+    ['Mario trabalha com o quê, segundo a Nintendo?', 'Encanador', 'Carpinteiro', 'Cozinheiro', 'Mecânico', { d: 1 }],
+    ['Qual irmão mais alto acompanha Mario?', 'Luigi', 'Wario', 'Waluigi', 'Toad', { d: 1 }],
+    ['Qual princesa do Reino Cogumelo Bowser costuma raptar?', 'Peach', 'Daisy', 'Zelda', 'Rosalina', { d: 1 }],
+    ['Qual é o vilão tartaruga-dragão?', 'Bowser', 'Koopa Troopa', 'Kamek', 'Donkey Kong', { d: 1 }],
+    ['Como se chama o dinossauro verde que Mario monta?', 'Yoshi', 'Birdo', 'Rex', 'Dino', { d: 1 }],
+    ['Em qual jogo de 1981 Mario apareceu pela primeira vez, como "Jumpman"?', 'Donkey Kong', 'Super Mario Bros.', 'Mario Bros.', 'Pac-Man', { d: 2, c: 'Nesse primeiro jogo, Mario era carpinteiro, e não encanador.' }],
+    ['O que o cogumelo vermelho faz com Mario?', 'Faz ele crescer', 'Faz ele voar', 'Dá vida extra', 'Deixa invencível', { d: 1 }],
+    ['Qual jogo de corrida tem cascos e bananas?', 'Mario Kart', 'Mario Party', 'F-Zero', 'Crash Team Racing', { d: 1 }],
+    ['Qual cor é o boné de Luigi?', 'Verde', 'Vermelho', 'Azul', 'Amarelo', { d: 1 }],
+    ['Qual jogo de 1996 levou Mario ao 3D?', 'Super Mario 64', 'Super Mario Sunshine', 'Super Mario Galaxy', 'Super Mario World', { d: 2 }],
+    ['Qual item dá invencibilidade temporária?', 'Estrela', 'Moeda', 'Flor de fogo', 'Pena', { d: 1 }],
+    ['Qual rival de Mario usa roupa amarela e roxa e bigode em zigue-zague?', 'Wario', 'Waluigi', 'Bowser Jr.', 'Kamek', { d: 1 }]
   ] }
 ]);
