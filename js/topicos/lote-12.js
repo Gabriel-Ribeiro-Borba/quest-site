@@ -65,7 +65,7 @@ QTOPICOS([
     ['Qual famosa avenida termina no Arco do Triunfo?', 'Champs-Élysées', 'Rue de Rivoli', 'Boulevard Haussmann', 'Avenue Montaigne'],
     ['Qual ilha francesa no Mediterrâneo é terra de Napoleão?', 'Córsega', 'Sardenha', 'Malta', 'Creta'],
     ['Qual cidade francesa recebe um famoso festival de cinema?', 'Cannes', 'Nice', 'Lyon', 'Marselha'],
-    ['Qual território francês faz fronteira com o Brasil?', 'Guiana Francesa', 'Martinica', 'Guadalupe', 'Nova Caledônia'],
+    ['Qual território francês fica na América do Sul?', 'Guiana Francesa', 'Martinica', 'Guadalupe', 'Nova Caledônia'],
     ['Qual é a montanha mais alta da França e da Europa Ocidental?', 'Mont Blanc', 'Matterhorn', 'Mont Ventoux', 'Monte Rosa'],
     ['Qual é a cidade francesa conhecida como capital gastronômica?', 'Lyon', 'Lille', 'Nantes', 'Toulouse'],
     ['Qual é o lema da França?', 'Liberdade, igualdade, fraternidade', 'Ordem e progresso', 'Deus, pátria, família e liberdade', 'Unidade na diversidade']

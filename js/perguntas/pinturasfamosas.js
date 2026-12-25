@@ -28,7 +28,7 @@ QMAIS('pinturasfamosas', [
   ['Qual técnica de sombra suave Da Vinci usava, sem contornos?', 'Sfumato', 'Chiaroscuro', 'Pontilhismo', 'Afresco'],
   ['Qual quadro atribuído a Da Vinci foi vendido por mais de 450 milhões de dólares?', 'Salvator Mundi', 'Mona Lisa', 'A Anunciação', 'São Jerônimo'],
   ['Qual cidade guarda "A Última Ceia" num refeitório de convento?', 'Milão', 'Florença', 'Roma', 'Veneza'],
-  ['Qual livro de Dan Brown usa obras de Da Vinci como pistas?', 'O Código Da Vinci', 'Inferno', 'Anjos e Demônios', 'Origem'],
+  ['Qual livro de Dan Brown começa com um crime no Louvre?', 'O Código Da Vinci', 'Inferno', 'Anjos e Demônios', 'Origem'],
   ['Leonardo da Vinci: qual era o nome completo do artista?', 'Leonardo di ser Piero da Vinci', 'Leonardo di Lodovico Buonarroti', 'Leonardo Sanzio', 'Leonardo de Medici']
 ]);
 
@@ -82,12 +82,12 @@ QMAIS('pinturasfamosas', [
   ['Quem pintava respingando tinta no chão?', 'Jackson Pollock', 'Mark Rothko', 'Piet Mondrian', 'Willem de Kooning'],
   ['Quem fazia quadros com linhas pretas e cores primárias?', 'Piet Mondrian', 'Wassily Kandinsky', 'Kazimir Malevich', 'Paul Klee'],
   ['Quem pintou o homem com uma maçã verde no rosto?', 'René Magritte', 'Salvador Dalí', 'Marcel Duchamp', 'Max Ernst'],
-  ['Qual frase Magritte escreveu embaixo de um cachimbo?', 'Isto não é um cachimbo', 'Isto é apenas fumaça', 'Fume sem medo', 'Eu sou a arte'],
+  ['Qual frase está escrita em "A Traição das Imagens", de Magritte?', 'Isto não é um cachimbo', 'Isto é apenas fumaça', 'Fume sem medo', 'Eu sou a arte'],
   ['Quem pintou o teto da Capela Sistina?', 'Michelangelo', 'Rafael', 'Leonardo da Vinci', 'Giotto'],
   ['O que quase se toca em "A Criação de Adão"?', 'Os dedos de Deus e de Adão', 'Os rostos de Adão e Eva', 'As mãos de dois anjos', 'Duas espadas'],
   ['Quem pintou "A Escola de Atenas"?', 'Rafael', 'Michelangelo', 'Leonardo da Vinci', 'Botticelli'],
   ['Qual estilo Claude Monet ajudou a criar?', 'Impressionismo', 'Cubismo', 'Surrealismo', 'Barroco'],
-  ['Qual quadro de Monet deu nome ao Impressionismo?', 'Impressão, Nascer do Sol', 'Nenúfares', 'Mulher com Sombrinha', 'A Estação Saint-Lazare'],
+  ['De qual quadro de Monet veio o nome de um movimento da arte?', 'Impressão, Nascer do Sol', 'Nenúfares', 'Mulher com Sombrinha', 'A Estação Saint-Lazare'],
   ['De qual país era Van Gogh?', 'Holanda', 'Bélgica', 'França', 'Áustria'],
   ['Quem pintou "As Duas Fridas"?', 'Frida Kahlo', 'Diego Rivera', 'Remedios Varo', 'Leonora Carrington'],
   ['Quem pintou bailarinas do balé de Paris?', 'Edgar Degas', 'Renoir', 'Toulouse-Lautrec', 'Manet'],
@@ -99,7 +99,6 @@ QMAIS('pinturasfamosas', [
   ['Qual detalhe da "Mona Lisa" mais intriga as pessoas?', 'O sorriso', 'O chapéu', 'O anel', 'A janela'],
   ['O que a "Mona Lisa" quase não tem no rosto?', 'Sobrancelhas', 'Lábios', 'Nariz', 'Queixo'],
   ['Qual obra de Banksy se destruiu depois do leilão?', 'Menina com Balão', 'Rato com Pincel', 'Soldado com Flores', 'Beijo dos Policiais'],
-  ['Quem pintou "Saturno Devorando um Filho"?', 'Francisco Goya', 'Pablo Picasso', 'Diego Velázquez', 'Caravaggio'],
   ['Qual mestre italiano do claro-escuro teve vida violenta?', 'Caravaggio', 'Ticiano', 'Tintoretto', 'Botticelli']
 ]);
 

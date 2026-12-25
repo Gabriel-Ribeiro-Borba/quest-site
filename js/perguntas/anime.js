@@ -12,7 +12,7 @@ QMAIS('anime', [
   ['Qual é o nome do filho de Naruto que protagoniza a continuação?', 'Boruto', 'Himawari', 'Kawaki', 'Minato'],
   ['Qual autor criou Naruto?', 'Masashi Kishimoto', 'Eiichiro Oda', 'Akira Toriyama', 'Tite Kubo'],
   ['Qual fruta Luffy comeu para ganhar o corpo de borracha?', 'Gomu Gomu no Mi', 'Mera Mera no Mi', 'Hito Hito no Mi', 'Bara Bara no Mi'],
-  ['O que os piratas procuram no anime "One Piece"?', 'O tesouro do Rei dos Piratas', 'A cura do oceano', 'As sete Esferas do Dragão', 'A Pedra Filosofal'],
+  ['O que os tripulantes procuram em "One Piece"?', 'O tesouro do Rei dos Piratas', 'A cura do oceano', 'As sete Esferas do Dragão', 'A Pedra Filosofal'],
   ['Qual espadachim do bando de Luffy usa três espadas?', 'Zoro', 'Sanji', 'Brook', 'Mihawk'],
   ['Qual membro do bando de Luffy é o cozinheiro?', 'Sanji', 'Zoro', 'Usopp', 'Franky'],
   ['Qual navegadora do bando de Luffy adora dinheiro?', 'Nami', 'Robin', 'Vivi', 'Boa Hancock'],
@@ -25,7 +25,7 @@ QMAIS('anime', [
   ['Qual vilão de Dragon Ball Z destruiu o planeta Vegeta?', 'Freeza', 'Cell', 'Majin Boo', 'Cooler'],
   ['Qual transformação de Goku deixa o cabelo dourado?', 'Super Saiyajin', 'Kaioken', 'Ultra Instinto', 'Oozaru'],
   ['Qual é o filho mais velho de Goku?', 'Gohan', 'Goten', 'Trunks', 'Pan'],
-  ['Qual é o mestre de artes marciais careca e velho de Goku?', 'Mestre Kame', 'Senhor Kaioh', 'Piccolo', 'Kami-Sama'],
+  ['Quem é o velho careca de casco de tartaruga que treinou Goku?', 'Mestre Kame', 'Senhor Kaioh', 'Piccolo', 'Kami-Sama'],
   ['Qual vilão rosa de Dragon Ball transformava pessoas em doce?', 'Majin Boo', 'Cell', 'Freeza', 'Janemba'],
   ['Qual é o melhor amigo humano de Goku, careca e com pontos na testa?', 'Kuririn', 'Yamcha', 'Tenshinhan', 'Chaos'],
   ['Qual personagem de Dragon Ball inventou o Radar do Dragão?', 'Bulma', 'Chi-Chi', 'Videl', 'Lunch'],
@@ -65,7 +65,7 @@ QMAIS('anime', [
   ['Qual anime de futebol mostra Tsubasa Ozora?', 'Super Campeões', 'Inazuma Eleven', 'Blue Lock', 'Ao Ashi'],
   ['Qual anime de vôlei acompanha Hinata, um jogador baixinho?', 'Haikyu!!', 'Kuroko no Basket', 'Slam Dunk', 'Ace of Diamond'],
   ['Qual anime de basquete tem Sakuragi Hanamichi?', 'Slam Dunk', 'Kuroko no Basket', 'Haikyu!!', 'Ahiru no Sora'],
-  ['Qual anime de boxe tem Ippo Makunouchi?', 'Hajime no Ippo', 'Ashita no Joe', 'Megalo Box', 'Baki'],
+  ['Qual destes animes de boxe tem Makunouchi como protagonista?', 'Hajime no Ippo', 'Ashita no Joe', 'Megalo Box', 'Baki'],
   ['Qual anime de robôs gigantes e drama psicológico tem Shinji Ikari?', 'Neon Genesis Evangelion', 'Mobile Suit Gundam', 'Gurren Lagann', 'Code Geass'],
   ['Qual franquia de robôs tem o Amuro Ray pilotando o RX-78-2?', 'Gundam', 'Evangelion', 'Mazinger', 'Voltron'],
   ['Qual filme de anime de 1988 se passa em Neo-Tóquio com motos?', 'Akira', 'Ghost in the Shell', 'Paprika', 'Perfect Blue'],
@@ -123,7 +123,7 @@ QMAIS('anime', [
   ['Como se chama o mangá voltado para meninos adolescentes?', 'Shōnen', 'Shōjo', 'Seinen', 'Josei'],
   ['Como se chama o mangá voltado para meninas?', 'Shōjo', 'Shōnen', 'Seinen', 'Kodomo'],
   ['Qual mangá de Akira Toriyama tem a garota-robô Arale?', 'Dr. Slump', 'Dragon Ball', 'Sand Land', 'Cowa!'],
-  ['Qual mangá de detetive tem um garoto encolhido chamado Conan?', 'Detective Conan', 'Kindaichi', 'Death Note', 'Spy x Family']
+  ['Qual mangá tem o jovem Shinichi Kudo encolhido por um veneno?', 'Detective Conan', 'Kindaichi', 'Death Note', 'Spy x Family']
 ]);
 
 // Veio da quest "Power Rangers e Tokusatsu", juntada em 22/12/2026.

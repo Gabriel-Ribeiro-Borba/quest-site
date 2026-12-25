@@ -14,7 +14,7 @@ QMAIS('imperio', [
   ['Qual frade carmelita foi executado por participar da Confederação do Equador?', 'Frei Caneca', 'Frei Galvão', 'Padre Feijó', 'Frei Damião'],
   ['Qual guerra de 1825 a 1828 resultou na independência do Uruguai?', 'Guerra da Cisplatina', 'Guerra do Paraguai', 'Guerra do Prata', 'Guerra dos Farrapos'],
   ['Como se chamava o Uruguai quando era província do Brasil?', 'Província Cisplatina', 'Banda Oriental', 'Província do Prata', 'Rio Grande do Sul'],
-  ['Qual episódio de 1831 com garrafas atiradas entre portugueses e brasileiros antecedeu a abdicação?', 'Noite das Garrafadas', 'Dia do Fico', 'Revolta da Vacina', 'Quebra-Quilos'],
+  ['Qual briga de rua entre portugueses e brasileiros, em 1831, antecedeu a abdicação?', 'Noite das Garrafadas', 'Dia do Fico', 'Revolta da Vacina', 'Quebra-Quilos'],
   ['Para quem Dom Pedro I abdicou do trono em 1831?', 'Para o filho', 'Para a Princesa Isabel', 'Para José Bonifácio', 'Para Dona Leopoldina'],
   ['Qual título Dom Pedro I teve em Portugal?', 'Dom Pedro IV', 'Dom Pedro II', 'Dom João VII', 'Dom Miguel I'],
   ['Qual amante famosa de Dom Pedro I recebeu o título de Marquesa de Santos?', 'Domitila de Castro', 'Leopoldina', 'Amélia de Leuchtenberg', 'Carlota Joaquina'],
@@ -30,7 +30,7 @@ QMAIS('imperio', [
   ['Qual república os farroupilhas proclamaram em Santa Catarina?', 'República Juliana', 'República Rio-Grandense', 'República Catarinense', 'República de Laguna'],
   ['Qual líder farroupilha comandou o movimento?', 'Bento Gonçalves', 'Garibaldi', 'Luís Alves de Lima e Silva', 'Osório'],
   ['Qual revolucionário italiano lutou na Farroupilha com sua esposa brasileira?', 'Giuseppe Garibaldi', 'Mazzini', 'Camillo Cavour', 'Vítor Emanuel'],
-  ['Qual heroína catarinense, esposa de Garibaldi, lutou na Farroupilha?', 'Anita Garibaldi', 'Maria Quitéria', 'Ana Néri', 'Chiquinha Gonzaga'],
+  ['Qual catarinense lutou na Farroupilha e na unificação da Itália?', 'Anita Garibaldi', 'Maria Quitéria', 'Ana Néri', 'Chiquinha Gonzaga'],
   ['Qual militar pacificou a Farroupilha e ganhou o título de "Pacificador"?', 'Duque de Caxias', 'Deodoro da Fonseca', 'Osório', 'Almirante Tamandaré'],
   ['Em que dia se comemora a Revolução Farroupilha no Rio Grande do Sul?', '20 de setembro', '7 de setembro', '15 de novembro', '2 de julho'],
   ['Em que ano Dom Pedro II foi coroado imperador?', '1841', '1831', '1840', '1850'],
@@ -82,7 +82,7 @@ QMAIS('imperio', [
   ['Para qual país a família imperial foi exilada após a proclamação da República?', 'Portugal', 'Inglaterra', 'Espanha', 'Itália'],
   ['Em qual cidade Dom Pedro II morreu, em 1891?', 'Paris', 'Lisboa', 'Petrópolis', 'Londres'],
   ['Onde estão hoje os restos mortais de Dom Pedro II e Teresa Cristina?', 'Catedral de Petrópolis', 'Paris', 'Lisboa', 'Rio de Janeiro, no Paço'],
-  ['Qual foi o título de herdeira do trono dado à Princesa Isabel?', 'Princesa Imperial', 'Rainha consorte', 'Duquesa de Bragança', 'Infanta'],
+  ['Qual era o título de Isabel como herdeira do trono?', 'Princesa Imperial', 'Rainha consorte', 'Duquesa de Bragança', 'Infanta'],
   ['Com quem a Princesa Isabel se casou?', 'Conde d\'Eu', 'Duque de Caxias', 'Barão de Mauá', 'Príncipe de Joinville'],
   ['Qual cidade catarinense tem o nome de um príncipe francês casado com uma princesa brasileira?', 'Joinville', 'Blumenau', 'Brusque', 'Florianópolis'],
   ['Quantas vezes a Princesa Isabel atuou como regente do Brasil?', '3', '1', '5', 'Nenhuma'],
@@ -91,8 +91,8 @@ QMAIS('imperio', [
   ['Qual cor da bandeira imperial representava a Casa de Bragança?', 'Verde', 'Amarelo', 'Azul', 'Branco'],
   ['Qual cor da bandeira imperial representava a Casa de Habsburgo, de Leopoldina?', 'Amarelo', 'Verde', 'Azul', 'Vermelho'],
   ['Qual pintor francês desenhou a bandeira imperial e retratou o Brasil do século XIX?', 'Jean-Baptiste Debret', 'Rugendas', 'Taunay', 'Grandjean de Montigny'],
-  ['Qual grupo de artistas franceses chegou ao Rio em 1816 para fundar uma academia de artes?', 'Missão Artística Francesa', 'Missão Científica Alemã', 'Missão Holandesa', 'Missão Austríaca'],
-  ['Qual instituição de ensino de artes foi fundada após a Missão Francesa?', 'Academia Imperial de Belas Artes', 'Escola Politécnica', 'USP', 'Imperial Colégio de Pedro II'],
+  ['Qual grupo trouxe Debret e Taunay ao Rio em 1816?', 'Missão Artística Francesa', 'Missão Científica Alemã', 'Missão Holandesa', 'Missão Austríaca'],
+  ['Onde os pintores do Segundo Reinado, como Pedro Américo, estudavam no Rio?', 'Academia Imperial de Belas Artes', 'Escola Politécnica', 'USP', 'Imperial Colégio de Pedro II'],
   ['Qual colégio do Rio, fundado em 1837, leva o nome do imperador?', 'Colégio Pedro II', 'Colégio Imperial', 'Colégio Militar', 'Colégio Santo Inácio']
 ]);
 

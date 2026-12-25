@@ -1,21 +1,21 @@
 /* Quest — tópicos extras, lote 2: Esportes. */
 QTOPICOS([
   { id: 'copa', name: 'Copa do Mundo', cat: 'esportes', color: '#1E7B3C', icon: 'soccer-ball', titles: ['Torcedor de Bar', 'Colecionador de Figurinha', 'Convocado', 'Titular da Seleção', 'Capitão', 'Campeão do Mundo'], q: [
-    ['Quantas Copas do Mundo o Brasil já ganhou?', '5', '4', '6', '3'],
-    ['Qual país sediou e venceu a primeira Copa, em 1930?', 'Uruguai', 'Brasil', 'Itália', 'Argentina'],
-    ['Qual seleção venceu o Brasil no Maracanã na final de 1950?', 'Uruguai', 'Argentina', 'Itália', 'Suécia'],
-    ['Qual seleção ganhou a Copa de 2022?', 'Argentina', 'França', 'Croácia', 'Marrocos'],
-    ['Em qual país foi disputada a Copa de 2022?', 'Catar', 'Rússia', 'Emirados Árabes Unidos', 'Arábia Saudita'],
-    ['Qual foi o placar de Brasil x Alemanha na semifinal de 2014?', '1 a 7', '0 a 3', '1 a 4', '2 a 5'],
-    ['Em qual Copa o Brasil conquistou seu primeiro título?', '1958, na Suécia', '1950, no Brasil', '1962, no Chile', '1970, no México'],
-    ['Quem foi o capitão do Brasil no penta, em 2002?', 'Cafu', 'Ronaldo', 'Roberto Carlos', 'Rivaldo'],
-    ['Quais países sediaram juntos a Copa de 2026?', 'Estados Unidos, Canadá e México', 'Estados Unidos e México', 'Espanha, Portugal e Marrocos', 'Argentina, Uruguai e Paraguai'],
-    ['Qual é o único jogador campeão de três Copas do Mundo?', 'Pelé', 'Cafu', 'Ronaldo', 'Maradona'],
-    ['Qual taça o Brasil ganhou em definitivo ao ser tricampeão, em 1970?', 'Jules Rimet', 'Taça Libertadores', 'Copa das Confederações', 'Taça Independência'],
-    ['Quem marcou os dois gols do Brasil na final de 2002, contra a Alemanha?', 'Ronaldo', 'Rivaldo', 'Ronaldinho Gaúcho', 'Edmílson'],
-    ['Como o Brasil venceu a Itália na final da Copa de 1994?', 'Nos pênaltis', 'Por 2 a 0', 'Na prorrogação', 'Por 3 a 1'],
-    ['Qual seleção europeia ganhou a Copa de 2010, na África do Sul?', 'Espanha', 'Holanda', 'Alemanha', 'Itália'],
-    ['Quem foi o técnico do Brasil no tetra, em 1994?', 'Carlos Alberto Parreira', 'Luiz Felipe Scolari', 'Mário Jorge Lobo Zagallo', 'Telê Santana']
+    ['Quantas Copas do Mundo o Brasil já ganhou?', '5', '4', '6', '3', { d: 1, c: 'O Brasil é a única seleção que participou de todas as edições.' }],
+    ['Qual país sediou e venceu a primeira Copa, em 1930?', 'Uruguai', 'Brasil', 'Itália', 'Argentina', { d: 1, c: 'Todos os jogos daquela Copa foram na mesma cidade, Montevidéu.' }],
+    ['Qual seleção venceu o Brasil no Maracanã na final de 1950?', 'Uruguai', 'Argentina', 'Itália', 'Suécia', { d: 1 }],
+    ['Qual seleção ganhou a Copa de 2022?', 'Argentina', 'França', 'Croácia', 'Marrocos', { d: 1 }],
+    ['Em qual país foi disputada a Copa de 2022?', 'Catar', 'Rússia', 'Emirados Árabes Unidos', 'Arábia Saudita', { d: 1, c: 'Foi a primeira Copa disputada em novembro e dezembro, para fugir do calor do verão no deserto.' }],
+    ['Qual foi o placar de Brasil x Alemanha na semifinal de 2014?', '1 a 7', '0 a 3', '1 a 4', '2 a 5', { d: 1, c: 'Foi a maior derrota do Brasil em uma Copa. O gol brasileiro foi de Oscar, no último minuto.' }],
+    ['Em qual Copa o Brasil conquistou seu primeiro título?', '1958, na Suécia', '1950, no Brasil', '1962, no Chile', '1970, no México', { d: 1, c: 'O Brasil estreou nessa final a camisa azul, comprada às pressas porque a Suécia também jogava de amarelo.' }],
+    ['Quem foi o capitão do Brasil no penta, em 2002?', 'Cafu', 'Ronaldo', 'Roberto Carlos', 'Rivaldo', { d: 1 }],
+    ['Quais países sediaram juntos a Copa de 2026?', 'Estados Unidos, Canadá e México', 'Estados Unidos e México', 'Espanha, Portugal e Marrocos', 'Argentina, Uruguai e Paraguai', { d: 1 }],
+    ['Qual é o único jogador campeão de três Copas do Mundo?', 'Pelé', 'Cafu', 'Ronaldo', 'Maradona', { d: 1, c: 'Ele ganhou em 1958, 1962 e 1970. Em 1962 se machucou no segundo jogo e não voltou mais.' }],
+    ['Qual taça o Brasil ganhou em definitivo ao ser tricampeão, em 1970?', 'Jules Rimet', 'Taça Libertadores', 'Copa das Confederações', 'Taça Independência', { d: 2 }],
+    ['Quem marcou os dois gols do Brasil na final de 2002, contra a Alemanha?', 'Ronaldo', 'Rivaldo', 'Ronaldinho Gaúcho', 'Edmílson', { d: 1 }],
+    ['Como o Brasil venceu a Itália na final da Copa de 1994?', 'Nos pênaltis', 'Por 2 a 0', 'Na prorrogação', 'Por 3 a 1', { d: 1 }],
+    ['Qual seleção europeia ganhou a Copa de 2010, na África do Sul?', 'Espanha', 'Holanda', 'Alemanha', 'Itália', { d: 1, c: 'Foi o primeiro título mundial da Espanha, que tinha perdido na estreia para a Suíça.' }],
+    ['Quem foi o técnico do Brasil no tetra, em 1994?', 'Carlos Alberto Parreira', 'Luiz Felipe Scolari', 'Mário Jorge Lobo Zagallo', 'Telê Santana', { d: 2 }]
   ] },
   { id: 'volei', name: 'Vôlei', cat: 'esportes', color: '#D99A0E', icon: 'volleyball', titles: ['Gandula', 'Reserva', 'Líbero', 'Levantador', 'Capitão', 'Lenda do Vôlei'], q: [
     ['Quantos jogadores de cada time ficam em quadra no vôlei?', '6', '5', '7', '4'],

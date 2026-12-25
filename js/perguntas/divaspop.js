@@ -3,7 +3,7 @@
 // Veio da quest "Madonna", juntada em 22/12/2026.
 QMAIS('divaspop', [
   ['Qual é o apelido de Madonna?', 'Rainha do Pop', 'Rainha do Soul', 'Princesa do Pop', 'Diva do Rock'],
-  ['Qual música de Madonna diz que ela é uma "garota material"?', 'Material Girl', 'Like a Virgin', 'Vogue', 'Holiday'],
+  ['Em qual clipe Madonna imita Marilyn Monroe de vestido rosa?', 'Material Girl', 'Like a Virgin', 'Vogue', 'Holiday'],
   ['Qual música de Madonna de 1990 se inspira numa dança de pose?', 'Vogue', 'Hung Up', 'Frozen', 'Music'],
   ['Qual musical Madonna estrelou no cinema em 1996?', 'Evita', 'Chicago', 'Moulin Rouge', 'Grease'],
   ['Qual música de Madonna de 2005 usa um sample do ABBA?', 'Hung Up', 'Sorry', '4 Minutes', 'Ray of Light'],
@@ -13,7 +13,7 @@ QMAIS('divaspop', [
   ['Qual cantora beijou Madonna no VMA de 2003, junto com Christina Aguilera?', 'Britney Spears', 'Lady Gaga', 'Beyoncé', 'Kylie Minogue'],
   ['Qual é o sobrenome de Madonna?', 'Ciccone', 'Gaga', 'Spears', 'Lopez'],
   ['Qual álbum eletrônico de Madonna de 1998 ganhou Grammys?', 'Ray of Light', 'Bedtime Stories', 'Music', 'Erotica'],
-  ['Qual turnê de Madonna celebrou 40 anos de carreira, em 2023-2024?', 'The Celebration Tour', 'Blond Ambition World Tour', 'Sticky & Sweet', 'MDNA Tour']
+  ['Qual turnê Madonna encerrou com um show gratuito em Copacabana, em 2024?', 'The Celebration Tour', 'Blond Ambition World Tour', 'Sticky & Sweet', 'MDNA Tour']
 ]);
 
 // Veio da quest "Beyoncé", juntada em 22/12/2026.

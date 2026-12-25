@@ -28,12 +28,12 @@ QMAIS('fastfood', [
   ['Qual bebida fermentada de chá virou moda saudável?', 'Kombucha', 'Kefir', 'Kvass', 'Lassi'],
   ['Qual bebida indiana de iogurte pode ser de manga?', 'Lassi', 'Chai', 'Kulfi', 'Ayran'],
   ['Qual bebida mexicana de arroz e canela é doce e gelada?', 'Horchata', 'Tequila', 'Michelada', 'Atole'],
-  ['Qual erva é usada no chimarrão e no tereré?', 'Erva-mate', 'Camomila', 'Hortelã', 'Capim-limão']
+  ['O que se usa no chimarrão e no tereré?', 'Erva-mate', 'Camomila', 'Hortelã', 'Capim-limão']
 ]);
 
 // Escritas em 22/12/2026.
 QMAIS('fastfood', [
-  ['Qual é o mascote palhaço do McDonald\'s?', 'Ronald McDonald', 'Mayor McCheese', 'Grimace', 'Hamburglar'],
+  ['Qual palhaço é mascote de uma rede de lanches?', 'Ronald McDonald', 'Mayor McCheese', 'Grimace', 'Hamburglar'],
   ['Qual monstro roxo é amigo do Ronald McDonald?', 'Grimace', 'Barney', 'Birdie', 'Hamburglar'],
   ['Qual lanche infantil do McDonald\'s vem com brinquedo?', 'McLanche Feliz', 'McKids Surpresa', 'Big Kids', 'Combo Baby'],
   ['Qual sobremesa mistura sorvete com pedaços de doce no McDonald\'s?', 'McFlurry', 'Sundae Dog', 'Milk Mac', 'Casquinha Dupla'],
@@ -44,7 +44,7 @@ QMAIS('fastfood', [
   ['O que a rede KFC vende principalmente?', 'Frango frito', 'Pizza', 'Hambúrguer', 'Peixe'],
   ['O que significa a sigla KFC?', 'Kentucky Fried Chicken', 'King Food Company', 'Kids Fast Chicken', 'Kansas Fresh Chicken'],
   ['Quantos temperos tem a receita secreta do KFC?', '11', '7', '21', '3'],
-  ['Qual rede tem um chapéu vermelho no logo e vende pizza?', 'Pizza Hut', 'Domino\'s', 'Papa John\'s', 'Little Caesars'],
+  ['Qual rede de pizza tem um telhado vermelho como símbolo?', 'Pizza Hut', 'Domino\'s', 'Papa John\'s', 'Little Caesars'],
   ['Qual rede tem uma menina ruiva de tranças?', 'Wendy\'s', 'Popeyes', 'Arby\'s', 'Dairy Queen'],
   ['Qual rede vende comida mexicana e tem um sino?', 'Taco Bell', 'Chipotle', 'Burrito King', 'El Pollo'],
   ['Qual rede brasileira nasceu no Rio nos anos 1950, fundada por um tenista?', 'Bob\'s', 'Habib\'s', 'Giraffas', 'Spoleto'],

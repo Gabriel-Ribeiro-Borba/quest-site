@@ -12,7 +12,7 @@ QMAIS('harrypotter', [
   ['Qual é o nome completo de Voldemort quando jovem?', 'Tom Servolo Riddle', 'Tom Marvolo Gaunt', 'Tom Slytherin', 'Thomas Riddle Jr.'],
   ['Como os bruxos costumam chamar Voldemort por medo?', 'Você-Sabe-Quem', 'O Inominável', 'O Bruxo Cinzento', 'O Mago Branco'],
   ['Como se chamam os seguidores de Voldemort?', 'Comensais da Morte', 'Dementadores de Azkaban', 'Aurores', 'Inferi'],
-  ['Qual é a marca dos Comensais da Morte?', 'Marca Negra', 'Cicatriz de raio', 'Relíquias', 'Pomo de Ouro'],
+  ['O que surge no céu quando os seguidores de Voldemort matam alguém?', 'Marca Negra', 'Cicatriz de raio', 'Relíquias', 'Pomo de Ouro'],
   ['Como se chamam os objetos onde Voldemort guardou pedaços da alma?', 'Horcruxes', 'Relíquias', 'Chaves de Portal', 'Penseiras'],
   ['Quantas Horcruxes Voldemort fez de propósito?', '6', '7', '3', '9'],
   ['Qual cobra de Voldemort era uma Horcrux?', 'Nagini', 'Basilisco', 'Aragogue', 'Kaa'],
@@ -88,7 +88,7 @@ QMAIS('harrypotter', [
   ['Qual mapa mostra todos que estão em Hogwarts?', 'Mapa do Maroto', 'Mapa de Hogwarts', 'Mapa da Fênix', 'Mapa Mágico'],
   ['Qual frase ativa o Mapa do Maroto?', 'Juro solenemente não fazer nada de bom', 'Malfeito feito', 'Abra-te Sésamo', 'Mostre-me os segredos de Hogwarts'],
   ['Qual objeto mostra o desejo mais profundo de quem olha?', 'Espelho de Ojesed', 'Penseira', 'Vira-tempo', 'Cálice de Fogo'],
-  ['Qual objeto Hermione usa para assistir a mais aulas ao mesmo tempo?', 'Vira-tempo', 'Penseira', 'Lembrol', 'Pomo'],
+  ['Qual objeto permitiu a Hermione assistir a mais aulas no terceiro ano?', 'Vira-tempo', 'Penseira', 'Lembrol', 'Pomo'],
   ['Qual bacia guarda e mostra memórias?', 'Penseira', 'Vira-tempo', 'Espelho de Ojesed', 'Cálice'],
   ['Qual bruxa mata Sirius Black?', 'Bellatrix Lestrange', 'Narcisa Malfoy', 'Dolores Umbridge', 'Alecto Carrow'],
   ['Quem mata Bellatrix na Batalha de Hogwarts?', 'Molly Weasley', 'Hermione', 'Neville', 'McGonagall'],
@@ -98,7 +98,7 @@ QMAIS('harrypotter', [
   ['Qual atriz interpretou Hermione nos filmes?', 'Emma Watson', 'Bonnie Wright', 'Evanna Lynch', 'Emma Stone'],
   ['Qual ator interpretou Snape nos filmes?', 'Alan Rickman', 'Gary Oldman', 'Ralph Fiennes', 'Michael Gambon'],
   ['Qual ator interpretou Voldemort nos filmes?', 'Ralph Fiennes', 'Alan Rickman', 'Gary Oldman', 'Jason Isaacs'],
-  ['Qual peça de teatro continua a história com os filhos de Harry?', 'Harry Potter e a Criança Amaldiçoada', 'Animais Fantásticos', 'O Legado de Hogwarts', 'Os Contos de Beedle, o Bardo'],
+  ['Qual peça de teatro mostra Alvo, o filho do protagonista, na escola?', 'Harry Potter e a Criança Amaldiçoada', 'Animais Fantásticos', 'O Legado de Hogwarts', 'Os Contos de Beedle, o Bardo'],
   ['Qual série de filmes tem o magizoologista Newt Scamander?', 'Animais Fantásticos', 'Criança Amaldiçoada', 'Hogwarts Legacy', 'Beedle'],
-  ['Qual jogo de 2023 se passa em Hogwarts no século XIX?', 'Hogwarts Legacy', 'Quidditch Champions', 'Wizards Unite', 'Magic Awakened']
+  ['Qual jogo de 2023 se passa na escola de magia no século XIX?', 'Hogwarts Legacy', 'Quidditch Champions', 'Wizards Unite', 'Magic Awakened']
 ]);

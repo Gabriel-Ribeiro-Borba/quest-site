@@ -90,7 +90,7 @@ QMAIS('bbb', [
   ['O que é o "Castigo do Monstro"?', 'Punição dada pelo Anjo', 'Prova de resistência', 'Eliminação dupla', 'Quarto escuro'],
   ['Qual moeda se gasta no mercado da casa?', 'Estalecas', 'Reais', 'Dólares', 'Fichas azuis'],
   ['O que é a "Casa de Vidro"?', 'Casa em um shopping', 'Quarto do líder', 'Estúdio de TV', 'Piscina coberta'],
-  ['Qual reality mostra casais testando a fidelidade em uma ilha?', 'Ilha da Tentação', 'Largados e Pelados', 'De Férias com o Ex', 'Soltos em Floripa'],
+  ['Em qual reality casais se separam para testar a fidelidade?', 'Ilha da Tentação', 'Largados e Pelados', 'De Férias com o Ex', 'Soltos em Floripa'],
   ['Quem foi a vice do BBB 21?', 'Camilla de Lucas', 'Viih Tube', 'Sarah Andrade', 'Carla Diaz'],
   ['Qual influenciadora ficou em segundo no BBB 20?', 'Rafa Kalimann', 'Manu Gavassi', 'Bianca Andrade', 'Marcela Mc Gowan'],
   ['Quem se enfrentou no paredão recordista do BBB 20, com 1,5 bilhão de votos?', 'Manu Gavassi e Felipe Prior', 'Babu e Thelma', 'Flayslane e Gizelly', 'Rafa Kalimann e Marcela Mc Gowan'],

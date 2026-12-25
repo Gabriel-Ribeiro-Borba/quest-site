@@ -1,7 +1,7 @@
 /* Quest — perguntas extras: Churrasco. */
 QMAIS('churrasco', [
   ['Qual figura histórica gaúcha assava carne no espeto no chão, dando origem ao churrasco?', 'O tropeiro', 'O bandeirante paulista', 'O seringueiro', 'O jangadeiro'],
-  ['Como se chama a técnica de assar costela por horas em espetos fincados perto de uma fogueira no chão?', 'Fogo de chão', 'Grelha a gás', 'Forno elétrico', 'Defumação a frio'],
+  ['Como se chama a técnica gaúcha de assar costela por horas perto da brasa?', 'Fogo de chão', 'Grelha a gás', 'Forno elétrico', 'Defumação a frio'],
   ['Qual corte bovino tem uma capa de gordura e formato triangular?', 'Picanha', 'Fraldinha', 'Contrafilé', 'Músculo'],
   ['Para que lado se deve cortar a carne depois de assada?', 'Contra as fibras', 'A favor das fibras', 'Tanto faz sempre', 'Em diagonal com as fibras'],
   ['Qual é o peso ideal, aproximadamente, de uma picanha "de verdade"?', 'Até cerca de 1,2 kg', 'Cerca de 5 kg', 'Cerca de 200 a 300 g', 'Cerca de 3 kg'],
@@ -17,8 +17,8 @@ QMAIS('churrasco', [
   ['Qual linguiça é a mais comum no churrasco brasileiro?', 'Linguiça toscana', 'Salsicha viena', 'Chouriço', 'Linguiça de sangue'],
   ['Qual corte de frango é o mais servido no churrasco, espetado em grupo?', 'Coração de frango', 'Peito de frango', 'Pé de frango', 'Pescoço de frango'],
   ['Qual corte de frango é servido no churrasco como "tulipa"?', 'Asa', 'Coxa', 'Peito', 'Coração'],
-  ['Qual acompanhamento é pão francês com alho e manteiga assado na grelha?', 'Pão de alho', 'Pão de queijo', 'Torrada', 'Pão de forma'],
-  ['Qual queijo é servido no espeto no churrasco brasileiro?', 'Queijo coalho', 'Brie', 'Gorgonzola', 'Mussarela de búfala'],
+  ['Qual acompanhamento do churrasco é recheado com um creme temperado e vai à grelha?', 'Pão de alho', 'Pão de queijo', 'Torrada', 'Pão de forma'],
+  ['O que é servido no palito e fica dourado sem derreter na brasa?', 'Queijo coalho', 'Brie', 'Gorgonzola', 'Mussarela de búfala'],
   ['Qual fruta é assada com canela no churrasco?', 'Abacaxi', 'Banana-nanica', 'Maçã', 'Melancia'],
   ['Qual cogumelo, legume ou fruta é popular no churrasco vegetariano?', 'Portobello', 'Batata crua', 'Alface', 'Pepino'],
   ['Qual salada fria e cremosa é clássica no churrasco brasileiro?', 'Maionese de batata', 'Salada Caesar', 'Caponata de berinjela', 'Caprese'],

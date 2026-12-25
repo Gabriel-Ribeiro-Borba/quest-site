@@ -22,7 +22,7 @@ QMAIS('biblia', [
   ['Quais cidades foram destruídas por fogo do céu, segundo o Gênesis?', 'Sodoma e Gomorra', 'Jericó e Ai', 'Nínive e Babilônia', 'Tiro e Sidom'],
   ['Em que a esposa de Ló foi transformada ao olhar para trás?', 'Uma estátua de sal', 'Uma pedra', 'Uma oliveira seca', 'Um monte de pó'],
   ['Quais eram os filhos gêmeos de Isaque e Rebeca?', 'Esaú e Jacó', 'Caim e Abel', 'Moisés e Arão', 'Pedro e André'],
-  ['Por qual prato Esaú vendeu seu direito de primogenitura?', 'Um prato de lentilhas', 'Um pão', 'Um cordeiro', 'Uma taça de vinho tinto'],
+  ['Pelo que Esaú trocou seu direito de primogenitura?', 'Um prato de lentilhas', 'Um pão', 'Um cordeiro', 'Uma taça de vinho tinto'],
   ['Qual nome Jacó recebeu depois de lutar com um anjo?', 'Israel', 'Judá', 'Abraão', 'Benjamim'],
   ['Quantos filhos teve Jacó, que deram origem às tribos de Israel?', '12', '10', '7', '40'],
   ['Qual filho preferido de Jacó ganhou uma túnica colorida?', 'José', 'Benjamim', 'Rúben', 'Judá'],
@@ -73,7 +73,7 @@ QMAIS('biblia', [
   ['Qual sermão de Jesus contém as Bem-Aventuranças?', 'Sermão da Montanha', 'Sermão do Monte das Oliveiras', 'Sermão do Templo', 'Sermão de Pentecostes'],
   ['Com quantos pães e peixes Jesus alimentou uma multidão, segundo um dos relatos?', 'Cinco pães e dois peixes', 'Sete pães e três peixes', 'Dois pães e cinco peixes', 'Doze pães e um peixe'],
   ['Qual amigo de Jesus foi ressuscitado após quatro dias morto?', 'Lázaro', 'Pedro', 'Zaqueu', 'Nicodemos'],
-  ['Qual parábola conta a história de um filho que gasta a herança e volta para casa?', 'Filho pródigo', 'Bom samaritano', 'Semeador', 'Talentos'],
+  ['Em qual parábola o pai recebe com festa quem gastou toda a herança?', 'Filho pródigo', 'Bom samaritano', 'Semeador', 'Talentos'],
   ['Qual parábola fala de um estrangeiro que ajuda um homem ferido na estrada?', 'Bom samaritano', 'Filho pródigo', 'Ovelha perdida', 'Grão de mostarda'],
   ['Em qual animal Jesus entrou em Jerusalém no Domingo de Ramos?', 'Um jumento', 'Um cavalo', 'Um camelo', 'Um carro'],
   ['Como se chama a refeição de Jesus com os apóstolos antes de ser preso?', 'Última Ceia', 'Banquete de Herodes', 'Banquete de Caná', 'Ceia Pascal de Emaús'],
@@ -101,5 +101,5 @@ QMAIS('biblia', [
   ['Qual tradução grega antiga do Antigo Testamento foi feita em Alexandria?', 'Septuaginta', 'Vulgata', 'Torá', 'Peshitta'],
   ['Qual tradutor português fez uma das Bíblias mais usadas por protestantes no Brasil?', 'João Ferreira de Almeida', 'Padre Antônio Vieira', 'Manuel da Nóbrega', 'Frei Caneca'],
   ['Qual famosa tradução inglesa da Bíblia foi publicada em 1611?', 'King James', 'Vulgata', 'Septuaginta', 'Almeida'],
-  ['Quais manuscritos antigos com textos bíblicos foram encontrados em cavernas perto do Mar Morto em 1947?', 'Manuscritos do Mar Morto', 'Códice Sinaítico', 'Papiros de Oxirrinco', 'Pergaminhos de Nag Hammadi']
+  ['Quais textos bíblicos antigos foram encontrados em cavernas de Qumran em 1947?', 'Manuscritos do Mar Morto', 'Códice Sinaítico', 'Papiros de Oxirrinco', 'Pergaminhos de Nag Hammadi']
 ]);

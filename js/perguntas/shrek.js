@@ -4,15 +4,14 @@
 QMAIS('shrek', [
   ['Qual franquia tem pequenos seres amarelos que adoram bananas?', 'Meu Malvado Favorito', 'Hotel Transilvânia', 'Madagascar', 'Kung Fu Panda'],
   ['Como se chama o vilão careca que adota três meninas?', 'Gru', 'Vector', 'Dr. Nefario', 'Megamente'],
-  ['Qual animação tem um panda que vira Dragão Guerreiro?', 'Kung Fu Panda', 'Madagascar', 'Os Croods', 'Trolls'],
   ['Qual animação tem um leão, uma zebra, uma girafa e um hipopótamo fugindo do zoológico?', 'Madagascar', 'O Rei Leão', 'Zootopia', 'Rio'],
   ['Como se chama o dragão de "Como Treinar o Seu Dragão"?', 'Banguela', 'Smaug', 'Mushu', 'Falkor'],
   ['Como se chamam os pinguins espiões de Madagascar?', 'Capitão, Kowalski, Rico e Recruta', 'Tico e Teco', 'Rei Julien, Maurice, Mort e Clover', 'Timão e Pumba'],
   ['Qual animação da Illumination tem animais cantando num concurso?', 'Sing', 'Trolls', 'Pets', 'Zootopia'],
-  ['Qual animação mostra o que os bichos fazem quando os donos saem?', 'Pets: A Vida Secreta dos Bichos', 'Bolt', 'Toy Story', 'Madagascar 3: Os Procurados'],
-  ['Qual filme de 2023 da Illumination tem o Mario e foi bilheteria gigante?', 'Super Mario Bros. O Filme', 'Sonic', 'Pokémon: Detetive Pikachu', 'Wish'],
+  ['Qual animação mostra o cachorro Max em Nova York enquanto a dona trabalha?', 'Pets: A Vida Secreta dos Bichos', 'Bolt', 'Toy Story', 'Madagascar 3: Os Procurados'],
+  ['Qual filme de 2023 da Illumination veio de um jogo da Nintendo?', 'Super Mario Bros. O Filme', 'Sonic', 'Pokémon: Detetive Pikachu', 'Wish'],
   ['Qual felino espadachim da turma de Shrek ganhou filmes próprios?', 'Gato de Botas', 'Leão Covarde', 'O Gato', 'Garfield'],
-  ['Qual animação da DreamWorks se passa no Egito com Moisés?', 'O Príncipe do Egito', 'Sinbad', 'O Caminho para El Dorado', 'Spirit'],
+  ['Qual animação da DreamWorks conta a história de Moisés?', 'O Príncipe do Egito', 'Sinbad', 'O Caminho para El Dorado', 'Spirit'],
   ['Qual animação tem uma família pré-histórica descobrindo o mundo?', 'Os Croods', 'Os Flintstones', 'A Era do Gelo', 'Dino Rei']
 ]);
 

@@ -35,7 +35,6 @@ QTOPICOS([
     ['O girino é a fase jovem de qual animal?', 'Sapo', 'Peixe', 'Lagarto', 'Tartaruga']
   ] },
   { id: 'oceanos', name: 'Oceanos e Vida Marinha', cat: 'ciencia', color: '#1565A8', icon: 'fish', titles: ['Banhista', 'Mergulhador', 'Marinheiro', 'Oceanógrafo', 'Capitão', 'Senhor dos Mares'], q: [
-    ['Qual é o maior oceano do mundo?', 'Pacífico', 'Atlântico', 'Índico', 'Ártico'],
     ['Qual é o ponto mais profundo dos oceanos?', 'Fossa das Marianas', 'Fossa de Porto Rico', 'Fossa de Java', 'Fossa das Tonga'],
     ['Qual é o maior animal que já existiu?', 'Baleia-azul', 'Tubarão-baleia', 'Cachalote', 'Lula-gigante'],
     ['Qual destes animais solta tinta para fugir dos predadores?', 'Polvo', 'Tubarão', 'Golfinho', 'Estrela-do-mar'],
@@ -47,7 +46,6 @@ QTOPICOS([
     ['Qual oceano banha o litoral brasileiro?', 'Atlântico', 'Pacífico', 'Índico', 'Antártico'],
     ['Que parte da superfície da Terra é coberta por oceanos?', 'Cerca de 71%', 'Cerca de 50%', 'Cerca de 85%', 'Cerca de 60%'],
     ['Onde o peixe-palhaço costuma viver?', 'Entre os tentáculos das anêmonas', 'Em cavernas profundas', 'Em rios de água doce e fria', 'Dentro de conchas'],
-    ['Qual é o maior peixe do mundo?', 'Tubarão-baleia', 'Tubarão-branco', 'Peixe-lua', 'Pirarucu'],
     ['Onde as tartarugas marinhas põem seus ovos?', 'Na areia da praia', 'No fundo do mar', 'Em recifes de coral', 'Em manguezais'],
     ['Qual projeto brasileiro protege as tartarugas marinhas desde 1980?', 'Projeto Tamar', 'Projeto Baleia Jubarte', 'SOS Mata Atlântica', 'Projeto Peixe-Boi']
   ] },

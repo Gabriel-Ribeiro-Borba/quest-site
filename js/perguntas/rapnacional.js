@@ -24,7 +24,7 @@ QMAIS('rapnacional', [
   ['Qual frase de Sabotage virou lema?', 'Rap é compromisso', 'A rua é nóis', 'Vida longa ao rap', 'Fé em Deus'],
   ['Quem criou o lema "A rua é nóis"?', 'Emicida', 'Criolo', 'Djonga', 'Projota'],
   ['De qual comunidade carioca é MV Bill?', 'Cidade de Deus', 'Rocinha', 'Vidigal', 'Complexo da Maré'],
-  ['Qual documentário MV Bill fez sobre jovens no tráfico?', 'Falcão: Meninos do Tráfico', 'Notícias de uma Guerra Particular', 'Ônibus 174', 'Cidade Cinza'],
+  ['Qual documentário MV Bill exibiu no Fantástico em 2006?', 'Falcão: Meninos do Tráfico', 'Notícias de uma Guerra Particular', 'Ônibus 174', 'Cidade Cinza'],
   ['Qual rapper gravou "Qual É?" e "À Procura da Batida Perfeita"?', 'Marcelo D2', 'Gabriel o Pensador', 'MV Bill', 'BNegão'],
   ['Qual rapper carioca gravou "Lôraburra" e "2345meia78"?', 'Gabriel o Pensador', 'Marcelo D2', 'Marcelo Falcão', 'Filipe Ret'],
   ['Qual frase de Djonga virou grito em shows?', 'Fogo nos racistas', 'A rua é nóis', 'Rap é compromisso', 'Paz na quebrada'],

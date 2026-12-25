@@ -1,7 +1,6 @@
 /* Quest — perguntas extras: Free Fire e Battle Royale (o id da quest é fortnite). */
 QMAIS('fortnite', [
   // Free Fire: o básico
-  ['Qual empresa publica o Free Fire?', 'Garena', 'Tencent', 'Supercell', 'Activision'],
   ['Em qual país fica a sede da Garena?', 'Singapura', 'Japão', 'China', 'Coreia do Sul'],
   ['Qual estúdio vietnamita desenvolveu o Free Fire no começo?', '111dots Studio', 'Game Freak', 'Bluehole Studio', 'Mediatonic'],
   ['Em que ano o Free Fire foi lançado?', '2017', '2014', '2019', '2021'],
@@ -70,7 +69,7 @@ QMAIS('fortnite', [
   ['Qual DJ brasileiro virou personagem do Free Fire em 2019?', 'Alok', 'Vintage Culture', 'Dennis DJ', 'KVSH'],
   ['Qual cantor canadense virou o personagem J.Biebs?', 'Justin Bieber', 'Shawn Mendes', 'Drake', 'The Weeknd'],
   ['Em qual DJ o personagem K, do Free Fire, foi inspirado?', 'KSHMR', 'Skrillex', 'David Guetta', 'Marshmello'],
-  ['Qual dupla belga de DJs virou os personagens Dimitri e Thiva?', 'Dimitri Vegas & Like Mike', 'Chemical Brothers', 'Axwell & Ingrosso', 'The Chainsmokers'],
+  ['Qual dupla belga é dona das pistas do Tomorrowland e virou personagem do Free Fire?', 'Dimitri Vegas & Like Mike', 'Chemical Brothers', 'Axwell & Ingrosso', 'The Chainsmokers'],
   ['O que faz a habilidade do personagem Alok?', 'Cura e acelera os aliados', 'Deixa todos invisíveis', 'Explode as paredes', 'Abre os airdrops'],
   ['O que a habilidade do personagem Chrono cria?', 'Um campo de força', 'Uma nuvem de fumaça', 'Um buraco no chão', 'Uma cópia dele'],
   ['O que a habilidade da personagem Kelly melhora?', 'A velocidade da corrida', 'A força do soco', 'A mira de longa distância', 'A cura do aliado'],

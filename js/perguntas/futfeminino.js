@@ -4,7 +4,7 @@ QMAIS('futfeminino', [
   ['Em qual estado Marta nasceu?', 'Alagoas', 'Bahia', 'Pernambuco', 'Sergipe'],
   ['Qual clube sueco Marta defendeu no começo da fama?', 'Umeå', 'Rosengård', 'Linköping', 'Hammarby'],
   ['Qual clube americano Marta passou a defender em 2017?', 'Orlando Pride', 'Portland Thorns', 'Chicago Stars', 'Angel City'],
-  ['Qual recorde Marta tem nas Copas do Mundo, entre homens e mulheres?', 'Mais gols em Copas', 'Mais jogos', 'Mais cartões', 'Mais assistências'],
+  ['Qual recorde Marta tem nas Copas do Mundo femininas?', 'Mais gols em Copas', 'Mais jogos', 'Mais cartões', 'Mais assistências'],
   ['Quantos gols Marta fez em Copas do Mundo?', '17', '10', '13', '21'],
   ['Qual apelido Marta recebeu?', 'Rainha', 'Fenômeno', 'Imperatriz', 'Loba'],
   ['Que camisa Marta usa na Seleção?', '10', '9', '11', '7'],

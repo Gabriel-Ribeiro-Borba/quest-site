@@ -71,7 +71,6 @@ QMAIS('jogosmobile', [
   ['Qual jogo de tiro no celular é da série da Activision?', 'Call of Duty: Mobile', 'Battlefield Mobile', 'Halo Mobile', 'Doom Mobile'],
   ['Qual MOBA de celular é muito popular na Ásia e no Brasil?', 'Mobile Legends', 'Dota 2', 'Smite', 'Heroes of the Storm'],
   ['Qual jogo chinês é um dos que mais faturam no mundo?', 'Honor of Kings', 'Flappy Bird', 'Pou', '2048'],
-  ['Qual jogo de cozinhar tem "Fever" no nome?', 'Cooking Fever', 'Cooking Mama', 'Diner Dash', 'Papa\'s Pizzeria'],
   ['Qual gata prima do Talking Tom tem jogo próprio?', 'Angela', 'Kitty', 'Marie', 'Lola'],
   ['Qual jogo da Outfit7 tem corrida atrás de ladrão de ouro?', 'Talking Tom Gold Run', 'My Talking Angela', 'Talking Ben', 'Tom Pool'],
   ['Qual cachorro de jaleco virou meme respondendo "Yes" e "No"?', 'Talking Ben', 'Talking Hank', 'Talking Pierre', 'Talking Rex'],

@@ -1,6 +1,6 @@
 /* Quest — perguntas extras: Memes e Internet. */
 QMAIS('memes', [
-  ['Qual meme mostra um homem olhando para outra mulher ao lado da namorada?', 'Namorado distraído', 'Casal feliz', 'Traição no parque', 'Olhar 43'],
+  ['Como se chama o meme do homem que vira o rosto para outra mulher na rua?', 'Namorado distraído', 'Casal feliz', 'Traição no parque', 'Olhar 43'],
   ['Qual meme mostra um cachorro calmo em uma casa pegando fogo?', 'This is fine', 'Doge', 'Cheems', 'Smile Dog'],
   ['Qual menino de punho fechado na praia virou meme?', 'Success Kid', 'Disaster Girl', 'Bad Luck Brian', 'Side Eye Chloe'],
   ['Qual menina sorri na frente de uma casa em chamas?', 'Disaster Girl', 'Success Kid', 'Side Eye Chloe', 'Hide the Pain Harold'],
@@ -40,7 +40,7 @@ QMAIS('memes', [
   ['O que é "hitar"?', 'Fazer sucesso', 'Fracassar', 'Bater em alguém', 'Sair do ar'],
   ['O que é "brainrot"?', 'Conteúdo bobo e viciante', 'Jogo de lógica difícil', 'Aula online', 'Receita'],
   ['Qual tubarão de tênis é do "brainrot italiano"?', 'Tralalero Tralala', 'Bombardiro Crocodilo', 'Ballerina Cappuccina', 'Tung Tung Sahur'],
-  ['Qual personagem do "brainrot italiano" é um crocodilo-avião?', 'Bombardiro Crocodilo', 'Tralalero Tralala', 'Tung Tung Sahur', 'Lirili Larila'],
+  ['Qual personagem do "brainrot italiano" é um réptil com asas de avião?', 'Bombardiro Crocodilo', 'Tralalero Tralala', 'Tung Tung Sahur', 'Lirili Larila'],
   ['Qual par de números virou meme sem sentido em 2025?', '6 7', '4 20', '1 2', '9 9']
 ]);
 

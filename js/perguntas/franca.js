@@ -64,7 +64,6 @@ QMAIS('franca', [
   ['Qual hino francês nasceu na Revolução?', 'A Marselhesa', 'A Internacional', 'A Parisiense', 'Ode à Alegria'],
   ['Que presente a França deu aos Estados Unidos em 1886?', 'Estátua da Liberdade', 'Ponte do Brooklyn', 'Casa Branca', 'Capitólio'],
   ['Qual figura feminina de barrete é símbolo da República?', 'Marianne', 'Joana d\'Arc', 'Vênus', 'Britânia'],
-  ['Qual quadro mostra uma mulher com a bandeira guiando o povo?', 'A Liberdade Guiando o Povo', 'A Coroação de Napoleão', 'O Almoço na Relva', 'Olympia'],
   ['Quem esculpiu "O Pensador"?', 'Auguste Rodin', 'Camille Claudel', 'Bartholdi', 'Maillol'],
   ['Qual pintor pós-impressionista viveu no Taiti?', 'Paul Gauguin', 'Claude Monet', 'Georges Seurat', 'Cézanne'],
   ['Qual pintor fazia quadros com pontinhos?', 'Georges Seurat', 'Auguste Renoir', 'Édouard Manet', 'Edgar Degas'],

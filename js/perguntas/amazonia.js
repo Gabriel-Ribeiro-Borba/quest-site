@@ -97,7 +97,7 @@ QMAIS('amazonia', [
   ['Qual ave amazônica fedorenta tem garras nas asas quando filhote?', 'Cigana', 'Tucano', 'Arara', 'Gavião-real'],
   ['Qual inseto amazônico gigante é um dos maiores besouros do mundo?', 'Besouro-titã', 'Joaninha', 'Vaga-lume', 'Besouro-bosteiro'],
   ['Qual santa é homenageada numa procissão de barcos em Belém, em outubro?', 'Nossa Senhora de Nazaré', 'Nossa Senhora Aparecida', 'Santa Rita', 'Santa Luzia'],
-  ['Qual lenda amazônica fala de uma cobra gigante que vira navio iluminado?', 'Cobra Grande', 'Curupira', 'Saci', 'Mula sem cabeça'],
+  ['Qual lenda amazônica fala de um animal gigante que vira navio iluminado?', 'Cobra Grande', 'Curupira', 'Saci', 'Mula sem cabeça'],
   ['Qual cidade sediou jogos da Copa de 2014 na Amazônia, na Arena da Amazônia?', 'Manaus', 'Belém', 'Porto Velho', 'Rio Branco'],
   ['Qual capital da Amazônia brasileira fica sobre a Linha do Equador?', 'Macapá', 'Belém', 'Manaus', 'Boa Vista'],
   ['Qual estádio de Macapá é cortado pela Linha do Equador?', 'Zerão', 'Mangueirão', 'Vivaldão', 'Arena da Amazônia']

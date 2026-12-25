@@ -11,7 +11,7 @@ QTOPICOS([
     ['Qual música de 2008 conta um amor tipo Romeu e Julieta com final feliz?', 'Love Story', 'You Belong With Me', 'Fearless', 'Mine'],
     ['Qual jogador de futebol americano namorou Taylor e é do Kansas City Chiefs?', 'Travis Kelce', 'Patrick Mahomes', 'Tom Brady', 'Jason Kelce'],
     ['Em qual estado americano Taylor Swift nasceu?', 'Pensilvânia', 'Tennessee', 'Texas', 'Califórnia'],
-    ['Qual álbum de 2024 tem nome de "departamento de poetas torturados"?', 'The Tortured Poets Department', 'Midnights', 'Speak Now', 'Folklore: The Long Pond Sessions'],
+    ['Qual álbum Taylor lançou em abril de 2024?', 'The Tortured Poets Department', 'Midnights', 'Speak Now', 'Folklore: The Long Pond Sessions'],
     ['O que os fãs trocam nos shows da Eras Tour?', 'Pulseiras da amizade', 'Cartas de amor', 'Bonés', 'Flores']
   ] }
 ]);
