@@ -15,18 +15,18 @@ QTOPICOS([
     ['Qual baixinho foi o craque do tetra em 1994?', 'Romário', 'Bebeto', 'Dunga', 'Raí', { d: 1 }]
   ] },
   { id: 'nba', name: 'NBA', cat: 'esportes', color: '#C9082A', icon: 'basketball', titles: ['Gandula', 'Reserva', 'Sexto Homem', 'All-Star', 'MVP', 'GOAT'], q: [
-    ['Qual jogador vestia a camisa 23 no Chicago Bulls?', 'Michael Jordan', 'Scottie Pippen', 'Dennis Rodman', 'LeBron James'],
-    ['Qual jogador é o maior pontuador da história da NBA?', 'LeBron James', 'Kareem Abdul-Jabbar', 'Kobe Bryant', 'Karl Malone'],
-    ['Qual time tem Stephen Curry como ídolo?', 'Golden State Warriors', 'Los Angeles Lakers', 'Boston Celtics', 'Miami Heat'],
-    ['Qual era o apelido de Kobe Bryant?', 'Black Mamba', 'King James', 'Chef Curry', 'The Answer'],
-    ['Qual time de Boston joga de verde?', 'Celtics', 'Lakers', 'Knicks', 'Bucks'],
-    ['Qual jogador grego é chamado de "Greek Freak"?', 'Giannis Antetokounmpo', 'Nikola Jokić', 'Luka Dončić', 'Dirk Nowitzki'],
-    ['Qual pivô brasileiro jogou no San Antonio Spurs e ganhou o título em 2014?', 'Tiago Splitter', 'Nenê Hilário', 'Anderson Varejão', 'Leandrinho'],
-    ['Qual brasileiro ganhou o prêmio de melhor sexto homem da NBA em 2007?', 'Leandrinho Barbosa', 'Nenê', 'Anderson Varejão', 'Tiago Splitter'],
-    ['Quantos jogadores cada time tem em quadra?', '5', '6', '7', '4'],
-    ['Qual jogador sérvio, pivô do Denver, ganhou três prêmios de MVP?', 'Nikola Jokić', 'Luka Dončić', 'Joel Embiid', 'Rudy Gobert'],
-    ['Qual foi o "Dream Team" de 1992?', 'A seleção dos Estados Unidos', 'O Chicago Bulls de Michael Jordan', 'Um time de desenhos', 'Um time de veteranos'],
-    ['Quantos títulos da NBA Michael Jordan ganhou?', '6', '4', '5', '8']
+    ['Qual jogador vestia a camisa 23 no Chicago Bulls?', 'Michael Jordan', 'Scottie Pippen', 'Dennis Rodman', 'LeBron James', { d: 1 }],
+    ['Qual jogador é o maior pontuador da história da NBA?', 'LeBron James', 'Kareem Abdul-Jabbar', 'Kobe Bryant', 'Karl Malone', { d: 1 }],
+    ['Qual time tem Stephen Curry como ídolo?', 'Golden State Warriors', 'Los Angeles Lakers', 'Boston Celtics', 'Miami Heat', { d: 1 }],
+    ['Qual era o apelido de Kobe Bryant?', 'Black Mamba', 'King James', 'Chef Curry', 'The Answer', { d: 1, c: 'Kobe tirou o apelido do filme Kill Bill, em que a cobra dá nome a uma assassina.' }],
+    ['Qual time de Boston joga de verde?', 'Celtics', 'Lakers', 'Knicks', 'Bucks', { d: 1 }],
+    ['Qual jogador grego é chamado de "Greek Freak"?', 'Giannis Antetokounmpo', 'Nikola Jokić', 'Luka Dončić', 'Dirk Nowitzki', { d: 2 }],
+    ['Qual pivô brasileiro jogou no San Antonio Spurs e ganhou o título em 2014?', 'Tiago Splitter', 'Nenê Hilário', 'Anderson Varejão', 'Leandrinho', { d: 3 }],
+    ['Qual brasileiro ganhou o prêmio de melhor sexto homem da NBA em 2007?', 'Leandrinho Barbosa', 'Nenê', 'Anderson Varejão', 'Tiago Splitter', { d: 3 }],
+    ['Quantos jogadores cada time tem em quadra?', '5', '6', '7', '4', { d: 1 }],
+    ['Qual jogador sérvio, pivô do Denver, ganhou três prêmios de MVP?', 'Nikola Jokić', 'Luka Dončić', 'Joel Embiid', 'Rudy Gobert', { d: 2 }],
+    ['Qual foi o "Dream Team" de 1992?', 'A seleção dos Estados Unidos', 'O Chicago Bulls de Michael Jordan', 'Um time de desenhos', 'Um time de veteranos', { d: 1 }],
+    ['Quantos títulos da NBA Michael Jordan ganhou?', '6', '4', '5', '8', { d: 1 }]
   ] },
   { id: 'minecraft', name: 'Minecraft', cat: 'games', color: '#5B8C32', icon: 'squares-four', titles: ['Novato', 'Lenhador', 'Minerador', 'Construtor', 'Caçador de Dragão', 'Lenda do Bloco'], q: [
     ['Qual mob verde explode quando chega perto?', 'Creeper', 'Zumbi', 'Enderman', 'Esqueleto', { d: 1 }],
