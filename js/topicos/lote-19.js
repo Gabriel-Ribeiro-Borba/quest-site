@@ -1,18 +1,18 @@
 /* Quest — tópicos extras, lote 19: franquias, séries e TV brasileira. */
 QTOPICOS([
   { id: 'mcu', name: 'Universo Marvel (MCU)', cat: 'tv', color: '#B3122E', icon: 'shield-star', titles: ['Figurante', 'Agente da S.H.I.E.L.D.', 'Vingador Reserva', 'Vingador', 'Guardião da Galáxia', 'Eu Sou o Homem de Ferro'], q: [
-    ['Qual filme de 2008 iniciou o Universo Cinematográfico Marvel?', 'Homem de Ferro', 'Thor', 'Capitão América: O Primeiro Vingador', 'O Incrível Hulk'],
-    ['Qual ator interpretou Tony Stark?', 'Robert Downey Jr.', 'Chris Evans', 'Chris Hemsworth', 'Mark Ruffalo'],
-    ['Qual vilão busca as seis Joias do Infinito?', 'Thanos', 'Loki', 'Ultron', 'Kang'],
-    ['Qual é o martelo de Thor?', 'Mjolnir', 'Stormbreaker', 'Gungnir', 'Excalibur'],
-    ['Qual país fictício é a terra do Pantera Negra?', 'Wakanda', 'Latvéria', 'Sokóvia', 'Genosha'],
-    ['Qual filme de 2019 foi a maior bilheteria da história por um tempo?', 'Vingadores: Ultimato', 'Guerra Infinita', 'Homem-Aranha: Sem Volta para Casa', 'Pantera Negra'],
-    ['Qual metal reveste o escudo do Capitão América?', 'Vibranium', 'Adamantium', 'Uru', 'Titânio'],
-    ['Qual guardião é uma árvore que repete sempre o próprio nome?', 'Groot', 'Rocket', 'Drax', 'Mantis'],
-    ['Qual é o nome verdadeiro da Viúva Negra?', 'Natasha Romanoff', 'Wanda Maximoff', 'Carol Danvers', 'Yelena Belova'],
-    ['Qual feiticeiro supremo usa a Joia do Tempo?', 'Doutor Estranho', 'Wong', 'Mordo', 'Agatha Harkness'],
-    ['Quem é o irmão adotivo de Thor, deus da trapaça?', 'Loki', 'Odin', 'Heimdall', 'Hela'],
-    ['Quem criou muitos heróis da Marvel e fazia pontas nos filmes?', 'Stan Lee', 'Jack Kirby', 'Kevin Feige', 'Steve Ditko']
+    ['Qual filme de 2008 iniciou o Universo Cinematográfico Marvel?', 'Homem de Ferro', 'Thor', 'Capitão América: O Primeiro Vingador', 'O Incrível Hulk', { d: 1 }],
+    ['Qual ator interpretou Tony Stark?', 'Robert Downey Jr.', 'Chris Evans', 'Chris Hemsworth', 'Mark Ruffalo', { d: 1 }],
+    ['Qual vilão busca as seis Joias do Infinito?', 'Thanos', 'Loki', 'Ultron', 'Kang', { d: 1 }],
+    ['Qual é o martelo de Thor?', 'Mjolnir', 'Stormbreaker', 'Gungnir', 'Excalibur', { d: 1 }],
+    ['Qual país fictício é a terra do Pantera Negra?', 'Wakanda', 'Latvéria', 'Sokóvia', 'Genosha', { d: 1 }],
+    ['Qual filme de 2019 foi a maior bilheteria da história por um tempo?', 'Vingadores: Ultimato', 'Guerra Infinita', 'Homem-Aranha: Sem Volta para Casa', 'Pantera Negra', { d: 2, c: 'O filme passou Avatar em 2019. Avatar retomou o primeiro lugar em 2021, ao voltar aos cinemas na China.' }],
+    ['Qual metal reveste o escudo do Capitão América?', 'Vibranium', 'Adamantium', 'Uru', 'Titânio', { d: 2 }],
+    ['Qual guardião é uma árvore que repete sempre o próprio nome?', 'Groot', 'Rocket', 'Drax', 'Mantis', { d: 1 }],
+    ['Qual é o nome verdadeiro da Viúva Negra?', 'Natasha Romanoff', 'Wanda Maximoff', 'Carol Danvers', 'Yelena Belova', { d: 1 }],
+    ['Qual feiticeiro supremo usa a Joia do Tempo?', 'Doutor Estranho', 'Wong', 'Mordo', 'Agatha Harkness', { d: 1 }],
+    ['Quem é o irmão adotivo de Thor, deus da trapaça?', 'Loki', 'Odin', 'Heimdall', 'Hela', { d: 1 }],
+    ['Quem criou muitos heróis da Marvel e fazia pontas nos filmes?', 'Stan Lee', 'Jack Kirby', 'Kevin Feige', 'Steve Ditko', { d: 1 }]
   ] },
   { id: 'batman', name: 'Batman e DC', cat: 'tv', color: '#2B2B3A', icon: 'shield', titles: ['Cidadão de Gotham', 'Policial do Gordon', 'Robin', 'Asa Noturna', 'Liga da Justiça', 'Cavaleiro das Trevas'], q: [
     ['Qual é a identidade secreta do Batman?', 'Bruce Wayne', 'Clark Kent', 'Peter Parker', 'Oliver Queen'],

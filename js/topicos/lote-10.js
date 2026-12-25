@@ -1,18 +1,18 @@
 /* Quest — tópicos extras, lote 10: filmes, séries e desenhos específicos. */
 QTOPICOS([
   { id: 'pixar', name: 'Pixar', cat: 'tv', color: '#2E7BC4', icon: 'lightbulb', titles: ['Espectador', 'Brinquedo', 'Monstro S.A.', 'Animador', 'Diretor', 'Luxo Jr.'], q: [
-    ['Qual foi o primeiro longa totalmente feito por computador, em 1995?', 'Toy Story', 'Shrek', 'Vida de Inseto', 'Formiguinhaz'],
-    ['Como se chama o cowboy de Toy Story?', 'Woody', 'Buzz', 'Jessie', 'Bala no Alvo'],
-    ['Em "Procurando Nemo", qual peixe tem perda de memória recente?', 'Dory', 'Marlin', 'Gill', 'Bruce'],
-    ['Qual filme da Pixar tem Alegria, Tristeza, Raiva, Medo e Nojinho?', 'Divertida Mente', 'Soul', 'Procurando Dory', 'Luca'],
-    ['Em "Ratatouille", em qual cidade o ratinho Remy cozinha?', 'Paris', 'Roma', 'Lyon', 'Nova York'],
-    ['Qual robô limpa a Terra abandonada em um filme da Pixar?', 'WALL-E', 'EVA', 'Baymax', 'R2-D2'],
-    ['Em "Up", o que levanta a casa de Carl?', 'Balões', 'Um foguete', 'Um tornado', 'Pássaros'],
-    ['"Viva: A Vida é uma Festa" se inspira em qual feriado mexicano?', 'Dia dos Mortos', 'Natal', 'Independência', 'Carnaval'],
-    ['Como se chama a luminária que é mascote da Pixar?', 'Luxo Jr.', 'Lumière', 'Pixie', 'Bulbo'],
-    ['Em "Monstros S.A.", o que alimenta a cidade de Monstrópolis no início?', 'Gritos de crianças', 'Risadas de adultos', 'Eletricidade solar', 'Lágrimas'],
-    ['Qual carro de corrida é o protagonista de "Carros"?', 'Relâmpago McQueen', 'Tom Mate', 'Doc Hudson', 'Rei Strip Weathers'],
-    ['Quem foi um dos fundadores da Pixar, também cofundador da Apple?', 'Steve Jobs', 'Bill Gates', 'Walt Disney', 'George Lucas']
+    ['Qual foi o primeiro longa totalmente feito por computador, em 1995?', 'Toy Story', 'Shrek', 'Vida de Inseto', 'Formiguinhaz', { d: 1, c: 'O filme tem 1 hora e 21 minutos. Um único quadro podia levar horas para o computador desenhar.' }],
+    ['Como se chama o cowboy de Toy Story?', 'Woody', 'Buzz', 'Jessie', 'Bala no Alvo', { d: 1 }],
+    ['Em "Procurando Nemo", qual peixe tem perda de memória recente?', 'Dory', 'Marlin', 'Gill', 'Bruce', { d: 1 }],
+    ['Qual filme da Pixar tem Alegria, Tristeza, Raiva, Medo e Nojinho?', 'Divertida Mente', 'Soul', 'Procurando Dory', 'Luca', { d: 1 }],
+    ['Em "Ratatouille", em qual cidade o ratinho Remy cozinha?', 'Paris', 'Roma', 'Lyon', 'Nova York', { d: 1 }],
+    ['Qual robô limpa a Terra abandonada em um filme da Pixar?', 'WALL-E', 'EVA', 'Baymax', 'R2-D2', { d: 1 }],
+    ['Em "Up", o que levanta a casa de Carl?', 'Balões', 'Um foguete', 'Um tornado', 'Pássaros', { d: 1 }],
+    ['"Viva: A Vida é uma Festa" se inspira em qual feriado mexicano?', 'Dia dos Mortos', 'Natal', 'Independência', 'Carnaval', { d: 1 }],
+    ['Como se chama a luminária que é mascote da Pixar?', 'Luxo Jr.', 'Lumière', 'Pixie', 'Bulbo', { d: 3, c: 'A luminária apareceu primeiro em um curta de 1986.' }],
+    ['Em "Monstros S.A.", o que alimenta a cidade de Monstrópolis no início?', 'Gritos de crianças', 'Risadas de adultos', 'Eletricidade solar', 'Lágrimas', { d: 1 }],
+    ['Qual carro de corrida é o protagonista de "Carros"?', 'Relâmpago McQueen', 'Tom Mate', 'Doc Hudson', 'Rei Strip Weathers', { d: 1 }],
+    ['Quem foi um dos fundadores da Pixar, também cofundador da Apple?', 'Steve Jobs', 'Bill Gates', 'Walt Disney', 'George Lucas', { d: 3, c: 'Steve Jobs comprou a empresa em 1986. Antes, ela era uma divisão da Lucasfilm, de George Lucas.' }]
   ] },
   { id: 'senhoraneis', name: 'O Senhor dos Anéis', cat: 'tv', color: '#8C6B2E', icon: 'magic-wand', titles: ['Hobbit do Condado', 'Viajante', 'Guardião', 'Cavaleiro de Rohan', 'Mago Cinzento', 'Portador do Anel'], q: [
     ['Quem escreveu "O Senhor dos Anéis"?', 'J.R.R. Tolkien', 'C.S. Lewis', 'George R.R. Martin', 'J.K. Rowling'],
