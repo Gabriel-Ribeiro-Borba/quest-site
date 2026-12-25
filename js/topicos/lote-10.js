@@ -15,18 +15,18 @@ QTOPICOS([
     ['Quem foi um dos fundadores da Pixar, também cofundador da Apple?', 'Steve Jobs', 'Bill Gates', 'Walt Disney', 'George Lucas', { d: 3, c: 'Steve Jobs comprou a empresa em 1986. Antes, ela era uma divisão da Lucasfilm, de George Lucas.' }]
   ] },
   { id: 'senhoraneis', name: 'O Senhor dos Anéis', cat: 'tv', color: '#8C6B2E', icon: 'magic-wand', titles: ['Hobbit do Condado', 'Viajante', 'Guardião', 'Cavaleiro de Rohan', 'Mago Cinzento', 'Portador do Anel'], q: [
-    ['Quem escreveu "O Senhor dos Anéis"?', 'J.R.R. Tolkien', 'C.S. Lewis', 'George R.R. Martin', 'J.K. Rowling'],
-    ['Qual hobbit carrega o Um Anel até a Montanha da Perdição?', 'Frodo', 'Sam', 'Bilbo', 'Pippin'],
-    ['Qual criatura chama o anel de "meu precioso"?', 'Gollum', 'Sauron', 'Smaug', 'Saruman'],
-    ['Qual mago passa de "Cinzento" a "Branco"?', 'Gandalf', 'Saruman', 'Radagast', 'Elrond'],
-    ['Em qual país foram filmadas as trilogias de Peter Jackson?', 'Nova Zelândia', 'Austrália', 'Irlanda', 'Islândia'],
-    ['Onde o Um Anel foi forjado e pode ser destruído?', 'Montanha da Perdição', 'Valfenda', 'Moria', 'Torre de Barad-dûr'],
-    ['Qual é o nome do elfo arqueiro da Sociedade do Anel?', 'Legolas', 'Elrond', 'Haldir', 'Thranduil'],
-    ['Qual anão faz parte da Sociedade do Anel?', 'Gimli', 'Thorin', 'Balin', 'Dwalin'],
-    ['Qual é o nome do herdeiro do trono de Gondor?', 'Aragorn', 'Boromir', 'Faramir', 'Denethor'],
-    ['Qual dragão guarda o tesouro em "O Hobbit"?', 'Smaug', 'Glaurung', 'Ancalagon', 'Drogon'],
-    ['Qual criatura de fogo Gandalf enfrenta na ponte de Khazad-dûm?', 'Balrog', 'Nazgûl', 'Orc', 'Troll'],
-    ['Qual filme da trilogia ganhou 11 Oscars?', 'O Retorno do Rei', 'A Sociedade do Anel', 'As Duas Torres', 'O Hobbit']
+    ['Quem escreveu "O Senhor dos Anéis"?', 'J.R.R. Tolkien', 'C.S. Lewis', 'George R.R. Martin', 'J.K. Rowling', { d: 1, c: 'As iniciais são de John Ronald Reuel.' }],
+    ['Qual hobbit carrega o Um Anel até a Montanha da Perdição?', 'Frodo', 'Sam', 'Bilbo', 'Pippin', { d: 1 }],
+    ['Qual criatura chama o anel de "meu precioso"?', 'Gollum', 'Sauron', 'Smaug', 'Saruman', { d: 1 }],
+    ['Qual mago passa de "Cinzento" a "Branco"?', 'Gandalf', 'Saruman', 'Radagast', 'Elrond', { d: 1 }],
+    ['Em qual país foram filmadas as trilogias de Peter Jackson?', 'Nova Zelândia', 'Austrália', 'Irlanda', 'Islândia', { d: 2, c: 'O cenário da vila dos hobbits foi mantido e pode ser visitado.' }],
+    ['Onde o Um Anel foi forjado e pode ser destruído?', 'Montanha da Perdição', 'Valfenda', 'Moria', 'Torre de Barad-dûr', { d: 2 }],
+    ['Qual é o nome do elfo arqueiro da Sociedade do Anel?', 'Legolas', 'Elrond', 'Haldir', 'Thranduil', { d: 1 }],
+    ['Qual anão faz parte da Sociedade do Anel?', 'Gimli', 'Thorin', 'Balin', 'Dwalin', { d: 1 }],
+    ['Qual é o nome do herdeiro do trono de Gondor?', 'Aragorn', 'Boromir', 'Faramir', 'Denethor', { d: 1 }],
+    ['Qual dragão guarda o tesouro em "O Hobbit"?', 'Smaug', 'Glaurung', 'Ancalagon', 'Drogon', { d: 1, c: 'O dragão fala, e a conversa dele com Bilbo é uma das cenas mais famosas do livro.' }],
+    ['Qual criatura de fogo Gandalf enfrenta na ponte de Khazad-dûm?', 'Balrog', 'Nazgûl', 'Orc', 'Troll', { d: 2 }],
+    ['Qual filme da trilogia ganhou 11 Oscars?', 'O Retorno do Rei', 'A Sociedade do Anel', 'As Duas Torres', 'O Hobbit', { d: 2, c: 'Ele venceu em todas as categorias em que concorreu.' }]
   ] },
   { id: 'simpsons', name: 'Os Simpsons', cat: 'tv', color: '#F2C21B', icon: 'television', titles: ['Maggie', 'Lisa', 'Bart', 'Homer', 'Sr. Burns', 'Springfield'], q: [
     ['Qual cartunista criou a família amarela de Springfield?', 'Matt Groening', 'Seth MacFarlane', 'Trey Parker', 'Mike Judge', { d: 1, c: 'Groening deu aos personagens os nomes da própria família: Homer, Marge, Lisa e Maggie.' }],
@@ -71,18 +71,18 @@ QTOPICOS([
     ['Quem é o professor da escola da vila?', 'Professor Girafales', 'Professor Linguiça', 'Professor Raimundo', 'Professor Pardal', { d: 1 }]
   ] },
   { id: 'cinemabr', name: 'Cinema Brasileiro', cat: 'tv', color: '#2E8B57', icon: 'film-reel', titles: ['Espectador', 'Cinéfilo', 'Roteirista', 'Cineasta', 'Cinema Novo', 'Lenda do Cinema'], q: [
-    ['Qual filme brasileiro de 2024 deu a Fernanda Torres o Globo de Ouro de melhor atriz?', 'Ainda Estou Aqui', 'Central do Brasil', 'Bacurau', 'O Auto da Compadecida 2'],
-    ['Quem dirigiu o filme brasileiro indicado a 4 Oscars em 2004, sobre uma favela carioca?', 'Fernando Meirelles', 'Walter Salles', 'José Padilha', 'Kleber Mendonça Filho'],
-    ['Qual filme de José Padilha tem o Capitão Nascimento?', 'Tropa de Elite', 'Carandiru', 'Ônibus 174', 'Cidade de Deus'],
-    ['Em "Central do Brasil", Fernanda Montenegro interpreta uma mulher que faz o quê?', 'Escreve cartas para os outros', 'Vende bilhetes de trem na estação', 'É taxista', 'É professora'],
-    ['Qual é o nome dos protagonistas de "O Auto da Compadecida"?', 'João Grilo e Chicó', 'Lampião e Maria Bonita', 'Zé e Tião', 'Didi e Dedé'],
-    ['Quem foi o principal nome do Cinema Novo, diretor de "Deus e o Diabo na Terra do Sol"?', 'Glauber Rocha', 'Nelson Pereira dos Santos', 'Cacá Diegues', 'Hector Babenco'],
-    ['Qual filme de 1962 é o único brasileiro a ganhar a Palma de Ouro em Cannes?', 'O Pagador de Promessas', 'Vidas Secas', 'Macunaíma', 'Deus e o Diabo na Terra do Sol'],
-    ['Qual ator criou e estrelou "Minha Mãe é uma Peça"?', 'Paulo Gustavo', 'Leandro Hassum', 'Marcelo Adnet', 'Fábio Porchat'],
-    ['Qual filme de Kleber Mendonça Filho e Juliano Dornelles se passa num povoado do sertão?', 'Bacurau', 'Aquarius', 'O Som ao Redor', 'Retratos Fantasmas'],
-    ['Qual grupo humorístico tinha Didi, Dedé, Mussum e Zacarias?', 'Os Trapalhões', 'Casseta & Planeta', 'Porta dos Fundos', 'Hermes e Renato'],
-    ['Em que ano "Ainda Estou Aqui" ganhou o Oscar de melhor filme internacional?', '2025', '2023', '2024', '2022'],
-    ['Qual filme de 2015 de Anna Muylaert retrata uma empregada doméstica?', 'Que Horas Ela Volta?', 'Aquarius', 'Casa Grande & Senzala', 'Doméstica']
+    ['Qual filme brasileiro de 2024 deu a Fernanda Torres o Globo de Ouro de melhor atriz?', 'Ainda Estou Aqui', 'Central do Brasil', 'Bacurau', 'O Auto da Compadecida 2', { d: 1, c: 'A mãe dela, Fernanda Montenegro, tinha concorrido ao mesmo prêmio 25 anos antes.' }],
+    ['Quem dirigiu o filme brasileiro indicado a 4 Oscars em 2004, sobre uma favela carioca?', 'Fernando Meirelles', 'Walter Salles', 'José Padilha', 'Kleber Mendonça Filho', { d: 2 }],
+    ['Qual filme de José Padilha tem o Capitão Nascimento?', 'Tropa de Elite', 'Carandiru', 'Ônibus 174', 'Cidade de Deus', { d: 1 }],
+    ['Em "Central do Brasil", Fernanda Montenegro interpreta uma mulher que faz o quê?', 'Escreve cartas para os outros', 'Vende bilhetes de trem na estação', 'É taxista', 'É professora', { d: 1, c: 'A professora aposentada cobra pelas cartas, e nem sempre as coloca no correio.' }],
+    ['Qual é o nome dos protagonistas de "O Auto da Compadecida"?', 'João Grilo e Chicó', 'Lampião e Maria Bonita', 'Zé e Tião', 'Didi e Dedé', { d: 1 }],
+    ['Quem foi o principal nome do Cinema Novo, diretor de "Deus e o Diabo na Terra do Sol"?', 'Glauber Rocha', 'Nelson Pereira dos Santos', 'Cacá Diegues', 'Hector Babenco', { d: 2 }],
+    ['Qual filme de 1962 é o único brasileiro a ganhar a Palma de Ouro em Cannes?', 'O Pagador de Promessas', 'Vidas Secas', 'Macunaíma', 'Deus e o Diabo na Terra do Sol', { d: 2, c: 'O filme é baseado numa peça de Dias Gomes.' }],
+    ['Qual ator criou e estrelou "Minha Mãe é uma Peça"?', 'Paulo Gustavo', 'Leandro Hassum', 'Marcelo Adnet', 'Fábio Porchat', { d: 1 }],
+    ['Qual filme de Kleber Mendonça Filho e Juliano Dornelles se passa num povoado do sertão?', 'Bacurau', 'Aquarius', 'O Som ao Redor', 'Retratos Fantasmas', { d: 2 }],
+    ['Qual grupo humorístico tinha Didi, Dedé, Mussum e Zacarias?', 'Os Trapalhões', 'Casseta & Planeta', 'Porta dos Fundos', 'Hermes e Renato', { d: 1 }],
+    ['Em que ano "Ainda Estou Aqui" ganhou o Oscar de melhor filme internacional?', '2025', '2023', '2024', '2022', { d: 1, c: 'Foi o primeiro Oscar do Brasil nessa categoria.' }],
+    ['Qual filme de 2015 de Anna Muylaert retrata uma empregada doméstica?', 'Que Horas Ela Volta?', 'Aquarius', 'Casa Grande & Senzala', 'Doméstica', { d: 2 }]
   ] },
   { id: 'dragonball', name: 'Dragon Ball', cat: 'tv', color: '#F28C1E', icon: 'sparkle', titles: ['Terráqueo', 'Discípulo do Mestre Kame', 'Guerreiro Z', 'Super Saiyajin', 'Instinto Superior', 'Deus da Destruição'], q: [
     ['Qual mangaká desenhou Goku?', 'Akira Toriyama', 'Eiichiro Oda', 'Masashi Kishimoto', 'Rumiko Takahashi', { d: 1 }],
