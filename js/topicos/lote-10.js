@@ -211,17 +211,17 @@ QTOPICOS([
     ['Qual é o nome da professora de direção de Bob?', 'Dona Puff', 'Dona Marta', 'Dona Coral', 'Dona Sereia', { d: 1 }]
   ] },
   { id: 'doramas', name: 'Doramas e K-dramas', cat: 'tv', color: '#E06B9A', icon: 'heart', titles: ['Curioso', 'Maratonista', 'Fã de OST', 'Dorameira', 'Oppa', 'Rainha dos Doramas'], q: [
-    ['Qual série coreana de 2021 virou a mais vista da Netflix na época, com jogos mortais infantis?', 'Round 6 (Squid Game)', 'Kingdom', 'All of Us Are Dead', 'Sweet Home'],
-    ['Qual filme coreano ganhou o Oscar de melhor filme em 2020?', 'Parasita', 'Oldboy', 'Invasão Zumbi', 'A Criada'],
-    ['Qual dorama mostra uma herdeira sul-coreana que cai de parapente na Coreia do Norte?', 'Pousando no Amor', 'Goblin', 'Descendentes do Sol', 'Vincenzo'],
-    ['Como se chama a onda de popularidade da cultura coreana no mundo?', 'Hallyu', 'Kawaii', 'Wuxia', 'Bollywood'],
-    ['Qual dorama tem Woo Young-woo, uma jovem autista genial?', 'Uma Advogada Extraordinária', 'Hospital Playlist', 'Pretendente Surpresa', 'Romance is a Bonus Book'],
-    ['Qual filme coreano de zumbis se passa num trem?', 'Invasão Zumbi', '#Alive', 'Kingdom', 'Península'],
-    ['O que costuma significar "oppa" nos doramas?', 'Irmão mais velho', 'Professor da escola', 'Melhor amigo', 'Chefe do setor'],
-    ['Qual dorama mostra um mafioso ítalo-coreano advogado?', 'Vincenzo', 'Itaewon Class', 'Mr. Sunshine', 'Signal'],
-    ['Qual dorama de 2016 tem um ser imortal que procura a noiva?', 'Goblin', 'Vagabond', 'Hotel del Luna', 'My Love from the Star'],
-    ['Qual dorama acompanha Park Sae-ro-yi e seu bar?', 'Itaewon Class', 'Reply 1988', 'Fight for My Way', 'Record of Youth'],
-    ['Qual é a palavra coreana para "obrigado" muito ouvida nos doramas?', 'Gamsahamnida', 'Annyeong', 'Saranghae', 'Aigoo'],
-    ['Qual dorama retrata amigos do bairro de Ssangmun-dong?', 'Reply 1988', 'Twenty-Five Twenty-One', 'Hometown Cha-Cha-Cha', 'Our Beloved Summer']
+    ['Qual série coreana de 2021 virou a mais vista da Netflix na época, com jogos mortais infantis?', 'Round 6 (Squid Game)', 'Kingdom', 'All of Us Are Dead', 'Sweet Home', { d: 1, c: 'O criador escreveu a primeira versão mais de dez anos antes, e ninguém quis produzir.' }],
+    ['Qual filme coreano ganhou o Oscar de melhor filme em 2020?', 'Parasita', 'Oldboy', 'Invasão Zumbi', 'A Criada', { d: 1, c: 'A casa rica do filme foi construída só para as gravações.' }],
+    ['Qual dorama mostra uma herdeira sul-coreana que cai de parapente na Coreia do Norte?', 'Pousando no Amor', 'Goblin', 'Descendentes do Sol', 'Vincenzo', { d: 2 }],
+    ['Como se chama a onda de popularidade da cultura coreana no mundo?', 'Hallyu', 'Kawaii', 'Wuxia', 'Bollywood', { d: 2, c: 'A palavra quer dizer "onda coreana".' }],
+    ['Qual dorama tem Woo Young-woo, uma jovem autista genial?', 'Uma Advogada Extraordinária', 'Hospital Playlist', 'Pretendente Surpresa', 'Romance is a Bonus Book', { d: 2 }],
+    ['Qual filme coreano de zumbis se passa num trem?', 'Invasão Zumbi', '#Alive', 'Kingdom', 'Península', { d: 1, c: 'O título original quer dizer "Trem para Busan".' }],
+    ['O que costuma significar "oppa" nos doramas?', 'Irmão mais velho', 'Professor da escola', 'Melhor amigo', 'Chefe do setor', { d: 2, c: 'Mulheres usam "oppa" para um irmão ou amigo mais velho. Homens usam outra palavra, "hyung".' }],
+    ['Qual dorama mostra um mafioso ítalo-coreano advogado?', 'Vincenzo', 'Itaewon Class', 'Mr. Sunshine', 'Signal', { d: 2 }],
+    ['Qual dorama de 2016 tem um ser imortal que procura a noiva?', 'Goblin', 'Vagabond', 'Hotel del Luna', 'My Love from the Star', { d: 2 }],
+    ['Qual dorama acompanha Park Sae-ro-yi e seu bar?', 'Itaewon Class', 'Reply 1988', 'Fight for My Way', 'Record of Youth', { d: 2 }],
+    ['Qual é a palavra coreana para "obrigado" muito ouvida nos doramas?', 'Gamsahamnida', 'Annyeong', 'Saranghae', 'Aigoo', { d: 1 }],
+    ['Qual dorama retrata amigos do bairro de Ssangmun-dong?', 'Reply 1988', 'Twenty-Five Twenty-One', 'Hometown Cha-Cha-Cha', 'Our Beloved Summer', { d: 2 }]
   ] }
 ]);
