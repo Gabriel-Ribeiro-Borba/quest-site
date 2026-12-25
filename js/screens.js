@@ -141,7 +141,7 @@
         <button type="button" class="btn ghost block" data-guest>Jogar sem conta</button>
         ${testButton()}
         <details class="forgot"><summary>Esqueceu a senha ou não é você?</summary>
-          <p class="muted">Como o jogo ainda não tem servidor, não dá para recuperar a senha por e-mail. O jeito é criar uma conta nova, o que apaga o progresso salvo neste navegador.</p>
+          <p class="muted">Como as contas ficam só neste navegador, não dá para recuperar a senha por e-mail. O jeito é criar uma conta nova, o que apaga o progresso salvo neste navegador.</p>
           <button type="button" class="btn ghost block" data-new>Criar uma conta nova</button>
         </details>
       </form></div></div>`;
@@ -630,7 +630,7 @@
   // ----- Sugerir pergunta -----
   screens.suggest = function (root) {
     const s = S();
-    root.innerHTML = `${cabeca('Sugerir pergunta', { sub: 'O jogo ainda não tem servidor: a sugestão fica guardada só neste navegador.' })}
+    root.innerHTML = `${cabeca('Sugerir pergunta', { sub: 'Por enquanto, a sugestão fica guardada só neste navegador.' })}
       <form class="form cartao" novalidate>
         <div class="field"><label for="sg-t">Quest</label><select id="sg-t">${D.TOPICS.map((t) => `<option value="${t.id}">${esc(t.name)}</option>`).join('')}</select></div>
         <div class="field"><label for="sg-q">Pergunta</label><textarea id="sg-q" rows="2" maxlength="160" required></textarea><span class="hint">Curta e direta: é lida em 10 segundos.</span></div>
