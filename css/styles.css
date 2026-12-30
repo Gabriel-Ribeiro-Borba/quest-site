@@ -63,7 +63,9 @@ main:focus-visible { outline: none; }
 .boneco svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .av-link { flex: none; display: inline-block; }
 .pulo svg { animation: pulo .45s var(--ease); transform-origin: 50% 90%; }
-.boneco .olhos { animation: pisca 5s infinite; transform-origin: 60px 66px; }
+/* só na partida: separa o planeta do fundo azul ou vermelho do jogador */
+.boneco .contorno { display: none; } :is(.versus, .match) .boneco .contorno { display: inline; }
+.boneco .olhos { animation: pisca 5s infinite; transform-origin: 50px 50px; }
 @keyframes pulo { 40% { transform: translateY(-5%); } }
 @keyframes pisca { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
 

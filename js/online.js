@@ -23,7 +23,7 @@
 
   // ---------- Quem está do outro lado ----------
   function amigo(p) {
-    const v = p.visual || {}, visual = Object.fromEntries(Object.entries(Q.PECAS).map(([k, c]) => [k, (c.itens.find((x) => x.id === v[k]) || c.itens[0]).id]));
+    const v = p.visual || {}, visual = Q.visualDe(v);
     const id = 'on-' + String(p.id || Q.hash(p.nome || '')).replace(/[^a-z0-9]/gi, '').slice(0, 24); S().amigos[id] = { nome: String(p.nome || 'Amigo').slice(0, 20), visual };
     Q.registraAmigo(id, S().amigos[id]); Q.save(); return id;
   }

@@ -63,6 +63,8 @@
       ${SIDE_TOOLS}`;
     markNav(); app.refreshBadges(); app.saldo();
   };
+  // Moedas devolvidas de peças que saíram do Estúdio: conta uma vez só.
+  app.devolucao = () => { const n = Q.S.devolvidas; if (!n) return; delete Q.S.devolvidas; Q.save(); Q.toast(`Os avatares mudaram. Devolvemos ${n} moedas das peças antigas.`); };
   app.saldo = () => $$('[data-saldo]').forEach((el) => { el.innerHTML = Q.moeda(Q.S.moedas); });
   function markNav() {
     const h = (location.hash || '#/inicio').split('?')[0];
@@ -169,7 +171,7 @@
     Q.mesa(); shell();
     if (to && !convite && location.hash !== to) { location.hash = to; return; }
     Q.liga.atual(); lastPath = location.hash.split('?')[0];
-    app.route(); marcaVisita(); entra();
+    app.route(); marcaVisita(); entra(); app.devolucao();
   };
 
   Q.app = app;

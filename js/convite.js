@@ -12,7 +12,7 @@
   const deHex = (h) => new TextDecoder().decode(new Uint8Array((h.match(/../g) || []).map((x) => parseInt(x, 16))));
   const poeResp = (l) => l.map((r) => (r.k === null ? 'x' : r.k) + Math.min(100, Math.round(r.ms / 100)).toString(36).padStart(2, '0')).join('');
   const leResp = (t) => t.match(/.../g).map((x) => ({ k: x[0] === 'x' ? null : +x[0], ms: parseInt(x.slice(1), 36) * 100 }));
-  const PECAS = ['cor', 'rosto', 'chapeu', 'padrao', 'anel'];
+  const PECAS = ['cor', 'oculos', 'chapeu', 'extra']; // links antigos têm outras peças nessas posições; o que não existe mais fica de fora
   function link(c) {
     const v = Q.visual('me');
     return `${location.origin}${location.pathname}#/j/${[c.id, c.tid || '', (c.hs || []).join('-'), poeResp(c.meu.resp), hex(S().me.name.slice(0, 20)), PECAS.map((k) => v[k]).join('-')].join('.')}`;
@@ -22,7 +22,7 @@
     const [id, tid, hs, resp, nome, vis] = p, diaria = /^d(\d{4})(\d\d)(\d\d)$/.exec(id);
     if (!/^[a-z0-9]{4,16}$/.test(id) || !/^([0-3x][0-9a-z]{2}){7}$/.test(resp) || !/^([0-9a-f]{2}){1,80}$/.test(nome) || !/^[a-z0-9-]{4,80}$/.test(vis)) return null;
     if (!diaria && (!topicById[tid] || !(Q.GERADAS.includes(tid) || /^[a-z0-9]{1,8}(-[a-z0-9]{1,8}){6}$/.test(hs)))) return null;
-    const v = vis.split('-'), visual = Object.fromEntries(PECAS.map((k, i) => [k, (Q.PECAS[k].itens.find((x) => x.id === v[i]) || Q.PECAS[k].itens[0]).id]));
+    const v = vis.split('-'), visual = Q.visualDe(Object.fromEntries(PECAS.map((k, i) => [k, v[i]])));
     let quem; try { quem = deHex(nome).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20); } catch { return null; }
     return { id, tid: diaria ? null : tid, dia: diaria ? diaria.slice(1).join('-') : null, hs: hs ? hs.split('-') : [], resp: leResp(resp), nome: quem || 'Amigo', visual };
   }

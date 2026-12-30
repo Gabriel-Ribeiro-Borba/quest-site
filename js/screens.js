@@ -356,12 +356,12 @@
         $('[data-back]', root).addEventListener('click', () => { step = 0; render(); });
         $('[data-skip]', root).addEventListener('click', () => { step = 2; render(); });
       } else {
-        draft.visual = draft.visual || { cor: 'azul', rosto: 'fofo', chapeu: 'nada', padrao: 'crateras', anel: 'nenhum' };
+        draft.visual = draft.visual || { cor: 'azul', chapeu: 'nada', oculos: 'nada', extra: 'nada' };
         const livres = (k) => Q.PECAS[k].itens.filter((it) => !it.preco);
         const op = (k) => `<fieldset class="field"><legend>${Q.PECAS[k].nome}</legend><div class="pecas mini">${livres(k).map((it) => `<button type="button" class="peca${draft.visual[k] === it.id ? ' on' : ''}" data-k="${k}" data-v="${it.id}" aria-pressed="${draft.visual[k] === it.id}" aria-label="${it.nome}">${Q.boneco({ ...draft.visual, [k]: it.id }, { size: 64 })}</button>`).join('')}</div></fieldset>`;
         root.innerHTML = `<div class="onb"><div class="onb-card">
           <div class="onb-hero">${stepNav()}<h1 class="titulo">Este é você</h1><p>Monte seu avatar. Dá para trocar tudo depois, no Estúdio.</p>${steps(2)}</div>
-          <div class="onb-boneco" data-b>${Q.boneco(draft.visual, { size: 190, cara: 'feliz' })}</div>${['cor', 'rosto', 'chapeu', 'padrao', 'anel'].map(op).join('')}
+          <div class="onb-boneco" data-b>${Q.boneco(draft.visual, { size: 190, cara: 'feliz' })}</div>${['cor', 'chapeu', 'oculos', 'extra'].map(op).join('')}
           <button class="btn zap xl block" data-done>Começar a jogar</button></div></div>`;
         $$('[data-v]', root).forEach((b) => b.addEventListener('click', () => { draft.visual[b.dataset.k] = b.dataset.v; Q.play('tap'); const y = window.scrollY; render(); window.scrollTo(0, y); $(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`, root).focus({ preventScroll: true }); }));
         $('[data-done]', root).addEventListener('click', finish);

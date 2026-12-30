@@ -347,7 +347,7 @@
   // ---------- Turma ----------
   const NOMES = ['Jogador 1', 'Jogador 2', 'Jogador 3', 'Jogador 4'];
   function turma() {
-    const me = M, P = Q.PECAS, sorte = () => ({ cor: Q.pick(P.cor.itens).id, rosto: Q.pick(P.rosto.itens).id, chapeu: Q.pick(P.chapeu.itens).id, padrao: Q.pick(P.padrao.itens).id, anel: 'nenhum' });
+    const me = M, P = Q.PECAS, sorte = () => ({ cor: Q.pick(P.cor.itens).id, chapeu: Q.pick(P.chapeu.itens).id, oculos: Math.random() < .4 ? Q.pick(P.oculos.itens).id : 'nada', extra: Math.random() < .3 ? Q.pick(P.extra.itens).id : 'nada' });
     me.phase = 'turma'; me.gente = me.opts.gente || [{ nome: Q.isGuest() ? NOMES[0] : person('me').name.split(' ')[0], v: Q.visual('me') }, { nome: '', v: sorte() }]; me.porPessoa = me.opts.porPessoa || 5;
     const desenha = () => {
       me.inner.innerHTML = `${topBar()}<form class="turma"><h2 class="titulo">Quem vai jogar?</h2><p>Um aparelho só, passando de mão em mão. Cada pessoa responde ${me.porPessoa} perguntas.</p>

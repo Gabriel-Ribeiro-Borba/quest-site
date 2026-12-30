@@ -1,98 +1,111 @@
-/* Quest — avatares: cada pessoa e cada rival é um planeta, com ou sem rosto. As categorias usam emblemas de cartas (Q.guia).
-   Q.boneco(visual, { size, cara, cls }) devolve o SVG. visual = { cor, padrao, rosto, chapeu, anel }.
+/* Quest — avatares: todo avatar é o planeta do logo oficial (js e css usam o mesmo desenho). Mudam a cor e os acessórios.
+   Q.boneco(visual, { size, cara, cls }) devolve o SVG. visual = { cor, chapeu, oculos, extra }.
    cara: normal | feliz | triste | pensa | surpresa | pisca. As peças ficam em Q.PECAS (id, nome, preço). */
 (function () {
   'use strict';
   const Q = window.Q = window.Q || {};
-  const T = '#2C1A35'; // tinta dos traços
+  const OURO = '#FFC61A', LEITE = '#FCFBF8', T = '#2C1A35';
 
+  // [id, nome, cor do planeta, preço]. O azul é o do logo, com a sombra e as crateras exatas dele.
   const CORES = [
-    ['azul', 'Azul Orbi', '#4A74F0', 0], ['coral', 'Coral', '#F2604B', 0], ['menta', 'Menta', '#2FB58C', 0], ['sol', 'Sol', '#F7B52C', 0], ['uva', 'Uva', '#8A5BD6', 0], ['chiclete', 'Chiclete', '#EE6CA4', 0],
-    ['ceu', 'Céu', '#46B5E8', 60], ['oliva', 'Oliva', '#8DA83A', 60], ['cacau', 'Cacau', '#9A6245', 60], ['nuvem', 'Nuvem', '#D9DCE8', 90], ['carvao', 'Carvão', '#565069', 90], ['lava', 'Lava', '#D93A3A', 120], ['turquesa', 'Turquesa', '#15A3A8', 120], ['pessego', 'Pêssego', '#FF9E6D', 120]
+    ['azul', 'Azul Orbi', '#3E63DD', 0, '#2A47A8', '#5677E6'], ['coral', 'Coral', '#E5533D', 0], ['menta', 'Menta', '#1F9D78', 0], ['sol', 'Sol', '#E08A0B', 0], ['uva', 'Uva', '#7D4FCB', 0], ['chiclete', 'Chiclete', '#DB5593', 0],
+    ['ceu', 'Céu', '#2C95CF', 60], ['oliva', 'Oliva', '#76902B', 60], ['cacau', 'Cacau', '#8C573C', 60], ['nuvem', 'Nuvem', '#8E97B3', 90], ['carvao', 'Carvão', '#5F5876', 90], ['lava', 'Lava', '#C42B35', 120], ['turquesa', 'Turquesa', '#128C92', 120], ['pessego', 'Pêssego', '#EB7C48', 120]
   ];
-  const cor = (id) => (CORES.find((c) => c[0] === id) || [0, 0, /^#[0-9a-f]{6}$/i.test(id) ? id : '#4A74F0'])[2];
   const mix = (hex, alvo, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - k) + parseInt(alvo.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+  function tons(id) {
+    const c = CORES.find((x) => x[0] === id) || (/^#[0-9a-f]{6}$/i.test(id) ? [0, 0, id] : CORES[0]);
+    return { corpo: c[2], sombra: c[4] || mix(c[2], '#12082A', .3), cratera: c[5] || mix(c[2], '#FFFFFF', .14) };
+  }
 
-  // Desenhos no quadro de 120 x 120; o corpo é um círculo de raio 36 no centro (60, 68).
-  const PADROES = {
-    liso: ['Liso', 0, () => ''],
-    crateras: ['Crateras', 0, (e) => `<circle cx="80" cy="50" r="6" fill="${e}"/><circle cx="36" cy="82" r="5" fill="${e}"/><circle cx="87" cy="82" r="3.5" fill="${e}"/><circle cx="44" cy="46" r="3" fill="${e}"/>`],
-    listras: ['Listras', 80, (e) => `<path d="M20 50Q60 38 100 50V58Q60 46 20 58ZM20 88Q60 100 100 88V95Q60 108 20 95Z" fill="${e}"/>`],
-    ondas: ['Ondas', 80, (e, c) => `<path d="M20 90q10-9 20 0t20 0 20 0 20 0V110H20Z" fill="${c}"/>`],
-    pintas: ['Pintas', 100, (e, c) => [[38, 50], [60, 42], [82, 50], [32, 72], [88, 72], [44, 92], [76, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="${c}"/>`).join('')],
-    metade: ['Meio a meio', 120, (e, c) => `<path d="M60 20H110V110H60Z" fill="${c}"/>`],
-    coracao: ['Coração', 150, (e, c) => `<path d="M60 102l-9-9a6 6 0 0 1 9-8 6 6 0 0 1 9 8Z" fill="${c}"/>`],
-    raios: ['Raios', 150, (e, c) => `<path d="M60 68L40 20H52ZM60 68L68 20H82ZM60 68L110 44V60ZM60 68L10 50V66ZM60 68L30 120H46ZM60 68L78 120H94Z" fill="${c}"/>`]
-  };
-  const olho = (x, y = 66, rx = 3.3, ry = 4.9) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${T}"/>`;
-  const arco = (x, y, w, h, s = 2.8) => `<path d="M${x - w} ${y}Q${x} ${y - h} ${x + w} ${y}" fill="none" stroke="${T}" stroke-width="${s}" stroke-linecap="round"/>`;
-  const ROSTOS = {
-    fofo: ['Clássico', 0, () => olho(48) + olho(72)],
-    nenhum: ['Sem rosto', 0, () => ''],
-    alegre: ['Sorriso', 0, () => arco(48, 67, 5, 8) + arco(72, 67, 5, 8)],
-    esperto: ['Esperto', 60, () => `${olho(47)}${olho(73)}<path d="M39 56l13 3M81 53l-13 5" stroke="${T}" stroke-width="3" stroke-linecap="round"/>`],
-    sono: ['Sereno', 60, () => arco(47, 64, 6, -7) + arco(73, 64, 6, -7)],
-    grandao: ['Atento', 80, () => [47, 73].map((x) => `<circle cx="${x}" cy="65" r="9.5" fill="#FFF"/><circle cx="${x + 1}" cy="66" r="5.4" fill="${T}"/><circle cx="${x + 3}" cy="63.6" r="1.8" fill="#FFF"/>`).join('')],
-    ciclope: ['Ciclope', 120, () => `<circle cx="60" cy="63" r="13" fill="#FFF"/><circle cx="61" cy="64" r="7" fill="${T}"/><circle cx="64" cy="61" r="2.3" fill="#FFF"/>`],
-    estrela: ['Estrelado', 150, () => [47, 73].map((x) => `<path d="M${x} 56l2.6 6 6.4.6-4.9 4.2 1.5 6.4L${x} 69.8l-5.6 3.4 1.5-6.4-4.9-4.2 6.4-.6Z" fill="#FFF6D6" stroke="${T}" stroke-width="2" stroke-linejoin="round"/>`).join('')]
-  };
-  const p = (d, f, x = '') => `<path d="${d}" fill="${f}" stroke="${T}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+  // Quadro de 100 x 100, o mesmo do logo: planeta de raio 29 no centro (50, 54), olhos em (39, 50) e (61, 50).
+  // Os acessórios são chapados, sem contorno, como o logo: a forma, uma sombra e um detalhe.
+  const f = (d, c) => `<path d="${d}" fill="${c}"/>`, r = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, o = (x, y, raio, c) => `<circle cx="${x}" cy="${y}" r="${raio}" fill="${c}"/>`;
+  const S = 'rgb(20 8 40 / .2)', L = 'rgb(255 255 255 / .35)';
   const CHAPEUS = {
     nada: ['Sem nada', 0, ''],
-    broto: ['Broto', 0, p('M60 34V20', 'none') + p('M60 22C52 24 45 19 44 11 53 10 60 14 60 22Z', '#58B947') + p('M60 22C66 23 74 19 76 12 68 9 61 13 60 22Z', '#7ED15C')],
-    bone: ['Boné', 0, p('M33 42C34 26 46 20 60 20S86 26 87 42Z', '#E8503A') + p('M58 42H98C104 42 104 49 97 49 82 47 70 46 58 46Z', '#B93526') + `<circle cx="60" cy="20" r="3" fill="${T}"/>`],
-    laco: ['Laço', 40, p('M60 32L42 22C38 28 38 36 42 42Z', '#FF7FB0') + p('M60 32L78 22C82 28 82 36 78 42Z', '#FF7FB0') + p('M54 26H66V38H54Z', '#E0508A')],
-    fone: ['Fone de ouvido', 80, `<path d="M25 66C22 14 98 14 95 66" fill="none" stroke="${T}" stroke-width="9"/><path d="M25 66C22 14 98 14 95 66" fill="none" stroke="#FFC93C" stroke-width="4.5"/>` + p('M17 58h12v22H17q-4-11 0-22Z', '#F2604B') + p('M103 58H91v22h12q4-11 0-22Z', '#F2604B')],
-    oculos: ['Óculos', 80, `<g fill="rgb(255 255 255 / .35)" stroke="${T}" stroke-width="3.4"><circle cx="46" cy="66" r="12"/><circle cx="74" cy="66" r="12"/><path d="M58 64q2-2 4 0M34 62l-8-3M86 62l8-3" fill="none"/></g>`],
-    oculos3d: ['Óculos 3D', 100, p('M31 55H89V74H66L60 67 54 74H31Z', '#FFF') + '<path d="M36 59H55V70H36Z" fill="#E8503A"/><path d="M65 59H84V70H65Z" fill="#2F8FE8"/>'],
-    pipoca: ['Balde de pipoca', 120, p('M42 38L38 18H82L78 38Z', '#FFF') + '<path d="M46 37L43 19H51L52 37ZM58 37V19H64V37ZM69 37L71 19H78L75 37Z" fill="#E8503A"/>' + p('M38 19q-3-8 6-8 2-7 9-3 6-6 12 0 7-3 9 4 9 0 8 7Z', '#FFE28A')],
-    faixa: ['Faixa de atleta', 80, p('M27 52Q60 38 93 52V60Q60 46 27 60Z', '#FFF') + '<path d="M28 55Q60 42 92 55" fill="none" stroke="#E8503A" stroke-width="2.6"/>'],
-    jaleco: ['Óculos de laboratório', 100, p('M33 40Q60 28 87 40V54Q74 58 66 50H54Q46 58 33 54Z', '#9BE3EE') + `<path d="M40 44l8-4M70 42l8-2" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>`],
-    antena: ['Antena', 80, `<path d="M60 34V16M44 38L36 22M76 38L84 22" stroke="${T}" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="13" r="5" fill="#FFC93C" stroke="${T}" stroke-width="2.4"/><circle cx="35" cy="20" r="4" fill="#F2604B" stroke="${T}" stroke-width="2.4"/><circle cx="85" cy="20" r="4" fill="#2FB58C" stroke="${T}" stroke-width="2.4"/>`],
-    explorador: ['Explorador', 120, p('M38 38C38 22 48 16 60 16S82 22 82 38Z', '#D9A860') + p('M22 40Q60 28 98 40 100 47 92 47 60 38 28 47 20 47 22 40Z', '#C08F48') + '<path d="M39 34Q60 27 81 34" fill="none" stroke="#7A4F24" stroke-width="4"/>'],
-    palha: ['Chapéu de palha', 100, p('M40 36C42 18 78 18 80 36Z', '#F6D27A') + p('M16 40Q60 22 104 40 102 48 92 46 60 36 28 46 18 48 16 40Z', '#EFC25A') + '<path d="M40 33Q60 25 80 33" fill="none" stroke="#2FA35C" stroke-width="4.5"/>'],
-    boina: ['Boina', 100, p('M28 40C24 22 52 14 74 18 96 22 98 40 88 42 70 36 46 38 28 40Z', '#C2417C') + p('M62 17l3-8', 'none')],
-    cartola: ['Cartola', 150, p('M42 38L40 10H80L78 38Z', '#46395A') + p('M28 38Q60 28 92 38 92 45 84 44 60 37 36 44 28 45 28 38Z', '#46395A') + '<path d="M42 30Q60 25 78 30L78 35Q60 30 42 35Z" fill="#E8503A"/>'],
-    cozinheiro: ['Chef', 120, p('M42 40V28C28 26 32 8 46 12 52 2 68 2 74 12 88 8 92 26 78 28V40Q60 34 42 40Z', '#FFF')],
-    romano: ['Capacete romano', 150, p('M60 24C40 0 84-2 94 24 88 16 76 14 66 22Z', '#D93A3A') + p('M32 50C30 28 44 20 60 20S90 28 88 50L82 58V46Q60 34 38 46V58Z', '#E0B04A')],
-    formatura: ['Capelo', 150, p('M40 30V40Q60 32 80 40V30Z', '#3E3352') + p('M60 10L98 24 60 36 22 24Z', '#51446A') + `<path d="M60 23L90 28V42" fill="none" stroke="#FFC93C" stroke-width="3" stroke-linecap="round"/><circle cx="90" cy="44" r="4" fill="#FFC93C"/>`],
-    flor: ['Flor', 60, [0, 72, 144, 216, 288].map((a) => `<ellipse cx="82" cy="24" rx="6" ry="9" transform="rotate(${a} 82 32)" fill="#FFF" stroke="${T}" stroke-width="2.2"/>`).join('') + `<circle cx="82" cy="32" r="5.5" fill="#FFC93C" stroke="${T}" stroke-width="2.2"/>`],
-    gato: ['Orelhas de gato', 120, p('M32 46L30 20 52 34Z', '#565069') + p('M88 46L90 20 68 34Z', '#565069') + '<path d="M36 38L35 27 44 33ZM84 38L85 27 76 33Z" fill="#FF9DBF"/>'],
-    gorro: ['Gorro de frio', 100, p('M34 42C34 24 46 17 60 17S86 24 86 42Z', '#2F9FB3') + p('M30 38H90Q93 47 90 48 60 40 30 48 27 47 30 38Z', '#FFF') + `<circle cx="60" cy="14" r="6.5" fill="#FFF" stroke="${T}" stroke-width="2.4"/>`],
-    festa: ['Chapéu de festa', 80, p('M44 38L62 4 78 38Q60 32 44 38Z', '#8A5BD6') + '<circle cx="60" cy="16" r="2.6" fill="#FFC93C"/><circle cx="56" cy="28" r="2.6" fill="#FFF"/><circle cx="67" cy="27" r="2.6" fill="#FF7FB0"/><circle cx="62" cy="4" r="5" fill="#FFC93C"/>'],
-    mago: ['Mago', 200, p('M38 38Q50 26 52 2 66 10 80 36 60 30 38 38Z', '#3F4FB8') + p('M22 42Q60 26 98 42 96 49 88 47 60 37 32 47 24 49 22 42Z', '#3F4FB8') + '<path d="M60 18l2 4 4 .4-3 3 1 4-4-2-4 2 1-4-3-3 4-.4Z" fill="#FFC93C"/>'],
-    coroa: ['Coroa', 300, p('M38 40L34 16 48 26 60 10 72 26 86 16 82 40Q60 33 38 40Z', '#FFC93C') + '<circle cx="60" cy="27" r="3.4" fill="#E8503A"/>']
+    broto: ['Broto', 0, r('M50 27V16', '#3C8F3A') + f('M50 18C43 20 36 16 35 8 43 7 50 11 50 18Z', '#58B947') + f('M50 18C55 19 63 15 65 8 57 6 51 10 50 18Z', '#8BDB66')],
+    bone: ['Boné', 0, f('M27 37C27 21 38 14 50 14S73 21 73 37Z', '#FFF3D6') + f('M50 14C62 14 73 21 73 37H59C61 27 57 18 50 14Z', S) + f('M48 33H82C90 33 90 41 82 41 71 38 59 37 48 37Z', '#E8503A') + o(50, 14, 2.6, '#E8503A')],
+    laco: ['Laço', 40, f('M50 22L33 12C29 18 29 27 33 33Z', '#FF7FB0') + f('M50 22L67 12C71 18 71 27 67 33Z', '#FF7FB0') + f('M50 22L33 33C31 30 30 27 30 24ZM50 22L67 33C69 30 70 27 70 24Z', S) + '<rect x="45" y="16" width="10" height="13" rx="4" fill="#E0508A"/>'],
+    fone: ['Fone de ouvido', 80, r('M21 52C18 10 82 10 79 52', '#A99DC9', 5) + '<rect x="14" y="44" width="12" height="20" rx="6" fill="#F2604B"/><rect x="74" y="44" width="12" height="20" rx="6" fill="#F2604B"/><rect x="22" y="46" width="5" height="16" rx="2.5" fill="#A83424"/><rect x="73" y="46" width="5" height="16" rx="2.5" fill="#A83424"/>'],
+    pipoca: ['Balde de pipoca', 120, f('M36 34L32 15H68L64 34Q50 29 36 34Z', '#FFF') + f('M40 32.6L37 15H44L45.5 31.3ZM54.5 31.3L56 15H63L60 32.6ZM48 31V15H52V31Z', '#E8503A') + o(35, 13, 5, '#F5C95F') + o(43, 9, 6, '#FBDD8A') + o(52, 7, 6, '#F5C95F') + o(60, 10, 5.5, '#FBDD8A') + o(66, 14, 4.5, '#F5C95F')],
+    faixa: ['Faixa de atleta', 80, f('M23.5 42Q50 28 76.5 42L74 34Q50 21 26 34Z', '#FFF') + f('M24.5 39.3Q50 25.5 75.5 39.3L74.9 37Q50 23.3 25.2 37Z', '#E8503A')],
+    antena: ['Antena', 80, r('M50 26V12M37 29L30 17M63 29L70 17', '#C9C3DA', 2.6) + o(50, 9, 4.6, '#FFC93C') + o(29, 15, 3.8, '#F2604B') + o(71, 15, 3.8, '#53D1A7')],
+    explorador: ['Explorador', 120, f('M31 33C31 18 40 12 50 12S69 18 69 33Z', '#D9A860') + f('M31 33L31.4 28Q50 21 68.6 28L69 33Z', '#7A4F24') + f('M17 37Q50 22 83 37 84 43 76 42 50 32 24 42 16 43 17 37Z', '#C08F48')],
+    palha: ['Chapéu de palha', 100, f('M33 32C34 15 66 15 67 32Z', '#F9DD93') + f('M33 32L33.5 26Q50 20 66.5 26L67 32Z', '#2FA35C') + f('M12 38Q50 16 88 38 87 44 78 42 50 30 22 42 13 44 12 38Z', '#EFC25A')],
+    boina: ['Boina', 100, r('M52 14l3-7', '#8E2A58') + f('M23 36C18 20 42 11 62 15 82 19 84 36 74 38 58 31 38 32 23 36Z', '#D14D8A') + f('M23 36C38 32 58 31 74 38 78 37 80 34 79 30 60 24 36 26 22 31Z', S)],
+    cartola: ['Cartola', 150, f('M35 34L33 6Q50 2 67 6L65 34Z', '#6C5C8C') + f('M34.5 27Q50 22 65.5 27L65 34H35Z', '#E8503A') + f('M22 35Q50 23 78 35 78 42 71 40 50 32 29 40 22 42 22 35Z', '#54466F') + f('M38 8Q40 7 42 6.5L43 23Q41 23.5 39.3 24Z', L)],
+    cozinheiro: ['Chef', 120, o(36, 17, 9, '#FFF') + o(50, 12, 11, '#FFF') + o(64, 17, 9, '#FFF') + f('M35 18H65V35Q50 28 35 35Z', '#FFF') + f('M35 29Q50 22 65 29V35Q50 28 35 35Z', '#D9D3E6') + r('M44 16V23M56 16V23', '#D9D3E6', 2)],
+    romano: ['Capacete romano', 150, f('M46 14C38-4 74-4 84 18 78 12 66 9 54 17Z', '#E0403F') + f('M24 44C22 22 36 15 50 15S78 22 76 44L71 55 69 40Q50 30 31 40L29 55Z', '#E9BE5C') + f('M50 15C64 15 78 22 76 44L71 55 69 40Q66 38 62 37 64 24 50 15Z', S)],
+    formatura: ['Capelo', 150, f('M33 24V34Q50 27 67 34V24Z', '#3F335A') + f('M50 7L84 19 50 31 16 19Z', '#6C5C8C') + r('M50 19L77 23V33', OURO, 2.4) + o(77, 35, 3.4, OURO)],
+    flor: ['Flor', 60, [0, 72, 144, 216, 288].map((a) => `<ellipse cx="69" cy="21" rx="5" ry="7.5" transform="rotate(${a} 69 28)" fill="#FFF"/>`).join('') + o(69, 28, 4.6, '#FFC93C')],
+    gato: ['Orelhas de gato', 120, f('M25 40L22 13 44 27Z', '#6C5C8C') + f('M75 40L78 13 56 27Z', '#6C5C8C') + f('M29 32L27.5 20.5 37 27ZM71 32L72.5 20.5 63 27Z', '#FF9DBF')],
+    gorro: ['Gorro de frio', 100, f('M27 37C27 20 38 13 50 13S73 20 73 37Z', '#2F9FB3') + r('M38 17L35 31M50 14V29M62 17L65 31', '#1F7F90', 2.4) + f('M23 34Q50 22 77 34 79 41 76 43 50 31 24 43 21 41 23 34Z', '#FFF') + o(50, 10, 6, '#FFF')],
+    festa: ['Chapéu de festa', 80, f('M36 32L52 1 65 32Q50 26 36 32Z', '#8A5BD6') + f('M42 20L46 12 58 16 60.5 22ZM36 32L38.5 27 63 27.5 65 32Q50 26 36 32Z', '#FFC93C') + o(52, 2, 4, '#FF7FB0')],
+    mago: ['Mago', 200, f('M33 32Q44 20 45 0 58 8 68 31 50 24 33 32Z', '#4A5AD0') + f('M45 0Q58 8 68 31 62 28 57 27 57 12 45 0Z', S) + f('M18 38Q50 20 82 38 81 44 73 42 50 31 27 42 19 44 18 38Z', '#3543A8') + f('M49 12l1.7 3.6 4 .5-2.9 2.8.7 3.9-3.5-1.9-3.5 1.9.7-3.9-2.9-2.8 4-.5Z', '#FFC93C')],
+    coroa: ['Coroa', 300, f('M30 35L26 12 39 21 50 6 61 21 74 12 70 35Q50 26 30 35Z', '#FFC93C') + f('M30 35L29 29.5Q50 21 71 29.5L70 35Q50 26 30 35Z', '#E09B12') + o(50, 21, 3, '#E8503A') + o(26, 11, 2.6, '#FFE9A8') + o(50, 5, 2.6, '#FFE9A8') + o(74, 11, 2.6, '#FFE9A8')],
+    viking: ['Viking', 180, f('M30 34C14 32 8 20 12 7 18 17 24 21 34 23Z', '#E8C98D') + f('M70 34C86 32 92 20 88 7 82 17 76 21 66 23Z', '#E8C98D') + f('M26 38C26 21 38 14 50 14S74 21 74 38Q50 26 26 38Z', '#A9AFC6') + f('M46 14.3H54V29.5H46Z', '#7C839F') + f('M26 38L26.5 32Q50 21 73.5 32L74 38Q50 26 26 38Z', '#7C839F')],
+    pirata: ['Pirata', 180, f('M16 36C22 18 34 8 50 8S78 18 84 36Q50 22 16 36Z', '#54466F') + f('M16 36Q50 22 84 36L83 32Q50 18 17 32Z', OURO) + o(50, 15.5, 4.5, '#FFF') + f('M47.5 18H52.5V22H47.5Z', '#FFF') + o(48.3, 15.5, 1.2, T) + o(51.7, 15.5, 1.2, T)],
+    moicano: ['Moicano', 140, f('M34 30L27 17 38 20 36 7 47 14 50 1 55 14 65 7 63 20 74 17 66 30Q50 22 34 30Z', '#53D1A7') + f('M41 27L39 18 46 21 50 11 54 21 61 18 59 27Q50 23.5 41 27Z', '#1F9D78')],
+    aureola: ['Auréola', 160, '<ellipse cx="50" cy="13" rx="19" ry="5.5" fill="none" stroke="#F5B921" stroke-width="4.4"/>'],
+    astronauta: ['Astronauta', 250, `<circle cx="50" cy="51" r="37" fill="rgb(190 225 255 / .16)" stroke="#B3A9D0" stroke-width="4.5"/>` + r('M24 36Q30 25 41 21', '#FFF', 3.6) + '<rect x="7" y="43" width="8" height="17" rx="4" fill="#E8503A"/><rect x="85" y="43" width="8" height="17" rx="4" fill="#E8503A"/>']
   };
-  const ANEIS = {
-    nenhum: ['Sem anel', 0, null], amarelo: ['Anel do Orbi', 0, ['#FFC93C']], coral: ['Anel coral', 60, ['#F2604B']], menta: ['Anel menta', 60, ['#53D1A7']], branco: ['Anel de gelo', 80, ['#FFFFFF']],
-    duplo: ['Anel duplo', 150, ['#FFC93C', '#EE6CA4']], arcoiris: ['Arco-íris', 250, ['#F2604B', '#FFC93C', '#2FB58C']]
+  // No rosto: ficam por cima dos olhos do logo, que continuam os mesmos.
+  const ROSTO = {
+    nada: ['Sem nada', 0, ''],
+    oculos: ['Óculos redondos', 0, `<g fill="rgb(255 255 255 / .16)" stroke="${T}" stroke-width="3"><circle cx="38" cy="50" r="10"/><circle cx="62" cy="50" r="10"/><path d="M48 48.5q2-1.7 4 0M28 47l-6-2M72 47l6-2" fill="none"/></g>`],
+    escuros: ['Óculos escuros', 80, f('M24 43H76L75 49C74 58 57 60 53 49H47C43 60 26 58 25 49Z', '#241630') + f('M30 46H37L32 54Q29 52 29 48ZM57 46H64L59 54Q56 52 55.5 48Z', L)],
+    oculos3d: ['Óculos 3D', 100, '<rect x="23" y="41" width="54" height="18" rx="4" fill="#FFF"/><rect x="28" y="45" width="19" height="10" rx="2" fill="#E8503A"/><rect x="53" y="45" width="19" height="10" rx="2" fill="#2F8FE8"/>'],
+    jaleco: ['Óculos de laboratório', 100, r('M21 48H79', '#F2A33C', 6) + '<rect x="26" y="39" width="48" height="21" rx="10" fill="#C4EEF5" fill-opacity=".55" stroke="#F4EFFA" stroke-width="3.4"/>' + r('M34 45l5-2M62 45l4-1.5', '#FFF', 2.6)],
+    mergulho: ['Máscara de mergulho', 120, r('M80 60V22Q80 16 86 16', '#FFC93C', 4.6) + '<rect x="24" y="38" width="52" height="24" rx="9" fill="#9BE3EE" fill-opacity=".45" stroke="#F2604B" stroke-width="4.4"/>' + r('M32 45l5-2', '#FFF', 2.6)],
+    monoculo: ['Monóculo', 90, `<circle cx="61" cy="50" r="10.5" fill="rgb(255 255 255 / .16)" stroke="${OURO}" stroke-width="3"/>` + r('M70.5 55Q77 64 71 75', OURO, 1.8)],
+    tapaolho: ['Tapa-olho', 90, r('M22 44Q42 36 78 45', '#241630', 2.6) + f('M50.5 42Q61 38 71.5 43.5 72 58 61 60 51 58 50.5 42Z', '#241630')],
+    heroi: ['Máscara de herói', 140, `<path fill-rule="evenodd" d="M21.5 44Q36 37 50 43 64 37 78.5 44 78 60 62 60.5 54 60 50 55 46 60 38 60.5 22 60 21.5 44ZM39 41.5a6 8.5 0 1 0 .1 0ZM61 41.5a6 8.5 0 1 0 .1 0Z" fill="#241630"/>`],
+    bigode: ['Bigode', 70, f('M50 58Q42 54 37 60 33 64 28 60 30 68 39 67 46 66 50 61.5 54 66 61 67 70 68 72 60 67 64 63 60 58 54 50 58Z', '#3A2418')]
   };
-  function anel(id, frente) {
-    const cs = (ANEIS[id] || ANEIS.nenhum)[2]; if (!cs) return '';
-    return cs.map((c, i) => { const rx = 55 - i * 5.4, ry = 14 - i * 2.4; return [[T, 5.4], [c, 4]].map(([k, w]) => frente ? `<path d="M${60 - rx} 80A${rx} ${ry} 0 0 0 ${60 + rx} 80" fill="none" stroke="${k}" stroke-width="${w}"/>` : `<path d="M${60 - rx} 80A${rx} ${ry} 0 0 1 ${60 + rx} 80" fill="none" stroke="${k}" stroke-width="${w}"/>`).join(''); }).join('');
+  // Em volta do planeta: no pescoço, na órbita ou ao lado.
+  const EXTRAS = {
+    nada: ['Sem nada', 0, ''],
+    lua: ['Lua', 0, o(12, 30, 8, '#D9DCE8') + o(9.5, 28, 2, '#B4B9CE') + o(14.5, 32.5, 1.5, '#B4B9CE')],
+    gravata: ['Gravata borboleta', 60, f('M50 80L35 72V88ZM50 80L65 72V88Z', '#E8503A') + '<rect x="46" y="75.5" width="8" height="9" rx="3" fill="#A83424"/>'],
+    cachecol: ['Cachecol', 80, f('M27 71Q50 88 73 71L75 78Q50 97 25 78Z', '#E8503A') + f('M60 82L70 79 74 96 64 98Z', '#E8503A') + r('M35 78l-2.5 6M46 82.5l-1 6.5M57 82l1.5 6.5M64.5 92l8-2', '#FFF3D6', 2.6)],
+    medalha: ['Medalha', 120, f('M39 76L45 74 52 86 47 88ZM61 76L55 74 48 86 53 88Z', '#2F8FE8') + o(50, 90, 7.5, '#FFC93C') + f('M50 85.5l1.4 2.9 3.2.4-2.3 2.2.6 3.2-2.9-1.6-2.9 1.6.6-3.2-2.3-2.2 3.2-.4Z', '#E08A0B')],
+    foguete: ['Foguete', 100, `<g transform="rotate(38 14 26)">${f('M14 10C20 15 20.5 24 19 31H9C7.5 24 8 15 14 10Z', '#F4EFFA') + f('M14 10C17 12.5 18.7 16 19.4 19H8.6C9.3 16 11 12.5 14 10Z', '#E8503A') + f('M9 26L4 34 9.5 32ZM19 26L24 34 18.5 32Z', '#E8503A') + o(14, 23, 2.7, '#2F8FE8') + f('M11 32.5H17L14 41Z', '#FFC93C')}</g>`],
+    satelite: ['Satélite', 100, `<g transform="rotate(-28 15 27)">${f('M1 22H9V32H1ZM21 22H29V32H21Z', '#2F8FE8') + r('M9 27H21M5 22V32M25 22V32', '#D9DCE8', 1.5)}<rect x="10.5" y="20" width="9" height="14" rx="2.5" fill="#F4EFFA"/>${o(15, 24.5, 2, '#FFC93C')}</g>`],
+    cometa: ['Cometa', 120, f('M9 34L31 6 17 35Z', '#F8CB5A') + f('M12 36L25 17 18 37Z', '#F0A31C') + o(12.5, 35.5, 5.5, '#F0A31C')],
+    ovni: ['Disco voador', 160, `<g transform="rotate(-12 15 24)">${f('M7 24C7 12 23 12 23 24Z', '#9BE3EE') + '<ellipse cx="15" cy="25.5" rx="15" ry="5" fill="#A9AFC6"/>' + f('M1 27.5Q15 34 29 27.5 25 31 15 31 5 31 1 27.5Z', '#7C839F') + o(7, 26, 1.5, '#FFC93C') + o(15, 27.5, 1.5, '#F2604B') + o(23, 26, 1.5, '#FFC93C')}</g>`],
+    estrelas: ['Estrelinhas', 60, ['M12 20q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7Z', 'M24 9q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4Z', 'M88 76q0 6 6 6-6 0-6 6 0-6-6-6 6 0 6-6Z'].map((d) => f(d, '#F0AE1C')).join('')],
+    balao: ['Balão', 80, r('M12 40Q8 48 14 55 18 60 14 66', '#C9C3DA', 1.6) + f('M12 13C20 13 23 19 22 26 21 33 15 37 12 38 9 37 3 33 2 26 1 19 4 13 12 13Z', '#F2604B') + f('M9.5 41L12 37 14.5 41Z', '#B93526') + `<ellipse cx="7.5" cy="20" rx="2" ry="3.5" transform="rotate(25 7.5 20)" fill="${L}"/>`],
+    coracao: ['Coração', 60, f('M13 38C4 31 1 26 2.5 21 4.5 16 11 16 13 21 15 16 21.5 16 23.5 21 25 26 22 31 13 38Z', '#FF7FB0') + `<ellipse cx="7" cy="22" rx="1.6" ry="2.7" transform="rotate(30 7 22)" fill="${L}"/>`]
+  };
+
+  const olho = (x, y = 50, rx = 4.93, ry = 7.54) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${LEITE}"/>`;
+  const traco = (d, w = 2.9) => `<path d="${d}" fill="none" stroke="${LEITE}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const riso = (x) => traco(`M${x - 5} 51.5Q${x} 43.5 ${x + 5} 51.5`, 3.6);
+  function olhos(cara) {
+    if (cara === 'feliz') return riso(39) + riso(61);
+    if (cara === 'triste') return olho(39, 52, 4.93, 6.4) + olho(61, 52, 4.93, 6.4) + traco('M32.5 43.5l8-3M67.5 43.5l-8-3', 2.4);
+    if (cara === 'surpresa') return olho(39, 49, 5.6, 8.6) + olho(61, 49, 5.6, 8.6);
+    if (cara === 'pisca') return olho(39) + riso(61);
+    return olho(39) + olho(61);
   }
   function boca(cara) {
-    if (cara === 'feliz') return arco(60, 79, 8, -10, 3);
-    if (cara === 'triste') return arco(60, 86, 6, 7);
-    if (cara === 'pensa') return `<path d="M56 83h9" stroke="${T}" stroke-width="3.2" stroke-linecap="round"/>`;
-    if (cara === 'surpresa') return `<ellipse cx="60" cy="84" rx="4.4" ry="5.6" fill="${T}"/>`;
-    return arco(60, 80, 5, -5, 2.6);
+    if (cara === 'feliz') return traco('M43 61Q50 68.5 57 61', 3.2);
+    if (cara === 'triste') return traco('M45 66.5Q50 62 55 66.5');
+    if (cara === 'pensa') return traco('M46.5 64h7');
+    if (cara === 'surpresa') return `<ellipse cx="50" cy="65.5" rx="3.2" ry="4" fill="${LEITE}"/>`;
+    return traco('M45.65 61.6Q50 65.37 54.35 61.6');
   }
-  function rosto(id, cara) {
-    if (id === 'nenhum') return '';
-    if (cara === 'feliz') return ROSTOS.alegre[2]();
-    if (cara === 'triste') return olho(48, 68) + olho(72, 68) + `<path d="M41 60l9-3M79 60l-9-3" stroke="${T}" stroke-width="2.4" stroke-linecap="round"/>`;
-    if (cara === 'surpresa') return olho(48, 64, 4, 6) + olho(72, 64, 4, 6);
-    if (cara === 'pisca') return olho(47) + arco(73, 67, 6, 7);
-    return (ROSTOS[id] || ROSTOS.fofo)[2]();
-  }
-  let n = 0;
-  function svg(v = {}, cara = 'normal') {
-    const c = cor(v.cor), k = 'b' + (++n), ch = CHAPEUS[v.chapeu] || CHAPEUS.nada, porCima = /^oculos|^fone$/.test(v.chapeu || '');
-    return `<svg viewBox="0 0 120 120" aria-hidden="true"><clipPath id="${k}"><circle cx="60" cy="68" r="36"/></clipPath>
-      ${anel(v.anel, false)}<circle cx="60" cy="68" r="36" fill="${c}"/><g clip-path="url(#${k})">${(PADROES[v.padrao] || PADROES.liso)[2](mix(c, '#2C1A35', .2), mix(c, '#FFFFFF', .42))}
-      <path d="M20 60Q24 108 100 88V120H10Z" fill="${mix(c, '#2C1A35', .3)}" opacity=".42"/><ellipse cx="42" cy="44" rx="9" ry="4" transform="rotate(-36 42 44)" fill="#FFF" opacity=".22"/></g>
-      ${porCima ? '' : ch[2]}<g class="olhos">${rosto(v.rosto, cara)}</g>${v.rosto === 'nenhum' ? '' : boca(cara)}${porCima ? ch[2] : ''}${anel(v.anel, true)}</svg>`;
+  // Avatares salvos antes deste desenho: o que ia no rosto estava junto dos chapéus. O resto das peças antigas não existe mais.
+  Q.visualDe = (v) => {
+    v = v || {}; const tem = (g, id) => (Object.hasOwn(g, id || '') ? id : null), noRosto = v.chapeu !== 'nada' && tem(ROSTO, v.chapeu);
+    return { cor: CORES.some((c) => c[0] === v.cor) ? v.cor : 'azul', chapeu: tem(CHAPEUS, v.chapeu) || 'nada', oculos: tem(ROSTO, v.oculos) || noRosto || 'nada', extra: tem(EXTRAS, v.extra) || 'nada' };
+  };
+  function svg(visual, cara = 'normal') {
+    const v = Q.visualDe(visual), c = tons(v.cor), anel = (d) => `<path d="${d}" transform="rotate(-14 50 54)" fill="none" stroke="${OURO}" stroke-width="5"/>`;
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(1 0) scale(.98)">${anel('M4 54A46 11 0 0 1 96 54')}
+      <ellipse class="contorno" cx="50" cy="55.5" rx="31.4" ry="32.9" fill="#FFF"/>${o(50, 57, 29, c.sombra)}${o(50, 54, 29, c.corpo)}${o(67, 38, 4, c.cratera)}${o(34, 70, 3, c.cratera)}<ellipse cx="38" cy="36" rx="7" ry="4" fill="#FFF" opacity=".22" transform="rotate(-35 38 36)"/>
+      <g class="olhos">${olhos(cara)}</g>${boca(cara)}${ROSTO[v.oculos][2]}${CHAPEUS[v.chapeu][2]}${anel('M4 54A46 11 0 0 0 96 54')}${EXTRAS[v.extra][2]}
+      <path d="M86 13Q86 18 91 18Q86 18 86 23Q86 18 81 18Q86 18 86 13Z" fill="${OURO}"/></g></svg>`;
   }
   Q.boneco = (v, { size, cara = 'normal', cls = '' } = {}) => `<span class="boneco ${cls}" data-cara="${cara}"${size ? ` style="--sz:${size}px"` : ''} aria-hidden="true">${svg(v, cara)}</span>`;
   // Troca a expressão de um personagem já na tela, com um pulinho.
@@ -101,18 +114,17 @@
   const lista = (o) => Object.entries(o).map(([id, [nome, preco]]) => ({ id, nome, preco }));
   Q.PECAS = {
     cor: { nome: 'Cor', itens: CORES.map(([id, nome, hex, preco]) => ({ id, nome, preco, hex })) },
-    rosto: { nome: 'Rosto', itens: lista(ROSTOS) }, chapeu: { nome: 'Acessório', itens: lista(CHAPEUS) },
-    padrao: { nome: 'Superfície', itens: lista(PADROES) }, anel: { nome: 'Anel', itens: lista(ANEIS) }
+    chapeu: { nome: 'Cabeça', itens: lista(CHAPEUS) }, oculos: { nome: 'Rosto', itens: lista(ROSTO) }, extra: { nome: 'Extra', itens: lista(EXTRAS) }
   };
-  Q.VISUAL_ORBI = { cor: 'azul', padrao: 'crateras', rosto: 'fofo', chapeu: 'nada', anel: 'amarelo' };
+  Q.VISUAL_ORBI = { cor: 'azul', chapeu: 'nada', oculos: 'nada', extra: 'nada' };
   // Símbolo de cada categoria, para os emblemas.
   const CAT_ICO = { tv: 'film-slate-fill', musica: 'music-notes-fill', esportes: 'trophy-fill', ciencia: 'flask-fill', natureza: 'leaf-fill', tec: 'cpu-fill', geo: 'globe-hemisphere-west-fill', br: 'flag-banner-fill', games: 'game-controller-fill', arte: 'palette-fill', letras: 'book-open-fill', idiomas: 'translate-fill', vida: 'sun-fill', comida: 'fork-knife-fill', hist: 'bank-fill', gerais: 'lightbulb-fill', tudo: 'cards-fill' };
   // Peças que combinam com cada categoria: os rivais tendem a usar a da quest preferida deles.
   Q.GUIAS = {
-    tv: { cor: 'coral', chapeu: 'pipoca' }, musica: { cor: 'chiclete', chapeu: 'fone', rosto: 'alegre' }, esportes: { cor: 'menta', chapeu: 'faixa', rosto: 'esperto' }, ciencia: { cor: 'ceu', chapeu: 'jaleco', padrao: 'crateras' },
-    natureza: { cor: 'oliva', chapeu: 'broto', padrao: 'pintas' }, tec: { cor: 'carvao', chapeu: 'antena', rosto: 'grandao' }, geo: { cor: 'turquesa', chapeu: 'explorador', padrao: 'ondas' }, br: { cor: 'sol', chapeu: 'palha' },
-    games: { cor: 'uva', chapeu: 'oculos3d', padrao: 'raios' }, arte: { cor: 'pessego', chapeu: 'boina', rosto: 'sono' }, letras: { cor: 'cacau', chapeu: 'oculos' }, idiomas: { cor: 'azul', chapeu: 'cartola', padrao: 'listras' },
-    vida: { cor: 'chiclete', chapeu: 'flor', rosto: 'sono', padrao: 'pintas' }, comida: { cor: 'pessego', chapeu: 'cozinheiro', rosto: 'alegre' }, hist: { cor: 'lava', chapeu: 'romano', rosto: 'esperto' }, gerais: { cor: 'nuvem', chapeu: 'formatura', anel: 'amarelo' }
+    tv: { chapeu: 'pipoca', oculos: 'oculos3d' }, musica: { chapeu: 'fone' }, esportes: { chapeu: 'faixa', extra: 'medalha' }, ciencia: { oculos: 'jaleco', extra: 'satelite' },
+    natureza: { chapeu: 'broto' }, tec: { chapeu: 'antena', extra: 'ovni' }, geo: { chapeu: 'explorador', extra: 'balao' }, br: { chapeu: 'palha' },
+    games: { chapeu: 'fone', oculos: 'heroi' }, arte: { chapeu: 'boina', oculos: 'bigode' }, letras: { oculos: 'oculos', extra: 'cachecol' }, idiomas: { chapeu: 'cartola', oculos: 'monoculo' },
+    vida: { chapeu: 'flor', extra: 'coracao' }, comida: { chapeu: 'cozinheiro', oculos: 'bigode' }, hist: { chapeu: 'romano' }, gerais: { chapeu: 'formatura', extra: 'estrelas' }
   };
   const CAT_COR = { tv: '#B5402F', musica: '#A83A6E', esportes: '#16805C', ciencia: '#22709E', natureza: '#5F7A14', tec: '#4F4A6B', geo: '#0B7C82', br: '#A86200', games: '#6845A8', arte: '#C2542A', letras: '#855036', idiomas: '#3459CF', vida: '#B8407F', comida: '#BE5416', hist: '#B22C2C', gerais: '#5A5F7D' };
   Q.catCor = (id) => CAT_COR[id] || '#3459CF';

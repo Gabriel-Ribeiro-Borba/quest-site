@@ -52,7 +52,7 @@
   const KEY = 'quest:v1';
   // volume de 0 a 1; tempoTreino em segundos (0 = sem relógio). No duelo o tempo é sempre 10 s, igual para todos.
   const AJUSTES = { dif: 0, saiba: true, segue: true, sound: true, vol: .7, music: false, volMus: .5, vibra: true, nChallenges: true, nMessages: true, nFeed: true, confirma: false, falas: true, tempoTreino: 0, mesa: 'manteiga' }; // dif: 0 crescente, 1 fácil, 2 médio, 3 difícil
-  const VISUAL = { cor: 'azul', rosto: 'fofo', chapeu: 'nada', padrao: 'crateras', anel: 'branco' };
+  const VISUAL = { cor: 'azul', chapeu: 'nada', oculos: 'nada', extra: 'nada' };
   let S = null;
   function blank() {
     return {
@@ -80,7 +80,7 @@
   function guestState() {
     const g = blank();
     g.me = { name: 'Visitante', code: '', country: 'br', color: '#6F6D78', bio: '', guest: true, createdAt: Date.now() };
-    g.visual = { ...VISUAL, cor: pick(Q.PECAS.cor.itens.filter((x) => !x.preco)).id, rosto: pick(Q.PECAS.rosto.itens.filter((x) => !x.preco && x.id !== 'nenhum')).id };
+    g.visual = { ...VISUAL, cor: pick(Q.PECAS.cor.itens.filter((x) => !x.preco)).id };
     g.followsTopics = ['cinema', 'capitais', 'futebol', 'musicabr', 'ciencia', 'animais']; g.interests = g.followsTopics.slice();
     return Object.assign(g, lido(KEY_V));
   }
@@ -119,9 +119,16 @@
       delete S.xp[id]; delete S.topicStats[id]; delete S.seenQ[id];
     }
   }
+  // O avatar virou o planeta do logo: rosto, superfície e anel deixaram de ser peças. Quem comprou uma delas recebe as moedas de volta.
+  const PRECOS_ANTIGOS = { 'rosto:esperto': 60, 'rosto:sono': 60, 'rosto:grandao': 80, 'rosto:ciclope': 120, 'rosto:estrela': 150, 'padrao:listras': 80, 'padrao:ondas': 80, 'padrao:pintas': 100, 'padrao:metade': 120, 'padrao:coracao': 150, 'padrao:raios': 150, 'anel:coral': 60, 'anel:menta': 60, 'anel:branco': 80, 'anel:duplo': 150, 'anel:arcoiris': 250 };
+  function migraVisual() {
+    S.visual = Q.visualDe(S.visual); const volta = S.itens.reduce((n, i) => n + (PRECOS_ANTIGOS[i] || 0), 0);
+    S.itens = [...new Set(S.itens.filter((i) => !/^(rosto|padrao|anel):/.test(i)).map((i) => i.replace(/^chapeu:(oculos|oculos3d|jaleco)$/, 'oculos:$1')))];
+    if (volta) { S.moedas += volta; S.devolvidas = volta; save(); }
+  }
   function load() {
     S = isGuest() ? guestState() : Object.assign(blank(), lido(KEY));
-    S.settings = { ...AJUSTES, ...S.settings }; S.visual = S.visual || { ...VISUAL };
+    S.settings = { ...AJUSTES, ...S.settings }; migraVisual();
     S.notifs = S.notifs.filter((n) => n.type !== 'follow'); // versões antigas inventavam seguidores
     migraQuests(); Object.entries(S.amigos).forEach(([id, a]) => registraAmigo(id, a));
     if (!Object.keys(S.rivais).length) S.history.forEach((h) => contaRival(h.opp, h.res));
@@ -162,19 +169,19 @@
     return String(10000000 + (hash('code:' + id) % 90000000));
   }
   // O personagem de cada um. O do rival sai sempre igual, com o acessório da quest preferida dele.
-  const visuais = { robo: { cor: 'carvao', rosto: 'grandao', chapeu: 'antena', padrao: 'liso', anel: 'nenhum' } };
+  const visuais = { robo: { cor: 'carvao', chapeu: 'antena', oculos: 'nada', extra: 'nada' } };
   function visual(id) {
     if (id === 'me') return S.visual || VISUAL;
     if (id === 'orbi') return Q.VISUAL_ORBI;
     if (!visuais[id]) {
       const r = rng('visual:' + id), p = playerById[id], de = (k) => pick(Q.PECAS[k].itens, r).id;
       const g = p && p.favs.length ? Q.GUIAS[topicById[p.favs[0]].cat] : {};
-      visuais[id] = { cor: de('cor'), rosto: de('rosto'), padrao: de('padrao'), chapeu: r() < .4 ? 'nada' : r() < .5 ? g.chapeu || 'nada' : de('chapeu'), anel: r() < .2 ? de('anel') : 'nenhum' };
+      visuais[id] = { cor: de('cor'), chapeu: r() < .35 ? 'nada' : r() < .5 ? g.chapeu || 'nada' : de('chapeu'), oculos: r() < .65 ? 'nada' : r() < .6 ? g.oculos || 'nada' : de('oculos'), extra: r() < .7 ? 'nada' : g.extra || de('extra') };
     }
     return visuais[id];
   }
   // Quem jogou por link: é uma pessoa de verdade, com o nome e o avatar que vieram no convite.
-  function registraAmigo(id, a) { playerById[id] = { id, name: a.nome, country: '', color: '#3459CF', skill: .7, bio: '', favs: [], amigo: true }; visuais[id] = a.visual; }
+  function registraAmigo(id, a) { playerById[id] = { id, name: a.nome, country: '', color: '#3459CF', skill: .7, bio: '', favs: [], amigo: true }; visuais[id] = Q.visualDe(a.visual); }
   function person(id) {
     if (id === 'me') return { id: 'me', ...S.me, skill: 0 };
     return playerById[id];
